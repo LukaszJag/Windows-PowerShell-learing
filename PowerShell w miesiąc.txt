@@ -2305,12 +2305,6 @@ NOWY SPOSÓB ROBIENIA NOTATEK - WZOROWANY M.IN. NA: https://lifegeek.pl/jak-robi
 
 
 
-
-
-
- 
-
-
 		Rozdział 6. Potoki — łączenie poleceń 97
 
 				Powłoka PowerShell powala na łączenie wielu poleceń w potężne, jednowierszowe sekwencje.
@@ -2793,11 +2787,102 @@ NOWY SPOSÓB ROBIENIA NOTATEK - WZOROWANY M.IN. NA: https://lifegeek.pl/jak-robi
 				
 			7.9. Pobieranie modułów z Internetu 125
 			
+
+					Firma Microsoft prowadzi nawet swego rodzaju galerię sieciową lub inaczej mówiąc, repozytorium
+					zasobów powłoki PowerShell, o nazwie PowerShell Gallery (zobacz http://power
+					shellgallery.com).
+
+
+
+					--> OSTRZEŻENIE <--
+					To, że firma Microsoft prowadzi takie repozytorium, nie oznacza
+					wcale, że to firma Microsoft tworzy, weryfikuje i wspiera udostępniane w nim
+					pakiety. Galeria PowerShell zawiera moduły dodawane przez szeroką społeczność
+					użytkowników, stąd zawsze, uruchamiając kod napisany przez kogoś innego,
+					powinieneś zachować ostrożność.
+
+					Moduł PowerShellGet jest dostarczany wraz z powłoką PowerShell v5 i nowszymi
+					wersjami (chociaż domyślnie może nie być obecny w systemach operacyjnych innych
+					niż Windows), więc jeżeli pracujesz z taką wersją powłoki PowerShell (co możesz
+					sprawdzić, wyświetlając $PSVersionTable), powinieneś mieć do niego dostęp.
+
+
+					Używanie modułu PowerShellGet jest łatwe i może być nawet zabawne:
+
+						1. Uruchom polecenie Register-PSRepository, aby ustawić adres URL repozytorium.
+						Strona http://powershellgallery.com jest zwykle skonfigurowana domyślnie, ale w razie
+						potrzeby możesz nawet utworzyć swoje własne, prywatne repozytorium
+						i wskazać je za pomocą odpowiedniego polecenia Register-PSRepository.
+
+						2. Użyj polecenia Find-Module do wyszukiwania modułów w repozytoriach. W nazwach
+						modułów możesz stosować symbole wieloznaczne, definiować znaczniki
+						i zawężać wyniki wyszukiwania na wiele innych sposobów.
+
+						3. Użyj polecenia Install-Module, aby pobrać i zainstalować wybrany, znaleziony
+						moduł.
+
+						4. Użyj polecenia Update-Module, aby upewnić się, że posiadasz najnowszą dostępną
+						wersję modułu. Jeżeli tak nie jest, to za pomocą tego polecenia możesz pobrać
+						i zainstalować jego najnowszą wersję.
+
+
 			7.10. Najczęściej spotykane problemy 126
 			
+
+				Początkujący użytkownicy, którzy nie mają zbyt wielu doświadczeń z powłoką PowerShell,
+				zaczynając pracę z modułami i przystawkami, często popełniają jeden kardynalny
+				błąd — nie korzystają z systemu pomocy bądź przeglądając zawartość pomocy
+				dla określonego polecenia, nie używają parametrów -example lub -full.
+
+				Użycie poleceń Help i Get-Command z odpowiednimi symbolami wieloznacznymi powinno znacznie ułatwić Ci
+				zawężenie wyświetlanej listy poleceń do takich, które dotyczą interesujących Cię zagadnień.
+				Krótko mówiąc, od tej chwili korzystaj z systemu pomocy!
+
 			7.11. Ćwiczenia 126
 			
+				UWAGA Do wykonania opisanych niżej ćwiczeń potrzebny Ci będzie komputer
+				z zainstalowanym systemem Windows 7, Windows Server 2008 R2 lub nowszym
+				oraz powłoką PowerShell w wersji 3 lub nowszej.
+
+				Jak zwykle przyjmujemy założenie, że Twój komputer testowy (lub maszyna wirtualna)
+				działa pod kontrolą najnowszej wersji systemu Windows (klient lub serwer).
+				W tym ćwiczeniu masz przed sobą tylko jedno zadanie: uruchomić pakiet rozwiązywania
+				problemów z siecią (ang. network troubleshooting pack). Gdy to zrobisz, zostaniesz
+				poproszony o podanie InstanceID. Naciśnij klawisz Enter, uruchom kontrolę
+				połączenia internetowego i poproś o pomoc w nawiązaniu połączenia z określoną stroną
+				internetową. Jako adresu testowego użyj strony https://www.pluralsight.com/browse/it-ops.
+				Mamy nadzieję, że po wykonaniu tego ćwiczenia otrzymasz komunikat No problems
+				were detected (nie wykryto żadnych problemów), co będzie oznaczało, że udało Ci się
+				pomyślnie przetestować połączenie sieciowe.
+				Aby wykonać to zadanie, musisz samodzielnie odszukać polecenie, za pomocą którego
+				możesz pobrać pakiet do rozwiązywania problemów sieciowych, oraz kolejne polecenie,
+				które pozwoli Ci uruchomić pobrany pakiet. Musisz również dowiedzieć się,
+				gdzie znajdują się takie pakiety i jak się nazywają. Wszystkim, czego potrzebujesz do
+				wykonania tego zadania, jest powłoka PowerShell oraz jej system pomocy.
+				To już wszystko, co możemy Ci podpowiedzieć!
+
+
 			7.12. Odpowiedzi 127
+
+				Poniżej przedstawiamy przykładową sekwencję poleceń, za pomocą której możesz wykonać
+				nasze zadanie:
+
+				- get-module *trouble* -list,
+				- import-module TroubleShootingPack,
+				- get-command -Module TroubleShootingPack,
+				- help get-troubleshootingpack -full,
+				- help Invoke-TroubleshootingPack -full,
+				- dir C:\windows\diagnostics\system,
+				- $pack=get-troubleshootingpack C:\windows\diagnostics\system\Networking,
+				- Invoke-TroubleshootingPack $pack,
+				- Enter,
+				- 1,
+				- 2,
+				- https://www.pluralsight.com/browse/it-ops.
+
+			7.12.2 Moje odpowiedzi
+
+				Nie byłem wstanie samemu tego zrobić ponieważ nie rozumiałem do końca polecenia ale po przeczytaniu odpowiedzi już rozumiem i byłbym w stanie sam to zrobić
 
 
 
