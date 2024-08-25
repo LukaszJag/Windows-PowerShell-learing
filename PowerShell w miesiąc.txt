@@ -1,0 +1,2803 @@
+NOTATKI DO:
+
+	Książka:
+
+		--> PowerShell w miesiąc
+
+		--> Donald W. Jones, Jeffrey Hicks
+
+	Przydane linki:
+
+		Spis treści w formacie pdf --> https://www.biblos.pk.edu.pl/ST/2018/12/100000315573/100000315573_Jones_WindowsPowershell.pdf
+
+	Spis treści - skrócony
+
+		...
+
+	Spis treści - pełny
+
+		Windows PowerShell w miesiąc / Donald W. Jones, Jeffrey Hicks. –
+		Gliwice, copyright 2018
+		Spis treści
+		Przedmowa 13
+		Podziękowania 15
+		O książce 17
+		O autorach 19
+
+		Rozdział 1. Zanim zaczniesz 21
+
+			1.1. Dlaczego nie możesz sobie pozwolić na ignorowanie powłoki
+			PowerShell 22
+			1.1.1. Życie bez powłoki PowerShell 22
+			1.1.2. Życie z powłoką PowerShell 23
+			1.2. Od teraz już tylko PowerShell! 24
+			1.3. Czy ta książka jest dla Ciebie? 24
+			1.4. Jak korzystać z tej książki 25
+			1.4.1. Główne rozdziały 25
+			1.4.2. Ćwiczenia praktyczne 26
+			1.4.3. Przykładowe kody 26
+			1.4.4. Materiały uzupełniające 26
+			1.4.5. Dalsze pogłębianie swojej wiedzy 26
+			1.4.6. Dla zainteresowanych 27
+			1.5. Konfigurowanie środowiska testowego 27
+			1.6. Instalowanie Windows PowerShell 28
+			1.7. Kontakt z nami 30
+			1.8. Natychmiastowe działanie z powłoką PowerShell 30
+
+		Rozdział 2. Poznaj powłokę PowerShell 31
+
+			2.1. Wybierz swoją broń 31
+			2.1.1. Okno konsoli 33
+			2.1.2. Zintegrowane środowisko skryptowe 35
+			2.2. Wracamy do wpisywania poleceń z klawiatury 38
+			2.3. Najczęściej spotykane problemy 39
+			2.4. Jaka to wersja? 40
+			2.5. Ćwiczenia 41
+
+		Rozdział 3. Korzystanie z systemu pomocy 43
+
+			3.1. System pomocy — jak poznawać polecenia powłoki PowerShell? 43
+			3.2. Aktualizowanie systemu pomocy 45
+			3.3. Korzystanie z systemu pomocy 47
+			3.4. Zastosowanie systemu pomocy do wyszukiwania poleceń 48
+			3.5. Interpretacja treści plików pomocy 51
+			3.5.1. Zestawy parametrów i parametry wspólne 51
+			3.5.2. Parametry obligatoryjne i opcjonalne 52
+			3.5.3. Parametry pozycyjne 53
+			3.5.4. Wartości parametrów 55
+			3.5.5. Wyszukiwanie przykładów poleceń 58
+			3.6. Dostęp do ogólnych tematów pomocy 59
+			3.7. Dostęp do pomocy online 60
+			3.8. Ćwiczenia 60
+			3.9. Odpowiedzi 62
+
+		Rozdział 4. Uruchamianie poleceń 65
+
+			4.1. Nie tworzymy skryptów, ale uruchamiamy polecenia 65
+			4.2. Anatomia polecenia 67
+			4.3. Konwencja tworzenia nazw poleceń cmdlet 68
+			4.4. Aliasy — skrócone nazwy poleceń 69
+			4.5. Tworzenie skrótów 71
+			4.5.1. Używanie skróconych nazw parametrów 71
+			4.5.2. Używanie aliasów nazw parametrów 71
+			4.5.3. Używanie parametrów pozycyjnych 72
+			4.6. Trochę oszukiwania — polecenie Show-Command 73
+			4.7. Obsługa poleceń zewnętrznych 75
+			4.8. Jak radzić sobie z błędami 78
+			4.9. Najczęściej spotykane problemy 79
+			4.9.1. Wpisywanie nazw poleceń cmdlet 79
+			4.9.2. Wpisywanie parametrów 80
+			4.10. Ćwiczenia 80
+
+		Rozdział 5. Praca z dostawcami 83
+
+			5.1. Czym są dostawcy? 83
+			5.2. Jak zorganizowany jest system plików 85
+			5.3. W czym system plików jest podobny do innych magazynów danych? 87
+			5.4. Poruszanie się w systemie plików 88
+			5.5. Używanie symboli wieloznacznych i dokładnych ścieżek 90
+			5.6. Praca z innymi dostawcami 91
+			5.7. Ćwiczenia 94
+			5.8. Co dalej? 94
+			5.9. Odpowiedzi 95
+
+		Rozdział 6. Potoki — łączenie poleceń 97
+
+			6.1. Łączenie poleceń ze sobą — mniej pracy dla Ciebie 97
+			6.2. Eksportowanie wyników działania polecenia do pliku CSV lub XML 98
+			6.2.1. Eksportowanie wyników działania do pliku CSV 99
+			6.2.2. Eksportowanie wyników działania do pliku XML 100
+			6.2.3. Porównywanie plików 101
+			6.3. Przesyłanie wyników działania polecenia do pliku lub na drukarkę 104
+			6.4. Konwersja na pliki w formacie HTML 105
+			6.5. Używanie poleceń cmdlet do modyfikowania systemu — zakończenie
+			działania procesów i zatrzymywanie usług 106
+			6.6. Najczęściej spotykane problemy 108
+			6.7. Ćwiczenia 110
+			6.8. Odpowiedzi 111
+
+		Rozdział 7. Dodawanie poleceń 113
+
+			7.1. Jak jedna powłoka może zrobić wszystko 113
+			7.2. Powłoki przeznaczone do zarządzania danym produktem 114
+			7.3. Rozszerzenia — wyszukiwanie i dodawanie przystawek 115
+			7.4. Rozszerzenia — wyszukiwanie i dodawanie modułów 117
+			7.5. Konflikty poleceń i usuwanie rozszerzeń 120
+			7.6. Jak to wygląda w systemach operacyjnych innych niż Windows 121
+			7.7. Używanie nowego modułu 121
+			7.8. Skrypty profilów powłoki PowerShell — wstępne ładowanie
+			rozszerzeń podczas uruchamiania powłoki 123
+			7.9. Pobieranie modułów z Internetu 125
+			7.10. Najczęściej spotykane problemy 126
+			7.11. Ćwiczenia 126
+			7.12. Odpowiedzi 127
+
+		Rozdział 8. Obiekty — dane pod inną nazwą 129
+
+			8.1. Czym są obiekty? 129
+			8.2. Dlaczego powłoka PowerShell używa obiektów? 131
+			8.3. Odkrywanie obiektów — polecenie Get-Member 133
+			8.4. Używanie atrybutów i właściwości obiektów 134
+			8.5. Używanie akcji i metod obiektu 135
+			8.6. Sortowanie obiektów 136
+			8.7. Wybieranie żądanych właściwości 137
+			8.8. Obiekty aż do końca 138
+			8.9. Najczęściej spotykane problemy 141
+			8.10. Ćwiczenia 141
+			8.11. Odpowiedzi 142
+
+		Rozdział 9. Potoki — zaglądamy nieco głębiej 143
+
+			9.1. Potoki — większe możliwości przy mniejszej liczbie poleceń 143
+			9.2. Jak powłoka PowerShell przekazuje dane za pomocą potoku 144
+			9.3. Plan A — przekazywanie danych ByValue 145
+			9.4. Plan В — przekazywanie danych ByProperlyName 148
+			9.5. Gdy dane do siebie nie pasują — właściwości niestandardowe 153
+			9.6. Polecenia w nawiasach 156
+			9.7. Wyodrębnianie wartości z jednej właściwości 157
+			9.8. Ćwiczenia 163
+			9.9. Co dalej? 164
+			9.10. Odpowiedzi 165
+
+		Rozdział 10. Formatowanie wyników działania 167
+
+		10.1. Formatowanie — upiększanie tego, co widzisz 167
+		10.2. Praca z formatowaniem domyślnym 168
+		10.3. Formatowanie tabel 171
+		10.4. Formatowanie list 173
+		10.5. Formatowanie szerokich list 174
+		10.6. Tworzenie niestandardowych kolumn i elementów list 175
+		10.7. Przesyłanie danych na wyjście: do pliku, drukarki lub na ekran 178
+		10.8. Jeszcze jeden typ wyjścia: GridViews 178
+		10.9. Najczęściej spotykane problemy 178
+		10.9.1. Formatuj dane na końcu 179
+		10.9.2. Jeden typ obiektu jednocześnie 181
+		10.10. Ćwiczenia 182
+		10.11. Co dalej? 183
+		10.12. Odpowiedzi 183
+		Rozdział 11. Filtrowanie i porównywanie danych 185
+		11.1. Jak sprawić, aby powłoka dała Ci to, czego potrzebujesz 185
+		11.2. Filtrowanie z lewej 186
+		11.3. Korzystanie z operatorów porównania 187
+		11.4. Filtrowanie obiektów poza potokiem 189
+		11.5. Używanie iteracyjnego modelu wiersza poleceń 190
+		11.6. Najczęściej spotykane problemy 192
+		11.6.1. Filtr z lewej, proszę 193
+		11.6.2. Kiedy używanie symbolu $_ jest dozwolone? 193
+		11.7. Ćwiczenia 194
+		11.8. Co dalej? 195
+		11.9. Odpowiedzi 195
+		Rozdział 12. Trochę praktyki 197
+		12.1. Definiowanie zadania 197
+		12.2. Wyszukiwanie odpowiednich poleceń 198
+		12.3. Uczymy się, jak korzystać z nowych poleceń 199
+		12.4. Wskazówki dotyczące samodzielnej nauki 201
+		12.5. Ćwiczenia 201
+		12.6. Odpowiedzi 202
+		Rozdział 13. Komunikacja zdalna — jeden-do-jednego
+		i jeden-do-wielu 203
+		13.1. Koncepcja komunikacji zdalnej w powłoce PowerShell 204
+		13.2. Usługa WinRM 206
+		13.3. Używanie poleceń Enter-PSSession i Exit-PSSession do połączeń
+		zdalnych typu jeden-do-jednego 210
+		13.4. Zastosowanie polecenia Invoke-Command do komunikacji zdalnej
+		typu jeden-do-wielu 213
+		13.5. Różnice między poleceniami zdalnymi i lokalnymi 216
+		13.5.1. Polecenie Invoke-Command kontra parametr -computerName 216
+		13.5.2. Przetwarzanie lokalne kontra zdalne 217
+		13.5.3. Obiekty po deserializacji 219
+		13.6. Ale poczekaj, jest jeszcze coś więcej 220
+		13.7. Opcje komunikacji zdalnej 221
+		13.8. Najczęściej spotykane problemy 222
+		13.9. Ćwiczenia 223
+		13.10. Co dalej? 224
+		13.11. Odpowiedzi 224
+		Rozdział 14. Zastosowanie mechanizmu WMI oraz
+		standardu CIM 225
+		14.1. Podstawowe elementy WMI 226
+		14.2. Złe wieści na temat usługi WMI 228
+		14.3. Eksplorowanie WMI 230
+		14.4. Wybierz swoją broń: WMI lub CIM 232
+		14.5. Używanie polecenia Get-WmiObject 233
+		14.6. Używanie polecenia Get-CimInstance 237
+		14.7. Dokumentacja WMI 237
+		14.8. Najczęściej spotykane problemy 237
+		14.9. Ćwiczenia 238
+		14.10. Co dalej? 239
+		14.11. Odpowiedzi 239
+		Rozdział 15. Wielozadaniowość z zadaniami działającymi w tle 241
+		15.1. Uruchamianie wielu zadań powłoki PowerShell w tym samym
+		czasie 241
+		15.2. Zadania synchroniczne i asynchroniczne 242
+		15.3. Tworzenie zadań lokalnych 243
+		15.4. Zapytania WMI jako zadania działające w tle 244
+		15.5. Komunikacja zdalna jako zadanie działające w tle 245
+		15.6. Pobieranie wyników działania zadania uruchomionego w tle 246
+		15.7. Praca z zadaniami podrzędnymi 249
+		15.8. Polecenia do zarządzania zadaniami 251
+		15.9. Zaplanowane zadania 253
+		15.10. Najczęściej spotykane problemy 254
+		15.11. Ćwiczenia 256
+		15.12. Odpowiedzi 256
+		Rozdział 16. Praca z wieloma obiektami jednocześnie 259
+		16.1. Automatyzacja zarządzania wieloma obiektami docelowymi 259
+		16.2. Preferowany sposób: polecenia „wsadowe" 260
+		16.3. Wykorzystanie mechanizmów CIM/WMI — wywoływanie metod 262
+		16.4. Plan В — wyliczanie obiektów 266
+		16.5. Najczęściej spotykane problemy 271
+		16.5.1. Który sposób postępowania jest właściwy? 271
+		16.5.2. Metody WMI a polecenia powłoki 273
+		16.5.3. Dokumentacja metod 273
+		16.5.4. Najczęstsze problemy z poleceniem ForEach-Object 274
+		16.6. Ćwiczenia 275
+		16.7. Odpowiedzi 275
+		Rozdział 17. Rezpieczeństwo wykonywania skryptów 277
+		17.1. Zapewnienie bezpieczeństwa powłoki PowerShell 277
+		17.2. Model bezpieczeństwa powłoki Windows PowerShell 278
+		17.3. Polityka wykonywania skryptów i podpisywanie kodu 280
+		17.3.1. Ustawienia polityki wykonywania skryptów 280
+		17.3.2. Cyfrowe podpisywanie kodu 283
+		17.4. Inne mechanizmy bezpieczeństwa 287
+		17.5. Inne luki w zabezpieczeniach? 287
+		17.6. Zalecenia bezpieczeństwa 288
+		17.7. Ćwiczenia 289
+		Rozdział 18. Zmienne — miejsca do przechowywania danych 291
+		18.1. Wprowadzenie do zmiennych 291
+		18.2. Przechowywanie wartości w zmiennych 292
+		18.3. Używanie zmiennych: zabawne sztuczki z apostrofami
+		i cudzysłowami 294
+		18.4. Przechowywanie wielu obiektów w zmiennej 297
+		18.4.1. Praca z pojedynczymi obiektami w zmiennej 297
+		18.4.2. Praca z wieloma obiektami w zmiennej 298
+		18.4.3. Inne sposoby pracy z wieloma obiektami 299
+		18.4.4. Rozwijanie właściwości i metod obiektów w powłoce
+		PowerShell v3 300
+		18.5. Więcej trików z cudzysłowami 301
+		18.6. Deklarowanie typu zmiennej 303
+		18.7. Polecenia do pracy ze zmiennymi 305
+		18.8. Dobre praktyki w pracy ze zmiennymi 306
+		18.9. Najczęściej spotykane problemy 306
+		18.10. Ćwiczenia 307
+		18.11. Co dalej? 307
+		18.12. Odpowiedzi 307
+		Rozdział 19. Wejście i wyjście 309
+		19.1. Pobieranie i wyświetlanie informacji 309
+		19.2. Polecenie Read-Host 310
+		19.3. Polecenie Write-Host 313
+		19.4. Polecenie Write-Output 315
+		19.5. Inne sposoby wyświetlania danych 317
+		19.6. Ćwiczenia 318
+		19.7. Co dalej? 319
+		19.8. Odpowiedzi 319
+		Rozdział 20. Sesje — ułatwienie komunikacji zdalnej 321
+		20.1. Ułatwienie komunikacji zdalnej z użyciem powłoki PowerShell 321
+		20.2. Tworzenie sesji wielokrotnego użytku i praca z nimi 322
+		20.3. Używanie sesji z poleceniem Enter-PSSession 323
+		20.4. Używanie sesji z poleceniem Invoke-Command 325
+		20.5. Niejawna komunikacja zdalna — importowanie sesji 327
+		20.6. Korzystanie z rozłączonych sesji 328
+		20.7. Ćwiczenia 330
+		20.8. Co dalej? 331
+		20.9. Odpowiedzi 332
+		Rozdział 21. Nazywasz to pisaniem skryptów? 333
+		21.1. Nie tworzymy programów, ale raczej pliki wsadowe 333
+		21.2. Tworzenie poleceń wielokrotnego użytku 334
+		21.3. Parametryzowanie poleceń 336
+		21.4. Tworzenie sparametryzowanego skryptu 337
+		21.5. Dokumentowanie skryptu 339
+		21.6. Jeden skrypt, jeden potok 340
+		21.7. Szybkie spojrzenie na zasięg 344
+		21.8. Ćwiczenia 346
+		21.9. Odpowiedzi 346
+		Rozdział 22. Ulepszanie sparametryzowanego skryptu 349
+		22.1. Skrypt bazowy 349
+		22.2. Zmuszamy powłokę PowerShell do ciężkiej pracy 350
+		22.3. Definiowanie parametrów obligatoryjnych 351
+		22.4. Dodawanie aliasów parametrów 354
+		22.5. Sprawdzanie poprawności wartości parametru 355
+		22.6. Wyświetlanie szczegółowych wyników działania 356
+		22.7. Ćwiczenia 358
+		22.8. Odpowiedzi 358
+		Rozdział 23. Zaawansowana konfiguracja komunikacji zdalnej 361
+		23.1. Korzystanie z innych punktów końcowych 361
+		23.2. Tworzenie niestandardowych punktów końcowych 362
+		23.2.1. Tworzenie konfiguracji sesji 363
+		23.2.2. Rejestrowanie sesji 364
+		23.3. Włączanie mechanizmu komunikacji zdalnej za pośrednictwem
+		hostów pośrednich 367
+		23.4. Zaawansowane uwierzytelnianie na komputerach zdalnych 368
+		23.4.1. Ustawienia domyślne wzajemnego uwierzytelniania 368
+		23.4.2. Wzajemne uwierzytelnianie przez SSL 369
+		23.4.3. Wzajemne uwierzytelnianie za pośrednictwem TrustedHosts 369
+		23.5. Ćwiczenia 370
+		23.6. Odpowiedzi 371
+		Rozdział 24. Zastosowanie wyrażeń regularnych do parsowania
+		plików tekstowych 373
+		24.1. Przeznaczenie wyrażeń regularnych 374
+		24.2. Podstawy składni wyrażeń regularnych 374
+		24.3. Używanie wyrażeń regularnych z operatorem -Match 376
+		24.4. Używanie wyrażeń regularnych z poleceniem Select-String 377
+		24.5. Ćwiczenia 379
+		24.6. Co dalej? 380
+		24.7. Odpowiedzi 381
+		Rozdział 25. Różne wskazówki, techniki, sztuczki i chwyty 383
+		25.1. Profile, podpowiedzi i kolory — dostosowywanie powłoki 383
+		25.1.1. Profile powłoki PowerShell 383
+		25.1.2. Dostosowywanie znaku zachęty powłoki 386
+		25.1.3. Modyfikowanie ustawień kolorów 386
+		25.2. Operatory: -as, -is, -replace, -join, -split, -in, -contains 388
+		25.2.1. Operatory -as i -is 388
+		25.2.2. Operator -replace 389
+		25.2.3. Operatory -join i -split 389
+		25.2.4. Operatory -contains i -in 390
+		25.3. Operowanie na ciągach znaków 391
+		25.4. Operowanie na datach 392
+		25.5. Operowanie na datach WMI 394
+		25.6. Ustawianie domyślnych wartości parametrów 395
+		25.7. Zastosowanie bloków skryptu 396
+		25.8. Więcej wskazówek, trików i technik 397
+		Rozdział 26. Korzystanie ze skryptów innych użytkowników 399
+		26.1. Skrypt 400
+		26.2. Analiza wiersz po wierszu 404
+		26.3. Ćwiczenia 405
+		26.4. Odpowiedzi 407
+		Rozdział 27. To jeszcze nie koniec 409
+		27.1. Pomysły na dalszą eksplorację powłoki PowerShell 409
+		27.2. „Od czego mam zacząć, kiedy przeczytałem już tę książkę?" 410
+		27.3. Inne zasoby, o których warto pamiętać 411
+		Rozdział 28. PowerShell — podręczna ściągawka 413
+		28.1. Interpunkcja 413
+		28.2. Pliki pomocy 417
+		28.3. Operatory 417
+		28.4. Niestandardowe właściwości i kolumny 418
+		28.5. Pobieranie parametrów z potoku 419
+		28.6. Kiedy używać symbolu zastępczego $_ 420
+		Dodatek A. Ćwiczenia podsumowujące 423
+		Skorowidz 435
+		oprac. BPK
+
+
+	Moje notaki:
+
+		Rozdział 1. Zanim zaczniesz --- 21
+		
+				-> Wersja 1.0 ukazała się w 2006 roku w tamtych latach większość użytkowników powłoki miała już doświadczenie w stosowaniu języka VBScrip
+
+			1.1. Dlaczego nie możesz sobie pozwolić na ignorowanie powłoki PowerShell --- 22
+
+				-><-
+
+			1.1.1. Życie bez powłoki PowerShell --- 22
+
+				-> Większość programów jest wyposażone w graficzny iterfejs użytkownika(GUI - ang. Graphical User Interface). Jest to metoda ułatwiająca korzystanie z danych aplikacji niestety przy wykonywaniu powtarzalnych czynności wypełnianie pól i klikanie kolejnych przycisków jest czasochłonne. Napisanie skryptu z początku nieraz zajmuję czas ale ostatecznie znacząco przyśpiesza docelowe czynności w znacznym stopniu, porównując do tradycyjnego podejścia
+
+				-> VBScript pozwala na pisanie skryptów jednakże firma Microsoft często nie przykłada się do jego wsparcia. Przez co pozbawiony jest wielu istotnych funkcji często uniemożliwiających ukończenie obranego zadania
+
+			1.1.2. Życie z powłoką PowerShell 23
+
+				-> Często narzędzia w systemach Windows wyposażone w GUI w tle wykonują polecenia powłoki PowerShell 
+
+				-> W wiele produktach fimry Microsoft jest zaimplementowana powłoka PowerShell
+
+				-> Znajomość PowerShella jest znacząca na rynku pracy IT z racji przyspieszenia pracy
+
+			1.2. Od teraz już tylko PowerShell! 24
+
+				-> W połowie 2016 roku Microsoft udostępnił kod powłoki Windows PowerShell jako projektu open source
+
+				-> W tym samym czasie firma wypuściłarównież nowe wersje powłoki PowerShell działające na platformach macOS i licznych dystrubucja Linux. 
+
+			1.3. Czy ta książka jest dla Ciebie? 24
+
+				-><-
+
+			1.4. Jak korzystać z tej książki 25
+
+				-><-
+
+			1.4.1. Główne rozdziały 25
+
+				-><-
+
+			1.4.2. Ćwiczenia praktyczne 26
+
+				-><-
+
+			1.4.3. Przykładowe kody 26
+
+				-> Gotowe pliki z kodami skryptu można pobrać z ftp://ftp.helion.pl/przyklady/wipom3.zip
+
+			1.4.4. Materiały uzupełniające 26
+
+				-> Kanał Youtube Donalda W. Jones(jednego z autorów):
+					- https://www.youtube.com/PowerShellDon
+
+				-> Kanał PowerShell.org:
+					- https://www.youtube.com/powershellorg
+
+				-> Materiały Jeffreya Hicks:
+					- w serwisie Petri IT Knowledgebase - https://www.petri.com/
+
+					- kanał Youtube - https://youtube.com/jdhitsolutions
+
+			1.4.5. Dalsze pogłębianie swojej wiedzy 26
+
+				-><-
+
+			1.4.6. Dla zainteresowanych 27
+
+				-><-
+
+			1.5. Konfigurowanie środowiska testowego 27
+
+				-> Wymagany jest system Windows z zaintalowaną powłoką PowerShell w wersji 3 lub nowszej.
+
+				-> Ćwiczenia można wykonywać na jednym komputerze jednakże niektóre rzeczy śa bardziej ciekawe na dwuch lub trzech  komputerach w jednej sieci.
+
+				-> Do wykonywania ćwiczeń na wielu komputerach można wykorzystać Hyper-V lub usługi CloudeShare(https://www.cloudshare.com)
+
+				-> Można korzystać z PowerShella na innych systemach operacyjnych między innymi macOS lub Linux. Miedzy innymi można pobrać odpowiednią kompilację ze strony https://github.com/PowerShell/PowerShell
+
+			1.6. Instalowanie Windows PowerShell 28
+
+				-> Większoć nowszych wersji systemu windows posiada preintalowaną powłokę PowerShell
+
+				-> PowerShell posiada wersję tekstową i wersję z GUI - Integrated Scripting Environment(ISE)
+
+			1.7. Kontakt z nami 30
+
+				-> Istnieje możliwość kontaku z autorami książki:
+
+					--> Donald W. Jones - twitter - @concentratedDon
+
+					--> Jeffrey Hicks - twitter - @JeffHicks
+
+					--> Forum dyskusyjne https://PowerShell.org
+
+			1.8. Natychmiastowe działanie z powłoką PowerShell 30
+
+				-><-
+
+		Rozdział 2. Poznaj powłokę PowerShell 31
+
+				-><-
+
+			2.1. Wybierz swoją broń 31
+
+				-> Windows PowerShell można uruchomić poprzez wciśniecie przycisku windows + R, wtedy pojawi się okno Uruchom następnie należy wpisać frazę powershell i wcisnąć Enter.
+
+				-> W 32-bitowym systemie operacyjnym masz tylko najwyżej dwie ikony powłoki PowerShell; w systemie 64-bitowym znajdziesz ich maksymalnie cztery. Są to:
+					
+					--> Windows PowerShell — 64-bitowa konsola tekstowa w systemie 64-bitowym;
+						32-bitowa konsola tekstowa w systemie 32-bitowym;
+					
+					--> Windows PowerShell (x86) — 32-bitowa konsola tekstowa w systemie 64-bitowym;
+					
+					--> Windows PowerShell ISE — 64-bitowa konsola graficzna w systemie 64-bitowym;
+						32-bitowa konsola graficzna w systemie 32-bitowym;
+					
+					--> Windows PowerShell ISE (x86) — 32-bitowa konsola graficzna w systemie 64-bitowym.
+
+			2.1.1. Okno konsoli 33
+
+				-> Wersja tekstowej konsoli powłoki PowerShell posiada kilka minusów:
+
+					--> Konsola tekstowa nie obsługuje zestawów dwubajtowych przez co wiele tekstów może nie być wyświetlanych poprawnie.
+
+					--> Operacje kopiowania i wklejania są obsługiwane przez inny niż standardowy skrót klawiszowy
+
+					--> Konsola oferuje niewielką pomoc przy wpisywaniu poleceń
+
+				-> Wersja tekstowej konsoli powłoki PowerShell posiada także kilka plusów:
+
+					--> Rozmiar jej jest niewielki, dzięki czemu szybko się ładuje i nie zużywa dużo pamięci
+
+					--> Nie wymaga żadnych innych komponentów z platformy .NET Framework oprócz tych, których potrzebuje sama powłoka PowerShell.
+
+					--> Istnieje możliwość zmiany koloru i rozmiaru czcionki i koloru tła konsoli 
+
+				-> Windows PowerShell pozwala na zmianę ustawień poprzez kliknięcie prawym przyciskiem myszki w logo znajdujące się w lewym górnym rogu pozwalające na:
+
+					--> Historia poleceń/Rozmiar buforu - który pozwala konsoli zapamiętywać wpisane polecenia i umożliwia ich przywoływanie z poziomu klawiatury za pomocą strzałek w górę i w dół. Listę wcześniej wykonanych poleceń możesz także wyświetlić, naciskając klawisz F7.
+
+					--> Możliwość zmiany koloru i rozmiaru czcionki i koloru tła konsoli 
+
+					--> W karcie Układ można ustawić  opcję Szerokość istotne jest ustawienie takich prametrów które pozwolą zmieścić okno konsoli na ekranie przez co widoczna jest cała treść wyświetlanej zawartości
+
+					--> Karta Kolory pozwala na dostosowanie koloru:	
+
+						---> Wyświetlanego tekstu
+
+						---> Tła konsoli
+
+						---> Tekstu menu kontekstowego
+
+						---> Tła menu kontekstowego
+			
+				-> Aplikacja, uruchamiana w konsoli tekstowej, to nie jest powłoka PowerShell — to tylko narzędzie, za pomocą którego wchodzisz w interakcję z powłoką PowerShell.
+
+
+			2.1.2. Zintegrowane środowisko skryptowe 35
+
+				-> Jeżeli przypadkowo uruchomina zostanie standardowa aplikacja konsolowa, to można uruchomić środowisko ISE, poprzez wpisanie polecenia ise i naciśnięcie klawisz Enter.
+			
+				-> Tabela 2.1. Zalety i wady środowiska PowerShell ISE:
+					
+					--> Zalety:
+						
+						---> Środowisko ISE jest znacznie bogatsze wizualnie od aplikacji konsolowej i obsługuje zestawy znaków dwubajtowych.
+
+						---> Środowisko ISE wspomaga tworzenie poleceń i skryptów powłoki PowerShell.
+
+						---> Środowisko ISE wykorzystuje standardowe kombinacje klawiszy operacji kopiowania i wklejania.
+
+
+					--> Wady:
+
+						---> Wymaga obecności zainstalowanego pakietu Windows Presentation Foundation (WPF), co oznacza że nie może działać na serwerze, na którym odinstalowano GUI (jednakżę może działać w trybie	GUI Minimal Server, który obsługuje aplikacje WPF).
+
+						---> Uruchamianie środowiska ISE zajmuje nieco więcej czasu, niż to ma miejsce w przypadku aplikacji konsolowej.
+
+						---> Wersje wcześniejsze niż 5.0 nie obsługują mechanizmu transkrypcji.
+
+				-> PowerShell ISE posiada możliwość zmiany układu okien i panel poleceń z dotępnymi poleceniami
+
+			2.2. Wracamy do wpisywania poleceń z klawiatury 38
+
+				-> Aplikacja konsolowa powłoki PowerShell posiada mechanizm dopełniania poleceń działający w czterech obszarach:
+
+					--> Wpisz Get-S i kilka razy naciśnij klawisz Tab, a następnie spróbuj nacisnąć kombinację klawiszy Shift-Tab. Powłoka  PowerShell będzie przechodziła w obie strony przez wszystkie polecenia potencjalnie pasujące do podanego wzorca.
+			
+					--> Wpisz Dir, dodaj spację, a następnie wpisz ciąg znaków C:\ i naciśnij klawisz Tab. Powłoka PowerShell rozpocznie cykliczne przechodzenie do kolejnych nazw plików i podfolderów z bieżącego folderu.
+
+					--> Wpisz Set-Execu, naciśnij klawisz Tab, a następnie dodaj spację i myślnik (-). Zacznij naciskać klawisz Tab, aby zobaczyć, jak powłoka PowerShell przechodzi przez kolejne dostępne parametry wybranego polecenia. Można również wpisać fragment nazwy parametru (na przykład -E) i nacisnąć klawisz Tab, aby rozpocząć dopasowywanie parametrów, których nazwy rozpoczynają się od podanego ciągu znaków. Aby wyczyścić wiersz polecenia, naciśnij klawisz Esc.
+
+					--> Ponownie wpisz Set-Execu i naciśnij klawisz Tab. Wpisz spację, a następnie -E i naciśnij znów klawisz Tab. Wpisz kolejną spację i ponownie naciśnij klawisz Tab. PowerShell będzie wyświetlał kolejne dozwolone wartości tego parametru, ale działa to tylko dla parametrów, które mają predefiniowany zestaw dozwolonych wartości (taki sposób dopełniania nazywamy wyliczaniem parametrów).Ponownie naciśnij klawisz Esc, aby usunąć wpisaną komendę;
+
+			2.3. Najczęściej spotykane problemy 39
+
+				-> Poziome paski przewijania w aplikacji konsolowej
+
+				-> 32-bitowa i 64-bitowa wersja powłoki PowerShell
+
+				-> Upewnij się, że na pasku tytułu okna powłoki PowerShell znajduje się słowo Administrator.
+			
+			2.4. Jaka to wersja? 40
+				
+				-> Aby sprawdzić wersje powłoki , wpisz polecenie $PSVersionTable i naciśnij klawisz Enter.
+
+				-> Powłokę PowerShell v3 (i jej nowsze wersje) można zainstalować równolegle obok wersji v2.
+
+			2.5. Ćwiczenia 41
+
+				1. Wybierz odpowiednie czcionki i kolory.
+
+				2. Upewnij się, że aplikacja konsoli nie ma poziomego paska przewijania u dołu. W tym rozdziale wspominaliśmy o tym co najmniej trzykrotnie, więc prawdopodobnie jest to naprawdę ważne.
+
+				3. W środowisku ISE zmaksymalizuj panel konsoli; panel poleceń możesz pozostawić lub wyłączyć według własnego uznania.
+
+				4. W obu aplikacjach wpisz pojedynczy cudzysłów (') oraz odwrócony apostrof (`) i upewnij się, że możesz je łatwo od siebie odróżnić. Na standardowych klawiaturach apostrof odwrócony znajduje się poniżej klawisza Esc, na tym samym klawiszu co znak tyldy (~).
+
+				5. Wpisz również znaki reprezentujące nawiasy okrągłe (), nawiasy kwadratowe [], znaki mniejszości i większości <> oraz nawiasy klamrowe {} i upewnij się, że wybrana czcionka i jej rozmiar pozwalają na łatwe i jednoznaczne rozróżnianie wpisanych znaków. Jeżeli wygląd niektórych znaków nie jest oczywisty, zmień krój czcionki lub zwiększ jej rozmiar.
+
+		Rozdział 3. Korzystanie z systemu pomocy 43
+
+
+			Spis - Rozdzaiał 3
+
+
+				Rozdział 3.
+				 	Korzystanie z systemu pomocy 43
+					3.1. System pomocy — jak poznawać polecenia powłoki PowerShell? 43
+					3.2. Aktualizowanie systemu pomocy 45
+					3.3. Korzystanie z systemu pomocy 47
+					3.4. Zastosowanie systemu pomocy do wyszukiwania poleceń 48
+					3.5. Interpretacja treści plików pomocy 51
+					3.5.1. Zestawy parametrów i parametry wspólne 51
+					3.5.2. Parametry obligatoryjne i opcjonalne 52
+					3.5.3. Parametry pozycyjne 53
+					3.5.4. Wartości parametrów 55
+					3.5.5. Wyszukiwanie przykładów poleceń 58
+					3.6. Dostęp do ogólnych tematów pomocy 59
+					3.7. Dostęp do pomocy online 60
+					3.8. Ćwiczenia 60
+					3.9. Odpowiedzi 62
+
+
+			3.1. System pomocy — jak poznawać polecenia powłoki PowerShell? 43
+
+				
+				-> Jeżeli chcesz wykonać jakieś zadanie i nie wiesz, jakiego polecenia użyć, to z pewnością
+				szybko znajdziesz je dzięki systemowi pomocy. Nie dzięki Google ani
+				Bing, ale po prostu — wbudowanemu systemowi pomocy powłoki PowerShell.
+
+				-> Jeżeli podczas próby wykonania danego polecenia pojawi się jakiś błąd, system
+				pomocy pokaże Ci, jak poprawnie uruchomić takie polecenie.
+
+				-> Jeżeli chcesz połączyć wiele poleceń w celu wykonania zadania złożonego, system
+				pomocy pokaże Ci, w jaki sposób każde z poleceń może łączyć się z innymi.
+				Nie musisz szukać przykładów w wyszukiwarkach Google czy Bing; zamiast tego
+				musisz po prostu nauczyć się, jak korzystać z poleceń i systemu pomocy powłoki
+				PowerShell.
+
+				Polecenia i cmdlety:
+
+					Powłoka PowerShell posiada wiele rodzajów poleceń wykonywalnych. Niektóre z nich nazywane
+				są poleceniami cmdlet (lub po prostu cmdletami), niektóre są nazywane funkcjami,
+				inne zaś — przepływami pracy (ang. workflows) i tak dalej. Wszystkie wymienione
+				elementy łącznie tworzą zbiór poleceń powłoki PowerShell, a w systemie pomocy
+				znajdziesz informacje praktycznie o każdym z nich. Polecenia cmdlet są czymś unikatowym
+				dla powłoki PowerShell i jak się sam przekonasz, bardzo wiele uruchomianych poleceń
+				powłoki jest właśnie poleceniami cmdlet. Aby jednak uniknąć zamieszania i niepotrzebnie
+				nie komplikować sobie życia, spróbujemy konsekwentnie używać określenia polecenie za
+				każdym razem, kiedy będziemy mówić ogólnie o wykonywanych komendach.
+
+			3.2. Aktualizowanie systemu pomocy 45
+
+				Komenda do aktualizacji systemu pomocy powłoki PowerShell:
+
+					update-help
+				
+				Czy masz komputery, które nie są podłączone do sieci Internet? Nie ma problemu:
+				przejdź do komputera podłączonego do sieci i za pomocą polecenia Save-Help utwórz
+				lokalną kopię systemu pomocy. Następnie umieść nowo utworzoną kopię na swoim
+				serwerze plików lub w innym miejscu dostępnym dla reszty sieci i uruchom polecenie
+				Update-Help z parametrem -Source, wskazującym na lokalizację pobranej kopii systemu
+				pomocy. W taki sposób komputery w Twojej sieci będą pobierały zaktualizowaną zawartość
+				systemu pomocy z tego centralnego repozytorium, a nie z sieci Internet.
+
+				System pomocy typu open source:
+				
+					Pliki systemu pomocy powłoki PowerShell firmy Microsoft są materiałami typu open source,
+				które są dostępne na stronie http://github.com/powershell. Od czasu do czasu warto
+				zaglądać na tę stronę; można tam znaleźć najnowsze informacje, które często jeszcze
+				nie zostały skompilowane do oficjalnych plików pomocy pobieranych i wyświetlanych
+				przez powłokę PowerShell.
+				
+			3.3. Korzystanie z systemu pomocy 47
+
+				-> Powłoka PowerShell udostępnia polecenie o nazwie Get-Help, które pozwala na wyszukiwanie tematów pomocy.
+
+				-> Polecenia Man i Help nie są macierzystymi cmdletami powłoki PowerShell; są to funkcje opakowujące (ang. wrappers) głównego cmdletu Get-Help.
+
+				-> Pomoc w systemach macOS/Linux:
+
+					--> W systemach macOS i Linux tematy pomocy są wyświetlane przy użyciu tradycyjnego polecenia man, które zazwyczaj „przejmuje” ekran na czas wyświetlania pomocy i powraca do powłoki PowerShell, kiedy zakończysz czytanie.
+
+			3.4. Zastosowanie systemu pomocy do wyszukiwania poleceń 48
+
+				-> Nie wszystkie polecenia mają plik pomocy w takim przypadku system pomocy nie będzie wiedział że takie polecenie istnieje
+
+				-> Przykłady Help -Name:
+
+					--> Help * log*
+
+					--> Help *event*
+
+				-> Cytat - użycie Help a GetCommand - Przydatne do szukania konkretnych typów cmdletów:
+
+					-- > "Wspominaliśmy już, że polecenie Help nie szuka samych poleceń cmdlet — zamiast tego
+						poszukuje odpowiednich tematów pomocy. Ponieważ niemal każdy cmdlet posiada swój
+						plik pomocy, możemy jednak powiedzieć, że wyszukiwanie tematów pomocy daje takie
+						same wyniki jak wyszukiwanie poleceń. Powinieneś jednak pamiętać, że możesz również
+						bezpośrednio szukać cmdletów za pomocą polecenia Get-Command (lub jego aliasu Gcm).
+						Podobnie jak polecenie Help, Get-Command akceptuje symbole wieloznaczne, dzięki czemu
+						możesz na przykład użyć polecenia Gcm *event* do wyświetlenia wszystkich poleceń zawierających
+						w nazwie ciąg znaków event. Warto jednak zauważyć, że wyniki działania
+						takiego polecenia będą zawierać nie tylko polecenia cmdlet, ale również polecenia zewnętrzne,
+						które nie zawsze muszą być przydatne w danej sytuacji.Znacznie lepszym rozwiązaniem może być użycie parametrów -Noun („rzeczownik”) lub -Verb
+						(„czasownik”). Ponieważ tylko nazwy poleceń cmdlet składają się z rzeczowników i czasowników,
+						wyniki wyszukiwania będą ograniczone do cmdletów. Przykładowo, wykonanie
+						polecenia Get-Command -noun *event* zwraca listę cmdletów dotyczących zdarzeń, a polecenie
+						Get-Command -verb Get zwraca wszystkie cmdlety umożliwiające pobieranie różnych
+						elementów. Można również użyć parametru -CommandType, określając typ poszukiwanego
+						polecenia cmdlet. Przykładowo, polecenie Get-Command *log* -CommandType cmdlet wyświetla
+						listę wszystkich cmdletów, które w nazwie zawierają ciąg znaków log, a dzięki
+						określeniu typu lista nie zawiera żadnych aplikacji lub poleceń zewnętrznych."
+
+			3.5. Interpretacja treści plików pomocy 51
+
+				-> Pliki pomocy cmdletów powłoki PowerShell zostały przygotowane z zachowaniem określonych
+					reguł. Poznanie tych konwencji jest kluczem do pełnego zrozumienia zawartości
+					plików pomocy, wydobycia z nich maksymalnej ilości informacji i korzystania z cmdletów
+					w najbardziej efektywny sposób.
+
+				3.5.1. Zestawy parametrów i parametry wspólne 51
+
+					-> To samo polecenie może mieć różne "wersje" co za tym idzie przyjmować inne parametry, jeśli przy wprowadzaniu z polecenim parametrów unikatowych dla polecenia to zawęrzamy możliwą ilość wykonanych poleceń i przyjmowanych parametrów to tych co mają możliwość przyjęcia unikatowego parametru podanego wyżej.
+
+					Czesem możemy urochomić polecenie z parametrami wspólnymi dla wielu poleceń w takim wypatku wykonane zostanie domyślnie pierwszy zestaw.
+						Cytat: "Ponieważ każdy zestaw opcji implikuje inne zachowanie polecenia, ważne jest, aby zrozumieć,
+					który z nich zostanie w takiej sytuacji wybrany."
+
+					"[Zwróć uwagę, że wszystkie zestawy parametrów dla cmdletów powłoki PowerShell
+					kończą się opcją [<CommonParameters>]. Odnosi się ona do zestawu ośmiu parametrów
+					dostępnych w każdym cmdlecie, bez względu na to, jak go używasz.]"
+
+				3.5.2. Parametry obligatoryjne i opcjonalne 52
+
+					-> "[Aby uruchomić wybrane polecenie cmdlet, nie musisz oczywiście używać wszystkich
+						dostępnych parametrów. W systemie pomocy powłoki PowerShell parametry opcjonalne
+						wyświetlane są w nawiasach kwadratowych. Na przykład zapis [-ComputerName <string[]>]
+						wskazuje, że cały parametr -ComputerName jest opcjonalny. W praktyce w ogóle nie musisz
+						go używać; jeżeli ten parametr zostanie pominięty, to polecenie cmdlet domyślnie
+						przyjmie, że dotyczy komputera lokalnego. Z tego względu w opisie składni opcja
+						[<CommonParameters>] została umieszczona w nawiasach kwadratowych — takie polecenia
+						możesz uruchomić bez użycia żadnego ze wspólnych parametrów.
+						Prawie każde polecenie cmdlet posiada co najmniej jeden parametr opcjonalny.
+						Niektórych z nich będziesz zapewne używał niemal codziennie, a innych być może nie
+						użyjesz nigdy. Pamiętaj, że stosując dany parametr, wystarczy w wierszu poleceń wpisać
+						taki fragment jego nazwy, który w jednoznaczny sposób pozwoli powłoce na jego identyfikację.
+						Przykładowo, zapis -L nie będzie w wystarczający sposób identyfikował parametru
+						-List, ponieważ może również oznaczać -LogName, ale już zapis -Li będzie jednoznacznym
+						skrótem dla parametru -List, ponieważ nazwa żadnego innego parametru
+						nie rozpoczyna się od ciągu znaków -Li.
+
+						A co się stanie, jeżeli spróbujesz uruchomić polecenie i zapomnisz umieścić w wierszu
+						wywołania jednego z parametrów obligatoryjnych? Rzuć okiem na zawartość pliku
+						pomocy polecenia Get-EventLog, a przekonasz się, że parametr -LogName jest obligatoryjny
+						(parametr nie jest ujęty w nawiasy kwadratowe). Spróbujmy zatem uruchomić
+						polecenie Get-EventLog bez określania nazwy dziennika zdarzeń. ]"
+
+						"[W takiej sytuacji powłoka PowerShell powinna wyświetlić monit o podanie brakującego
+						obligatoryjnego parametru LogName. Jeśli wpiszesz nazwę wybranego dziennika zdarzeń,
+						takiego jak System lub Application, i naciśniesz klawisz Enter, polecenie będzie
+						działać poprawnie. Jeżeli chcesz przerwać działanie polecenia, powinieneś nacisnąć
+						kombinację klawiszy Ctrl+C.]"
+
+
+
+				3.5.3. Parametry pozycyjne 53-- CAŁOŚĆ CYTOWANA
+
+					->3.5.3. Parametry pozycyjne -- CAŁOŚĆ CYTOWANA:
+
+						Projektanci powłoki PowerShell doskonale zdawali sobie sprawę z tego, że niektóre
+						parametry będą używane tak często, iż wpisywanie za każdym razem ich nazw w wierszu
+						poleceń będzie dla użytkownika po prostu irytujące. Takie powszechnie używane
+						parametry są często pozycyjne, co oznacza, że możesz podawać ich wartości bez konieczności
+						wpisywania nazwy parametru, pod warunkiem jednak, że umieścisz tę wartość na
+						właściwej pozycji w wierszu wywołania polecenia.
+						Parametry pozycyjne możesz zidentyfikować na dwa sposoby: w opisie składni polecenia
+						lub w pełnym opisie polecenia w jego pliku pomocy.
+						
+						WYSZUKIWANIE PARAMETRÓW POZYCYJNYCH
+						W OPISIE SKŁADNI POLECENIA
+							Parametrów pozycyjnych możesz poszukać w podsumowaniu składni polecenia, gdzie
+							nazwa parametru (ale tylko nazwa) jest ujęta w nawiasy kwadratowe. Na przykład
+							spójrz na pierwsze dwie opcje w drugim zestawie parametrów polecenia Get-EventLog:
+							[-LogName] <string> [[-InstanceId] <Int64[]>]
+							Pierwszy parametr, -LogName, nie jest opcjonalny. Możemy to wywnioskować z tego, że
+							cały parametr (czyli jego nazwa oraz wartość) nie jest otoczony nawiasami kwadratowymi.
+							Widać jednak, że sama nazwa parametru jest ujęta w nawiasy kwadratowe, co
+							oznacza, że jest to parametr pozycyjny — w wierszu polecenia możesz podać nazwę
+							dziennika bez konieczności wpisywania samej nazwy opcji -LogName. Ponieważ w opisie
+							składni parametr ten pojawia się na pierwszej pozycji po nazwie polecenia, wiemy, że
+							nazwa dziennika zdarzeń jest pierwszym parametrem wywołania, który musimy podać.
+							Drugi parametr, -InstanceId, jest opcjonalny, ponieważ zarówno jego nazwa, jak
+							i wartość są ujęte w nawiasy kwadratowe. Nazwa parametru -InstanceId sama w sobie
+							jest również ujęta w nawiasy kwadratowe, co wskazuje, że jest to także parametr pozycyjny.
+							W opisie składni pojawia się on na drugiej pozycji, stąd jeżeli zdecydujesz się na
+							pominięcie jego nazwy, w wierszu wywołania polecenia musisz podać jego wartość na
+							drugiej pozycji, zaraz po nazwie dziennika zdarzeń.
+							Parametr -Before (który w opisie składni pojawia się nieco dalej; możesz się o tym
+							przekonać, wykonując polecenie Help Get-EventLog) jest opcjonalny, ponieważ jest w całości
+							zamknięty w nawiasach kwadratowych. Nazwa parametru nie została osobno ujęta
+							w nawiasy kwadratowe, tak więc, jeśli zdecydujesz się użyć tego parametru, musisz
+							wpisać jego nazwę (lub przynajmniej jej jednoznacznie identyfikujący fragment).
+
+						Używając parametrów pozycyjnych, powinieneś pamiętać o kilku wskazówkach:
+
+							 Parametrów pozycyjnych można używać łącznie z parametrami wymagającymi
+							użycia nazw, z tym że parametry pozycyjne muszą zawsze znajdować się we
+							właściwych pozycjach wiersza wywołania polecenia. Na przykład składnia polecenia
+							Get-EventLog System -Newest 20 jest najzupełniej prawidłowa: nazwa System
+							zostanie przekazana do polecenia jako wartość parametru -LogName, ponieważ
+							znajduje się na pierwszej pozycji po nazwie polecenia, natomiast liczba 20 zostanie
+							przekazana jako wartość parametru -Newest, ponieważ w tym przypadku
+							została użyta nazwa parametru.
+
+							 Podawanie nazwy dla każdego z używanych parametrów (łącznie z nazwami parametrów
+							pozycyjnych) jest zawsze dozwolone. Jeżeli zdecydujesz się na takie
+							rozwiązanie, to kolejność podawania parametrów wywołania polecenia nie będzie
+							miała żadnego znaczenia. Przykładowo, wywołanie polecenia Get-EventLog
+							-Newest 20 -Log Application jest całkowicie poprawne, ponieważ użyliśmy nazw
+							parametrów (a w przypadku opcji -LogName jej nazwa została skrócona do -Log, co
+							w zupełności wystarczy do jej jednoznacznej identyfikacji).
+
+							 Jeśli używasz wielu parametrów pozycyjnych, pamiętaj o zachowaniu ich odpowiedniej
+							kolejności. Przykładowo, polecenie Get-EventLog Application 0 będzie
+							działać poprawnie, ponieważ nazwa Application zostanie przekazana do polecenia
+							jako nazwa parametru -LogName, a 0 — jako wartość parametru -InstanceId.
+							Jednak już próba wykonania polecenia Get-EventLog 0 Application zakończy się
+							niepowodzeniem, ponieważ wartość 0 zostanie przekazana do polecenia jako
+							wartość parametru -LogName, a przecież żaden dziennik zdarzeń nie nosi nazwy 0.
+
+							Aby uniknąć niepotrzebnych błędów i związanej z nimi frustracji, powinieneś po prostu
+						zawsze używać nazw parametrów dopóty, dopóki nie poczujesz się w pełni komfortowo
+						z ich składnią i nie dojdziesz do wniosku, że to ciągłe wpisywanie nazw parametrów
+						po prostu zaczęło Cię męczyć. Następnie zacznij w składni uruchamianych poleceń używać
+						parametrów pozycyjnych, co oszczędzi Ci pisania. Kiedy zaczniesz zapisywać bardziej
+						złożone polecenia w plikach tekstowych (co ułatwi później ich używanie), zawsze
+						stosuj pełne nazw cmdletów i podawaj pełne nazwy parametrów wywołania, bez używania
+						parametrów pozycyjnych i bez skróconych nazw pozostałych parametrów. Dzięki
+						temu zawartość pliku będzie bardziej czytelna i łatwiejsza do przeanalizowania w przyszłości,
+						a samo zapisanie złożonego polecenia w pliku zaoszczędzi Ci również niepotrzebnego
+						klikania.
+
+				WYSZUKIWANIE PARAMETRÓW POZYCYJNYCH
+				W PEŁNYM OPISIE POLECENIA
+
+					Jak już wspominaliśmy wcześniej, parametry pozycyjne danego polecenia możemy znaleźć
+				na dwa sposoby. Pierwszy w nich przedstawiliśmy przed chwilą, a drugi wymaga wyświetlenia
+				pełnej zawartości pliku pomocy, co możemy zrobić, wywołując polecenie
+				Help z opcją -full.
+
+
+
+				ZRÓB TO SAM 
+				Wykonaj polecenie Help Get-EventLog -full. Pamiętaj, że zawartość
+				pliku pomocy jest wyświetlana po jednym ekranie na raz, a do kolejnych stron
+				możesz przechodzić, naciskając klawisz spacji. Jeżeli chcesz przerwać wyświetlanie
+				pomocy, możesz w dowolnym momencie nacisnąć kombinację klawiszy
+				Ctrl+C. Na razie jednak przejrzyj całą zawartość pliku pomocy. Następnie zamiast
+				parametru -full spróbuj użyć parametru -ShowWindow, który powinien działać na
+				dowolnym komputerze lub serwerze wyposażonym w graficzny interfejs użytkownika.
+				Warto zauważyć, że powodzenie w korzystaniu z opcji -ShowWindow zależy
+				od zawartości bazowego pliku pomocy XML. Jeśli zawartość tego pliku nie
+				jest zapisana w odpowiedni sposób, niektóre fragmenty pomocy mogą nie być
+				wyświetlane. Pamiętaj, że opcja -ShowWindow nie działa w systemach operacyjnych
+				innych niż Windows.
+
+				Po wyświetleniu pełnego opisu polecenia przewijaj kolejne strony, aż zobaczysz opis
+				parametru -LogName, który powinien wyglądać mniej więcej tak:
+
+				-LogName <string>
+				Specifies the event log. Enter the log name (the value of the Log property; not the
+				LogDisplayName) of one event log. Wildcard characters are not permitted. This parameter
+				is required.
+				Required? true
+				Position? 1
+				Default value
+				Accept pipeline input? false
+				Accept wildcard characters? False
+
+				W opisie możemy łatwo znaleźć informację, że jest to parametr obligatoryjny (właściwość
+				Required ma wartość true) i pozycyjny, który w wierszu wywołania polecenia występuje
+				na pierwszej pozycji zaraz po nazwie cmdletu.
+					Zawsze zachęcamy naszych studentów, aby rozpoczynając pracę z nowym poleceniem
+				cmdlet, skupili się na przeczytaniu pełnego pliku pomocy, a nie tylko na skróconym
+				opisie składni. Z oczywistych powodów w pełnym opisie polecenia znajduje się
+				znacznie więcej szczegółów. Przykładowo, z pełnego opisu parametru -LogName możesz
+				się dowiedzieć, że parametr ten pozwala na używanie symboli wieloznacznych, tak
+				więc w wierszu wywołania nie możesz podać wartości takiej jak App*, a zamiast tego
+				musisz wpisać pełną nazwę dziennika zdarzeń, na przykład Application.
+
+				3.5.4. Wartości parametrów 55 -- CAŁOŚĆ CYTOWANA
+
+					-> Pliki pomocy zawierają również wskazówki dotyczące rodzaju danych wejściowych akceptowanych
+					przez poszczególne parametry. Niektóre parametry, zwane przełącznikami,
+					w ogóle nie wymagają podawania żadnych wartości wejściowych. W skróconym
+					opisie składni taki parametr może wyglądać na przykład tak:
+
+						[-AsString]
+
+					W pełnym pliku pomocy znajdziemy znacznie bardziej rozbudowany opis tego parametru:
+
+						-AsString [<SwitchParameter>]
+						Returns the output as strings, instead of objects.
+						Required? false
+						Position? named
+						Default value
+						Accept pipeline input? false
+						Accept wildcard characters? False
+
+						Zapis [<SwitchParameter>] potwierdza, że jest to przełącznik i że nie wymaga podawania
+					żadnej wartości wejściowej. Przełączniki nigdy nie mają charakteru parametrów
+					pozycyjnych, stąd zawsze musisz podawać ich nazwy (lub przynajmniej ich skrócone
+					wersje). Przełączniki są zawsze opcjonalne, dzięki czemu w zależności od potrzeb możesz
+					ich używać bądź nie.
+
+						Inne parametry wymagają podawania takich czy innych wartości wejściowych, które
+					zawsze umieszczamy po nazwie danego parametru i oddzielamy spacją (a nie znakiem
+					dwukropka, znakiem równości lub innym znakiem, chociaż od czasu do czasu
+					możesz spotkać wyjątki od tej reguły). W skróconym opisie składni polecenia typ oczekiwanego
+					wejścia jest definiowany w nawiasach ostrych, tak jak to zostało pokazane
+					poniżej:
+					
+						[-LogName] <string>
+
+					W pełnym opisie polecenia wygląda to tak:
+						-Message <string>`
+						Gets events that have the specified string in their messages. You can use this property to search for messages that contain certain words or phrases. Wildcards are permitted.
+						Required? false
+						Position? named
+						Default value
+						Accept pipeline input? false
+						Accept wildcard characters? True
+
+					Przyjrzyjmy się teraz niektórym typowym rodzajom danych wejściowych:
+
+						 String — ciągi znaków alfanumerycznych. Czasami mogą zawierać spacje, ale
+						w takich sytuacjach cały ciąg musi zostać ujęty w znaki apostrofu. Na przykład
+						ścieżka C:\Windows nie musi być podawana w apostrofach, ale już C:\Program
+						Files tak, ponieważ w środku tego ciągu znaków znajduje się spacja. W obecnej
+						wersji powłoki można zamiennie używać apostrofów lub znaków cudzysłowu,
+						ale najlepiej pozostać przy stosowaniu apostrofów.
+
+						 Int, Int32 lub Int64 — liczby całkowite o różnych rozmiarach (bez części dziesiętnej).
+
+						 DateTime — ogólnie rzecz biorąc, jest to ciąg znaków, który na podstawie ustawień
+						regionalnych komputera można interpretować jako datę. Dla Polski będzie
+						to na przykład 2010-10-10 (odpowiednio: rok, miesiąc, dzień).
+
+						Inne, bardziej wyspecjalizowane typy parametrów będziemy omawiać na bieżąco w miarę
+						potrzeb.
+							
+							Z pewnością zauważyłeś, że w zapisie niektórych typów wartości występują pary
+						nawiasów kwadratowych:
+
+							[-ComputerName <string[]>]
+
+							Użycie takiej dodatkowej pary nawiasów kwadratowych bezpośrednio po typie wartości
+						parametru wcale nie oznacza, że jest on opcjonalny. Zamiast tego zapis string[]
+						wskazuje, że wartościami danego parametru mogą być tablice, kolekcje bądź listy elementów
+						typu String. W omawianych sytuacjach oczywiście zawsze możemy dla takiego
+						parametru podać pojedynczą wartość:
+
+							Get-EventLog Security -computer Server-R2
+
+							Oczywiście w przypadku takich parametrów dopuszczalne jest również podawanie
+						wielu wartości. Prostym sposobem na to jest podanie listy wartości oddzielonych od siebie
+						przecinkami. Powłoka PowerShell traktuje wszystkie listy wartości oddzielonych od
+						siebie przecinkami jako tablice wartości:
+
+							Get-EventLog Security -computer Server-R2, DC4, Files02
+
+							Jak już wspominaliśmy wcześniej, każdy ciąg znaków zawierający spację musi być ujęty
+						w znaki apostrofu. Pamiętaj jednak, że nie chodzi tutaj o całą listę, ale tylko o pojedyncze
+						wartości. Poniżej pokazujemy przykład takiej poprawnie zapisanej listy:
+						
+							Get-EventLog Security -Computer 'Server-R2', 'Files02'
+						
+							Choć żadna z użytych wartości nie musi być w apostrofach, to jednak taki zapis jest
+						całkowicie poprawny. W kolejnym przykładzie prezentujemy niepoprawny zapis listy
+						wartości:
+
+							Get-EventLog Security -Computer 'Server-R2, Files01'
+						
+							W takim przypadku nasz cmdlet będzie poszukiwał jednego komputera o nazwie Server-
+						R2, Files01, co najprawdopodobniej nie będzie tym, czego oczekiwałeś.
+						
+							Innym sposobem podania listy wartości jest umieszczenie ich w pliku tekstowym,
+						po jednym elemencie w każdym wierszu. Oto przykład zawartości takiego pliku:
+
+							Server-R2
+							Files02
+							Files03
+							DC04
+							DC03
+
+							Następnie można użyć polecenia Get-Content, aby odczytać zawartość tego pliku i przekazać
+						ją jako wartość parametru -computerName. Możemy to zrobić, zmuszając powłokę
+						PowerShell do wykonania polecenia Get-Content w pierwszej kolejności, dzięki czemu odczytane
+						dane będą mogły zostać przekazane dalej jako wartość parametru -computerName.
+
+							Pamiętasz z matematyki, w jaki sposób nawiasy () mogą być używane do określania
+						porządku wykonywania operacji w działaniach matematycznych? Podobnie działa to
+						w powłoce PowerShell: umieszczając polecenie w nawiasach, wymuszasz jego wykonanie
+						w pierwszej kolejności:
+			
+							Get-EventLog Application -computer (Get-Content names.txt)
+
+							Powyższy przykład demonstruje bardzo przydatną sztuczkę. Załóżmy, że mamy pliki
+						tekstowe z nazwami komputerów różnych klas — serwerów sieciowych, kontrolerów
+						domen, serwerów baz danych i tak dalej. Dzięki zastosowaniu tego prostego rozwiązania
+						możemy szybko uruchomić potrzebne polecenia na wszystkich komputerach należących
+						do wybranej klasy.
+
+							Istnieje jeszcze kilka innych sposobów przekazywania list wartości do parametrów wywołania
+						polecenia, włącznie z odczytaniem nazw komputerów z Active Directory. Takie
+						techniki są jednak nieco bardziej skomplikowane, więc powrócimy do nich w późniejszych
+						rozdziałach, już po tym, jak nauczysz się korzystać z innych, przydatnych poleceń.
+
+							Innym sposobem przekazywania wielu wartości dla wybranego parametru (pod warunkiem
+						że jest to parametr obligatoryjny) jest umieszczenie tego parametru w wierszu
+						wywołania bez podawania wartości. W takiej sytuacji powłoka PowerShell po prostu
+						poprosi sama o podanie wartości tego parametru. W przypadku parametrów akceptujących
+						wiele wartości możesz wpisać pierwszą wartość i nacisnąć klawisz Enter. PowerShell
+						poprosi o podanie drugiej wartości, którą możesz wpisać i ponownie nacisnąć klawisz
+						Enter. Powtarzaj taką operację aż do podania wszystkich wartości i po pojawieniu się
+						kolejnego monitu naciśnij po prostu klawisz Enter, aby powiadomić powłokę PowerShell,
+						że już skończyłeś. Oczywiście jeżeli chcesz przerwać działanie polecenia, możesz w dowolnym
+						momencie nacisnąć kombinację klawiszy Ctrl+C.
+
+				3.5.5. Wyszukiwanie przykładów poleceń 58 -- CAŁOŚĆ CYTOWANA
+
+					-> Wszyscy wiemy, że najlepiej uczyć się na przykładach, dlatego pisząc tę książkę, staraliśmy
+					się umieścić w niej jak najwięcej przykładów. Projektanci powłoki PowerShell
+					również doskonale zdają sobie sprawę z tego, że większość administratorów lubi korzystać
+					z przykładów, więc w plikach pomocy przygotowali ich bardzo wiele. Jeżeli przewinąłeś
+					do końca zawartość pliku pomocy dla polecenia Get-EventLog, najprawdopodobniej
+					znalazłeś tam prawie tuzin przykładów użycia tego cmdletu.
+					
+						Istnieje jednak znacznie łatwiejszy sposób wyświetlenia przykładów zastosowania
+					danego polecenia (przy założeniu oczywiście, że to wszystko, co chcesz zobaczyć). Aby
+					to zrobić, zamiast parametru -full polecenia Help powinieneś użyć parametru -example,
+					tak jak to zostało pokazane poniżej:
+					
+					Help Get-EventLog -example
+					
+					ZRÓB TO SAM
+						Spróbuj samodzielnie wyświetlić przykłady użycie tego i innych
+						poleceń powłoki PowerShell, używając tego nowego parametru polecenia Help.
+
+						Przykłady użycia poleceń powłoki PowerShell to naprawdę świetna sprawa, chociaż
+					niektóre z nich mogą być dosyć złożone. Jeżeli dany przykład wygląda na zbyt skomplikowany,
+					zignoruj go i sprawdź pozostałe przykłady albo po prostu samodzielnie poeksperymentuj,
+					aby sprawdzić, czy potrafisz zrozumieć, jak to działa i dlaczego. Pamiętaj, aby
+					takie eksperymenty zawsze przeprowadzać w środowisku testowym, a nie produkcyjnym!
+
+			3.6. Dostęp do ogólnych tematów pomocy 59
+
+				-> Wcześniej w tym rozdziale wspominaliśmy, że w systemie pomocy powłoki PowerShell
+				znajdują się zarówno pliki opisujące tematy ogólne, jak i szczegółowe opisy poszczególnych
+				poleceń cmdlet. Ogólne tematy pomocy są często nazywane tematami About,
+				ponieważ ich nazwy plików zaczynają się od ciągu znaków about_. Jak zapewne pamiętasz,
+				pisaliśmy też, że wszystkie cmdlety obsługują zestaw wspólnych parametrów (ang.
+				common parameters). Jak myślisz, w jaki sposób możesz dowiedzieć się czegoś więcej
+				o tych wspólnych parametrach?
+				
+					ZRÓB TO SAM Zanim zaczniesz czytać dalej, sprawdź, czy korzystając z systemu
+				pomocy powłoki PowerShell, możesz wyświetlić listę wspólnych parametrów.
+				
+					Zaczniemy od użycia symboli wieloznacznych. Ponieważ w języku angielskim wspólne
+				parametry cmdletów to common parameters, słowo common będzie na początek dobrym
+				słowem kluczowym do wyszukiwania:
+				
+					Help *common*
+				
+					Szczerze mówiąc, jest to tak dobre słowo kluczowe, że pasuje do niego tylko jeden temat
+				pomocy: about_common_parameters. Temat ten wyświetla się automatycznie, ponieważ
+				jest jedynym pasującym plikiem pomocy. Przeglądając jego zawartość, szybko znajdziesz
+				poniższą listę ośmiu wspólnych parametrów:
+
+				-Verbose
+				-Debug
+				-WarningAction
+				-WarningVariable
+				-ErrorAction
+				-ErrorVariable
+				-OutVariable
+				-OutBuffer
+
+					W pliku pomocy można znaleźć informację, że powłoka PowerShell posiada również
+				dwa dodatkowe parametry wspomagające testowanie skryptów i pozwalające na ograniczanie
+				ryzyka uruchamiania poleceń, ale nie każde polecenie cmdlet je obsługuje.
+				
+					Tematy About dostępne w systemie pomocy powłoki PowerShell są niezwykle ważnym
+				źródłem informacji, ale ponieważ nie są powiązane z żadnym konkretnym cmdletem,
+				mogą być łatwo przeoczone. Jeśli uruchomisz polecenie help about*, wyświetlające
+				wszystkie tematy pomocy zawierające w nazwie słowo about, możesz być zaskoczony,
+				jak wiele dodatkowej dokumentacji jest ukryte wewnątrz systemu pomocy powłoki.
+
+			3.7. Dostęp do pomocy online 60
+
+				-> Zawartość plików pomocy powłoki PowerShell została przygotowana przez zwykłych
+				ludzi, a zatem nie są one wolne od błędów. Oprócz aktualizacji plików pomocy (którą
+				można przeprowadzić, uruchamiając polecenie Update-Help) firma Microsoft udostępnia
+				pliki pomocy na swojej stronie internetowej. Użycie w wywołaniu polecenia Help
+				parametru -online spowoduje próbę wyświetlenia danego tematu pomocy bezpośrednio
+				z sieci, co powinno działać nawet w systemie macOS lub Linux! Przykładowe wywołanie
+				takiego sieciowego systemu pomocy może wyglądać na przykład tak:
+				
+					Help Get-EventLog -online
+				
+					Sieciowe pliki pomocy powłoki PowerShell są obsługiwane przez witrynę TechNet
+				firmy Microsoft i często są bardziej aktualne niż te, które zostały zainstalowane w Twoim
+				systemie. Jeśli uważasz, że zauważyłeś błąd w jakimś przykładzie lub w składni polecenia,
+				spróbuj wyświetlić wersję online tego tematu pomocy. Niestety nie każdy cmdlet we
+				wszechświecie ma dostępną pomoc online — przygotowanie odpowiedniego pliku należy
+				do deweloperów poszczególnych produktów (takich jak zespół Exchange, zespół
+				SQL Server czy zespół programu SharePoint). Nie zawsze taki plik zostaje opracowany,
+				ale kiedy jest dostępny, stanowi znakomite uzupełnienie zawartości wbudowanego
+				systemu pomocy.
+				
+					Bardzo lubimy system pomocy dostępny online, ponieważ korzystając z niego, możemy
+				wygodnie czytać tekst pomocy w oknie przeglądarki internetowej. Don ma szczęście
+				korzystać z systemu dwumonitorowego, co zapewnia bardzo wygodną pracę. Pamiętaj,
+				że jeżeli pracując w konsoli tekstowej powłoki PowerShell, chcesz wyświetlić określony
+				temat pomocy w osobnym oknie, możesz użyć przełącznika -ShowWindow, o którym
+				mówiliśmy nieco wcześniej.
+				
+					Pamiętaj także, że zespół firmy Microsoft zajmujący się powłoką PowerShell udostępnia
+				od kwietnia 2016 roku wszystkie pliki pomocy jako projekt open source, dzięki
+				czemu praktycznie każdy może dodawać nowe przykłady, poprawiać błędy i ogólnie
+				pomagać w ulepszaniu plików pomocy. Z projektem open source powłoki PowerShell
+				można się zapoznać na stronie https://github.com/PowerShell/ . Zazwyczaj udostępniana
+				jest tylko dokumentacja posiadana przez sam zespół PowerShella, stąd nie zawsze dostępna
+				jest tam dokumentacja innych grup tworzących polecenia powłoki PowerShell.
+				Zawsze możesz jednak poprosić takie zespoły o „uwolnienie” dokumentacji ich produktów
+				i udostępnienie ich na licencji open source.
+
+			3.8. Ćwiczenia 60
+
+				-> UWAGA Do wykonania opisanych niżej ćwiczeń potrzebny Ci będzie dowolny
+				komputer z zainstalowaną powłoką PowerShell w wersji 3 lub nowszej.
+
+					Mamy nadzieję, że po przeczytaniu tego rozdziału będziesz już wiedział, jak ogromne
+				znaczenie ma umiejętność sprawnego posługiwania się systemem pomocy powłoki
+				PowerShell. Teraz nadszedł czas, aby powtórzyć sobie nabytą wiedzę i utrwalić zdobyte
+				umiejętności, wykonując zadania opisane poniżej. Pamiętaj, że na końcu rozdziału znajdziesz
+				przykładowe odpowiedzi i rozwiązania zadań. Zwróć uwagę na słowa zapisane
+				w treści zadań kursywą i użyj ich jako wskazówek do wykonania tychże ćwiczeń. Niektóre
+				zadania dotyczą wyłącznie systemu Windows, ale w takich przypadkach na początku
+				treści zadania zamieszczamy odpowiednią informację.
+
+				1. Uruchom polecenie Update-Help i upewnij się, że jego działanie zakończyło się
+				bez żadnych błędów. Po wykonaniu tego polecenia system pomocy powłoki PowerShell
+				zainstalowany na Twoim komputerze lokalnym zostanie zaktualizowany
+				do najnowszej wersji. Pamiętaj, że do wykonania tego zadania potrzebne Ci
+				będzie połączenie z siecią Internet, a powłoka musi działać z podniesionymi
+				uprawnieniami (co oznacza, że na pasku tytułowym okna powłoki musi być widoczne
+				słowo Administrator).
+				
+				2. Wyłącznie dla systemu Windows: czy uda Ci się znaleźć jakieś polecenia cmdlet
+				umożliwiające przekształcenie wyników działania innych cmdletów do formatu
+				HTML?
+				
+				3. Częściowo dla systemu Windows: czy istnieją jakieś polecenia cmdlet, które
+				mogą przekierowywać wyniki działania innych poleceń bezpośrednio do pliku
+				(ang. file) lub na drukarkę (ang. printer)?
+				
+				4. Ile cmdletów jest przeznaczonych do pracy z procesami (ang. process)? (Podpowiedź:
+				pamiętaj, że w nazwach poleceń cmdlet stosowane są angielskie rzeczowniki
+				w liczbie pojedynczej).
+				
+				5. Jakiego polecenia cmdlet można użyć do zapisania (ang. write) nowego zdarzenia
+				w dzienniku zdarzeń (ang. log)? (Taka operacja jest również możliwa w systemach
+				operacyjnych innych niż Windows, ale wtedy otrzymasz inną odpowiedź).
+				
+				6. Wspominaliśmy, że aliasy są swego rodzaju skróconymi wersjami nazw poleceń
+				cmdlet — jakie cmdlety pozwalają na tworzenie, modyfikowanie, eksportowanie
+				lub importowanie aliasów?
+				
+				7. Czy istnieje sposób na zachowanie historii wszystkiego, co wpisujesz (ang. transcript)
+				w powłoce, i zapisanie jej w pliku tekstowym?
+				
+				8. Wyłącznie dla systemu Windows: wyświetlenie wszystkich wpisów z wybranego
+				dziennika zdarzeń (ang. event log) może zająć dużo czasu. Jak wyświetlić tylko
+				100 najnowszych wpisów?
+				
+				9. Wyłącznie dla systemu Windows: czy istnieje sposób pobrania listy usług (ang.
+				services) zainstalowanych na komputerze zdalnym?
+				
+				10. Czy istnieje możliwość sprawdzenia, jakie procesy są uruchomione na komputerze
+				zdalnym? (Odpowiedź na to pytanie możesz znaleźć również dla systemów operacyjnych
+				innych niż Windows, ale samo polecenie może nie działać poprawnie).
+				
+				11. Sprawdź plik pomocy dla polecenia Out-File. Jaka jest domyślna liczba znaków
+				w wierszu dla plików tworzonych za pomocą tego cmdletu? Czy istnieje parametr,
+				który umożliwia zmianę domyślnej szerokości wiersza (liczby znaków w wierszu)?
+
+				
+				12. Domyślnie cmdlet Out-File nadpisuje istniejący plik o takiej samej nazwie. Czy
+				istnieje parametr, za pomocą którego możesz uniemożliwić nadpisywanie istniejących
+				plików?
+				
+				13. Jak można wyświetlić listę wszystkich aliasów zdefiniowanych w powłoce PowerShell?
+				
+				14. Używając zarówno aliasów, jak i skróconych nazw parametrów, spróbuj utworzyć
+				najkrótsze możliwe polecenie, które będzie wyświetlało listę procesów
+				działających na komputerze o nazwie Server1.
+				
+				15. Ile cmdletów jest przeznaczonych do pracy z obiektami? (Podpowiedź: pamiętaj,
+				aby używać pojedynczego rzeczownika object, a nie liczby mnogiej objects).
+				
+				16. W tym rozdziale krótko wspominaliśmy o tablicach (ang. array). Jak możesz się
+				o nich dowiedzieć czegoś więcej?
+
+				3.8.1 Notatki do ćwiczeń -> 3.8:
+
+					1. Przydatna komenda:
+						-> Update-Help
+						-> Najlepiej uruchamiać z uprawnieniami administratora
+
+					2. 
+						-> help *html*
+						-> Odpowiedź: >ConvertTo-HTML
+
+					3. Nie wiedziałem bez spojrzenia w odpowiedzi
+
+					4. 
+						-> help *process*
+						-> Wynik: 17 cmdletów
+
+					5. Nie wiedziałem bez spojrzenia w odpowiedzi
+
+					6.
+
+						-> help *alias*
+
+							New-Alias
+							Set-Alias
+							???
+							???
+
+					7.
+
+						-> help *history*
+
+							Get-History
+							???
+
+					8.
+						-> help Get-EventLog
+						-> get-help Get-EventLog -examples
+						-> Get-EventLog -LogName System -Newest 100
+
+					9.
+						-> help *service*
+						-> Get-Service
+					10.
+
+						-> help *process*
+						-> Get-Process
+					11.
+						-> help Out-File -full
+					    -Width <System.Int32>
+				        Specifies the maximum number of characters in each line of output. Any additional characters are truncated, not wrapped. If this parameter isn't used, the width is determined by the characteristics of the host. The
+				        default for the PowerShell console is 80 characters. If you want to control the width for all invocations of `Out-File` as well as the redirection operators (`>` and `>>`), set
+				        `$PSDefaultParameterValues['out-file:width'] = 2000` before using `Out-File`.
+
+					12.
+
+						-> help Out-File -full
+						-NoClobber <System.Management.Automation.SwitchParameter>
+		   	   			NoClobber prevents an existing file from being overwritten and displays a message that the file already exists. By default, if a file exists 	in the specified path, `Out-File` overwrites the file without warning.
+					
+					13.
+						
+						-> Get-Alias
+
+					14. Nie wiedziałem bez spojrzenia w odpowiedzi
+
+					15.
+						12
+
+					16. Odp.: Wyszukując w internecie lub wpisując:
+
+						-> help *array*
+
+							ABOUT_ARRAYS
+
+			3.9. Odpowiedzi 62
+
+				1. Update-Help
+				Jeżeli uruchamiasz aktualizację częściej niż raz dziennie, możesz użyć polecenia
+				Update-Help -force.
+
+				2. help html
+				Zamiast tego możesz również użyć polecenia Get-Command:
+				get-command -noun html
+
+				3. get-command -noun file,printer
+
+				4. get-command -noun process
+				lub
+				Help *Process
+
+				5. get-command -verb write -noun eventlog
+				Jeżeli nie jesteś pewny, jakiego rzeczownika (-noun) użyć, zastosuj symbol wieloznaczny:
+				help *log
+
+				6. help *alias
+				lub
+				get-command -noun alias
+
+				7. help transcript
+
+				8. help Get-Eventlog -parameter Newest
+
+				9. help Get-Service -parameter computername
+
+				10. help Get-Process -parameter computername
+
+				11. Help Out-File -full
+				
+					lub
+
+				Help Out-File -parameter Width
+				Wykonanie tego polecenia powinno pokazać, że domyślna szerokość wiersza to
+				80 znaków. Ten sam parametr możesz stosować do zmiany domyślnej liczby znaków
+				w wierszu.
+
+				12. Jeżeli wyświetlisz pełny plik pomocy cmdletu Out-File przy użyciu polecenia
+				Help Out-File -full, na liście opcji znajdziesz parametr -NoClobber.
+
+				13. Get-Alias
+
+				14. ps -c server1
+
+				15. get-command -noun object
+
+				16. help about_arrays
+				Zamiast tego możesz również użyć symboli wieloznacznych:
+				help *array*
+
+				3.9.1 Notatki do moich odpowiedzi i odpowiedzi -> 3.8:
+
+					1. - Dobrze
+					2. - Dobrze
+					3. Nie wiedziałem bez spojrzenia w odpowiedzi
+
+						Odpowiedź:
+						get-command -noun file,printer
+					4. Dobrze
+					5. Nie wiedziałem bez spojrzenia w odpowiedzi
+
+						Odpowiedź:
+						get-command -verb write -noun eventlog
+						Jeżeli nie jesteś pewny, jakiego rzeczownika (-noun) użyć, zastosuj symbol wieloznaczny:
+						help *log
+					6. Dobrze
+					7. Dobrze - można też tak: Odpowiedź:-> help transcript
+					8. Dobrze
+					9. Dobrze
+					10. Dobrze
+					11. Dobrze
+					12. Dobrze
+					13. Dobrze
+					14. Nie wiedziałem bez spojrzenia w odpowiedzi
+
+						Odpowiedź:
+						ps -c server1
+					15. Dobrze - można też tak: Odpowiedź:-> get-command -noun object
+
+					16. Dobrze
+
+
+		Rozdział 4. Uruchamianie poleceń 65
+
+			Spis - Rozdzaiał 4
+
+				4.1. Nie tworzymy skryptów, ale uruchamiamy polecenia 65
+				4.2. Anatomia polecenia 67
+				4.3. Konwencja tworzenia nazw poleceń cmdlet 68
+				4.4. Aliasy — skrócone nazwy poleceń 69
+				4.5. Tworzenie skrótów 71
+				4.5.1. Używanie skróconych nazw parametrów 71
+				4.5.2. Używanie aliasów nazw parametrów 71
+				4.5.3. Używanie parametrów pozycyjnych 72
+				4.6. Trochę oszukiwania — polecenie Show-Command 73
+				4.7. Obsługa poleceń zewnętrznych 75
+				4.8. Jak radzić sobie z błędami 78
+				4.9. Najczęściej spotykane problemy 79
+				4.9.1. Wpisywanie nazw poleceń cmdlet 79
+				4.9.2. Wpisywanie parametrów 80
+				4.10. Ćwiczenia 80
+
+
+
+
+					Kiedy zaczyna się przeglądać przykłady zastosowania powłoki PowerShell dostępne w sieci
+				Internet, łatwo można odnieść wrażenie, że PowerShell to rodzaj skryptów opartych
+				na .NET Framework lub po prostu że jest to jakiś rodzaj języka programowania. Warto
+				jednak zauważyć, że zarówno wielu naszych współpracowników, laureatów nagrody
+				Microsoft Most Valuable Professional (MVP), jak i setki innych, zaawansowanych użytkowników
+				powłoki PowerShell zaczynało swoją przygodę od tego, gdzie zaczyna się ten
+				rozdział: od uruchamiania prostych i bardziej złożonych poleceń. I to właśnie będziemy
+				robić w tym rozdziale: nie będziemy się zajmować tworzeniem skryptów, nie będziemy
+				się bawić w programowanie, ale po prostu zajmiemy się uruchamianiem poleceń
+				i korzystaniem z narzędzi wiersza poleceń.
+
+			4.1. Nie tworzymy skryptów, ale uruchamiamy polecenia 65
+
+					PowerShell, jak sama nazwa wskazuje, jest powłoką systemu (ang. shell — powłoka).
+				Powłoka PowerShell jest nieco podobna do konsoli cmd.exe, której prawdopodobnie
+				używałeś wcześniej, a przy odrobinie dobrych chęci możemy znaleźć nawet pewne
+				podobieństwo do starego dobrego systemu MS-DOS, który był dostarczany z pierwszymi
+				komputerami w latach 80. Powłoka PowerShell wykazuje również silne podobieństwo
+				do powłok systemu UNIX, takich jak Bash, z końca lat 80. czy nawet do oryginalnej
+				powłoki Bourne Shell systemu UNIX, wprowadzonej pod koniec lat 70. Powłoka
+				PowerShell jest oczywiście znacznie bardziej nowoczesna, ale w końcu PowerShell nie
+				jest przecież tylko językiem skryptowym takim jak VBScript czy KiXtart.
+				
+					W językach skryptowych, podobnie jak w większości innych języków programowania,
+				siadasz przed edytorem tekstu (nawet jeśli jest to Notatnik systemu Windows) i wpisujesz
+				serię poleceń i słów kluczowych tworzących skrypt. Następnie zapisujesz taki plik
+				i być może jeszcze dodatkowo go testujesz, zanim zaczniesz używać na dobre. Powłoka PowerShell może oczywiście być używana w taki sposób, ale niekoniecznie jest to jej
+				podstawowy wzorzec działania, szczególnie gdy jesteś początkującym użytkownikiem.
+				Pracując z powłoką PowerShell, wpisujesz polecenie, dodajesz kilka parametrów, aby
+				dostosować jego zachowanie do konkretnego zadania, naciskasz klawisz Enter i natychmiast
+				otrzymujesz wyniki działania.
+
+					Po upływie pewnego czasu będziesz miał w końcu dość ciągłego wpisywania w kółko
+				tego samego polecenia (i jego parametrów), więc pewnie skopiujesz je i wkleisz do pliku
+				tekstowego. Potem nadasz temu plikowi rozszerzenie .PS1 i nagle okaże się, że otrzymałeś
+				skrypt PowerShella. Teraz, zamiast ponownie wpisywać to samo polecenie i cały
+				ciąg jego parametrów, uruchamiasz po prostu ten skrypt, który wykonuje wszystkie
+				polecenia znajdujące się wewnątrz. Jest to taki sam wzorzec zachowania, który mógł być
+				używany w plikach wsadowych w powłoce Cmd.exe, ale zazwyczaj jest to proces znacznie
+				mniej złożony niż samo pisanie skryptów lub programowanie. W rzeczywistości
+				schemat postępowania jest podobny do tego stosowanego od dziesięcioleci przez administratorów
+				systemów UNIX/Linux używających powłok takich jak Bash: uruchamiasz
+				polecenia „z ręki”, dopóki nie uzyskasz pewności, że działają poprawnie, a następnie
+				wklejasz je do pliku tekstowego i nazywasz skryptem (ang. script).
+
+					Nie zrozum nas źle: korzystając z powłoki PowerShell, możesz tworzyć tak złożone
+				skrypty i narzędzia, jak będzie Ci to potrzebne. Powłoka obsługuje takie same mechanizmy
+				jak VBScript i inne języki skryptowe czy języki programowania. PowerShell daje
+				użytkownikowi dostęp do wszystkich mechanizmów środowiska .NET Framework (chociaż
+				w systemach operacyjnych innych niż Windows jej możliwości w tym zakresie
+				mogą być nieco mniejsze) i niejednokrotnie widzieliśmy „skrypty” powłoki PowerShell,
+				których praktycznie nie dawało się odróżnić od programów napisanych w Visual Studio.
+				Powłoka PowerShell jest bardzo elastyczna i obsługuje różne wzorce użycia, ponieważ
+				z założenia ma być przydatna bardzo szerokiemu gronu odbiorców. Chodziło nam po
+				prostu o to, że choć powłoka obsługuje bardzo złożone mechanizmy systemowe i może
+				z nich korzystać, nie oznacza to, że Ty musisz z nich korzystać ani że nie możesz pracować
+				bardzo efektywnie przy użyciu prostych, mniej złożonych rozwiązań.
+
+					Spróbujemy się tutaj podeprzeć małą analogią: z dużą dozą prawdopodobieństwa
+				możemy chyba założyć, że posiadasz prawo jazdy i prowadzisz samochód. Jeżeli jesteś
+				choć trochę podobny do nas, to wymiana oleju jest prawdopodobnie najbardziej skomplikowanym
+				zadaniem, jakie kiedykolwiek wykonałeś w swoim samochodzie. My też
+				nie jesteśmy mechanikami samochodowymi ani maniakami motoryzacji i z całą pewnością
+				nie potrafimy ani samodzielnie rozłożyć silnika na części, ani go ponownie złożyć.
+				Nie potrafimy również jeździć tak agresywnie ani wykonywać takich fajnych, efektownych
+				manewrów, jakie można zobaczyć w filmach. Możemy się śmiało założyć o każde
+				pieniądze, że nigdy nie zobaczysz nas, jak prowadzimy samochód na zamkniętym torze
+				wyścigowym w reklamie samochodowej (choć Jeff bardzo o tym marzy, ale on zdecydowanie
+				za dużo ogląda programu Top Gear). Z drugiej jednak strony sam fakt, że nie
+				jesteśmy profesjonalnymi kierowcami, w niczym nie zmienia tego, że jesteśmy całkiem
+				dobrymi użytkownikami samochodów na nieco mniej zaawansowanym, normalnym poziomie.
+				Ba, któregoś dnia być może zdecydujemy się nawet na udział w kursach jazdy
+				dla kaskaderów i będziemy to traktować jako przyjemne i podniecające hobby (a nasze
+				towarzystwa ubezpieczeniowe będą z pewnością tym zachwycone...). Oczywiście po
+				podjęciu takiej decyzji będziemy musieli zapewne dowiedzieć się nieco więcej o tym,
+				jak działają nasze samochody, opanować nowe umiejętności i tak dalej, ale taka opcja
+				jest dla nas zawsze dostępna. Na razie jednak jesteśmy w pełni zadowoleni z tego, co
+				możemy osiągnąć jako normalni kierowcy.
+
+					Z tych samych powodów na razie pozostaniemy zwykłymi użytkownikami powłoki PowerShell,
+				korzystającymi z niej na normalnym, przeciętnym poziomie. Wierz lub nie, ale to
+				właśnie tacy zwykli użytkownicy są głównym, docelowym segmentem odbiorców powłoki
+				PowerShell i wkrótce przekonasz się, że nawet na tym poziomie możesz wykonać wiele
+				niesamowitych rzeczy. Wszystko, co musisz na początek zrobić, to nauczyć się uruchamiać
+				różne polecenia w powłoce, i już będziesz na dobrej drodze do osiągnięcia celu.		
+
+			4.2. Anatomia polecenia 67
+
+
+					Rysunek 4.1 pokazuje podstawową budowę złożonego polecenia powłoki PowerShell.
+				Nazywamy to pełną składnią polecenia (ang. full-form syntax). Pokazujemy tutaj nieco
+				bardziej złożone polecenie, dzięki czemu możesz zobaczyć wszystkie rzeczy, które
+				mogą się pojawić.
+
+
+					[PATRZ Screeny i zdjęcia -> Roziadzał 4.2 Anatomia polecenia.png]
+
+
+					Aby upewnić się, że znasz reguły tworzenia poleceń powłoki PowerShell, przyjrzyj się
+				bliżej każdemu z elementów pokazanych na powyższym rysunku:
+
+					- Nazwa polecenia to Get-EventLog. Nazwy poleceń cmdlet powłoki PowerShell
+					zawsze mają taki sam format: czasownik-rzeczownik (ang. verb-noun). Więcej
+					szczegółowych informacji na temat poleceń cmdlet znajdziesz w następnej sekcji.
+					 Pierwszym parametrem naszego polecenia jest -LogName, który otrzymuje wartość
+					Security. Ponieważ taki ciąg znaków nie zawiera żadnych spacji ani innych
+					znaków specjalnych, nie musimy umieszczać go w apostrofach.
+
+					- Drugi parametr polecenia to -ComputerName, który otrzymuje dwie wartości: WIN8
+					i SERVER1. Zostały one zapisane w postaci listy wartości rozdzielanych od siebie
+					przecinkami. Podobnie jak w poprzednim przypadku, żadna z tych wartości nie
+					zawiera spacji ani innych znaków specjalnych, zatem nie musimy umieszczać ich
+					w apostrofach.
+
+					- Ostatni parametr, -Verbose, jest tak zwanym przełącznikiem. Oznacza to, że nie
+					musimy mu nadawać żadnych wartości, a znaczenie ma sama jego obecność
+					w wierszu wywołania polecenia.
+
+					- Zwróć uwagę, że pomiędzy nazwą polecenia a jego pierwszym parametrem
+					znajduje się obowiązkowa spacja.
+
+					- Nazwy parametrów zawsze rozpoczynają się od myślnika (-).
+
+					- Po nazwie parametru oraz między wartością parametru i następną nazwą parametru
+					występują obowiązkowe spacje.
+
+					- Nie wstawiamy spacji między myślnikiem (-), który poprzedza nazwę parametru,
+					a samą nazwą parametru.
+
+					- Nie zwracamy tutaj uwagi na pisownię małych i wielkich liter.
+
+
+					Przyzwyczaj się do tych zasad. Staraj się precyzyjnie i bezbłędnie wpisywać nazwy
+				poleceń i ich parametry. Zwracanie szczególnej uwagi na spacje, kreski oraz inne reguły
+				tworzenia poleceń znacząco może przyczynić się do zmniejszenia ilości głupich,
+				niepotrzebnych błędów, z którymi z całą pewnością będziesz się niejednokrotnie borykał
+				podczas pracy z powłoką PowerShell.
+
+			4.3. Konwencja tworzenia nazw poleceń cmdlet 68
+
+					Na początek skoncentrujemy się na omówieniu kilku podstawowych pojęć. O ile nam wiadomo,
+				jesteśmy jedynymi, którzy używają tej terminologii w codziennych rozmowach,
+				ale robimy to konsekwentnie, więc równie dobrze możemy spróbować Ci to wyjaśnić:
+
+					- Polecenie cmdlet to natywne narzędzie wiersza polecenia powłoki PowerShell.
+					Cmdlety funkcjonują tylko wewnątrz powłoki PowerShell i są napisane w języku
+					środowiska .NET Framework, takim jak C#. Samo określenie cmdlet jest unikatowe
+					i charakterystyczne dla powłoki PowerShell, stąd jeżeli dodasz je do
+					słów kluczowych w wyszukiwarce Google lub Bing, wyniki, które otrzymasz, będą
+					związane głównie z powłoką PowerShell. Słowo cmdlet wymawiamy zwyczajowo
+					jako komandlet.
+
+					- Funkcje powłoki PowerShell (ang. functions) są podobna do poleceń cmdlet, z tym
+					że są napisane we własnym języku skryptowym powłoki PowerShell, a nie w języku
+					środowiska .NET Framework.
+
+					- Przepływ pracy (ang. workflow) to specjalny rodzaj funkcji, który jest powiązany
+					z systemem zarządzania przepływem pracy PowerShella.
+					 Aplikacja (ang. application) to dowolny zewnętrzny plik wykonywalny, włącznie
+					z narzędziami uruchamianymi z poziomu wiersza polecenia, takimi jak ping czy
+					ipconfig.
+
+					- Polecenie (ang. command) jest ogólnym terminem używanym w odniesieniu do
+					dowolnego lub wszystkich poprzednich elementów.
+
+					Firma Microsoft przyjęła pewną konwencję nazewnictwa dla poleceń cmdlet. Ta sama
+				konwencja nazewnictwa powinna być stosowana również w odniesieniu do funkcji
+				i przepływów pracy, chociaż Microsoft nie może zmusić nikogo oprócz swoich własnych
+				programistów do przestrzegania tych reguł.
+
+
+					Wspomniana konwencja jest następująca: nazwy poleceń zaczynają się od standardowego
+				czasownika, takiego jak Get, Set, New czy Pause. Aby wyświetlić listę dopuszczalnych
+				czasowników, możesz wykonać polecenie Get-Verb (wszystkich czasowników
+				jest około setki, ale tylko trochę ponad dwa tuziny należy do grupy Common). Po czasowniku
+				znajduje się myślnik, a po nim rzeczownik w liczbie pojedynczej, taki jak Service,
+				Process czy EventLog. Programiści używają swoich własnych rzeczowników w miarę
+				potrzeb, więc nie istnieje polecenie cmdlet takie jak Get-Noun, które by je wyświetlało.
+
+					Zatem co takiego nadzwyczajnego jest w tej regule? Załóżmy, że istnieją polecenia
+				cmdlet takie jak New-Service, Get-Service, Get-Process czy Set-Service. Czy bazując na
+				nazwach wymienionych poleceń, możesz zgadnąć, za pomocą jakiego cmdletu możesz
+				utworzyć nową skrzynkę pocztową Exchange? Czy możesz zgadnąć, jakie polecenie
+				zmodyfikowałoby ustawienia konta użytkownika w Active Directory? Jeżeli na pierwsze
+				pytanie odpowiedziałeś Get-Mailbox, to miałeś rację. Jeżeli na drugie pytanie odpowiedziałeś
+				Set-User, to byłeś bardzo blisko, bo poprawna odpowiedź brzmi Set-ADUser
+				(znajdziesz takie polecenie na kontrolerach domeny w module Active-Directory). Chodzi
+				więc o to, że mając taką spójną konwencję nazewnictwa z ograniczonym zbiorem
+				czasowników, możesz przewidywać nazwy nowych poleceń, a następnie użyć polecenia
+				Help lub Get-Command wraz z symbolami wieloznacznymi do potwierdzenia swoich
+				przypuszczeń. Dzięki przyjęciu takiej konwencji wymyślanie nazw potrzebnych poleceń
+				stało się znacznie łatwiejsze i minimalizuje konieczność korzystania za każdym razem
+				z wyszukiwarek Google lub Bing.
+
+				WSKAZÓWKA Nie wszystkie tak zwane czasowniki są naprawdę czasownikami.
+				Chociaż Microsoft oficjalnie używa określenia konwencja czasownik-rzeczownik,
+				w zestawieniach poleceń zobaczysz takie „czasowniki” jak New (nowy) czy Where
+				(gdzie). Przyzwyczaisz się.
+
+			4.4. Aliasy — skrócone nazwy poleceń 69
+
+
+					Chociaż nazwy poleceń powłoki PowerShell mogą być ładne i spójne, to jednak mogą
+				również być długie. Nazwy niektórych poleceń, takich jak Set-WinDefaultInputMethodOverride,
+				 wymagają naprawdę sporej liczby kliknięć, nawet przy korzystaniu z mechanizmu
+				dopełniania za pomocą klawisza Tab. Dzięki takiej opisowej nazwie możesz z dużą dozą
+				prawdopodobieństwa odgadnąć przeznaczenie takiego polecenia, ale jej wpisywanie
+				może być dosyć uciążliwe.
+				
+					Właśnie tutaj z pomocą przychodzą nam aliasy poleceń powłoki PowerShell. Alias
+				jest niczym więcej niż skróconą nazwą czy nawet swego rodzaju pseudonimem polecenia.
+				Masz już dość wpisywania Get-Service? Spróbuj tego:
+
+				PS C:\> get-alias -Definition "Get-Service"
+				Capability		 Name
+				----------		 ----
+				Cmdlet 			gsv -> Get-Service
+
+				Teraz wiesz, że gsv jest aliasem polecenia Get-Service.
+
+					Jeżeli używasz aliasu, polecenie działa dokładnie w ten sam sposób. Parametry są
+				takie same, wszystko jest takie samo — jedynie nazwa polecenia jest krótsza. Jeżeli jesteś
+				przyzwyczajony do pracy z powłoką systemów UNIX lub Linux, gdzie aliasy mogą
+				również zawierać pewne parametry, to pamiętaj, że powłoka PowerShell nie działa
+				w ten sposób.
+					
+					Jeśli patrzysz na jakiś alias (użytkownicy w sieci Internet często używają ich tak, jak
+				byśmy wszyscy pamiętali setki wbudowanych aliasów) i nie masz pojęcia, co to jest,
+				skorzystaj z systemu pomocy:
+
+				PS C:\> help gsv
+				NAME
+					Get-Service
+				SYNOPSIS
+					Gets the services on a local or remote computer.
+				SYNTAX
+					Get-Service [[-Name] <String[]>] [-ComputerName <String[]>]
+					[-DependentServices [<SwitchParameter>]] [-Exclude <String[]>]
+					[-Include <String[]>] [-RequiredServices [<SwitchParameter>]]
+					[<CommonParameters>]
+					Get-Service [-ComputerName <String[]>] [-DependentServices
+					[<SwitchParameter>]] [-Exclude <String[]>] [-Include <String[]>]
+					[-RequiredServices [<SwitchParameter>]] -DisplayName <String[]>
+					[<CommonParameters>]
+					Get-Service [-ComputerName <String[]>] [-DependentServices
+					[<SwitchParameter>]] [-Exclude <String[]>] [-Include <String[]>]
+					[-InputObject <ServiceController[]>] [-RequiredServices
+					[<SwitchParameter>]] [<CommonParameters>]
+
+					Jeżeli poprosisz system pomocy o wyświetlenie informacji na temat danego aliasu, system
+				ten zawsze wyświetli treść pomocy dla pełnego polecenia, do którego odnosi się ten alias.
+
+					Warto zauważyć, że ze względu na to, iż powłoka PowerShell jest teraz dostępna w systemach
+				operacyjnych innych niż Windows, jej koncepcja aliasu w systemie Windows
+				różni się nieco od aliasu w systemie, powiedzmy, Linux. W systemie Linux alias może być
+				rodzajem skrótu do uruchamiania polecenia i zawierać szereg „zaszytych” parametrów.
+
+					PowerShell nie zachowuje się w ten sposób. Alias jest tylko skróconą wersją nazwy
+				polecenia i nie może zawierać żadnych z góry określonych parametrów.
+
+			4.5. Tworzenie skrótów 71
+
+					I tutaj zaczynają się schody. Naprawdę bardzo chcielibyśmy powiedzieć, że wszystko,
+				co do tej pory Ci pokazaliśmy, jest jedynym sposobem wykonywania takich operacji,
+				ale niestety nie byłaby to prawda. Korzystając z różnych przykładów i gotowych skryptów
+				powłoki PowerShell dostępnych w sieci Internet, będziesz musiał samodzielnie analizować
+				ich kod i wiedzieć, na co patrzysz i jak to interpretować.
+					
+					Oprócz aliasów, które są krótszymi wersjami nazw poleceń, można również korzystać
+				ze skróconych wersji parametrów. Istnieją trzy sposoby tworzenia takich skrótów,
+				z których każdy jest potencjalnie jeszcze bardziej zagmatwany niż poprzedni.
+
+			4.5.1. Używanie skróconych nazw parametrów 71
+
+					Uruchamiając polecenia powłoki PowerShell, nie musisz wpisywać pełnych nazw parametrów.
+				Przykładowo, zamiast pisać -computerName, możesz użyć opcji -comp. Cała sztuczka
+				polega na tym, że musisz wpisać wystarczająco długi fragment nazwy parametru, aby
+				powłoka PowerShell mogła ją jednoznacznie zidentyfikować. Jeżeli w wierszu polecenia
+				występują parametry -computerName, -common i -composite, to chcąc skorzystać z nazw
+				skróconych, powinieneś wpisać co najmniej następujące ciągi znaków: -compu, -commo
+				i -compo, co w jednoznaczny sposób pozwoli na identyfikację każdego z parametrów.
+
+					W praktyce oczywiście nie ma nic złego w korzystaniu ze skróconych nazw parametrów,
+				ale mimo to powinieneś w sobie wyrobić nawyk, że po wpisaniu skróconej nazwy
+				parametru naciskasz klawisz Tab, tak aby powłoka PowerShell mogła automatycznie
+				uzupełnić brakującą resztę wyrażenia za Ciebie.
+
+			4.5.2. Używanie aliasów nazw parametrów 71
+
+
+					Parametry również mogą mieć własne aliasy, aczkolwiek ze względu na to, że takie
+				aliasy nie są wyświetlane w plikach pomocy, mogą one być bardzo trudne do znalezienia.
+				Na przykład polecenie Get-EventLog ma parametr o nazwie -computerName. Aby znaleźć
+				alias takiego parametru, powinieneś wykonać następujące polecenie:
+
+					PS C:\> (get-command get-eventlog | select -ExpandProperty parameters) .computername.aliases
+
+					W powyższym przykładzie nazwę polecenia i parametru wyróżniliśmy dodatkowo pochyloną
+				czcionką, dzięki czemu możesz łatwo zamienić je na dowolne inne polecenie
+				i parametr, który Cię interesuje. W naszym przypadku wyniki działania pokazują, że
+				aliasem parametru -ComputerName jest -Cn, stąd możesz uruchomić na przykład takie
+				polecenie:
+
+					PS C:\> Get-EventLog -LogName Security -Cn SERVER2 -Newest 10
+
+					Mechanizm dopełniania nazw przy użyciu klawisza Tab również powoduje wyświetlanie
+				aliasów parametrów; przykładowo, jeżeli wpiszesz polecenie Get-EventLog -C i zaczniesz
+				naciskać klawisz Tab, w pewnym momencie pojawi się alias -Cn. Pamiętaj jednak, że
+				system pomocy dla tego polecenia w ogóle nie wyświetla aliasu -Cn, a samo dopełnianie
+				przy użyciu klawisza Tab wcale nie musi oznaczać, że -Cn i -ComputerName to jest ten
+				sam parametr.
+
+			4.5.3. Używanie parametrów pozycyjnych 72
+
+					Przeglądając składnię polecenia w pliku pomocy, można łatwo odszukać jego parametry
+				pozycyjne:
+
+				SYNTAX
+					Get-ChildItem [[-Path] <String[]>] [[-Filter] <String>] [-Exclude <String[]>]
+					->[-Force [<SwitchParameter>]] [-Include <String[]>] [-Name[<SwitchParameter>]]
+					->[-Recurse [<SwitchParameter>]] [-UseTransaction[<SwitchParameter>]] [<CommonParameters>]
+
+					Jak łatwo zauważyć, parametry -Path oraz -Filter są pozycyjne i wiemy o tym, ponieważ
+				nazwa parametru została ujęta w nawiasy kwadratowe. Znacznie dokładniejsze
+				objaśnienia możemy znaleźć w pełnym opisie tego cmdletu, który możemy wyświetlić
+				za pomocą polecenia Help Get-ChildItem -full, tak jak to zostało pokazane poniżej:
+
+				-Path <String[]>
+					Specifies a path to one or more locations. Wildcards are permitted. The default location
+					->is the current directory (.).
+					Required? false
+					Position? 1
+					Default value Current directory
+					Accept pipeline input? true (ByValue, ByPropertyName)
+					Accept wildcard characters? True
+
+					W opisie polecenia jest informacja, że w wierszu wywołania polecenia parametr -Path
+				znajduje się na pozycji numer 1. Jak pamiętasz, w przypadku parametrów pozycyjnych
+				nie musimy wpisywać nazwy parametru; zamiast tego możemy podać jego wartość na
+				właściwej pozycji. Na przykład:
+
+				PS C:\> Get-ChildItem c:\users
+					Directory: C:\users
+				Mode LastWriteTime Length Name
+				---- ------------- ------ ----
+				d---- 3/27/2016 11:20 AM donjones
+				d-r-- 2/18/2016 2:06 AM Public
+
+					Wyniki działania powyższego polecenia są identyczne jak wyniki działania jego pełnej
+				wersji zawierającej nazwę parametru:
+
+				PS C:\> Get-ChildItem -path c:\users
+					Directory: C:\users
+				Mode LastWriteTime Length Name
+				---- ------------- ------ ----
+				d---- 3/27/2016 11:20 AM donjones
+				d-r-- 2/18/2016 2:06 AM Public
+
+					Problem z parametrami pozycyjnymi polega na tym, że bierzesz na siebie odpowiedzialność
+				za to, co się dzieje w wierszu polecenia. Najpierw zawsze musisz wpisać w poprawnej
+				kolejności wszystkie parametry pozycyjne, a dopiero później możesz dodać jakiekolwiek
+				pozostałe parametry (wymagające podania nazw bądź ich skrótów lub aliasów).
+				Jeżeli pomylisz kolejność parametrów pozycyjnych, próba wykonania polecenia zakończy
+				się niepowodzeniem lub nawet przyniesie nieprzewidziane rezultaty. W przypadku
+				prostych poleceń, takich jak Dir, którego prawdopodobnie używasz od lat, gdybyś
+				dopisał nazwę parametru -Path, z pewnością czułbyś się dziwnie i w praktyce chyba
+				nikt tego nie robi. Ale w przypadku bardziej złożonych poleceń, które mogą mieć trzy
+				lub cztery parametry pozycyjne z rzędu, może być trudno zapamiętać ich znaczenie i właściwą
+				kolejność.
+
+				Na przykład takie polecenie jest nieco trudne do odczytania i zinterpretowania:
+
+				PS C:\> move file.txt users\donjones\
+
+				Jeżeli jednak używamy nazw parametrów, całość staje się znacznie łatwiejsza do przeanalizowania:
+
+				PS C:\> move -Path c:\file.txt -Destination \users\donjones\
+
+					Co więcej, jeżeli używamy nazw parametrów, w wierszu wywołania polecenia możemy
+				umieszczać parametry w innej kolejności:
+				
+				PS C:\> move -Destination \users\donjones\ -Path c:\file.txt
+
+					Zwykle zalecamy, aby nie stosować parametrów pozycyjnych (bez podawania ich nazwy),
+				chyba że akurat musisz na szybko wykonać jakieś proste polecenie. We wszystkich
+				innych przypadkach, a zwłaszcza kiedy tworzysz skrypt, plik wsadowy czy chociażby
+				wpis na blogu, powinieneś w poleceniach zawsze umieszczać wszystkie nazwy
+				używanych parametrów. W naszej książce również staramy się to robić tak często, jak
+				to tylko możliwe, z wyjątkiem kilku przypadków, w których musieliśmy skrócić wiersz
+				poleceń, żeby pasował do formatu drukowanych stron.
+
+			4.6. Trochę oszukiwania — polecenie Show-Command 73
+
+					Pomimo naszego długiego doświadczenia w korzystaniu z powłoki PowerShell, złożoność
+				składni niektórych poleceń czasami doprowadza nas do szału. Jednym z nowych
+				fajnych poleceń powłoki PowerShell v3 (i nowszych wersji, choć nie w systemach operacyjnych
+				innych niż Windows) jest cmdlet Show-Command. Jeżeli masz kłopoty z przypomnieniem
+				sobie poprawnej składni jakiegoś polecenia, z tymi wszystkimi spacjami,
+				myślnikami, przecinkami, apostrofami i innymi znakami, to z pewnością szybko zaprzyjaźnisz
+				się z poleceniem Show-Command. Parametrem wywołania tego cmdletu jest
+				nazwa polecenia, z którym się zmagasz, a po jego uruchomieniu na ekranie pojawia się
+				graficzne okno dialogowe z prostym formularzem pozwalającym na wygodne wprowadzanie
+				wszystkich parametrów wywoływanego polecenia. Jak pokazano na rysunku 4.2, poszczególne
+				zestawy parametrów (mówiliśmy o nich w poprzednim rozdziale) znajdują się
+
+				W-> Screent, zdjecia: Rysunek 4.2. Show-Command wykorzystuje graficzne okno dialogowe do wprowadzania
+				parametrów wywoływanego polecenia
+
+
+				na oddzielnych kartach, więc nie ma możliwości pomieszania i niedopasowania parametrów
+				z różnych zestawów. Wartości parametrów powinieneś podawać tylko na jednej,
+				wybranej karcie. Pamiętaj, że polecenie Show-Command nie będzie działać w systemie,
+				w którym graficzny interfejs użytkownika nie został zainstalowany.
+					
+					Po zakończeniu wpisywania wartości niezbędnych parametrów możesz nacisnąć
+				przycisk Run (uruchom), aby uruchomić polecenie, lub Copy (kopiuj), aby skopiować
+				utworzone polecenie do schowka systemowego. Po skopiowaniu polecenia możesz powrócić
+				do powłoki i wkleić polecenie w wierszu poleceń (aby to zrobić, kliknij prawym
+				przyciskiem myszy w konsoli lub naciśnij kombinację klawiszy Ctrl+V w środowisku
+				ISE). Po wklejeniu skopiowanego polecenia do wiersza poleceń możesz go spokojnie
+				obejrzeć i przeanalizować. Jest to naprawdę świetny sposób na nauczenie się korzystania
+				z poszczególnych poleceń, ponieważ za każdym razem otrzymujesz poprawną, pełną
+				składnię polecenia (zobacz rysunek 4.3).
+
+
+
+				W -> Screent, zdjecia: Rysunek 4.3. Show-Command na podstawie podanych parametrów generuje poprawną
+				składnię polecenia
+
+
+
+					Kiedy wykonasz polecenie w ten sposób, zawsze otrzymasz jego pełną, formalną składnię:
+				pełną nazwę polecenia, pełne nazwy wszystkich parametrów (również dla parametrów
+				pozycyjnych) i tak dalej. To naprawdę świetny sposób, aby w doskonały, preferowany
+				i sprawdzony sposób poznać parametry i poprawną składnię poleceń powłoki
+				PowerShell.
+					
+					Niestety Show-Command działa tylko z pojedynczymi komendami. Jeżeli chcesz łączyć
+				ze sobą wiele poleceń, to może Ci ono pomóc tylko z jednym poleceniem jednocześnie.
+
+			4.7. Obsługa poleceń zewnętrznych 75
+			
+					Do tej pory wszystkie polecenia, które uruchamialiśmy w powłoce (a przynajmniej te,
+				które sugerowaliśmy, aby uruchomić), były wbudowanymi poleceniami cmdlet. W desktopowych
+				wersjach systemu Windows możemy znaleźć ponad 400 wbudowanych
+				cmdletów, a w serwerowych systemach Windows mamy ich do dyspozycji dosłownie
+				tysiące, a może ich być jeszcze więcej — produkty takie jak Exchange Server, SharePoint
+				Server i SQL Server są instalowane z pakietami zawierającymi setki dodatkowych poleceń
+				cmdlet.
+					
+					Ale nie jesteś ograniczony tylko do cmdletów, które są dostępne w samej powłoce
+				PowerShell. Możesz także używać tych samych zewnętrznych narzędzi wiersza poleceń,
+				których prawdopodobnie używasz od lat, takich jak ping, nslookup, ipconfig czy net.
+				Ponieważ nie są one natywnymi cmdletami powłoki PowerShell, używasz ich w taki
+				sam sposób jak zawsze. PowerShell wywoła w tle konsolę cmd.exe, ponieważ „wie”, jak
+				uruchomić takie komendy zewnętrzne, a jednocześnie wszelkie wyniki ich działania
+				zostaną wyświetlone w oknie powłoki PowerShell. Śmiało, nie czekaj i wypróbuj kilka
+				swoich starych ulubionych poleceń już teraz. Często nasi studenci pytają nas, w jaki sposób
+				można użyć powłoki PowerShell do zmapowania dysku sieciowego, tak aby można go
+				było zobaczyć z poziomu Eksploratora Windows. Zawsze odpowiadamy, że używamy
+				do tego celu polecenia net use i że w powłoce PowerShell sprawdza się ono znakomicie.
+
+					To samo dotyczy systemów operacyjnych innych niż Windows: możesz używać takich
+				poleceń jak grep, bash, sed, awk, ping i wszystkich innych istniejących narzędzi
+				wiersza poleceń. Będą funkcjonować normalnie, a PowerShell wyświetli wyniki ich
+				działania w taki sam sposób, jak zrobiłaby to Twoja stara powłoka (na przykład Bash).
+
+					ZRÓB TO SAM Spróbuj uruchomić wybrane zewnętrzne narzędzia wiersza poleceń,
+					z których korzystałeś już wcześniej. Czy działają tak samo? Czy próba
+					uruchomienia któregoś z nich zakończyła się niepowodzeniem?
+
+					Przykład z poleceniem net use ilustruje ważną lekcję: wprowadzając powłokę PowerShell,
+				Microsoft (być może po raz pierwszy w historii) nie powiedział: „Musisz zacząć od początku
+				i uczyć się wszystkiego od nowa”. Zamiast tego Microsoft mówi: „Jeśli już wiesz, jak
+				coś zrobić, rób to dalej w ten sam sposób. Postaramy się udostępnić Ci jeszcze lepsze
+				i bardziej kompletne narzędzia, ale to, czego nauczyłeś się do tej pory, będzie nadal działało”.
+				Jednym z powodów, dla których w powłoce PowerShell nie ma cmdletu Map-Drive,
+				jest to, że polecenie net use po prostu działa dobrze, dlaczego więc nie używać go dalej?
+
+					UWAGA Z przykładu z użyciem polecenia net use korzystamy od czasu, kiedy
+				na rynku pojawiła się powłoka PowerShell w wersji v1. Mimo upływu lat jest to
+				nadal dobra historia, ale już powłoka PowerShell v3 udowodniła, że firma
+				Microsoft zaczyna poświęcać czas na opracowywanie „powershellowych” sposobów
+				wykonywania starych zadań. Przykładowo, począwszy od wersji 3 polecenie
+				New-PSDrive ma parametr -Persist, który w połączeniu z dostawcą FileSystem pozwala
+				na tworzenie dysków widocznych w Eksploratorze Windows.
+
+					W pewnych przypadkach Microsoft dostarcza obecnie znacznie lepsze narzędzia niż
+				niektóre wciąż powszechnie używane, ale nieuchronnie starzejące się komendy. Na
+				przykład nowy cmdlet Test-Connection udostępnia znacznie więcej opcji i bardziej elastyczny
+				wynik niż stare zewnętrzne polecenie ping. Ale jeżeli wiesz, jak korzystać
+				z polecenia ping, i otrzymujesz to, czego potrzebujesz, to korzystaj z niego — będzie
+				ono nadal dobrze działać z poziomu powłoki PowerShell.
+
+					To wszystko, o czym do tej pory powiedzieliśmy, nie zmienia jednak w niczym
+				twardej, szorstkiej prawdy: nie każde polecenie zewnętrzne będzie działało bezbłędnie
+				z poziomu powłoki PowerShell, a przynajmniej nie bez odrobiny nacisków z Twojej
+				strony. Dzieje się tak dlatego, że parser powłoki PowerShell — czyli mechanizm powłoki,
+				który odczytuje to, co wpisałeś, i próbuje zrozumieć, co chcesz zrobić — nie
+				zawsze poprawnie odgaduje Twoje intencje. Krótko mówiąc, czasami zdarza się i tak,
+				że wpisujesz polecenie zewnętrzne, a powłoka PowerShell wyświetla jakieś dziwne
+				błędy i generalnie nie działa tak, jak tego oczekiwałeś.
+
+					Przykładowo, może się tak zdarzyć, kiedy polecenie zewnętrzne ma wiele parametrów
+				— właśnie w takich sytuacjach problemy pojawiają się najczęściej. Nie będziemy
+				teraz zbyt mocno wnikać w szczegóły, ale poniżej przedstawiamy sposób na uruchomienie
+				polecenia, który zapewnia, że jego wszystkie parametry będą działać poprawnie:
+
+				$exe = "C:\Vmware\vcbMounter.exe"
+				$host = "server"
+				$user = "joe"
+				$password = "password"
+				$machine = "somepc"
+				$location = "somelocation"
+				$backupType = "incremental"
+				& $exe -h $host -u $user -p $password -s "name:$machine" -r $location -t $backupType
+
+					W podanym przykładzie zakładamy, że masz zewnętrzne polecenie o nazwie vcbMounter.
+				exe. (Jest to prawdziwe narzędzie wiersza poleceń, dostarczane z niektórymi produktami
+				wirtualizacyjnymi VMware. Jeżeli nigdy nie używałeś tego narzędzia, to nic
+				nie szkodzi — zdecydowana większość „staroświeckich” narzędzi wiersza poleceń będzie
+				działać w taki sposób, więc nadal jest to bardzo dobry przykład). Nasze polecenie
+				przyjmuje kilka parametrów wywołania, którymi są:
+
+				- -h — nazwa hosta,
+				- -u — nazwa użytkownika,
+				- -p — hasło,
+				- -s — nazwa serwera,
+				- -r — lokalizacja,
+				- -t — typ kopii zapasowej.
+
+					W przykładzie umieściliśmy wszystkie elementy składowe naszego polecenia — ścieżkę
+				i nazwę pliku wykonywalnego oraz wartości wszystkich parametrów — w elementach
+				zastępczych (zmiennych) rozpoczynających się od znaku $. Zmusza to powłokę
+				PowerShell do traktowania tych wartości jako pojedynczych elementów i zapobiega ich
+				analizowaniu pod kątem występowania jakichkolwiek znaków specjalnych. Następnie
+				używamy operatora wywołania (&), przekazując mu nazwę pliku wykonywalnego oraz
+				wszystkie parametry i ich wartości. Taki sposób będzie działał dla większości narzędzi
+				wiersza poleceń, które mają problemy z normalnym uruchamianiem z poziomu powłoki
+				PowerShell.
+					
+					Brzmi skomplikowanie? No cóż, mamy też i dobrą wiadomość: w powłoce PowerShell
+				v3 i nowszych wersjach nie musisz już tak dużo robić. Zamiast tego wystarczy dodać
+				dwie kreski i znak procentu przed dowolnym poleceniem zewnętrznym. Kiedy to zrobisz,
+				powłoka PowerShell nawet nie będzie próbowała przeanalizować takiego polecenia i po
+				prostu przekaże go do konsoli cmd.exe. Zasadniczo możesz uruchomić w ten sposób praktycznie
+				wszystko, używając składni dla konsoli cmd.exe i nie martwiąc się o to, jak zareaguje
+				powłoka PowerShell! Aby jednak wszystko było absolutnie jasne — oznacza to również, że
+				w ten sposób nie można przekazywać zmiennych jako wartości parametrów.
+
+					A oto krótki przykład wywołania polecenia, które się nie powiedzie:
+
+				PS C:\> $n = "bits"
+				PS C:\> C:\windows\system32\sc.exe --% qc $n
+					[SC] OpenService FAILED 1060:
+					The specified service does not exist as an installed service.
+
+					W tym przykładzie próbowaliśmy uruchomić program narzędziowy o nazwie sc.exe, za
+				pomocą którego można zarządzać usługami. Jeżeli jednak jednoznacznie określimy, co
+				chcemy zrobić, PowerShell przekaże wszystkie parametry do podstawowego polecenia,
+				nie próbując nic z nimi zrobić, i wszystko będzie działać tak, jak powinno.
+
+				PS C:\> C:\windows\system32\sc.exe --% qc bits
+				[SC] QueryServiceConfig SUCCESS
+				SERVICE_NAME: bits
+					TYPE : 20 WIN32_SHARE_PROCESS
+					START_TYPE : 2 AUTO_START (DELAYED)
+					ERROR_CONTROL : 1 NORMAL
+					BINARY_PATH_NAME : C:\windows\System32\svchost.exe -k netsvcs
+					LOAD_ORDER_GROUP :
+					TAG : 0
+					DISPLAY_NAME : Background Intelligent Transfer Service
+					DEPENDENCIES : RpcSs
+					: EventSystem
+					SERVICE_START_NAME : LocalSystem
+					PS C:\>
+
+					Na szczęście nie jest to coś, z czego będziesz musiał korzystać zbyt często.
+
+			4.8. Jak radzić sobie z błędami 78
+
+NOWY SPOSÓB ROBIENIA NOTATEK - WZOROWANY M.IN. NA: https://lifegeek.pl/jak-robic-lepsze-notatki-z-ksiazek/
+
+		
+			W razie błedu po wpisaniu komendy zostanie wyświetlony komunikat zawierający m. in. miejsce błędu np.:
+
+				At line: 1 char:1
+
+				Często najlepszym i często najszybszym sposobem rozwiązania	problemu będzie skonsultowanie pomocy i napisanie całego polecenia, parametrów i ich wartości od nowa.
+
+			4.9. Najczęściej spotykane problemy 79
+
+				...
+
+			4.9.1. Wpisywanie nazw poleceń cmdlet 79
+
+				Poniżej przedstawiamy kilka przykładów błędnie wpisywanych nazw poleceń, które
+				choć podobne do oryginału, nie będą oczywiście działać:
+
+					* Get Content,
+					* GetContent,
+					* Get=Content,
+					* Get_Content.
+
+
+					Główną przyczyną powstawania takich problemów są literówki (na przykład użycie = zamiast -) oraz pomijanie znaku myślnika.
+
+			4.9.2. Wpisywanie parametrów 80
+
+
+				Przykłady poleceń zamieszczone poniżej nie są poprawne:
+
+					* Dir-rec (brak spacji między aliasem polecenia a nazwą parametru),
+					* New-PSDrive -nameDEMO (brak spacji między nazwą parametru a jego wartością),
+					* New-PSDrive -name DEMO-psprovider FileSystem (brak spacji między wartością
+					pierwszego parametru a nazwą drugiego parametru).
+
+
+				W normalnych warunkach powłoka PowerShell nie jest wybredna w stosunku do małych i wielkich liter, co oznacza, że polecenia dir oraz DIR oznaczają to samo, podobnie jak nazwy parametrów -RECURSE, -recurse czy -Recurse. Nie zmienia to jednak w niczym faktu, że w kwestii składni polecenia i odpowiedniego stosowania spacji i myślników powłoka PowerShell z pewnością jest bardzo wybredna.
+
+			4.10. Ćwiczenia 80
+
+
+				1 Get-Process
+				2 Get-EventLog Application -Newest 100
+				3 get-command -commandType Cmdlet
+				4 get-command -commandType alias
+				5 New-Alias -name np -value notepad.exe
+				6 Get-service M*
+				7 Get-NetFirewallRule
+				8 nie wiem
+
+				8
+				Get-Help Get-NetFirewallRule -Detailed ->
+				Get-NetFirewallRule -Direction Inbound
+
+
+
+
+
+		Rozdział 5. Praca z dostawcami 83
+
+
+				Jednym z trudniejszych aspektów pracy z powłoką PowerShell jest korzystanie z dostawców
+				(ang. providers). Ostrzegamy, że niektóre z zagadnień omawianych w tym
+				rozdziale mogą wydawać Ci się nieco nadmiarowe. Zakładamy na przykład, że znasz
+				system plików Windows i prawdopodobnie znasz wszystkie polecenia potrzebne do zarządzania
+				systemem plików z poziomu wiersza poleceń. Chodzi nam jednak o to, że
+				chcieliśmy pokazać, w jaki sposób możesz wykorzystać swoją znajomość systemu plików,
+				aby tym łatwiej zrozumieć koncepcję dostawców. Powinieneś również pamiętać,
+				że powłoka PowerShell to nie jest konsola cmd.exe. W tym rozdziale możesz zobaczyć
+				pewne rzeczy, które na pozór będą wyglądały znajomo, ale zapewniamy Cię, że robią
+				coś zupełnie innego niż to, do czego jesteś przyzwyczajony.
+
+			5.1. Czym są dostawcy? 83
+
+				Dostawca powłoki PowerShell lub inaczej PSProvider jest adapterem, który został zaprojektowany
+				do operowania na określonych magazynach danych i sprawiania, aby wyglądały
+				one jak dyski. Listę zainstalowanych dostawców powłoki PowerShell możesz
+				wyświetlić bezpośrednio z poziomu wiersza polecenia:
+
+				 	Get-PSProvider
+
+
+				 Zauważ, że poszczególni dostawcy mają różne zestawy możliwości (kolumna Capabilities).
+				Jest to bardzo ważne, ponieważ bezpośrednio wpływa na sposoby korzystania z danego
+				dostawcy. Oto niektóre typowe możliwości:
+				 ShouldProcess — dostawca obsługuje parametry -WhatIf oraz -Confirm, które
+				umożliwiają „przetestowanie” określonych działań przed ich rzeczywistym wykonaniem.
+
+					* Filtr — dostawca obsługuje parametr -Filter w cmdletach, które operują na
+					treściach dostarczanych przez dostawców.
+
+					* Credentials — dostawca umożliwia określenie alternatywnych poświadczeń
+					podczas łączenia się z magazynami danych; do wykonania takiej operacji używany
+					jest parametr -credential.
+
+					* Transactions — dostawca zapewnia obsługę transakcji; dzięki temu dostawcy
+					możemy przeprowadzić serię określonych operacji, a następnie wycofać je lub
+					zatwierdzić w jednym bloku transakcji.
+
+				Aby wyświetlić listę aktualnie podłączonych dysków, możesz użyć
+				polecenia przedstawionego poniżej:
+
+				
+					PS C:\> Get-PSDrive
+
+				W większości przypadków polecenia
+				cmdlet używane do pracy z dyskami PSDrive zawierają w nazwie rzeczownik Item:
+
+					PS C:\> get-command -noun *item*
+
+						Capability Name
+						---------- ----
+						Cmdlet Clear-Item
+						Cmdlet Clear-ItemProperty
+						Cmdlet Copy-Item
+						Cmdlet Copy-ItemProperty
+						Cmdlet Get-ChildItem
+						Cmdlet Get-Item
+						Cmdlet Get-ItemProperty
+						Cmdlet Invoke-Item
+						Cmdlet Move-Item
+						Cmdlet Move-ItemProperty
+						Cmdlet New-Item
+						Cmdlet New-ItemProperty
+						Cmdlet Remove-Item
+						Cmdlet Remove-ItemProperty
+						Cmdlet Rename-Item
+						Cmdlet Rename-ItemProperty
+						Cmdlet Set-Item
+						Cmdlet Set-ItemProperty
+
+			5.2. Jak zorganizowany jest system plików 85
+
+				System plików Windows (podobnie jak systemy plików w systemach macOS i Linux)
+				jest zorganizowany w oparciu o trzy główne typy obiektów: dyski, foldery i pliki. Dyski
+				(ang. drives), czyli obiekty najwyższego poziomu, zawierają zarówno foldery, jak i pliki.
+				Foldery (ang. folders) są także rodzajem kontenera, który może zawierać tak pliki, jak
+				i inne foldery. Pliki (ang. files) nie są rodzajem kontenera; w systemie plików odgrywają
+				rolę swego rodzaju obiektu końcowego.
+
+
+				PowerShell nie używa się terminów takich jak plik i folder. Zamiast tego odwołujemy
+				się do takich obiektów za pomocą bardziej ogólnego określenia element (ang. item). Zarówno
+				pliki, jak i foldery są uważane za elementy, chociaż są to oczywiście elementy
+				różnego typu. Z tego właśnie względu w wyświetlanych wcześniej nazwach cmdletów
+				znajdujemy rzeczownik Item (element).
+
+
+
+				* Czasowniki takie jak Clear (wyczyść), Copy (kopiuj), Get (pobierz), Move (przenieś),
+				New (nowy), Remove (usuń), Rename (zmień nazwę) i Set (ustaw) mogą odnosić się
+				tak do elementów (na przykład plików i folderów), jak i do ich właściwości (na
+				przykład do daty ostatniego zapisu, atrybutu określającego, czy jest to element
+				tylko do odczytu).
+
+				* Rzeczownik Item (element) odnosi się do pojedynczych obiektów, takich jak pliki
+				i foldery.
+
+				* Rzeczownik ItemProperty (właściwość elementu) odnosi się do atrybutów przedmiotu,
+				takich jak czas utworzenia, rozmiar czy przeznaczenie tylko do odczytu.
+
+				* Rzeczownik ChildItem odnosi się do elementów podrzędnych (takich jak pliki
+				i podfoldery) zawartych w elemencie nadrzędnym (na przykład folderze).
+
+			5.3. W czym system plików jest podobny do innych magazynów danych? 87
+
+				...
+
+			5.4. Poruszanie się w systemie plików 88
+
+				Kolejnym poleceniem cmdlet, które musisz znać podczas pracy z dostawcami, jest Set-
+				Location. Używa się go z poziomu wiersza poleceń powłoki do zmiany bieżącej lokalizacji
+				na inny element typu kontener, taki jak folder:
+
+					PS C:\> Set-Location -Path C:\Windows
+					PS C:\Windows>
+
+				Prawdopodobnie znacznie lepiej znasz alias tego polecenia, cd, który odpowiada poleceniu
+				cd (ang. change directory; zmień katalog) konsoli cmd.exe:
+
+					PS C:\Windows> cd 'C:\Program Files'
+					PS C:\Program Files>
+
+
+				Pamiętaj ścieżka będzie się różnic na różnych komputerach/dyskach:
+
+					PS C:\1-Folders\1--Nauka\Windows powershell> new-item testFolder
+
+				Za pomocą tego polecenia możesz tworzyć foldery, pliki, klucze
+				rejestru i wiele innych elementów, ale zawsze musisz podać typ elementu, który
+				chcesz utworzyć:
+
+
+					[PRZYKŁAD BEZPOŚREDNIO Z KSIĄŻKI]:
+					PS C:\users\donjones\Documents> new-item testFolder
+					Type: directory
+						Directory: C:\users\donjones\Documents
+					Mode LastWriteTime Length Name
+					---- ------------- ------ ----
+					d---- 3/29/2016 10:43 AM testFolder
+
+				Powłoka PowerShell posiada polecenie mkdir, które wielu użytkowników uważa za alias
+				polecenia New-Item, ale powinieneś pamiętać, że polecenie mkdir nie wymaga podawania
+				typu tworzonego elementu:
+
+				PS C:\users\donjones\Documents> mkdir test2
+					Directory: C:\users\donjones\Documents
+				Mode LastWriteTime Length Name
+				---- ------------- ------ ----
+				d---- 3/29/2016 10:44 AM test2
+
+				Co nam to daje? Okazuje się, że mkdir jest funkcją, a nie aliasem. Wewnętrznie nadal
+				używa cmdletu New-Item, ale funkcja od razu dodaje parametr -Type Directory, dzięki
+				czemu polecenie mkdir zachowuje się bardziej jak jego poprzednik z konsoli cmd.exe.
+
+			5.5. Używanie symboli wieloznacznych i dokładnych ścieżek 90
+
+				Symbol * reprezentuje brak lub dowolną ilość innych znaków, podczas gdy symbol
+				wieloznaczny ? reprezentuje jeden dowolny znak.
+
+				Kiedy chcesz, aby znaki * i ? były traktowane dosłownie, zamiast parametru -Path powinieneś
+				użyć parametru -LiteralPath.
+
+			5.6. Praca z innymi dostawcami 91
+
+				Przejście do klucza HKEY_CURRENT_USER, udostępnianego za pośrednictwem
+				dysku HKCU:
+				PS C:\> set-location -Path hkcu:
+
+				Zmiana miejsca:
+				PS HKCU:\> set-location -Path
+			
+				NAME
+			    	Get-ChildItem
+				SYNOPSIS
+    				Gets the items and child items in one or more specified locations.
+
+				PS HKCU:\software> get-childitem
+
+			Zmiana wartości kluczas na 0(przykład):
+							PS HKCU:\software\microsoft\Windows> Set-ItemProperty -Path dwm -PSProperty EnableAeroPeek -Value 0
+
+			5.7. Ćwiczenia 94
+
+				1. 
+					> set-location -Path hkcu:
+					> set-location Software\tMicrosoft\Windows\CurrentVersion\Explorer
+					> Set-ItemProperty -Path Advanced -PSProperty DontPrettyPath -Value 0
+
+				2. 
+					> mkdir Labs
+
+
+				3.
+					> New-Item Test.txt
+				
+				4.
+					> Set-Item .\Test.txt TESTOWANIE
+
+					- Tak, otrzymałem błąd
+
+					-> Set-Item : Provider operation stopped because the provider does not support this operation.
+
+
+				5.
+				>set-location -Path hkcu:\
+
+				> set-location Environment
+
+				Odpowiedz: -> %TEMP% 	C:\Users\Lukasz-HP\AppData\Local\Temp
+				
+				6.
+
+					Jakie są różnice między parametrami -Filter, -Include i -Exclude polecenia Get-ChildItem?
+
+					Nie byłem w stanie sprawdzić tylko prze powwershella
+
+
+
+
+			5.8. Co dalej? 94
+
+				...
+
+			5.9. Odpowiedzi 95
+
+				1. Wykonaj podaną niżej sekwencję poleceń:
+
+				cd HKCU:\software\microsoft\Windows\currentversion\explorer
+				cd advanced
+				Set-ItemProperty -Path . -Name DontPrettyPath -Value 1
+
+				2. Możesz użyć funkcji mkdir:
+				mkdir c:\ labs
+				lub polecenia New-Item:
+				New-Item -Path C:\Labs -ItemType Directory
+
+				3. New-Item -path c:\labs -Name test.txt -ItemType file
+
+				4. Dostawca systemu plików nie obsługuje tej akcji.
+
+				5. Możesz to zrobić za pomocą dowolnego z tych poleceń:
+				Get-item env:temp
+				Dir env:temp
+
+				6. Parametry -Include i -Exclude należy stosować z opcją -Recurse lub w przypadku
+				wysyłania zapytań do kontenera. Parametr -Filter korzysta z funkcji filtrowania,
+				która nie jest obsługiwana przez wszystkich dostawców. Na przykład pracując
+				z systemem plików, możesz użyć polecenia DIR -filter, ale już w przypadku dostawcy
+				rejestru takie polecenie nie będzie działać — choć dla dostawcy rejestru
+				bardzo podobne rezultaty filtrowania możesz uzyskać za pomocą polecenia DIR
+				-Include.
+
+			[Własne] 5.9.1. Wynik: Odpowiedzi z książki vs moje odpowiedzi
+
+				1. Dobrze
+				2. Dobrze
+				3. Dobrze
+				4. Dobrze
+				5. Inaczej ale dobrze
+				6. Brak mojej odpowiedzi
+
+
+
+
+
+
+ 
+
+
+		Rozdział 6. Potoki — łączenie poleceń 97
+
+				Powłoka PowerShell powala na łączenie wielu poleceń w potężne, jednowierszowe sekwencje.
+
+			6.1. Łączenie poleceń ze sobą — mniej pracy dla Ciebie 97
+
+				W powłoce PowerShell poszczególne polecenia łączymy ze sobą za pomocą potoku (ang.pipeline).
+
+			6.2. Eksportowanie wyników działania polecenia do pliku CSV lub XML 98
+
+
+				Uruchom jakieś proste polecenie. Oto kilka propozycji:
+
+					* Get-Process (lub gps; to powinno działać również w systemach macOS i Linux);
+					* Get-Service (lub gsv; tylko w systemie Windows);
+					* Get-EventLog Security -newest 100 (tylko w systemie Windows).
+
+			6.2.1. Eksportowanie wyników działania do pliku CSV 99
+
+
+				Eksportowanie wyników działania do pliku to zadanie, do którego wykonania musimy
+				użyć potoku i drugiego polecenia:
+
+				>Get-Process | Export-CSV procs.csv
+
+			6.2.2. Eksportowanie wyników działania do pliku XML 100
+
+				Powłoka PowerShell posiada również polecenie Export-CliXML, które tworzy plik w formacie CliXML (ang.
+				Command Line Interface Extensible Markup Language). Format CliXML jest unikatowy
+				dla powłoki PowerShell, ale może go odczytać każdy program zdolny do odczytywania
+				plików w formacie XML.
+
+				Przykład:	
+
+				>dir | Export-CliXML test.xml
+
+			6.2.3. Porównywanie plików 101
+
+				Omawiane polecenie:
+
+					NAME
+					    Compare-Object
+
+					SYNOPSIS
+					    Compares two sets of objects.
+
+
+					SYNTAX
+					    Compare-Object [-ReferenceObject] <System.Management.Automation.PSObject[]> [-DifferenceObject] <System.Management.Automation.PSObject[]> [-CaseSensitive] [-Culture <System.String>] [-ExcludeDifferent] [-IncludeEqual]
+					    [-PassThru] [-Property <System.Object[]>] [-SyncWindow <System.Int32>] [<CommonParameters>]
+
+
+					DESCRIPTION
+					    The `Compare-Object` cmdlet compares two sets of objects. One set of objects is the reference , and the other set of objects is the difference .
+
+				Przykładowe wyniki działania naszego polecenia są następujące:
+
+				PS C:\> diff -reference (import-clixml ref.xml) -difference (get-process) -property name
+					name 	SideIndicator
+					---- 	-------------
+					calc 			=>
+					mspaint 		=>
+					notepad			 =>
+					conhost 		<=
+					powershell_ise	<=
+
+
+			6.3. Przesyłanie wyników działania polecenia do pliku lub na drukarkę 104
+
+
+				Przykład:
+					>dir > (ścieżka)
+					>dir ~ | out-file -width 80 (ścieżka)
+
+
+				>Out-GridView
+
+					-> Ciekawe polecenie wyświetlające otzymane dane w formie osobnego okienka
+
+					NAME
+					    Out-GridView
+
+					SYNOPSIS
+					    Sends output to an interactive table in a separate window.
+
+					Przykłady:
+
+						>pwd | out-gridview
+						>get-process | out-gridview
+
+
+
+			6.4. Konwersja na pliki w formacie HTML 105
+
+				>ConvertTo-Html
+
+					NAME
+					    ConvertTo-Html
+
+					SYNOPSIS
+					    Converts .NET objects into HTML that can be displayed in a Web
+					    browser.
+
+
+				Aby zapisać wygenerowany kod HTML w pliku na dysku, możesz wykonać następujące polecenie:
+
+					>Get-Service | ConvertTo-HTML | Out-File services.html
+
+			6.5. Używanie poleceń cmdlet do modyfikowania systemu — zakończenie
+			działania procesów i zatrzymywanie usług 106
+
+				Zastanów się, jak działa następujące polecenie
+				(ale nie uruchamiaj go):
+
+				Get-Process | Stop-Process
+
+				Zatrzymanie pojedzyńczego procesu po nazwie
+				
+				Get-Process -name Notepad | Stop-Process
+
+
+				cmdlety modyfikujące system mają zdefiniowaną wewnętrznie właściwość określającą poziom
+				wpływu danego cmdletu na system (ang. impact level). Autor polecenia definiuje ten
+				poziom i nie możesz go zmienić. Powłoka PowerShell posiada odpowiednią zmienną
+				o nazwie $ConfirmPreference, która domyślnie jest ustawiona na wartość High (wysoki).
+				Aby wyświetlić bieżącą wartość tej zmiennej, powinieneś w wierszu polecenia wpisać
+				jej nazwę, tak jak to zostało pokazane poniżej:
+				
+				PS C:\> $confirmpreference
+				High
+
+
+				W razie potrzeby możesz jednak zmusić powłokę, aby poprosiła o potwierdzenie
+				zamiaru wykonania danego polecenia:
+
+				Get-Service | Stop-Service -confirm
+
+
+				Podobnym parametrem jest -whatif, który jest obsługiwany przez wszystkie polecenia
+				cmdlet obsługujące parametr -confirm. Parametr -whatif nie jest domyślnie włączony,
+				ale można go dodać w dowolnym momencie:
+
+				PS C:\> get-process | stop-process –whatif
+
+					What if: Performing operation "Stop-Process" on Target "conhost (1920)".
+					What if: Performing operation "Stop-Process" on Target "conhost (1960)".
+					What if: Performing operation "Stop-Process" on Target "conhost (2460)".
+					What if: Performing operation "Stop-Process" on Target "csrss (316)".
+
+				Wykonanie takiego polecenia pokaże Ci, co zrobiłoby dane polecenie, jednak bez konieczności
+				samego wykonywania takiej operacji.
+
+			6.6. Najczęściej spotykane problemy 108
+
+				Jednym z elementów pracy z powłoką PowerShell, który może wprowadzać użytkowników
+				w zakłopotanie, są polecenia Export-CSV i Export-CliXML.
+
+
+				To polecenie zwraca zawartość w nieczytelnej fromie w tak zwanej "surowej":
+
+					PS C:\> Get-Content .\events.csv
+
+				To polecenie zwraca zawartość w czytelnej fromie:
+				
+					PS C:\> import-csv .\events.csv
+
+
+				Polecenia z serii Import- zwracają uwagę na zawartość
+				pliku, próbują ją zinterpretować i następnie wyświetlić w sposób, który przypomina
+				wyniki działania oryginalnego polecenia (w tym przypadku Get-EventLog).
+
+
+				Zazwyczaj, jeśli tworzysz plik za pomocą polecenia Export-CSV, odczytujesz go przy
+				użyciu polecenia Import-CSV. Jeżeli tworzysz plik za pomocą polecenia Export-CliXML,
+				zazwyczaj odczytujesz go, używając polecenia Import-CliXML.
+
+
+				Z polecenia Get-Content powinieneś korzystać,
+				tylko kiedy odczytujesz dane z pliku tekstowego i nie chcesz, aby PowerShell próbował
+				analizować dane — czyli inaczej mówiąc, tylko wtedy, kiedy chcesz pracować z nieprzetworzonym
+				tekstem.
+
+			6.7. Ćwiczenia 110
+
+				Moje odpowiedzi:
+				
+					1 Diff -reference (Get-Content file1.txt) -difference (Get-Content file2.txt)
+
+					2 - Wystąpi błąd.
+					  - Ponieważ Out-File nie otrzymało obowiązkowego parametru
+
+					3 Tak - na przykład(zatrzymanie wszystkich procesów):
+						> Get-Process | Stop-Process
+
+					  Tak - np. jeśli znamy nazwe usługi wystarczy użyć
+					  	> Stop-Service -Name "[nazwa usługi]"
+					
+					4
+						>Get-Process | Export-Csv process.csv -delimiter "|"
+
+					5
+						>Get-Service | Export-Csv service.csv -NoTypeInformation
+
+					6 -NoClobber
+					 -confirm
+
+					7 -UseCulture ???
+
+				Odpowiedzi z książki
+
+					1. Wykonaj sekwencję poleceń przedstawioną poniżej:
+					PS C:\> "Jestem wielorybem" | out-file file1.txt
+					PS C:\> "Jestem pingwinem" | out-file file2.txt
+					PS C:\> $f1=get-content .\file1.txt
+					PS C:\> $f2=Get-Content .\file2.txt
+					PS C:\> diff $f1 $f2
+					InputObject SideIndicator
+					----------- -------------
+					Jestem wielorybem =>
+					Jestem pingwinem <=
+
+					2. Jeżeli wywołując polecenie Out-File, nie podasz nazwy pliku, pojawi się błąd.
+					Ale nawet jeżeli podasz tę nazwę, polecenie Out-File nie zrobi niczego, ponieważ
+					plik zostanie zapisany na dysku przez polecenie Export-CSV.
+
+					3. Polecenie Stop-Service może pobierać jedną lub więcej nazw usług jako wartości
+					parametru -Name. Na przykład możesz uruchomić takie polecenie:
+					Stop-Service spooler
+
+					4. Get-Service | Export-Csv services.csv -Delimiter "|"
+
+					5. Użyj parametru -NoTypeInformation polecenia Export-CSV.
+
+					6. Get-Service | Export-Csv services.csv -noclobber
+					Get-Service | Export-Csv services.csv -confirm
+
+					7. Get-Service | Export-Csv services.csv -UseCulture
+
+				[Własne] 6.7.1. Wynik: Odpowiedzi z książki vs moje odpowiedzi
+
+					1 Dobrze - ale brak pełnego opisu wykonanych poleceń
+					
+					2 50/50 - brak tej części:
+						Ale nawet jeżeli podasz tę nazwę, polecenie Out-File nie zrobi niczego, ponieważ
+						plik zostanie zapisany na dysku przez polecenie Export-CSV.
+					
+					3 Źle - (Źle zrozumiane polecenie):
+						Poprawna odpowiedź:
+						Polecenie Stop-Service może pobierać jedną lub więcej nazw usług jako wartości
+						parametru -Name. Na przykład możesz uruchomić takie polecenie:
+						Stop-Service spooler
+					
+					4 Dobrze
+					
+					5 Dobrze
+					
+					6 Dobrze 
+
+					7 50/50 - dobra odpowiedź ale nie stanowcza - (???)
+
+					Wynik - 5/7
+
+
+			6.8. Odpowiedzi 111
+
+
+		Rozdział 7. Dodawanie poleceń 113
+
+				Firma Microsoft coraz bardziej rozwija powłokę PowerShell, 
+				opracowuje dla niej coraz więcej poleceń powiązanych z konkretnymi produktami,
+				takimi jak Exchange Server, SharePoint Server, rodzina System Center czy SQL Server.
+				Zazwyczaj po zainstalowaniu pakietu narzędzi do zarządzania
+				danym produktem otrzymujesz graficzną konsolę zarządzania oraz jedno lub więcej
+				rozszerzeń dla powłoki Windows PowerShell.
+
+			7.1. Jak jedna powłoka może zrobić wszystko 113
+
+				Zakładamy, że masz już pewne doświadczenia w pracy z graficzną konsolą MMC (ang.
+				Microsoft Management Console), dlatego użyjemy jej jako przykładu do zilustrowania
+				sposobu działania powłoki PowerShell. Jeżeli chodzi o rozszerzalność, oba produkty
+				działają podobnie, co nie powinno być zbyt wielkim zaskoczeniem, jeżeli weźmiemy
+				pod uwagę fakt, że nad tworzeniem i rozwojem zarówno konsoli MMC, jak i powłoki
+				PowerShell pracuje ten sam zespół deweloperów firmy Microsoft.
+
+				MMC można dodawać "przystawki" roszerzając w ten sposób możliwości tego narzędzia.
+
+				Powłoka PowerShell działa niemal dokładnie w taki sam sposób — wystarczy zainstalować
+				narzędzia do zarządzania danym produktem.
+				Po zainstalowaniu takich narzędzi uzyskasz dostęp do wszystkich powiązanych z nimi rozszerzeń powłoki PowerShell, a nawet
+				będziesz mógł utworzyć powłokę przeznaczoną do zarządzania danym produktem.
+
+			7.2. Powłoki przeznaczone do zarządzania danym produktem 114
+			
+
+				Istnieje tylko jedna powłoka Windows PowerShell — nie ma oddzielnej wersji powłoki
+				PowerShell przeznaczonej do zarządzania serwerami Exchange czy usługą Active Directory;
+				to wszystko ciągle odbywa się w jednej i tej samej powłoce PowerShell.
+
+				Konsole przeznaczone do zarządzania określonymi
+				produktami były ogromnym źródłem problemów dla użytkowników, zwłaszcza
+				tych wierzących, że istnieje wiele wersji powłoki PowerShell, które wzajemnie nie mogą
+				korzystać ze swoich funkcjonalności.
+
+				W pojedynczej instancji powłoki PowerShell możesz mieć zarówno pełną funkcjonalność samej powłoki PowerShell, jak
+				i jej wszystkich rozszerzeń, a specyficzne dla wybranych produktów skróty do powłok
+				„zarządzania” tworzone w menu Start w żaden sposób nie ograniczają Twoich możliwości
+				ani nie sugerują, że istnieją specjalne wersje powłoki PowerShell dla tych produktów.
+
+			7.3. Rozszerzenia — wyszukiwanie i dodawanie przystawek 115
+
+				Powłoka PowerShell ma dwa rodzaje rozszerzeń: moduły (ang. modules) i przystawki (ang. snap-ins).
+
+				Prawidłową, właściwą nazwą przystawki dla powłoki PowerShell jest PSSnapin, co
+				odróżnia ją od innych przystawek, przeznaczonych dla graficznej konsoli MMC.
+
+				Przystawka PSSnapin zazwyczaj składa się z jednego lub więcej plików DLL, wraz z dodatkowymi
+				plikami XML, które zawierają ustawienia konfiguracyjne i tekst pomocy.
+						
+				UWAGA:
+				 Firma Microsoft wydaje się stopniowo coraz bardziej odchodzić od
+				koncepcji przystawek PSSnapin, stąd w przyszłości liczba takich produktów będzie
+				się sukcesywnie zmniejszać. Zgodnie z informacjami płynącymi od deweloperów
+				nowe rozszerzenia funkcjonalności powłoki PowerShell w przyszłości
+				będą raczej dostarczane w postaci modułów.
+
+				Wyświetl na ekranie listę dostępnych przystawek:
+				>Get-PSSnapin -registered.
+
+				Wyświetl listę załadowanych przystawek:
+				>Get-PSSnapin.
+
+	
+
+				Załaduj wybraną przystawkę:
+					> Add-PSSnapin
+
+					Jako parametr wywołania podać nazwę przystawki:
+					PS C:\> add-pssnapin sqlservercmdletsnapin10
+
+				Pokaż dodane cmdlety wpisz Get-Command
+				(lub alias Gcm):
+					np.:
+					PS C:\> gcm -pssnapin sqlservercmdletsnapin100
+
+			7.4. Rozszerzenia — wyszukiwanie i dodawanie modułów 117
+
+				...
+
+					Moduły nie wymagają jakiegoś złożonego procesu rejestracji. Zamiast tego program
+					PowerShell automatycznie przeszukuje określony zestaw ścieżek w celu znalezienia
+					dostępnych modułów. Zmienna środowiskowa PSModulePath definiuje ścieżki, w których
+					PowerShell oczekuje obecności modułów:
+
+						PS C:\> get-content env:psmodulepath
+						C:\Users\Administrator\Documents\WindowsPowerShell\Modules;C:\Windows\system32\
+						WindowsPowerShell\v1.0\Modules\
+
+					Jak widać w tym przykładzie, istnieją dwie domyślne lokalizacje dla modułów powłoki
+					PowerShell: jedna — w podkatalogu systemu operacyjnego, gdzie znajdują się moduły
+					systemowe, a druga — w folderze Dokumenty, gdzie możesz umieszczać dowolne własne
+					moduły. Jeśli używasz nowszych wersji powłoki PowerShell, możesz znaleźć tutaj
+					również inne lokalizacje, które obecnie wykorzystuje Microsoft. W razie potrzeby możesz
+					także dodawać moduły z dowolnych innych lokalizacji, pod warunkiem, że znasz
+					ich pełne ścieżki.
+
+					Ścieżki zapisane w zmiennej PSModulePath są bardzo ważne dla powłoki PowerShell v3.
+
+
+					-----------------------------------------------------------------
+					Screenshot z książki:
+					Roziadzał 7.1 Zmiana zawartości zmiennej PSModulePath.png
+					-----------------------------------------------------------------
+
+
+					Moduły mogą również dodawać dostawców PSDrive. Do identyfikacji nowych dostawców
+					możesz użyć tej samej techniki, którą zastosowałeś w pracy z przystawkami:
+					uruchom polecenie Get-PSProvider.
+
+			
+			7.5. Konflikty poleceń i usuwanie rozszerzeń 120
+
+				Załóżmy przykładowo, że mamy dwa moduły, z których każdy zawiera polecenie
+				Get-User. Skoro po ich załadowaniu mamy dwa polecenia o tej samej nazwie, to który
+				cmdlet zostanie wykonany po uruchomieniu polecenia Get-User? Otóż okazuje się, że
+				ten, który został załadowany jako ostatni. Warto jednak zauważyć, że to drugie polecenie
+				o tej samej nazwie nie jest całkowicie niedostępne. Aby konkretnie uruchomić takie
+				polecenie, musisz użyć nieco niezręcznej konwencji nazewnictwa, która wymaga
+				podania zarówno nazwy przystawki, jak i nazwy samego polecenia. Jeżeli takie polecenie
+				Get-User pochodzi z przystawki o nazwie MyCoolPowerShellSnapin, możesz je uruchomić
+				za pomocą następującego wywołania:
+
+					MyCoolPowerShellSnapin\Get-User
+
+
+
+				To dużo pisania i dlatego firma Microsoft sugeruje rozwiązanie polegające na dodawaniu
+				prefiksów specyficznych dla określonych produktów, takich jak AD lub SQL, do rzeczowników
+				w nazwach poszczególnych poleceń. Zastosowanie odpowiednich prefiksów
+				pomaga zapobiegać konfliktom i ułatwia identyfikację poleceń oraz ich stosowanie.
+
+				Jeżeli jednak znajdziesz się w takiej kłopotliwej sytuacji, zawsze możesz usunąć
+				jedno z kolidujących rozszerzeń. Aby usunąć wybrane rozszerzenie, powinieneś uruchomić
+				polecenie Remove-PSSnapin lub Remove-Module i jako parametr wywołania podać
+				nazwę przystawki lub modułu, który powinien zostać usunięty.	
+			
+			7.6. Jak to wygląda w systemach operacyjnych innych niż Windows 121
+
+				Jeśli korzystasz z systemu Linux lub macOS, musisz wziąć poprawkę na kilka zastrzeżeń
+				dotyczących powyższej dyskusji. Po pierwsze, zmienna środowiskowa PSModulePath,
+				mimo że istnieje, będzie wskazywać zupełnie gdzie indziej. Pamiętaj, aby przed rozpoczęciem
+				pracy z powłoką sprawdzić, gdzie dany system szuka modułów.
+
+				Po drugie, wiele istniejących modułów rozszerzeń najzwyczajniej nie będzie działać
+				na systemach innych niż Windows. Dzieje się tak, ponieważ takie moduły mogą
+				polegać na funkcjonalności (na przykład WMI), która nie działa w innych systemach
+				operacyjnych, lub mogą wymagać dostępności usług i innych zależności (takich jak
+				połączenie z usługą Active Directory), które nie są dostępne dla systemu operacyjnego
+				Twojego komputera. Ale to działa w obie strony — istnieje duże prawdopodobieństwo,
+				że znajdziesz jakiś moduł rozszerzenia powłoki PowerShell, który nie będzie działał w
+				systemie Windows, ale za to znakomicie będzie współpracować z wybranymi mechanizmami
+				systemów Linux lub macOS.
+
+			7.7. Używanie nowego modułu 121
+
+			Zainportuj moduł w tym przypadku DnsClient
+
+				PS C:\> import-module -Name DnsClient
+
+			Pokaż wszystkie komendy w module w tym przypadku w module DnsClient
+				
+				PS C:\> get-command -Module DnsClient
+
+			Przełącznik -verbose jest dostępny dla wszystkich poleceń, chociaż jego dodanie w wierszu
+			wywołania nie zawsze przynosi jakieś efekty.
+
+				PS C:\> Clear-DnsClientCache -verbose
+
+				VERBOSE: The specified name resolution records cached on this machine will
+				be removed.
+				Subsequent name resolutions may return up-to-date information.
+			
+			7.8. Skrypty profilów powłoki PowerShell — wstępne ładowanie
+			rozszerzeń podczas uruchamiania powłoki 123
+
+				Załadowanie rozszerzeń podczas uruchamiania powłoki
+
+				Rozwiązanie dla przystawek i modułów:
+
+					1. W folderze Dokumenty utwórz nowy folder o nazwie WindowsPowerShell (bez
+					spacji w nazwie folderu; w systemach operacyjnych innych niż Windows ta ścieżka
+					może być inna, ale możesz ją wyświetlić, uruchamiając z poziomu konsoli powłoki
+					polecenie $profile).
+
+					2. Użyj programu Notatnik do utworzenia w tym folderze pliku o nazwie profile.
+					ps1. Gdy będziesz zapisywał plik z poziomu Notatnika, pamiętaj o umieszczeniu
+					nazwy pliku w znakach cudzysłowu ("profil.ps1"). Użycie cudzysłowu zapobiega
+					dodawaniu przez Notatnik rozszerzenia pliku .txt. Jest to o tyle ważne, że jeżeli
+					rozszerzenie .txt zostanie dodane, opisana niżej sztuczka po prostu nie zadziała.
+
+					3. W nowo utworzonym pliku tekstowym wpisz polecenia Add-PSSnapin oraz Import-
+					Module, których zadaniem będzie załadowanie odpowiednich przystawek i modułów.
+					Każde z poleceń powinieneś umieścić w osobnym wierszu.
+
+					4. Powróć do konsoli powłoki PowerShell, gdzie musisz włączyć wykonywanie
+					skryptów (domyślnie jest wyłączone). W rozdziale 17. dowiesz się więcej na temat
+					tego, jakie to może mieć konsekwencje związane z bezpieczeństwem systemu,
+					ale na razie zakładamy po prostu, że wykonujesz tę operację na samodzielnej
+					maszynie wirtualnej lub na samodzielnym komputerze testowym, gdzie
+					względy bezpieczeństwa mają nieco mniejsze znaczenie. Z poziomu wiersza
+					poleceń powłoki uruchom polecenie Set-ExecutionPolicy RemoteSigned. Zwróć
+					uwagę, że polecenie będzie działać tylko wtedy, kiedy pracujesz z systemem
+					Windows i uruchomiłeś powłokę na prawach użytkownika Administrator. Ustawienia
+					tej właściwości możesz również zmieniać za pośrednictwem zasad grupy
+					— jeśli tak zrobisz, otrzymasz odpowiedni komunikat ostrzegawczy.
+
+					5. Przy założeniu, że jak dotąd nie natknąłeś się na żadne błędy ani ostrzeżenie,
+					możesz zamknąć i ponownie uruchomić powłokę PowerShell, która automatycznie
+					odczyta zawartość pliku profile.ps1 i wykona umieszczone w nim polecenia,
+					ładując Twoje ulubione przystawki i moduły.
+				
+			7.9. Pobieranie modułów z Internetu 125
+			
+			7.10. Najczęściej spotykane problemy 126
+			
+			7.11. Ćwiczenia 126
+			
+			7.12. Odpowiedzi 127
+
+
+
