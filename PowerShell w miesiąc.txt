@@ -2886,3 +2886,34 @@ NOWY SPOSÓB ROBIENIA NOTATEK - WZOROWANY M.IN. NA: https://lifegeek.pl/jak-robi
 
 
 
+
+		Rozdział 8. Obiekty — dane pod inną nazwą 129
+
+			8.1. Czym są obiekty? 129
+
+				W tym rozdziale zrobimy coś innego. Używanie obiektów powłoki PowerShell może
+				być jednym z najbardziej zagmatwanych zagadnień, które będziemy omawiać, ale jednocześnie
+				jest jednym z najbardziej krytycznych pojęć, wpływającym na wszystko, co
+				robisz w tej powłoce. Przez lata próbowaliśmy objaśniać to zagadnienie na wiele różnych
+				sposobów, aż wreszcie zdecydowaliśmy się na kilka z nich, które wyjątkowo dobrze
+				sprawdzają się dla szerokiego grona odbiorców. Jeśli masz jakieś doświadczenie
+				w programowaniu i czujesz się komfortowo z pojęciem obiektów, możesz od razu przejść
+				do podrozdziału 8.2. Jeśli nie masz takiego doświadczenia i wcześniej nigdy nie pracowałeś
+				z obiektami, zacznij od podrozdziału 8.1. i po prostu przeczytaj cały rozdział.
+
+
+
+			8.2. Dlaczego powłoka PowerShell używa obiektów? 131
+			8.3. Odkrywanie obiektów — polecenie Get-Member 133
+			8.4. Używanie atrybutów i właściwości obiektów 134
+			8.5. Używanie akcji i metod obiektu 13
+			8.6. Sortowanie obiektów 136
+			8.7. Wybieranie żądanych właściwości 137
+			8.8. Obiekty aż do końca 138
+			8.9. Najczęściej spotykane problemy 141
+			8.10. Ćwiczenia 141
+			8.11. Odpowiedzi 142
+
+
+
+
