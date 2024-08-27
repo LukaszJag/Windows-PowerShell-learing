@@ -2887,9 +2887,7 @@ NOWY SPOSÓB ROBIENIA NOTATEK - WZOROWANY M.IN. NA: https://lifegeek.pl/jak-robi
 
 
 
-		Rozdział 8. Obiekty — dane pod inną nazwą 129
-
-			8.1. Czym są obiekty? 129
+		Rozdział 8. Obiekty — dane pod inną nazwą 129\
 
 				W tym rozdziale zrobimy coś innego. Używanie obiektów powłoki PowerShell może
 				być jednym z najbardziej zagmatwanych zagadnień, które będziemy omawiać, ale jednocześnie
@@ -2900,6 +2898,38 @@ NOWY SPOSÓB ROBIENIA NOTATEK - WZOROWANY M.IN. NA: https://lifegeek.pl/jak-robi
 				w programowaniu i czujesz się komfortowo z pojęciem obiektów, możesz od razu przejść
 				do podrozdziału 8.2. Jeśli nie masz takiego doświadczenia i wcześniej nigdy nie pracowałeś
 				z obiektami, zacznij od podrozdziału 8.1. i po prostu przeczytaj cały rozdział.
+
+			8.1. Czym są obiekty? 129
+
+				Dlaczego powłoka PowerShell wyświetla ich tak mało danych?
+
+					Odpowiedź jest prosta — zdecydowana większość komponentów, do których powłoka
+					PowerShell ma dostęp, posiada znacznie więcej właściwości i powiązanych z nimi informacji,
+					niż można w wygodny sposób wyświetlić na ekranie.
+
+				Jednym ze sposobów zobaczenia wszystkich kolumn jest użycie polecenia ConvertTo-HTML:
+
+					Get-Process | ConvertTo-HTML | Out-File processes.html
+
+				Powłoka PowerShell nie odwołuje	się do takiej tabeli w pamięci jako do tabeli. Zamiast tego używa następujących określeń:
+
+
+				- Obiekt (ang. object) — to właśnie do tej pory nazywaliśmy wierszem tabeli (ang.
+				table row). Każdy obiekt reprezentuje jedną rzecz, na przykład pojedynczy proces
+				lub pojedynczą usługę.
+				
+				- Właściwość (ang. property) — to jest to, co nazywaliśmy kolumną tabeli. Właściwość
+				reprezentuje jedną informację o danym obiekcie, taką jak nazwa procesu,
+				identyfikator procesu lub stan usługi.
+				
+				- Metoda (ang. method) — tak będziemy nazywać akcje. Każda metoda jest powiązana
+				z pojedynczym obiektem i sprawia, że obiekt coś robi — na przykład
+				zabija proces lub uruchamia usługę.
+				
+				- Kolekcja (ang. collection) — kolekcja to cały zestaw obiektów lub inaczej mówiąc,
+				to, co nazywaliśmy tabelą.
+
+
 
 
 
