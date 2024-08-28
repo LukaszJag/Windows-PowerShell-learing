@@ -2929,21 +2929,178 @@ NOWY SPOSÓB ROBIENIA NOTATEK - WZOROWANY M.IN. NA: https://lifegeek.pl/jak-robi
 				- Kolekcja (ang. collection) — kolekcja to cały zestaw obiektów lub inaczej mówiąc,
 				to, co nazywaliśmy tabelą.
 
-
-
-
-
 			8.2. Dlaczego powłoka PowerShell używa obiektów? 131
+
+				Pierwszym powodem jest to, że sam system Windows jest systemem operacyjnym
+				zorientowanym obiektowo — a przynajmniej większość oprogramowania działającego
+				w tym systemie jest zorientowana obiektowo.
+
+				Innym powodem używania obiektów jest to, że w ostatecznym rozrachunku znakomicie
+				ułatwiają pracę i zapewniają większą elastyczność i możliwość przetwarzania
+				danych.
+
+				Po uruchomieniu	polecenia takiego jak Get-Process otrzymywalibyśmy zatem wyniki w postaci
+				odpowiednio sformatowanego tekstu:
+
+				PS C:\> get-process
+				Handles NPM(K) PM(K) WS(K) VM(M) CPU(s) Id 	 ProcessName
+				------- ------ ----- ----- ----- ------ -- 	 -----------
+				39 		5 		1876 4340 	52 	 11.33 	1920 conhost
+				...
+				574		12 		1864 3896   43   1.30 	316  csrss
+				...
+
+				[PRZYKŁAD Z UNIXa i Linuxa]:
+
+				A co, jeżeli chciałbyś zrobić coś innego z tymi informacjami? Na przykład chciałbyś
+				zmodyfikować wszystkie procesy korzystające z okna konsoli conhost. Aby to zrobić,
+				musisz trochę przefiltrować listę wyników. W powłoce systemów takich jak UNIX czy
+				Linux możesz użyć do tego celu polecenia grep, przekazując mu mniej więcej takie żądanie:
+				„Spójrz na tę tabelę. Zachowaj tylko te wiersze, w których kolumny od 58. do
+				64. zawierają ciąg znaków conhost. Usuń wszystkie pozostałe wiersze”. Wyniki działania
+				takiego polecenia będą zawierały tylko procesy, które spełniają określony przez
+				Ciebie warunek:
+
+				Handles NPM(K) PM(K) WS(K) VM(M) CPU(s) Id 	 ProcessName
+				------- ------ ----- ----- ----- ------ -- 	 -----------
+				39 		5 		1876 4340 	52 	 11.33 	1920 conhost
+
+				Następnie przesyłasz otrzymane wyniki do innego polecenia i nakazujesz mu na przykład
+				wyodrębnienie z listy identyfikatorów procesów. Polecenie może brzmieć następująco:
+
+				„Przejdź przez tabelę i pobierz dane z kolumn od 52. do 56., ale usuń pierwsze
+				dwa wiersze (nagłówek tabeli)”. Wynik takiej operacji może być następujący:
+
+				1920
+				2460
+				3192
+
+				Na koniec przesyłasz otrzymane wyniki do kolejnego polecenia, nakazując mu zabicie
+				procesów (lub cokolwiek innego, co próbujesz zrobić) reprezentowanych przez te
+				identyfikatory.
+
+				Dokładnie w taki sposób działają najczęściej administratorzy systemów UNIX i Linux.
+				Spędzają masę czasu, doskonaląc sposoby przetwarzania tekstu za pomocą narzędzi
+				takich jak grep, awk i sed, a także biegle posługując się wyrażeniami regularnymi (ang.
+				regular expressions).
+
+				Jednak to podejście oparte na przetwarzaniu tekstu stwarza też pewne problemy:
+
+				- Możesz poświęcić znacznie więcej czasu przetwarzaniu tekstu niż wykonywaniu
+				swoich prawdziwych zadań.
+
+				- Jeżeli wyniki działania danego polecenia zmienią się (na przykład kolumna ProcessName 
+				zostanie przeniesiona na początek tabeli), musisz zmodyfikować wszystkie
+				swoje polecenia i skrypty, ponieważ w prosty sposób zależą one od takich elementów
+				jak pozycje kolumn.
+
+				- Musisz być biegły w korzystaniu z języków programowania i narzędzi, które
+				analizują tekst — nie dlatego, że Twoja praca wymaga analizowania tekstu, ale
+				dlatego, że przetwarzanie tekstu jest środkiem do osiągnięcia zamierzonego celu.
+
 			8.3. Odkrywanie obiektów — polecenie Get-Member 133
+
+				Aby dowiedzieć się czegoś więcej o danym obiekcie,
+				powinieneś użyć innego polecenia: Get-Member.
+
+				Przykład:
+
+				Get-Process | Gm
+
 			8.4. Używanie atrybutów i właściwości obiektów 134
+
+				[Dla zainteresowanych]:
+
+					Powłoka PowerShell posiada mechanizm Extensible Type System (ETS), który jest odpowiedzialny
+					za dynamiczne dodawanie takich właściwości. Dlaczego tak się dzieje? W niektórych
+					sytuacjach ma to na celu zapewnienie większej spójności obiektów, na przykład
+					poprzez dodanie właściwości Name do obiektów, które natywnie posiadają tylko właściwość
+					taką jak ProcessName (właśnie do tego służy AliasProperty). W innych sytuacjach
+					ma to na celu udostępnienie informacji, które są głęboko ukryte w czeluściach obiektu
+					(obiekty procesów mają kilka właściwości ScriptProperties, które właśnie to robią).
+					Dzięki takiemu rozwiązaniu, kiedy pracujesz z powłoką PowerShell, wszystkie właściwości
+					zachowują się w ten sam, spójny sposób. Nie powinieneś jednak się dziwić, jeżeli takie
+					dodatkowe właściwości nie pojawiają się na oficjalnych stronach dokumentacji — powłoka
+					dynamicznie dodaje takie właściwości, aby po prostu ułatwić Ci życie.
+
 			8.5. Używanie akcji i metod obiektu 13
+
+				Dla zainteresowanych:
+
+					Na tym etapie edukacji nie będzie Ci to jeszcze potrzebne, ale mimo to warto wspomnieć,
+					że oprócz właściwości i metod obiekty powłoki PowerShell mogą również posiadać
+					przypisane zdarzenia. Zdarzenie to sposób, w jaki obiekt powiadamia Cię, że coś związanego
+					z nim się wydarzyło. Przykładowo, obiekt procesu może po zakończeniu działania
+					generować zdarzenie Exited. Do zdarzeń możesz dołączać własne polecenia, tak aby na
+					przykład po zakończeniu działania określonego procesu automatycznie była wysyłana
+					przygotowana wcześniej wiadomość e-mail. Taki sposób pracy ze zdarzeniami jest jednak
+					bardzo zaawansowanym zagadnieniem, które daleko wykracza poza ramy tej książki.
+
 			8.6. Sortowanie obiektów 136
+
+
+				Załóżmy, że chcesz wyświetlić listę procesów posortowaną tak, aby procesy będące
+				największymi użytkownikami pamięci wirtualnej VM (ang. virtual memory) wyświetlały
+				się na górze listy, a procesy zużywające jej najmniej — na dole listy(...):
+
+					Get-Process | Sort-Object -property VM
+
+				Przywołując plik pomocy dla polecenia Sort-Object, możemy jednak zobaczyć, że
+				ma ono parametr -descending, który powinien odwrócić kolejność sortowania. Zauważamy
+				również, że parametr -property jest pozycjonowany, więc w wierszu polecenia nie
+				musimy wpisywać samej nazwy tego parametru. W tym miejscu zdradzimy Ci również,
+				że polecenie Sort-Object ma alias o nazwie Sort,
+
+
+					Get-Process | Sort VM -desc
+
+				W przypadku gdy dwa procesy zużywają tę samą ilość pamięci wirtualnej, chcielibyśmy
+				dodatkowo posortować je według identyfikatora procesu, co możemy zrobić
+				przy użyciu następującego polecenia:
+
+					Get-Process | Sort VM, ID -desc
+
+				Jak zawsze, lista wartości oddzielonych od siebie przecinkami jest uniwersalnym sposobem
+				przekazywania wielu wartości do dowolnego parametru wywołania polecenia.
+
 			8.7. Wybieranie żądanych właściwości 137
+
+				Kolejnym przydatnym poleceniem jest cmdlet Select-Object, który akceptuje obiekty
+				z potoku i umożliwia określenie właściwości, które mają być wyświetlane.
+
+				Porównaj wyniki działania tych dwóch poleceń:
+
+					Get-Process | ConvertTo-HTML | Out-File test1.html
+					Get-Process | Select-Object -property Name, ID, VM, PM | Convert-ToHTML | Out-File test2.html
+
+				Rzuć okiem na plik pomocy dla polecenia Select-Object (zamiast nazwy polecenia możesz
+				użyć aliasu Select). Parametr -property wydaje się pozycjonowany, co oznacza, że
+				możemy skrócić nasze ostatnie polecenie do następującej postaci:
+					
+					Get-Process | Select Name,ID,VM,PM | ConvertTo-HTML | Out-File test3.html
+
+				Dla zainteresowanych:
+
+					Polecenie Select-Object posiada również parametry -First i -Last, które pozwalają wybierać
+					podzbiór obiektów w potoku. Na przykład polecenie Get-Process | Select -First 10
+					powoduje wybranie pierwszych 10 obiektów przekazanych z poprzedniego polecenia. Nie
+					ma tutaj żadnych kryteriów pozwalających na selektywne wybieranie obiektów — zamiast
+					tego polecenie wybiera po prostu pierwszych 10 (lub na przykład ostatnich 10)
+					obiektów.
+
+				OSTRZEŻENIE:
+
+					Użytkownicy często mylą ze sobą dwa polecenia powłoki PowerShell:
+					Select-Object i Where-Object (o tym drugim poleceniu jeszcze nie mówiliśmy).
+					Polecenie Select-Object służy do wybierania właściwości obiektów (lub
+					inaczej mówiąc, kolumn tabeli), które chcesz zobaczyć, a oprócz tego umożliwia
+					wybieranie dowolnego podzbioru wierszy wyjściowych (przy użyciu opcji -First
+					i -Last). Polecenie Where-Object usuwa lub filtruje obiekty z potoku na podstawie
+					kryteriów zdefiniowanych przez użytkownika.
+
 			8.8. Obiekty aż do końca 138
 			8.9. Najczęściej spotykane problemy 141
 			8.10. Ćwiczenia 141
 			8.11. Odpowiedzi 142
-
-
 
 
