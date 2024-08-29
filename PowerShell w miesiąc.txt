@@ -2887,7 +2887,7 @@ NOWY SPOSÓB ROBIENIA NOTATEK - WZOROWANY M.IN. NA: https://lifegeek.pl/jak-robi
 
 
 
-		Rozdział 8. Obiekty — dane pod inną nazwą 129\
+		Rozdział 8. Obiekty — dane pod inną nazwą 129
 
 				W tym rozdziale zrobimy coś innego. Używanie obiektów powłoki PowerShell może
 				być jednym z najbardziej zagmatwanych zagadnień, które będziemy omawiać, ale jednocześnie
@@ -3099,8 +3099,158 @@ NOWY SPOSÓB ROBIENIA NOTATEK - WZOROWANY M.IN. NA: https://lifegeek.pl/jak-robi
 					kryteriów zdefiniowanych przez użytkownika.
 
 			8.8. Obiekty aż do końca 138
+
+				Potok wyników poleceń powłoki PowerShell zawsze zawiera obiekty dopóty, dopóki nie
+				zostanie wykonane ostatnie polecenie danej sekwencji.
+
+				Bardzo istotną sprawą jest to, że w czasie realizacji jednego wiersza poleceń potok
+				może zawierać wiele rodzajów obiektów. W kilku następnych przykładach będziemy
+				wypisywać po jednym poleceniu w każdym wierszu, dzięki czemu łatwiej będzie wyjaśnić,
+				o czym mówimy.
+				Oto pierwszy przykład:
+
+					Get-Process |
+					Sort-Object VM -descending |
+					Out-File c:\procs.txt
+
+				W tym przykładzie rozpoczynamy od uruchomienia polecenia Get-Process, które
+				umieszcza obiekty procesu w potoku. Następnym poleceniem jest Sort-Object. Uruchomienie
+				tego polecenia nie zmienia samej zawartości potoku, a tylko kolejność znajdujących
+				się w nim obiektów, zatem na wyjściu polecenia Sort-Object nadal znajdują się
+				obiekty procesów. Ostatnie polecenie to Out-File. W tym przypadku powłoka PowerShell
+				musi utworzyć jakieś dane wyjściowe, więc bierze wszystko, co znajduje się w potoku
+				(czyli obiekty procesów), i formatuje to zgodnie z wewnętrznym zestawem reguł. Wyniki
+				takiej operacji są zapisywane w określonym pliku.
+				
+				Kolejny przykład jest nieco bardziej skomplikowany:
+				
+					Get-Process |
+					Sort-Object VM -descending |
+					Select-Object Name,ID,VM
+				
+				Działanie tego wiersza poleceń zaczyna się w ten sam sposób co w poprzednim przykładzie.
+				Polecenie Get-Process umieszcza obiekty procesów w potoku, następnie są one
+				przekazywane do polecenia Sort-Object, które je sortuje i przesyła do potoku na wyjściu.
+				Ale polecenie Select-Object działa już nieco inaczej. Każdy obiekt procesów zawsze
+				ma dokładnie takie same elementy składowe. Aby przyciąć listę właściwości do żądanego
+				poziomu, polecenie Select-Object nie może usuwać niepotrzebnych właściwości,
+				ponieważ wynik takiej operacji nie byłby już obiektem procesu. Zamiast tego polecenie
+				Select-Object tworzy rodzaj nowego, niestandardowego obiektu o nazwie PSObject,
+				do którego kopiuje żądane właściwości z obiektu procesu i w efekcie taki niestandardowy
+				obiekt jest umieszczany w potoku.
+
 			8.9. Najczęściej spotykane problemy 141
+
+				Nasi studenci, rozpoczynając pracę z powłoką PowerShell, bardzo często popełniają
+				kilka typowych błędów:
+
+					- Pamiętaj, że pliki pomocy powłoki PowerShell nie zawierają informacji o właściwościach
+					obiektów. Aby wyświetlić listę właściwości, musisz za pomocą potoku
+					przekazać takie obiekty do polecenia Gm (Get-Member).
+					
+					- Pamiętaj, że polecenie Gm możesz umieścić na końcu każdego polecenia, które generuje
+					wyniki działania. Przykładowo, polecenie takie jak Get-Process -name Notepad |
+					Stop-Process zazwyczaj nie wyświetla żadnych rezultatów, więc umieszczanie
+					sekwencji | Gm na jego końcu też niczego tutaj nie utworzy.
+					
+					- Zwróć uwagę na staranne wpisywanie poleceń. Pamiętaj, aby po obu stronach
+					znaku potoku umieszczać spacje, ponieważ przykładowy wiersz polecenia powinien
+					być odczytywany jako Get-Process | Gm, a nie Get- Process|Gm. Klawisz spacji
+					jest taki duży nie bez powodu — używaj go.
+					
+					- Pamiętaj, że w zależności od miejsca w wierszu polecenia w potoku mogą znajdować
+					się różne typy obiektów. Zastanów się, jaki typ obiektu znajduje się
+					w danym miejscu, i skoncentruj się na tym, co następne polecenie zrobi z takim
+						typem obiektu.
+
 			8.10. Ćwiczenia 141
+
+				UWAGA Do wykonania opisanych niżej ćwiczeń potrzebny Ci będzie dowolny
+				komputer z zainstalowaną powłoką PowerShell w wersji 3 lub nowszej.
+				W tym rozdziale omawialiśmy wiele różnych zagadnień, które prawdopodobnie były
+				znacznie bardziej rozbudowane i skomplikowane niż w jakimkolwiek wcześniejszym
+				rozdziale. Mamy jednak nadzieję, że zrozumiałeś wszystko, co staraliśmy się przekazać,
+				i że poniższe ćwiczenia pomogą Ci ugruntować nowo nabytą wiedzę. Niektóre
+				z zadań opierają się na umiejętnościach, które zdobyłeś w poprzednich rozdziałach, co
+				również pozwoli Ci odświeżyć pamięć i zachować czujność.
+				
+				1. Znajdź polecenie, które tworzy liczbę losową.
+				
+				2. Znajdź polecenie, które wyświetla bieżącą datę i godzinę.
+				
+				3. Jakiego typu obiekt tworzy polecenie z zadania 2.? Jaka jest nazwa typu obiektu
+				utworzonego przez to polecenie?
+				
+				4. Używając cmdletu, który znalazłeś w zadaniu 2., oraz cmdletu Select-Object napisz
+				polecenie, które będzie wyświetlało na ekranie bieżący dzień tygodnia
+				w postaci tabeli zaprezentowanej poniżej. (Uwaga: wyniki działania będą wyrównane
+				do prawej strony, a zatem upewnij się, że okno powłoki PowerShell nie
+				ma poziomego paska przewijania):
+
+				DayOfWeek
+				---------
+				Monday
+				
+				5. Znajdź polecenie wyświetlające informacje o poprawkach zainstalowanych w systemie
+				Windows.
+				
+				6. Za pomocą polecenia z zadania 5. wyświetl listę zainstalowanych poprawek. Następnie
+				rozbuduj całe polecenie tak, aby posortować listę według daty instalacji
+				i wyświetlić tylko datę instalacji, nazwę użytkownika, który zainstalował poprawkę,
+				oraz identyfikator poprawki. Pamiętaj, że nagłówki kolumn wyświetlane
+				w domyślnych wynikach działania polecenia niekoniecznie są prawdziwymi nazwami
+				poszczególnych właściwości — aby mieć pewność, musisz samodzielnie
+				sprawdzić nazwy wszystkich właściwości odpowiedniego obiektu.
+				
+				7. Powtórz zadanie 6., ale tym razem posortuj wyniki według opisów poprawek
+				i dołącz do nich opis, identyfikator poprawki oraz datę instalacji. Umieść wyniki
+				w pliku HTML.
+				
+				8. Wyświetl listę 50 najnowszych wpisów z dziennika zdarzeń Security (jeżeli dziennik
+				Security jest pusty, możesz użyć innego dziennika zdarzeń, na przykład System lub
+				Application). Posortuj listę tak, aby najstarsze wpisy pojawiały się jako pierwsze,
+				a wpisy dokonane w tym samym czasie były dodatkowo posortowane według ich
+				numerów indeksu. Wyświetl indeks, czas i źródło każdego wpisu. Zapisz te informacje
+				w pliku tekstowym (pamiętaj: nie w pliku HTML, ale w pliku tekstowym).
+				Być może będzie Cię kusiło, aby użyć polecenia Select-Object i jego parametrów
+				-First albo -Last, ale nie rób tego. Istnieje lepszy sposób. Oprócz tego
+				nie używaj również polecenia Get-WinEvent; z pewnością uda Ci się znaleźć
+				znacznie lepsze polecenie do wykonania tego konkretnego zadania.
+
+
+			8.11.0  Moje odpowiedzi 
+
+				1
+					get-help *random*
+				
+					Get-Random
+
+				2
+					get-help *get*date*
+
+					get-help get-date
+
+					get-date
+				3
+
+					get-help get-date
+					The `Get-Date` cmdlet gets a DateTime object
+
+					"Jaka jest nazwa typu obiektu utworzonego przez to polecenie?":
+					- nie wiem
+
+
+				Undone below
+
+				4
+				5
+				6
+				7
+				8
+
+
+
+				get-help *random*
 			8.11. Odpowiedzi 142
 
 
