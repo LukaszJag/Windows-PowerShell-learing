@@ -3240,17 +3240,96 @@ NOWY SPOSÓB ROBIENIA NOTATEK - WZOROWANY M.IN. NA: https://lifegeek.pl/jak-robi
 					- nie wiem
 
 
-				Undone below
+				4 
 
-				4
+					get-date | gm
+					get-date | Select-Object DayOfWeek
+
 				5
+
+					nie znalazłem za pomocą get-help **
+
 				6
+
+					zadanie oparte na poprzednim zadaniu którego nie miałem
+
 				7
+					zadanie oparte na poprzednim zadaniu którego nie miałem
+
 				8
 
+					help get-eventlog -example
+					get-eventlog -logname Security -Newest 50
+
+					z pomocą książki - poprzednie rozdziały
+					get-eventlog -logname Security -Newest 50 | select Index, Time, Source | Sort Time -descending
+
+					get-eventlog -logname Security -Newest 50 | select Index, Time, Source | Sort Time -descending | Out-file task8.txt
 
 
-				get-help *random*
 			8.11. Odpowiedzi 142
 
+				1. Get-Random
+				2. Get-Date
+				3. System.DateTime
+				4. Get-Date | select DayofWeek
+				5. Get-Hotfix
+				6. Get-HotFix | Sort InstalledOn | Select InstalledOn,InstalledBy,HotFixID
+				7. Get-HotFix | Sort Description | Select Description,InstalledOn,InstalledBy,
+				HotFixID | -ConvertTo-Html -Title "HotFix Report" | Out-File HotFixReport.htm
+				8. Get-EventLog -LogName System -Newest 50 | Sort TimeGenerated,Index | Select
+				Index, TimeGenerated, -Source | Out-File elogs.txt
 
+			8.11.1 Porównianie odpowiedzi moje vs. książka
+
+				1 +
+				2 +
+				3 -
+				System.DateTime
+
+				4 +
+
+
+				5 -
+				Get-Hotfix
+
+				6 -
+				Get-HotFix | Sort InstalledOn | Select InstalledOn,InstalledBy,HotFixID
+				7 -
+				Get-HotFix | Sort Description | Select Description,InstalledOn,InstalledBy, HotFixID | -ConvertTo-Html -Title "HotFix Report" | Out-File HotFixReport.htm
+				8 +
+
+				punkty: 4/8
+
+
+		Rozdział 9. Potoki — zaglądamy nieco głębiej 143
+
+			+++
+
+			9.1. Potoki — większe możliwości przy mniejszej liczbie poleceń 143
+
+				+++
+
+			9.2. Jak powłoka PowerShell przekazuje dane za pomocą potoku 144
+
+				Potokowe wiązanie parametrów (ang. pipeline parameter binding):
+					
+					the process that PowerShell uses to determine which parameter set is being used and to associate (bind) values to the parameters of a command
+
+			9.3. Plan A — przekazywanie danych ByValue 145
+
+				Przekaż wyniki działania polecenia A do polecenia Get-Member,
+				aby zobaczyć, jaki typ obiektów jest tworzony przez polecenie A. Następnie wyświetl
+				pełną zawartość pliku pomocy polecenia B (na przykład Help Get-Service -full) i sprawdź,
+				czy jakikolwiek parametr tego polecenia może zaakceptować ByValue taki typ danych
+				z potoku.
+
+149 str. - koniec nauki - 1.9.24
+
+			9.4. Plan В — przekazywanie danych ByProperlyName 148
+			9.5. Gdy dane do siebie nie pasują — właściwości niestandardowe 153
+			9.6. Polecenia w nawiasach 156
+			9.7. Wyodrębnianie wartości z jednej właściwości 157
+			9.8. Ćwiczenia 163
+			9.9. Co dalej? 164
+			9.10. Odpowiedzi 165
