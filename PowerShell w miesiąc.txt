@@ -3324,11 +3324,109 @@ NOWY SPOSÓB ROBIENIA NOTATEK - WZOROWANY M.IN. NA: https://lifegeek.pl/jak-robi
 				czy jakikolwiek parametr tego polecenia może zaakceptować ByValue taki typ danych
 				z potoku.
 
-149 str. - koniec nauki - 1.9.24
-
 			9.4. Plan В — przekazywanie danych ByProperlyName 148
+
+				Korzyścią przekazywania parametrów ByProplyName jest możliwość przekazywania wielu parametrów
+
+				Istotną rzeczą jest przekazanie właściwych parametrów
+
+					Przykład 1:
+
+						PS> get-service -name s* | stop-process -whatif
+
+							Próba wykonania takiego polecenia kończy się wyświetleniem całego szeregu komunikatów
+							o błędach. Problem polega na tym, że usługi mają zwykle nazwy takie jak
+							ShellHWDetection czy SessionEnv, podczas gdy pliki wykonywalne usług mają nazwy zupełnie
+							inne, na przykład svchost.exe. Polecenie Stop-Process zajmuje się tylko nazwami
+							plików wykonywalnych, stąd nawet jeżeli właściwość Name łączy się z parametrem -Name za
+							pomocą potoku, wartości właściwości Name nie mają żadnego sensu dla parametru -Name, co
+							prowadzi do powstawania błędów.
+
+					Przykład 2 - plik Aliases.csv znajduje się w Test/Chapter 9:
+
+						Aliases.csv:
+
+							Name, Value
+							d, Get-ChildItem
+							sel, Select-Object
+							go, Invoke-Command
+						
+						PS > import-csv .\aliases.csv | new-alias
+
+						Wykonanie powyższego polecenia przekaże New-Alias parametry w polach [-Name] i [-Value] co spowoduje wykonanie polecenia z parametremi z Aliases.csv i przypisanie nowych aliasów
+
+				Pamiętać należy że jeśli chcemy skorzystać z przekazywania danych ByProperlyName pole w pełnej specyfikacji polecenia musi zawierać pole: 
+
+					Accept pipeline input? 		true (ByPropertyName)
+
 			9.5. Gdy dane do siebie nie pasują — właściwości niestandardowe 153
+
+				Przykład z plikiem CSV jest fajny, ale łatwo jest nadawać nazwy właściwości i parametrów,
+				kiedy tworzysz dane wejściowe od zera. Sytuacja staje się trudniejsza, kiedy
+				jesteś zmuszony zajmować się obiektami lub danymi, które utworzył ktoś inny.
+
+
+				Przykład tylko dla Windows Server 2008 R2(Polecenie New-ADUser jest częścią modułu ActiveDirectory):
+
+					Polecenie New-ADUser posiada parametry pozwalające na pobieranie informacji o nowym
+					użytkowniku usługi Active Directory. Oto kilka przykładów takich parametrów:
+					* -Name (obligatoryjny),
+					* -samAccountName (technicznie rzecz biorąc, podawanie tego parametru nie jest
+					obowiązkowe, ale w praktyce musisz go podać, aby konto było możliwe do użycia),
+					* -Department,
+					* -City,
+					* -Title.
+
+				Problem polega na tym że dane z zewnątrz są niewłaściwie opisane i nie wystarczające:
+
+					login, dept, ciyt, title
+					DonJ, IT, Las Vegas, CTO
+					GregS, Custodial, Denver, Janitor
+					JeffH, IT, Syracuse, Network Engineer
+
+				Dzięki temu poleceniu modifikujemy zawartość przekazywaną dalej przez potok:
+
+					import-csv .\newusers.csv |
+					>> select-object -property *,
+					>> @{name='samAccountName';expression={$_.login}},
+					>> @{label='Name';expression={$_.login}},
+					>> @{n='Department';e={$_.Dept}}
+
+				Ostatecznie pozwala to na wykonanie zamierzonego polecenia:
+
+					PS C:\> import-csv .\newusers.csv |
+					>> select-object -property *,
+					>> @{name='samAccountName';expression={$_.login}},
+					>> @{label='Name';expression={$_.login}},
+					>> @{n='Department';e={$_.Dept}} |
+					>> new-aduser
+					>>
+
 			9.6. Polecenia w nawiasach 156
+
+				Czasami, bez względu na to, jak bardzo się starasz, nie udaje Ci się w poprawny sposób
+				za pomocą potoku przesyłać danych z jednego polecenia do drugiego. Rozważmy na
+				przykład polecenie Get-WmiObject.
+
+				W pliku computers.txt znajdują się nazwy computerów.
+
+				Jak łatwo zauważyć w pliku pomocy, że parametr -ComputerName nie akceptuje wartości (nazw komputerów) z potoku.
+
+					Accept pipeline input?		false
+
+				To nie zadziała:
+
+					PS C:\> get-content .\computers.txt | get-wmiobject -class win32_bios
+
+				To polecenie zadziała,
+				 ponieważ to co znajduje się w nawaisach zostaje wykonane jako pierwsze. Właściwość -ComputerName przyjmuje <String[]>
+
+					PS C:\> Get-WmiObject -class Win32_BIOS -ComputerName (Get-Content .\computers.txt)
+
+
+-------------------- Tu skończyłem nauke 17.09.24 ------ str.157 -----
+
+
 			9.7. Wyodrębnianie wartości z jednej właściwości 157
 			9.8. Ćwiczenia 163
 			9.9. Co dalej? 164
