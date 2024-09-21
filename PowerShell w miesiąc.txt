@@ -3423,11 +3423,98 @@ NOWY SPOSÓB ROBIENIA NOTATEK - WZOROWANY M.IN. NA: https://lifegeek.pl/jak-robi
 
 					PS C:\> Get-WmiObject -class Win32_BIOS -ComputerName (Get-Content .\computers.txt)
 
-
--------------------- Tu skończyłem nauke 17.09.24 ------ str.157 -----
-
-
 			9.7. Wyodrębnianie wartości z jednej właściwości 157
+
+				Niekiedy gdy chcemy przekazać dane z jendnego polecenia do drugiego napotkamy problem gdyż oczekiwany typ obiektu nie będzie się z gadzał z przekazanym.
+
+				Przykładem takiej sytucaji jest przekazanie nazwy komputerów z pliku .csv(ten konkretny znajduje się w Chapter 9\computers) do polecenia 
+				>Get-Process -ComputerName
+
+				Polecenie >import-csv .\computers.csv | get-member
+				pokazuje że otrzymujemy obiekt PSCustomObject natomiast >Get-Process -ComputeName przyjmuje obiekt String
+
+				Całe rozwiązenie polega na tym by wyłuskać potrzebne dane w odpowiedniej formie:
+
+					Tu wybieramy interesujące nas pole
+					>import-csv .\computers.csv | select -property hostname
+
+					Tu natomiast otrzymujemy obiekt String
+					import-csv .\Computers.csv | select -expand hostname
+
+					Ostatecznie działające polecenie ma taką formę:
+					PS C:\> Get-Process -ComputerName (import-csv .\Computers.csv | select -expand hostname)
+
 			9.8. Ćwiczenia 163
+
+				1. Czy polecenie przedstawione poniżej pozwoli na pobranie listy poprawek zainstalowanych
+				na wszystkich komputerach w określonej domenie? Dlaczego tak
+				lub dlaczego nie? Przedstaw wyjaśnienie podobne do tych, które prezentowaliśmy
+				wcześniej w tym rozdziale.
+				Get-Hotfix -ComputerName (Get-ADComputer -filter * | Select-Object -expand Name)
+				
+				2. Czy przedstawiona niżej alternatywna wersja poprzedniego polecenia będzie
+				działać prawidłowo i pozwoli na pobranie listy poprawek zainstalowanych na
+				tych samych komputerach co w poprzednim przykładzie? Dlaczego tak lub dlaczego
+				nie? Przedstaw wyjaśnienie podobne do tych, które prezentowaliśmy
+				wcześniej w tym rozdziale.
+				Get-ADComputer -filter * | Get-HotFix
+				
+				3. Czy przedstawiona niżej trzecia wersja tego polecenia będzie działać prawidłowo
+				i pozwoli na pobranie listy poprawek zainstalowanych na tych samych komputerach
+				co w poprzednich przykładach? Dlaczego tak lub dlaczego nie? Przedstaw
+				wyjaśnienie podobne do tych, które prezentowaliśmy wcześniej w tym
+				rozdziale.
+				Get-ADComputer -filter * | Select-Object @{l = 'computername'; e = {$_.name}} | Get-Hotfix
+				
+				4. Napisz polecenie korzystające z potokowego wiązania parametrów, które będzie
+				pobierało listę procesów działających na poszczególnych komputerach w domenie
+				Active Directory (AD). Nie używaj nawiasów.
+				
+				5. Napisz polecenie, które będzie pobierało listę zainstalowanych usług z poszczególnych
+				komputerów w domenie AD. Nie korzystaj z parametrów w potoku; zamiast
+				tego użyj odpowiednich poleceń w nawiasach.
+				
+				6. W przypadku niektórych poleceń Microsoft zapominał o dodaniu możliwości
+				potokowego wiązania parametrów. Sprawdź, czy następujące polecenie będzie
+				działało poprawnie i pobierało informacje ze wszystkich komputerów w domenie?
+				Przedstaw wyjaśnienie podobne do tych, które prezentowaliśmy wcześniej
+				w tym rozdziale.
+				Get-ADComputer -filter * | Select-Object @{l='computername'; e={$_.name}} |
+				Get-WmiObject -class Win32_BIOS
+
+
+			9.8.2 Moje odpowiedzi
+
+				1. Tak
+
+				Ponieważ >Get-Hotfix -ComputerName
+				wymaga obiektu String natomiast >Get-ADComputer -filter * 
+				nie przekazuje takiego ale po dodaniu >| Select-Object -expand Name
+				Otrzymujemy potrzebny typ danych ostatecznie nawiasy w  poleceniu powodując wyłuskanie potrzebnych danych w odpowiednim a dopiero następnie przekazanie do >Get-Hotfix -ComputerName
+				Get-Hotfix -ComputerName (Get-ADComputer -filter * | Select-Object -expand Name)
+
+
+
+-------------------------- Tu skończyłem 21.09.24 ----- str. 164
+
+				2. Nie
+
+				...
+				.?.
+				...
+
+
+
+
 			9.9. Co dalej? 164
 			9.10. Odpowiedzi 165
+
+
+
+
+
+
+
+
+
+
