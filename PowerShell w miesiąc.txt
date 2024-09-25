@@ -161,20 +161,21 @@ NOTATKI DO:
 
 		Rozdział 10. Formatowanie wyników działania 167
 
-		10.1. Formatowanie — upiększanie tego, co widzisz 167
-		10.2. Praca z formatowaniem domyślnym 168
-		10.3. Formatowanie tabel 171
-		10.4. Formatowanie list 173
-		10.5. Formatowanie szerokich list 174
-		10.6. Tworzenie niestandardowych kolumn i elementów list 175
-		10.7. Przesyłanie danych na wyjście: do pliku, drukarki lub na ekran 178
-		10.8. Jeszcze jeden typ wyjścia: GridViews 178
-		10.9. Najczęściej spotykane problemy 178
-		10.9.1. Formatuj dane na końcu 179
-		10.9.2. Jeden typ obiektu jednocześnie 181
-		10.10. Ćwiczenia 182
-		10.11. Co dalej? 183
-		10.12. Odpowiedzi 183
+			10.1. Formatowanie — upiększanie tego, co widzisz 167
+			10.2. Praca z formatowaniem domyślnym 168
+			10.3. Formatowanie tabel 171
+			10.4. Formatowanie list 173
+			10.5. Formatowanie szerokich list 174
+			10.6. Tworzenie niestandardowych kolumn i elementów list 175
+			10.7. Przesyłanie danych na wyjście: do pliku, drukarki lub na ekran 178
+			10.8. Jeszcze jeden typ wyjścia: GridViews 178
+			10.9. Najczęściej spotykane problemy 178
+			10.9.1. Formatuj dane na końcu 179
+			10.9.2. Jeden typ obiektu jednocześnie 181
+			10.10. Ćwiczenia 182
+			10.11. Co dalej? 183
+			10.12. Odpowiedzi 183
+
 		Rozdział 11. Filtrowanie i porównywanie danych 185
 		11.1. Jak sprawić, aby powłoka dała Ci to, czego potrzebujesz 185
 		11.2. Filtrowanie z lewej 186
@@ -3493,26 +3494,119 @@ NOWY SPOSÓB ROBIENIA NOTATEK - WZOROWANY M.IN. NA: https://lifegeek.pl/jak-robi
 				Otrzymujemy potrzebny typ danych ostatecznie nawiasy w  poleceniu powodując wyłuskanie potrzebnych danych w odpowiednim a dopiero następnie przekazanie do >Get-Hotfix -ComputerName
 				Get-Hotfix -ComputerName (Get-ADComputer -filter * | Select-Object -expand Name)
 
-
-
--------------------------- Tu skończyłem 21.09.24 ----- str. 164
-
 				2. Nie
 
-				...
-				.?.
-				...
+				Ponieważ polecenie >Get-HotFix
+				W polu -ComputerName oczekuje obiektu typu String
+				-ComputerName <System.String[]>
 
+				natomiast >Get-ADComputer -filter *
+				nie przekazuje takiego typu więc polecenie:
+				Get-ADComputer -filter * | Get-HotFix
+				nie będzie działać
+
+				3. Get-ADComputer -filter * | Select-Object @{l = 'computername'; e = {$_.name}} | Get-Hotfix
+				Tak, ponieważ dane przekazywane zgadzają się 
+
+				4. Nie mam zainstalowanego menadzera Active Directory na komputerze więc nie mogę zrobić tego podpunktu
+			
+				5. Nie mam zainstalowanego menadzera Active Directory na komputerze więc nie mogę zrobić tego podpunktu
+
+				6. Nie mam zainstalowanego menadzera Active Directory na komputerze więc nie mogę zrobić tego podpunktu
 
 
 
 			9.9. Co dalej? 164
+
 			9.10. Odpowiedzi 165
 
 
+			1. Polecenie powinno działać poprawnie, ponieważ zagnieżdżone wyrażenie Get-
+			ADComputer zwróci kolekcję nazw komputerów, a parametr -ComputerName może
+			przyjmować tablicę wartości.
+
+			2. Takie polecenie nie zadziała, ponieważ polecenie Get-Hotfix nie przyjmuje żadnych
+			parametrów wiązanych ByValue. Ten cmdlet może przyjmować wartości parametru
+			-ComputerName według nazwy właściwości, ale nie używamy tego w tym
+			poleceniu.
+			
+			3. Polecenie powinno działać poprawnie. Pierwsza część wyrażenia przesyła niestandardowy
+			obiekt do potoku, z którego wyodrębniana jest właściwość ComputerName.
+			Ta właściwość może być powiązana z parametrem ComputerName polecenia
+			Get-Hotfix, ponieważ polecenie to może przyjmować wartości parametrów
+			z potoku według nazw właściwości (ByPropertyName).
+			
+			4. Get-Service -Computername (get-adcomputer -filter * | Select-Object -expand
+			property name)
+			
+			5. Get-ADComputer -filter * | Select-Object @{l='computername';e={$_.name}} |
+			Get-WmiObject -class -Win32_BIOS
+			
+			6. Takie polecenie nie będzie działać. Parametr ComputerName polecenia Get-WMIObject
+			nie przyjmuje żadnych parametrów wiązanych potokowo.
+
+
+			9.10.1 Moje odpowiedzi vs. książka
+
+			1. Dobrze
+			2. w połowie:
+			Napisałem że nie ale powód był zły.
+
+			Takie polecenie nie zadziała, ponieważ polecenie Get-Hotfix nie przyjmuje żadnych
+			parametrów wiązanych ByValue. Ten cmdlet może przyjmować wartości parametru
+			-ComputerName według nazwy właściwości, ale nie używamy tego w tym
+			poleceniu.
+			
+			3. Dobrze
+
+			4. Nie mam zainstalowanego menadzera Active Directory na komputerze więc nie mogę zrobić tego podpunktu
+
+			Get-Service -Computername (get-adcomputer -filter * | Select-Object -expand
+			property name)
+
+			5. Nie mam zainstalowanego menadzera Active Directory na komputerze więc nie mogę zrobić tego podpunktu
+
+			 Get-ADComputer -filter * | Select-Object @{l='computername';e={$_.name}} |
+			Get-WmiObject -class -Win32_BIOS
+
+			6. Nie mam zainstalowanego menadzera Active Directory na komputerze więc nie mogę zrobić tego podpunktu
+
+			Takie polecenie nie będzie działać. Parametr ComputerName polecenia Get-WMIObject
+			nie przyjmuje żadnych parametrów wiązanych potokowo.
 
 
 
+------------------ Tu skończyłem 25.9.24 --- str. 167 --
+ 
+		Rozdział 10. Formatowanie wyników działania 167
+
+			10.1. Formatowanie — upiększanie tego, co widzisz 167
+
+			10.2. Praca z formatowaniem domyślnym 168
+
+			10.3. Formatowanie tabel 171
+
+			10.4. Formatowanie list 173
+
+			10.5. Formatowanie szerokich list 174
+			
+			10.6. Tworzenie niestandardowych kolumn i elementów list 175
+			
+			10.7. Przesyłanie danych na wyjście: do pliku, drukarki lub na ekran 178
+			
+			10.8. Jeszcze jeden typ wyjścia: GridViews 178
+			
+			10.9. Najczęściej spotykane problemy 178
+			
+			10.9.1. Formatuj dane na końcu 179
+			
+			10.9.2. Jeden typ obiektu jednocześnie 181
+			
+			10.10. Ćwiczenia 182
+			
+			10.11. Co dalej? 183
+			
+			10.12. Odpowiedzi 183
 
 
 
