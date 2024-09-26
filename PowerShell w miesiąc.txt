@@ -3573,16 +3573,182 @@ NOWY SPOSÓB ROBIENIA NOTATEK - WZOROWANY M.IN. NA: https://lifegeek.pl/jak-robi
 
 			Takie polecenie nie będzie działać. Parametr ComputerName polecenia Get-WMIObject
 			nie przyjmuje żadnych parametrów wiązanych potokowo.
-
-
-
------------------- Tu skończyłem 25.9.24 --- str. 167 --
  
 		Rozdział 10. Formatowanie wyników działania 167
 
+			+++
+
 			10.1. Formatowanie — upiększanie tego, co widzisz 167
 
+
+				+++
+
 			10.2. Praca z formatowaniem domyślnym 168
+
+
+				Cały rozdział jest wypełniony ważnymi informacjami więc cieżko zapisać notatki bez przykaczania całości.
+
+				Główną rzeczą przedstawioną jest to dlaczego wywoływanie cmdletów posiada domyślny sposób wyświetlania i gdzie znaleźć pliki definiujące go.
+
+				Ważną rzeczą jest też to: 
+
+				"Jeżeli mechanizm formatowania wyświetla cztery lub mniej właściwości, wyniki zostaną przedstawione
+				w postaci tabeli. Jeżeli wyświetlanych będzie pięć lub więcej właściwości, wyniki będą
+				przedstawiane w postaci listy."
+
+				
+				Całość skopiowana z książki:
+
+					Rozpocznij od uruchomienia naszego starego dobrego polecenia Get-Process i uważnie
+					przyjrzyj się nagłówkom kolumn. Z pewnością zauważysz, że często nie odpowiadają
+					dokładnie nazwom reprezentowanych właściwości. Poszczególne nagłówki mają różne
+					szerokości, odpowiednie wyrównanie i tak dalej. Cała ta konfiguracja musi pochodzić
+					z jakiegoś miejsca, prawda? Znajdziesz ją w jednym z plików, .format.ps1xml, instalowanych
+					razem z powłoką PowerShell. W szczególności reguły formatowania obiektów
+					procesów znajdują się w pliku DotNetTypes.format.ps1xml.
+
+					Zaczniemy od przejścia do folderu instalacyjnego powłoki PowerShell i otwarcia pliku
+					DotNetTypes.format.ps1xml. Pamiętaj, aby nie zapisywać żadnych zmian w tym pliku!
+					Jest podpisany cyfrowo, a wszelkie modyfikacje jego zawartości, nawet jeżeli będzie to
+					pojedyncza spacja czy wstawiony nowy, pusty wiersz, spowodują unieważnienie podpisu
+					cyfrowego i uniemożliwią powłoce PowerShell korzystanie z tego pliku.
+
+					PS C:\>cd $pshome
+					PS C:\>notepad dotnettypes.format.ps1xml
+					Następnie sprawdź, jakie obiekty zwraca polecenie Get-Process:'
+					'
+					PS C:\>get-process | gm
+
+					Teraz wykonaj następujące kroki:
+
+					1. Skopiuj i wklej do schowka pełną nazwę typu obiektu: System.Diagnostics.
+					Process. Aby to zrobić, w wynikach działania powyższego polecenia zaznacz
+					nazwę typu i naciśnij klawisz Enter.
+
+					2. Przejdź do Notatnika, w którym otworzyłeś plik reguł, i naciśnij kombinację
+					klawiszy Ctrl+F, aby wywołać okno wyszukiwania.
+					
+					3. W oknie wyszukiwania wklej nazwę typu skopiowaną wcześniej do schowka.
+					Naciśnij przycisk Znajdź następny.
+					
+					4. Pierwszym elementem, który znajdziesz, będzie prawdopodobnie obiekt Process
+					Module, a nie obiekt Process, zatem ponownie naciskaj przycisk Znajdź następny,
+					aż znajdziesz obiekt System.Diagnostics.Process. Na rysunku 10.1 pokazujemy,
+					co powinieneś znaleźć.
+
+					To, co teraz widzisz w swoim Notatniku, to zestaw wskazówek, które określają domyślny
+					sposób wyświetlania obiektów procesów. Przewiń w dół, a zobaczysz definicję widoku
+					tabeli, którego powinieneś się spodziewać, ponieważ wiesz już, że informacje o procesach
+					są wyświetlane w postaci tabeli z wieloma kolumnami. Zobaczysz tutaj znane Ci
+					nazwy kolumn, a jeśli przewiniesz nieco dalej, znajdziesz miejsce, w którym definiowane
+					są właściwości wyświetlane w poszczególnych kolumnach. Zobaczysz również definicje
+					szerokości kolumn i linii trasowania. Po zakończeniu przeglądania zamknij Notatnik,
+					uważając, aby nie zapisać żadnych zmian, które mogłeś przypadkowo wprowadzić, i powróć
+					do powłoki PowerShell.
+					A oto co się dzieje w powłoce PowerShell po uruchomieniu polecenia Get-Process:
+
+					1. Polecenie Get-Process przekazuje obiekty typu System.Diagnostics.Process do
+					potoku.
+					
+					2. Na „końcu” potoku znajduje się niewidoczny cmdlet o nazwie Out-Default. Jest
+					tam zawsze, a jego zadaniem jest zbieranie obiektów znajdujących się w potoku
+					po wykonaniu wszystkich poleceń.
+					
+					3. Cmdlet Out-Default przekazuje obiekty do cmdletu Out-Host, ponieważ konsola
+					PowerShell została zaprojektowana tak, że domyślnym urządzeniem wyjściowym
+					jest ekran (nazywany hostem). Teoretycznie ktoś mógłby napisać powłokę,
+					która jako domyślnego wyjścia będzie używała drukarki lub nawet systemu plików,
+					ale z tego, co wiemy, to jeszcze nikt tego nie zrobił.
+					
+					4. Większość poleceń z rodziny Out- nie jest w stanie pracować ze standardowymi
+					obiektami. Zamiast tego są zaprojektowane do pracy ze specjalnymi instrukcjami
+					formatowania, zatem kiedy polecenie Out-Host „widzi”, że otrzymało standardowe
+					obiekty, przekazuje je do systemu formatowania.
+					
+					5. System formatowania analizuje typ obiektu i postępuje zgodnie z wewnętrznym
+					zestawem reguł formatowania (omówimy je już za chwilę), których używa do
+					generowania instrukcji formatowania przekazywanych do Out-Host.
+					
+					6. Kiedy Out-Host zauważy, że otrzymał instrukcje formatowania, postępuje zgodnie
+					z nimi, przygotowując dane do wyświetlenia na ekranie.
+
+					Wszystko to dzieje się również w sytuacji, kiedy ręcznie użyjesz jakiegoś polecenia z rodziny
+					Out-. Na przykład spróbuj uruchomić polecenie Get-Process | Out-File procs.txt.
+					Polecenie Out-File „zorientuje się”, że wysłałeś do niego kilka normalnych obiektów.
+					Przekaże je do systemu formatowania, który tworzy instrukcje formatowania i odsyła je
+					z powrotem do cmdletu Out-File, a cmdlet ten na ich podstawie tworzy plik tekstowy.
+					Jak widać, system formatowania jest angażowany za każdym razem, gdy obiekty muszą
+					zostać przekształcone w czytelne dla użytkownika wyniki tekstowe.
+					
+					Jakich reguł używa system formatowania w kroku 5.? W przypadku pierwszej reguły
+					formatowania system sprawdza, czy typ obiektu, z którym ma do czynienia, ma
+					predefiniowany widok. To właśnie widziałeś w pliku DotNetTypes.format.ps1xml: predefiniowany
+					widok dla obiektu -Process. Z powłoką PowerShell instalowanych jest kilka
+					innych plików .format.ps1xml, które są ładowane domyślnie po uruchomieniu powłoki.
+					W razie potrzeby możesz również tworzyć własne predefiniowane widoki, ale
+					takie zagadnienia wykraczają już daleko poza zakres tej książki.
+			
+					System formatowania szuka predefiniowanego widoku przeznaczonego dla obiektów,
+					z którymi ma do czynienia. W naszym przykładzie system szuka widoku, który obsługuje
+					obiekty typu System.Diagnostics.Process.
+					
+					A co się dzieje, jeżeli odpowiedni predefiniowany obiekt nie zostanie znaleziony?
+					Na przykład spróbuj uruchomić następujące polecenie:
+					
+					Get-WmiObject Win32_OperatingSystem | Gm
+					
+					Zapamiętaj typ obiektu (lub przynajmniej część jej nazwy, Win32_OperatingSystem)
+					i spróbuj znaleźć go w jednym z plików .format.ps1xml. Stop. Zaoszczędzimy Ci trochę
+					czasu, z góry mówiąc, że go tam nie znajdziesz.
+					
+					W tym miejscu system formatujący przechodzi do następnego kroku lub — inaczej
+					mówiąc — do tego, co nazywamy drugą regułą formatowania: sprawdza, czy ktokolwiek
+					zadeklarował domyślne właściwości wyświetlania dla obiektów tego typu. Znajdziesz
+					je w pliku konfiguracyjnym o nazwie Types.ps1xml. Otwórz go teraz w Notatniku
+					(tak jak poprzednio, uważaj, aby nie zapisać żadnych zmian w tym pliku) i użyj
+					funkcji Znajdź, aby zlokalizować sekcję Win32_OperatingSystem. Przewiń w dół, aż zobaczysz
+					DefaultDisplayPropertySet, tak jak to zostało pokazane na rysunku 10.2. Zanotuj
+					sześć wymienionych tam właściwości.
+					
+					Teraz wróć do powłoki PowerShell i uruchom następujące polecenie:
+					
+					Get-WmiObject Win32_OperatingSystem
+
+					Czy wyniki działania tego polecenia wyglądają znajomo? Powinny: wyświetlone właściwości
+					są widoczne tylko dlatego, że zostały wymienione jako domyślne w pliku Types.
+					ps1xml. Jeżeli system formatowania znajdzie predefiniowany zestaw domyślnych
+					właściwości do wyświetlania, użyje go. Jeżeli nie znajdzie takiego zestawu, następna
+					reguła formatowania będzie brała pod uwagę wszystkie właściwości obiektu.
+					
+					Wspomniana następna reguła, czyli inaczej mówiąc trzecia reguła formatowania,
+					decyduje o tym, w jaki sposób będą wyświetlane wyniki działania. Jeżeli mechanizm
+					formatowania wyświetla cztery lub mniej właściwości, wyniki zostaną przedstawione
+					w postaci tabeli. Jeżeli wyświetlanych będzie pięć lub więcej właściwości, wyniki będą
+					przedstawiane w postaci listy. Z tego właśnie względu obiekt Win32 _OperatingSystem
+					nie był wyświetlany jako tabela: jego sześć właściwości spowodowało wybranie listy.
+					Teoria „mówi”, że przy wyświetlaniu wyników w postaci tabel tworzonych ad hoc więcej
+					niż cztery właściwości mogą się po prostu nie zmieścić bez ograniczania ilości wyświetlanych
+					informacji.
+					
+					Teraz już wiesz, jak działa formatowanie domyślne. Wiesz również, że większość
+					poleceń z rodziny Out- automatycznie uruchamia mechanizm formatowania, dzięki czemu
+					może uzyskać odpowiednie instrukcje formatowania niezbędne do wyświetlenia wyników
+					działania. Teraz przyjrzyjmy się, jak możesz samodzielnie kontrolować działanie
+					mechanizmu formatowania i modyfikować jego ustawienia domyślne.
+					
+					A tak przy okazji, to właśnie mechanizm formatowania jest powodem, dla którego
+					PowerShell czasami wydaje się „kłamać”. Na przykład uruchom polecenie Get-Process
+					i spójrz na nagłówki kolumn. Zauważyłeś kolumnę oznaczoną jako PM(K)? Cóż, to właśnie
+					jest owo wspomniane „kłamstwo”, ponieważ w rzeczywistości nie ma właściwości
+					o nazwie PM(K). Istnieje za to właściwość o nazwie PM. Wniosek z tego jest taki, że sformatowane
+					nagłówki kolumn są wyłącznie nagłówkami kolumn i nie muszą być takie same
+					jak pełne nazwy odpowiadających im właściwości. Jedynym bezpiecznym sposobem
+					na wyświetlenie prawdziwych, pełnych nazw właściwości jest użycie polecenia
+					Get-Member.
+
+------------------- tu skończyłem ---- 26.9.24r ---- str. 171---
+
+
 
 			10.3. Formatowanie tabel 171
 
