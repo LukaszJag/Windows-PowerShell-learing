@@ -3746,11 +3746,67 @@ NOWY SPOSÓB ROBIENIA NOTATEK - WZOROWANY M.IN. NA: https://lifegeek.pl/jak-robi
 					na wyświetlenie prawdziwych, pełnych nazw właściwości jest użycie polecenia
 					Get-Member.
 
-------------------- tu skończyłem ---- 26.9.24r ---- str. 171---
-
-
-
 			10.3. Formatowanie tabel 171
+
+				PowerShell ma cztery polecenia przeznaczone do formatowania wyników działania, a my
+				będziemy tutaj korzystać z trzech, które są najczęściej wykorzystywane podczas codziennej
+				pracy (czwarte polecenie zostało krótko omówione w sekcji „Dla zainteresowanych” pod
+				koniec tego rozdziału). Rozpoczniemy od przedstawienia polecenia Format-Table, które
+				posiada alias o nazwie Ft.
+
+					Po zapoznaniu się z treścią pliku pomocy polecenia Format-Table zauważysz, że posiada
+				ono cały szereg parametrów wywołania. Poniżej przedstawiamy zestawienie kilku
+				najbardziej użytecznych parametrów wraz z krótkimi przykładami ich użycia:
+
+					--> -autoSize — domyślnie powłoka PowerShell próbuje dopasować szerokość wyświetlanej
+					tabeli do szerokości okna (z wyjątkiem sytuacji, gdy domyślne szerokości
+					kolumn są określone w predefiniowanym widoku wyników działania, takim
+					jak przy wyświetlaniu procesów). Jednak w przypadku niektórych tabel z niewielką
+					liczbą kolumn może to powodować powstawanie dużej ilości wolnego miejsca
+					między kolejnymi kolumnami, co nie zawsze będzie dobrze wyglądać. Dodając
+					parametr -autosize, zmuszasz powłokę, aby próbowała dopasować rozmiary poszczególnych
+					kolumn do ich zawartości, i nic więcej. Powoduje to, że wyświetlana
+					tabela jest „bardziej zwarta” (aczkolwiek przygotowanie takiej tabeli zajmuje
+					nieco więcej czasu). Dzieje się tak, ponieważ powłoka musi sprawdzić wszystkie
+					obiekty w wynikach działania danego polecenia i znaleźć najdłuższe wartości dla
+					każdej kolumny. Spróbuj wykonać przedstawione poniżej polecenie najpierw
+					z parametrem -autosize, a następnie bez niego:
+					Get-WmiObject Win32_BIOS | Format-Table -autoSize
+
+					--> -property — wartością tego parametru jest rozdzielana przecinkami lista właściwości,
+					które powinny znaleźć się w wyświetlanej tabeli. W nazwach tych właściwości
+					wielkość liter nie jest rozróżniana, ale powłoka będzie używać podanych
+					nazw jako nagłówków wyświetlanych kolumn, stąd stosując odpowiednią
+					pisownię, możesz uzyskać lepiej wyglądające wyniki działania (na przykład wpisując
+					CPU zamiast cpu). Parametr -property akceptuje symbole wieloznaczne, co
+					oznacza, że możesz użyć znaku *, aby uwzględnić w tabeli wszystkie właściwości,
+					lub na przykład c*, aby uwzględnić wszystkie właściwości, których nazwy
+					rozpoczynają się od litery c. Zauważ, że powłoka nadal będzie wyświetlać tylko
+					właściwości, które zmieszczą się w tabeli, więc może się zdarzyć, że nie każda
+					wybrana właściwość zostanie wyświetlona. Parametr -property jest pozycjonowany,
+					więc nie trzeba wpisywać jego nazwy, o ile oczywiście lista właściwości
+					znajduje się na pierwszej pozycji w wierszu wywołania polecenia. Wypróbuj
+					przykładowe polecenia przedstawione poniżej (wyniki działania ostatniego z nich
+					zostały pokazane na rysunku 10.3):
+					Get-Process | Format-Table -property *
+					Get-Process | Format-Table -property ID,Name,Responding -autoSize
+					Get-Process | Format-Table * -autoSize
+
+					--> -groupBy — ten parametr generuje nowy zestaw nagłówków kolumn za każdym
+					razem, gdy zmienia się wartość określonej właściwości. Takie rozwiązanie będzie
+					poprawnie działać tylko wtedy, kiedy najpierw posortujemy obiekty według
+					grupującej właściwości. Aby przekonać się, jak to działa w praktyce, spróbuj samodzielnie
+					wykonać następujące polecenie:
+					Get-Service | Sort-Object Status | Format-Table -groupBy Status
+
+					--> -wrap — powoduje, że jeżeli powłoka przycina wartość właściwości do szerokości
+					kolumny, umieszcza na jej końcu ciąg znaków (...), wskazując w ten sposób,
+					że dane w tym miejscu zostały obcięte. Użycie tego parametru umożliwia powłoce
+					zawijanie informacji, co powoduje, że tabela jest dłuższa, ale zachowuje
+					wszystkie informacje, które chcesz wyświetlić. Oto przykład:
+					Get-Service | Format-Table Name,Status,DisplayName -autoSize -wrap
+
+------------------- tu skończyłem ---- 15.10.24r ---- str. 171 -> 173 ---
 
 			10.4. Formatowanie list 173
 
