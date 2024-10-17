@@ -3806,18 +3806,180 @@ NOWY SPOSÓB ROBIENIA NOTATEK - WZOROWANY M.IN. NA: https://lifegeek.pl/jak-robi
 					wszystkie informacje, które chcesz wyświetlić. Oto przykład:
 					Get-Service | Format-Table Name,Status,DisplayName -autoSize -wrap
 
-------------------- tu skończyłem ---- 15.10.24r ---- str. 171 -> 173 ---
-
 			10.4. Formatowanie list 173
 
+					Czasami jednak musimy wyświetlić znacznie więcej informacji, niż może się zmieścić
+				w poziomej tabeli. W takich sytuacjach bardzo przydatnym rozwiązaniem staje się
+				formatowanie wyników działania w postaci listy, co możesz zrobić przy użyciu polecenia
+				Format-List lub jego aliasu Fl.
+
+					Polecenie Format-List obsługuje podobną listę parametrów co polecenie Format-
+				Table, włącznie z parametrem -property. W praktyce polecenie Fl jest po prostu innym
+				sposobem wyświetlania właściwości obiektów. Fl, w odróżnieniu od polecenia Gm, wyświetla
+				również wartości poszczególnych właściwości, dzięki czemu możemy zobaczyć
+				zawarte w nich informacje:
+
+				Get-Service | Fl *
+
 			10.5. Formatowanie szerokich list 174
-			
+
+				Ostatnie polecenie, Format-Wide (lub jego alias Fw), wyświetla wyniki w postaci szerokiej,
+				wielokolumnowej listy. Polecenie to może wyświetlać wartości tylko jednej właściwości
+				jednocześnie, więc jej parametr -property akceptuje tylko jedną nazwę właściwości,
+				a nie ich listę, i nie może akceptować symboli wieloznacznych.
+					
+					Domyślnie polecenie Format-Wide poszukuje właściwości Name obiektu, ponieważ Name
+				jest powszechnie używaną właściwością i zwykle zawiera bardzo użyteczne informacje.
+				Polecenie to wyświetla domyślnie dwie kolumny, ale w razie potrzeby możemy
+				użyć parametru -columns do określenia większej liczby kolumn:
+
+				Get-Process | Format-Wide name -col 4
+
 			10.6. Tworzenie niestandardowych kolumn i elementów list 175
 			
+				Wróć na chwilę do poprzedniego rozdziału i zajrzyj do podrozdziału 9.5. Pokazywaliśmy
+				tam, jak użyć konstrukcji tablicy mieszającej, aby dodawać nowe, niestandardowe
+				właściwości do obiektu. Zarówno polecenie Format-Table, jak i Format-List mogą używać
+				tych samych konstrukcji do tworzenia niestandardowych kolumn tabeli lub niestandardowych
+				wpisów na liście.
+
+					Takich rozwiązań możesz na przykład użyć do utworzenia nagłówka kolumny różniącego
+				się od nazwy wyświetlanej właściwości:
+
+				Get-Service |
+				Format-Table @{name='ServiceName';expression={$_.Name}},Status,DisplayName
+
+				Zamiast tego możesz na przykład utworzyć bardziej złożone wyrażenie matematyczne:
+
+				Get-Process |
+				Format-Table Name,@{name='VM(MB)';expression={$_.VM / 1MB -as [int]}} -autosize
+
+				-> Rozpoczynamy oczywiście od polecenia Get-Process, które dobrze już znasz. Jeżeli
+				uruchomisz polecenie Get-Process | Fl *, zobaczysz, że wartość właściwości
+				VM wyrażana jest w bajtach, choć w domyślnym widoku tabeli tak nie jest.
+
+				-> Informujemy polecenie Format-Table, aby wyświetlanie wyników działania rozpoczęło
+				od właściwości Name procesów.
+
+				-> Następnie używamy specjalnej tablicy mieszającej do utworzenia niestandardowej
+				kolumny, która będzie oznaczona jako VM(MB). Odpowiada za to pierwsza
+				część polecenia, aż do średnika, który jest separatorem. Druga część definiuje
+				wartość lub inaczej mówiąc, wyrażenie dla tej kolumny, biorąc normalną wartość
+				właściwości VM obiektu i dzieląc ją przez 1 MB. W powłoce PowerShell
+				prawy ukośnik jest operatorem dzielenia, a powłoka automatycznie rozpoznaje
+				skróty KB, MB, GB, TB i PB jako oznaczające, odpowiednio, kilobajt, megabajt, gigabajt,
+				terabajt i petabajt.
+
+				-> Wynik tej operacji podziału będzie zapewne zawierał część dziesiętną, której
+				nie chcemy wyświetlać. Operator -as pozwala nam zmienić typ danych wyniku
+				z wartości zmiennoprzecinkowej na, w tym przypadku, wartość całkowitą (określoną
+				przez [int]). Powłoka podczas dokonywania konwersji automatycznie zaokrągli
+				tę wartość, odpowiednio, w górę lub w dół. Wynikiem operacji jest liczba
+				całkowita bez składowej ułamkowej.
+
+
+				Pokazujemy tę małą sztuczkę z dzieleniem i zmianą typu danych, ponieważ może być
+				przydatna w tworzeniu efektownie wyglądających wyników działania poleceń. W tej
+				książce nie poświęcimy już więcej czasu na takie operacje (chociaż powiemy Ci, że w powłoce
+				PowerShell znak * jest operatorem mnożenia i — jak można się było spodziewać
+				— znaki + i - są, odpowiednio, operatorami dodawania i odejmowania).
+
+
+				Dla zainteresowanych:
+					Spróbuj samodzielnie wykonać następujące polecenie:
+					Get-Process |
+					Format-Table Name,@{name='VM(MB)';expression={$_.VM / 1MB -as [int]}} -autosize
+					Tym razem jednak nie wpisuj wszystkiego w jednym wierszu. Zamiast tego wpisz polecenie
+					dokładnie tak, jak pokazano tutaj w książce, w trzech wierszach. Zwróć uwagę, że
+					po wpisaniu pierwszego wiersza, który kończy się znakiem potoku, powłoka PowerShell
+					zmienia znak zachęty. Dzieje się tak dlatego, że zakończyłeś bieżący wiersz znakiem
+					potoku, co dla powłoki jest sygnałem, że dalej powinna oczekiwać kolejnych poleceń.
+					Powłoka wchodzi w ten sam tryb „oczekiwania na zakończenie polecenia”, kiedy naciśniesz
+					klawisz Enter bez odpowiedniego zamknięcia wszystkich nawiasów klamrowych,
+					cudzysłowów i nawiasów okrągłych.
+					Jeżeli nie chcesz wchodzić w rozszerzony tryb wprowadzania poleceń, naciśnij kombinację
+					klawiszy Ctrl+C, aby przerwać wprowadzanie, i zacznij od nowa. W naszym przypadku
+					po zakończeniu wpisywania pierwszego wiersza i pojawieniu się nowego znaku zachęty
+					wpisz drugi wiersz, naciśnij klawisz Enter, a następnie wpisz trzeci wiersz i ponownie naciśnij
+					klawisz Enter. Będąc w tym trybie, musisz po zakończeniu wpisywania nacisnąć
+					klawisz Enter jeszcze raz, w pustym wierszu, co jest dla powłoki sygnałem zakończenia
+					wprowadzania polecenia. Kiedy to zrobisz, powłoka wykona całe polecenie tak, jakby zostało
+					wpisane w pojedynczym długim wierszu.
+
+
+				W przeciwieństwie do polecenia Select-Object, którego tablice mieszające mogą przyjmować
+				tylko klucze Name i Expression (chociaż akceptują również klucze N, L i Label dla
+				Name oraz E dla Expression), polecenia z rodziny Format- mogą obsługiwać dodatkowe
+				klucze, które są przeznaczone do sterowania wyświetlaniem na ekranie. Takie dodatkowe
+				klucze są najbardziej przydatne w przypadku polecenia Format-Table:
+
+				-> FormatString pozwala na zdefiniowanie ciągu formatującego, powodującego wyświetlanie
+				danych w określonym formacie. Jest to szczególnie przydatne w przypadku
+				danych numerycznych i daty. Więcej szczegółowych informacji na temat
+				ciągów formatujących dane liczbowe i daty oraz pozwalających na niestandardowe
+				formatowanie liczb i dat znajdziesz na stronie MSDN pod adresem
+				https://msdn.microsoft.com/en-us/library/fbxft59x(v=vs.95).aspx.
+
+				-> Width określa żądaną szerokość kolumny.
+
+				-> Alignment określa żądane wyrównanie kolumn, do lewej (Left) lub do prawej (Right).
+
+				Używanie tych dodatkowych kluczy ułatwia osiągnięcie wyników przedstawionych
+				w poprzednim przykładzie, a nawet ich poprawienie:
+
+				Get-Process |
+				Format-Table Name,@{name='VM(MB)';expression={$_.VM};formatstring='F2';align='right'} -autosize
+
+
+				Teraz nie musimy już wykonywać operacji dzielenia, ponieważ powłoka PowerShell
+				automatycznie sformatuje liczbę jako wartość stałoprzecinkową z dwoma miejscami
+				dziesiętnymi, a sam wynik zostanie wyrównany do prawej.
+
 			10.7. Przesyłanie danych na wyjście: do pliku, drukarki lub na ekran 178
+
+				Po sformatowaniu wyników działania musisz zdecydować, dokąd zostaną one przesłane.
+
+					Jeżeli wiersz polecenia kończy się cmdletem z rodziny Format-, wygenerowane przez
+				niego instrukcje formatowania przesyłane są do polecenia Out-Default, które przekazuje
+				je do polecenia Out-Host wyświetlającego wyniki na ekranie:
+
+				Get-Service | Format-Wide
+
+				Instrukcje formatowania możesz również ręcznie przesłać do polecenia Out-Host, co
+				przyniesie dokładnie takie same rezultaty jak w poprzednim przykładzie:
+
+				Get-Service | Format-Wide| Out-Host
+
+				Alternatywnym rozwiązaniem jest przekazywanie instrukcji formatowania polecenia
+				Out-File lub Out-Printer, co spowoduje przesłanie sformatowanych danych wyjściowych
+				do pliku lub na drukarkę. Jak się przekonasz w podrozdziale 10.9, w dowolnym
+				wierszu polecenia po poleceniu z rodziny Format- powinno występować tylko jedno
+				z trzech poleceń z rodziny Out-.
+
+					Pamiętaj, że zarówno polecenie Out-Printer, jak i Out-File mają określoną domyślną
+				szerokość wydruku (wyrażoną w znakach), co oznacza, że na wydruku lub w pliku tekstowym
+				wyniki działania mogą wyglądać inaczej niż na ekranie. Wymienione polecenia
+				mają parametr -width, który umożliwia zmianę szerokości danych na wyjściu, co w razie
+				potrzeby pozwala na dostosowanie formatowania do szerszych tabel.
 			
 			10.8. Jeszcze jeden typ wyjścia: GridViews 178
 			
+				Polecenie Out-GridView udostępnia jeszcze jeden, bardzo przydatny rodzaj wyjścia danych.
+				Zwróć uwagę, że — technicznie rzecz biorąc — nie chodzi tutaj o formatowanie
+				danych wyjściowych; w rzeczywistości polecenie Out-GridView całkowicie pomija podsystem
+				formatowania. Nie są tutaj wywoływane żadne polecenia z rodziny Format-, nie
+				są tworzone instrukcje formatowania i w oknie konsoli nie jest wyświetlany żaden tekst.
+				Polecenie Out-GridView nie może odbierać danych wyjściowych z cmdletów Format-; zamiast
+				tego może odbierać tylko zwykłe obiekty przesyłane przez inne polecenia. Polecenie
+				Out-GridView może nie działać w systemach innych niż Windows.
+
+				Przykład:
+					
+					Get-Process | Out-GridView
+
+------------------- tu skończyłem ---- 17.10.24r ---- str. 173 -> 178 ---
+
+
 			10.9. Najczęściej spotykane problemy 178
 			
 			10.9.1. Formatuj dane na końcu 179
