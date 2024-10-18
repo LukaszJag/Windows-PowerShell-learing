@@ -3977,17 +3977,170 @@ NOWY SPOSÓB ROBIENIA NOTATEK - WZOROWANY M.IN. NA: https://lifegeek.pl/jak-robi
 					
 					Get-Process | Out-GridView
 
-------------------- tu skończyłem ---- 17.10.24r ---- str. 173 -> 178 ---
-
-
 			10.9. Najczęściej spotykane problemy 178
+
+				Jak wspomnieliśmy na początku tego rozdziału, w podsystemie formatowania jest wiele
+				pułapek czyhających na początkujących, niedoświadczonych użytkowników powłoki
+				PowerShell. Nasi studenci podczas szkoleń najczęściej borykają się z dwoma problemami,
+				więc postaramy Ci się je przybliżyć, tak abyś mógł ich uniknąć.
+
+				10.9.1. Formatuj dane na końcu 179
+				
+					Niezwykle ważną sprawą jest to, abyś z tego rozdziału zapamiętał jedną, fundamentalną
+					zasadę — formatuj dane na końcu. Polecenie z rodziny Format- powinno być ostatnim
+					elementem wiersza poleceń (jedynymi wyjątkami od tej reguły mogą być polecenia
+					Out-File lub Out-Printer). Wynika to stąd, że polecenia z rodziny Format- generują
+					instrukcje formatowania, które mogą być właściwie interpretowane tylko przez polecenia
+					z rodziny Out-. Jeżeli polecenie Format- jest ostatnim elementem wiersza poleceń,
+					instrukcje formatowania są przekazywane do polecenia Out-Default (które zawsze domyślnie
+					i niejawnie znajduje się na końcu potoku), a z jego wyjścia są przesyłane do
+					polecenia Out-Host, które z instrukcjami formatowania radzi sobie znakomicie.
+					
+						Aby przekonać się, jak wspomniana wyżej reguła formatowania działa w praktyce,
+					powinieneś wykonać następujące polecenie:
+					
+					Get-Service | Format-Table | Gm
+					
+					Zwróć uwagę, że w tym przypadku polecenie Gm nie wyświetla informacji o obiektach
+					usług, ponieważ polecenie Format-Table nie generuje takich obiektów. Zamiast tego
+					polecenie Format-Table pobiera obiekty usług i wyprowadza instrukcje formatowania,
+					które zostają uwidocznione w wynikach działania polecenia Gm, tak jak to zostało pokazane
+					na rysunku 10.8:
+
+					Teraz spróbuj wykonać następujące polecenie:
+
+					Get-Service | Select Name,DisplayName,Status | Format-Table | ConvertTo-HTML | Out-File services.html
+					
+					Otwórz nowo utworzony plik Services.html w przeglądarce Internet Explorer, a przekonasz
+					się, że zawiera on wyniki zupełnie na pozór pozbawione sensu. Stało się tak
+					dlatego, że do polecenia ConvertTo-HTML nie przekazywaliśmy obiektów reprezentujących
+					usługi — zamiast tego przesłane zostały instrukcje formatowania, które następnie
+					zostały zapisane w pliku HTML. Taka sytuacja doskonale ilustruje, dlaczego polecenia
+					z rodziny Format- (jeżeli ich używasz) muszą być ostatnim elementem w wierszu polecenia
+					(lub przedostatnim, jeżeli ostatnim poleceniem jest Out-File lub Out-Printer).
+					
+						Wiemy również, że polecenie Out-GridView jest dosyć nietypowe (przynajmniej dla
+					rodziny poleceń Out-), ponieważ nie akceptuje instrukcji formatowania i pobiera tylko
+					standardowe obiekty. Wypróbuj dwa polecenia przedstawione poniżej, aby przekonać
+					się, na czym polega różnica:
+					
+					PS C: \> Get-Process | Out-GridView
+					PS C: \> Get-Process | Format-Table | Out-GridView
+					
+					Właśnie dlatego wyraźnie wymieniliśmy polecenia Out-File i Out-Printer jako jedyne
+					cmdlety, które w wierszu polecenia mogą znajdować się za poleceniami z rodziny Format-
+					(pod względem technicznym cmdlet Out-Host może również znajdować się za poleceniami
+					Format-, ale nie ma takiej potrzeby, ponieważ zakończenie wiersza poleceń cmdletem z rodziny
+					Format- i tak spowoduje przekazanie jego wyników działania do cmdletu Out-Host).
+
+				10.9.2. Jeden typ obiektu jednocześnie 181
 			
-			10.9.1. Formatuj dane na końcu 179
-			
-			10.9.2. Jeden typ obiektu jednocześnie 181
-			
+					Następną rzeczą, której należy unikać, jest jednoczesne umieszczanie w potoku różnych
+					rodzajów obiektów. Podsystem formatowania analizuje pierwszy obiekt w potoku i używa
+					jego typu do określenia sposobu formatowania. Jeżeli potok zawiera dwa typy obiektów
+					lub ich większą liczbę, dane wyjściowe nie zawsze będą kompletne lub użyteczne.
+
+						Przykładowo, spróbuj uruchomić następujące polecenie:
+
+					Get-Process; Get-Service
+
+					Użycie średnika pozwala na umieszczenie dwóch poleceń w jednym wierszu poleceń
+					bez wyprowadzania wyjścia pierwszego polecenia do drugiego. Oznacza to, że oba polecenia
+					cmdlet działają niezależnie, ale przesyłają dane wyjściowe do tego samego potoku.
+					Jeżeli samodzielnie spróbujesz wykonać taki wiersz polecenia lub po prostu spojrzysz
+					na rysunek 10.9, przekonasz się, że początkowo wyniki działania wydają się
+					poprawne i reprezentują obiekty procesów. Ale wyniki działania raptownie zmieniają
+					się, gdy nadejdzie czas wyświetlania listy działających usług. Zamiast wyświetlania tabeli,
+					do której jesteś przyzwyczajony, powłoka PowerShell powraca do wyświetlania
+					wyników w postaci listy. System formatowania nie jest przystosowany do obsługiwania
+					wielu rodzajów obiektów jednocześnie i próbuje sprawić, aby wyniki działania wyglądały
+					tak atrakcyjnie, jak to tylko możliwe.
+
+
+					A co powinieneś zrobić, jeżeli chcesz połączyć informacje pochodzące z dwóch (lub
+					więcej) źródeł w jeden spójny wynik? Jest to jak najbardziej możliwe, a co więcej, możesz
+					to zrobić tak, że system formatowania znakomicie sobie z tym poradzi. Niestety
+					jest to dosyć zaawansowane zagadnienie, które wykracza już poza ramy tej książki.
+
 			10.10. Ćwiczenia 182
 			
+				UWAGA:
+
+					Do wykonania opisanych niżej ćwiczeń potrzebny Ci będzie dowolny
+					komputer z zainstalowaną powłoką PowerShell w wersji 3 lub nowszej.
+
+				Dla zainteresowanych:
+
+					Z technicznego punktu widzenia podsystem formatowania może obsługiwać wiele typów
+					obiektów — pod warunkiem, że powiesz mu, jak to zrobić. Przykładowo, kiedy wykonasz
+					polecenie Dir | Gm, zauważysz, że potok zawiera zarówno obiekty typu DirectoryInfo,
+					jak i FileInfo (polecenie Gm nie ma problemu z pracą z potokami, które zawierają wiele
+					rodzajów obiektów, i poprawnie wyświetla informacje o elementach składowych wszystkich
+					typów obiektów znajdujących się w potoku). Kiedy uruchamiasz samo polecenie Dir,
+					jego wyniki działania są bardzo czytelne. Dzieje się tak dlatego, że firma Microsoft udostępnia
+					predefiniowany niestandardowy widok formatowania dla obiektów typu Directory Info i FileInfo, który jest obsługiwany przez polecenie Format-Custom.
+					
+					Polecenie Format-Custom służy głównie do wyświetlania różnych predefiniowanych widoków
+					niestandardowych. Teoretycznie możesz tworzyć swoje własne predefiniowane widoki
+					niestandardowe, ale niezbędna składnia opisu w formacie XML jest bardzo skomplikowana
+					i obecnie nie jest publicznie udokumentowana, zatem, póki co, widoki niestandardowe są
+					ograniczone do takich, które udostępnia firma Microsoft.
+					
+					Nie zmienia to jednak w niczym faktu, że niestandardowe widoki Microsoftu są bardzo
+					użyteczne. Przykładowo, informacje pomocy powłoki PowerShell są przechowywane w postaci
+					obiektów, a sformatowane pliki pomocy wyświetlane na ekranie są wynikiem przekazywania
+					tych obiektów do odpowiedniego niestandardowego widoku.
+
+				Spróbuj samodzielnie wykonać następujące zadania:
+
+
+					1. Wyświetl tabelę działających procesów, która będzie zawierała tylko nazwy procesów,
+					ich identyfikatory oraz to, czy reagują na żądania z systemu Windows
+					(odpowiednia informacja jest przechowywana przez właściwość Responding).
+					Sformatuj wyniki działania tak, aby tabela wynikowa zajmowała jak najmniej
+					miejsca w poziomie, ale nie pozwól, aby jakiekolwiek informacje zostały obcięte.
+
+					2. Wyświetl tabelę procesów, która zawiera nazwy działających procesów i ich identyfikatory.
+					Uwzględnij także kolumny zawierające informacje o wykorzystaniu
+					pamięci wirtualnej i fizycznej, wyrażając te wartości w megabajtach (MB).
+
+					3. Użyj polecenia Get-EventLog (tylko dla systemu Windows), aby wyświetlić listę dostępnych
+					dzienników zdarzeń. (Wskazówka: zapoznaj się z zawartością pliku pomocy
+					dla tego polecenia, aby znaleźć odpowiedni parametr wywołania polecenia). Sformatuj
+					dane wyjściowe jako tabelę, która zawiera kolejno nazwę dziennika i okres
+					przechowywania. Nagłówki kolumn powinny nosić nazwy LogName i RetDays.
+
+					4. Wyświetl listę usług w taki sposób, aby uruchomione usługi były wyświetlane
+					w jednej tabeli, a zatrzymane usługi w drugiej. Uruchomione usługi powinny
+					zostać wyświetlone jako pierwsze. (Wskazówka: użyj parametru -groupBy).
+
+					5. Wyświetl listę nazw wszystkich podkatalogów znajdujących się w katalogu
+					głównym dysku C:; lista powinna zostać wyświetlona w czterech kolumnach.
+
+					6. Utwórz sformatowaną listę wszystkich plików .exe znajdujących się w katalogu
+					C:\Windows, zawierającą ich nazwy, informacje o wersji oraz rozmiar pliku. Powłoka
+					PowerShell używa właściwości o nazwie Length, ale aby zwiększyć przejrzystość
+					prezentowanych wyników, w Twoim przypadku odpowiednia kolumna
+					powinna nosić nazwę Size.
+
+------------------- tu skończyłem ---- 17.10.24r ---- str. 178 -> 183 ---
+
+
+
+
+
+
+			10.10.1 Moje odpowiedzi
+
+				1
+
+				2
+				3
+				4
+				5
+				6
+
+
 			10.11. Co dalej? 183
 			
 			10.12. Odpowiedzi 183
