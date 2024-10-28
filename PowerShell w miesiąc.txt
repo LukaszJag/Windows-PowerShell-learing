@@ -177,56 +177,65 @@ NOTATKI DO:
 			10.12. Odpowiedzi 183
 
 		Rozdział 11. Filtrowanie i porównywanie danych 185
-		11.1. Jak sprawić, aby powłoka dała Ci to, czego potrzebujesz 185
-		11.2. Filtrowanie z lewej 186
-		11.3. Korzystanie z operatorów porównania 187
-		11.4. Filtrowanie obiektów poza potokiem 189
-		11.5. Używanie iteracyjnego modelu wiersza poleceń 190
-		11.6. Najczęściej spotykane problemy 192
-		11.6.1. Filtr z lewej, proszę 193
-		11.6.2. Kiedy używanie symbolu $_ jest dozwolone? 193
-		11.7. Ćwiczenia 194
-		11.8. Co dalej? 195
-		11.9. Odpowiedzi 195
+
+			11.1. Jak sprawić, aby powłoka dała Ci to, czego potrzebujesz 185
+			11.2. Filtrowanie z lewej 186
+			11.3. Korzystanie z operatorów porównania 187
+			11.4. Filtrowanie obiektów poza potokiem 189
+			11.5. Używanie iteracyjnego modelu wiersza poleceń 190
+			11.6. Najczęściej spotykane problemy 192
+			11.6.1. Filtr z lewej, proszę 193
+			11.6.2. Kiedy używanie symbolu $_ jest dozwolone? 193
+			11.7. Ćwiczenia 194
+			11.8. Co dalej? 195
+			11.9. Odpowiedzi 195
+
 		Rozdział 12. Trochę praktyki 197
-		12.1. Definiowanie zadania 197
-		12.2. Wyszukiwanie odpowiednich poleceń 198
-		12.3. Uczymy się, jak korzystać z nowych poleceń 199
-		12.4. Wskazówki dotyczące samodzielnej nauki 201
-		12.5. Ćwiczenia 201
-		12.6. Odpowiedzi 202
+
+			12.1. Definiowanie zadania 197
+			12.2. Wyszukiwanie odpowiednich poleceń 198
+			12.3. Uczymy się, jak korzystać z nowych poleceń 199
+			12.4. Wskazówki dotyczące samodzielnej nauki 201
+			12.5. Ćwiczenia 201
+			12.6. Odpowiedzi 202
+
 		Rozdział 13. Komunikacja zdalna — jeden-do-jednego
 		i jeden-do-wielu 203
-		13.1. Koncepcja komunikacji zdalnej w powłoce PowerShell 204
-		13.2. Usługa WinRM 206
-		13.3. Używanie poleceń Enter-PSSession i Exit-PSSession do połączeń
-		zdalnych typu jeden-do-jednego 210
-		13.4. Zastosowanie polecenia Invoke-Command do komunikacji zdalnej
-		typu jeden-do-wielu 213
-		13.5. Różnice między poleceniami zdalnymi i lokalnymi 216
-		13.5.1. Polecenie Invoke-Command kontra parametr -computerName 216
-		13.5.2. Przetwarzanie lokalne kontra zdalne 217
-		13.5.3. Obiekty po deserializacji 219
-		13.6. Ale poczekaj, jest jeszcze coś więcej 220
-		13.7. Opcje komunikacji zdalnej 221
-		13.8. Najczęściej spotykane problemy 222
-		13.9. Ćwiczenia 223
-		13.10. Co dalej? 224
-		13.11. Odpowiedzi 224
+
+			13.1. Koncepcja komunikacji zdalnej w powłoce PowerShell 204
+			13.2. Usługa WinRM 206
+			13.3. Używanie poleceń Enter-PSSession i Exit-PSSession do połączeń
+			zdalnych typu jeden-do-jednego 210
+			13.4. Zastosowanie polecenia Invoke-Command do komunikacji zdalnej
+			typu jeden-do-wielu 213
+			13.5. Różnice między poleceniami zdalnymi i lokalnymi 216
+			13.5.1. Polecenie Invoke-Command kontra parametr -computerName 216
+			13.5.2. Przetwarzanie lokalne kontra zdalne 217
+			13.5.3. Obiekty po deserializacji 219
+			13.6. Ale poczekaj, jest jeszcze coś więcej 220
+			13.7. Opcje komunikacji zdalnej 221
+			13.8. Najczęściej spotykane problemy 222
+			13.9. Ćwiczenia 223
+			13.10. Co dalej? 224
+			13.11. Odpowiedzi 224
+
 		Rozdział 14. Zastosowanie mechanizmu WMI oraz
 		standardu CIM 225
-		14.1. Podstawowe elementy WMI 226
-		14.2. Złe wieści na temat usługi WMI 228
-		14.3. Eksplorowanie WMI 230
-		14.4. Wybierz swoją broń: WMI lub CIM 232
-		14.5. Używanie polecenia Get-WmiObject 233
-		14.6. Używanie polecenia Get-CimInstance 237
-		14.7. Dokumentacja WMI 237
-		14.8. Najczęściej spotykane problemy 237
-		14.9. Ćwiczenia 238
-		14.10. Co dalej? 239
-		14.11. Odpowiedzi 239
+
+			14.1. Podstawowe elementy WMI 226
+			14.2. Złe wieści na temat usługi WMI 228
+			14.3. Eksplorowanie WMI 230
+			14.4. Wybierz swoją broń: WMI lub CIM 232
+			14.5. Używanie polecenia Get-WmiObject 233
+			14.6. Używanie polecenia Get-CimInstance 237
+			14.7. Dokumentacja WMI 237
+			14.8. Najczęściej spotykane problemy 237
+			14.9. Ćwiczenia 238
+			14.10. Co dalej? 239
+			14.11. Odpowiedzi 239
+
 		Rozdział 15. Wielozadaniowość z zadaniami działającymi w tle 241
+
 		15.1. Uruchamianie wielu zadań powłoki PowerShell w tym samym
 		czasie 241
 		15.2. Zadania synchroniczne i asynchroniczne 242
@@ -240,6 +249,7 @@ NOTATKI DO:
 		15.10. Najczęściej spotykane problemy 254
 		15.11. Ćwiczenia 256
 		15.12. Odpowiedzi 256
+
 		Rozdział 16. Praca z wieloma obiektami jednocześnie 259
 		16.1. Automatyzacja zarządzania wieloma obiektami docelowymi 259
 		16.2. Preferowany sposób: polecenia „wsadowe" 260
@@ -4123,29 +4133,148 @@ NOWY SPOSÓB ROBIENIA NOTATEK - WZOROWANY M.IN. NA: https://lifegeek.pl/jak-robi
 					prezentowanych wyników, w Twoim przypadku odpowiednia kolumna
 					powinna nosić nazwę Size.
 
-------------------- tu skończyłem ---- 17.10.24r ---- str. 178 -> 183 ---
-
-
-
-
-
-
 			10.10.1 Moje odpowiedzi
 
-				1
+				1 - z zajrzeniem do książki
+				Get-Process | select name,id,Responding | format-table -autosize
 
-				2
-				3
-				4
-				5
-				6
+				2 - nie pełna odpowiedz + z zajrzeniem do książki
+				Get-Process | Format-Table Name,id,@{name='VM(MB)';expression={$_.VM / 1MB -as [int]}} -autosize
+				
+				3 - nie rozumiem polecienia
+				
+				4 - nie mogę znaleźć jakiej commendy dotyczy zadanie
+				
+				5 - z zajrzeniem do książki
+				dir | format-wide name -col 4
+				
 
+				6 - nie wiem jak filtrować wyniki
 
 			10.11. Co dalej? 183
-			
+
+				Teraz nadszedł doskonały czas na samodzielne eksperymentowanie z systemem formatowania.
+				Spróbuj użyć trzech głównych poleceń rodziny Format- do tworzenia danych
+				wyjściowych w różnych formatach. Ćwiczenia w kolejnych rozdziałach będą często
+				wymagały użycia określonego formatowania, więc powinieneś przez cały czas doskonalić
+				swoje umiejętności i nabierać doświadczenia w stosowaniu tych poleceń oraz ich
+				parametrów.
+
 			10.12. Odpowiedzi 183
 
+				1. get-process | format-table Name,ID,Responding -autosize -Wrap
+				
+				2. get-process | format-table Name,ID,
+				@{l='VirtualMB';e={$_.vm/1mb}},
+				@{l='PhysicalMB';e={$_.workingset/1MB}} -autosize
+				
+				3. Get-EventLog -List | Format-Table @{l='LogName';e={$_.LogDisplayname}}, @{l='RetDays';e={$_.MinimumRetentionDays}} -autosize
+				
+				4. Get-Service | sort Status -descending | format-table -GroupBy Status
+				
+				5. Dir c:\ -directory | format-wide -column 4
+				
+				6. dir c:\windows\*.exe | Format-list Name,VersionInfo,@{Name="Size";Expression={$_.length}}
+			
+			10.12.1 Moje punkty
+
+				Moje punkty 0/6
+
+		Rozdział 11. Filtrowanie i porównywanie danych 185
+
+			Do tej pory pracowaliśmy z pełnymi wynikami działania otrzymywanymi od powłoki:
+			wszystkimi procesami, wszystkimi usługami, wszystkimi wpisami dziennika zdarzeń,
+			wszystkimi poprawkami i tak dalej. Taki rodzaj wyników jednak nie zawsze będzie tym,
+			czego oczekujesz. Bardzo często będziesz chciał zawęzić wyniki do kilku elementów,
+			które Cię szczególnie interesują. Właśnie tego nauczysz się w tym rozdziale.	
+
+			11.1. Jak sprawić, aby powłoka dała Ci to, czego potrzebujesz 185
+
+				Powłoka oferuje dwie metody zawężania wyników działania poleceń i obie metody nazywane
+				są filtrowaniem. W pierwszej metodzie próbujemy zmusić polecenie do pobierania
+				tylko takich informacji, które określiliśmy. W drugiej metodzie, która przyjmuje podejście
+				iteracyjne, bierzemy wszystko, co daje polecenie pobierające dane, i używamy
+				drugiego polecenia do odfiltrowania niepotrzebnych elementów.
+
+					Optymalnym rozwiązaniem jest korzystanie z pierwszej metody, którą nazywamy
+				wczesnym filtrowaniem (ang. early filtering), tak często, jak to tylko możliwe. Może się to
+				sprowadzać do prostego poinformowania polecenia, o jakie informacje Ci chodzi. Przykładowo,
+				korzystając z polecenia Get-Service, możesz określić nazwy usług, o których chcesz
+				wyświetlić informacje:
+
+					Get-Service -name e*,*s*
+
+				Ale jeżeli chcesz, aby usługa Get-Service zwróciła tylko działające usługi, bez względu
+				na ich nazwy, nie możesz tego zrobić bezpośrednio za pomocą tego polecenia, ponieważ
+				nie oferuje ono żadnych parametrów umożliwiających wykonanie takiej operacji.
+
+					Podobnie, jeżeli korzystasz z modułu ActiveDirectory firmy Microsoft, to powinieneś
+				wiedzieć, że wszystkie jego polecenia obsługują parametr -filter. Mimo że możesz
+				użyć parametru -filter * do wyświetlenia wszystkich obiektów, nie zalecamy takiego
+				rozwiązania z powodu obciążenia kontrolera domeny, jakie w dużych domenach może
+				spowodować próba wykonania takiego polecenia. Zamiast tego powinieneś zatem określić
+				kryteria, które dokładnie precyzują, co chcesz uzyskać, tak jak to zostało pokazane
+				w przykładzie poniżej:
+
+					Get-ADComputer -filter "Name -like '*DC'"
+
+				Jest to dobre rozwiązanie, ponieważ wykonywane polecenie musi pobierać tylko obiekty
+				pasujące do podanego wzorca. Takie rozwiązanie nazywamy filtrowaniem z lewej strony
+				(ang. filter left technique).
+
+			11.2. Filtrowanie z lewej 186
+
+				Filtrowanie z lewej strony oznacza umieszczenie kryteriów filtrowania tak daleko w lewo,
+				w kierunku początku wiersza polecenia, jak to tylko możliwe. Im wcześniej możesz
+				odfiltrować niechciane obiekty, tym mniej pracy będą miały do wykonania kolejne polecenia
+				w wierszu poleceń, a do Twojego komputera będzie przesyłanych mniej niepotrzebnych
+				informacji.
+
+					Minusem techniki filtrowania z lewej strony jest to, że każde polecenie może implementować
+				własne sposoby określania filtrowania i że każde polecenie posiada różne możliwości
+				filtrowania. W przypadku polecenia Get-Service możemy filtrować wyniki działania
+				tylko na podstawie właściwości Name. Jednak już w przypadku polecenia Get-ADComputer
+				możemy filtrować wyniki według dowolnych atrybutów usługi Active Directory, jakie
+				może mieć obiekt typu Computer. Efektywność techniki filtrowania z lewej jest w dużej
+				mierze uzależniona od doświadczenia użytkownika i jego wiedzy na temat sposobu działania
+				poszczególnych poleceń, ale ta technika pozwala znakomicie poprawić wydajność
+				działania polecenia.
+
+					Jeśli nie możesz uzyskać żądanych wyników przy użyciu danego polecenia, możesz
+				skorzystać z jednego z podstawowych poleceń powłoki PowerShell, o nazwie Where-Object
+				(alias Where). Polecenie to wykorzystuje składnię ogólną i można go użyć do filtrowania
+				dowolnego rodzaju obiektów po ich pobraniu i umieszczeniu w potoku.
+
+					Aby użyć polecenia Where-Object, musisz nauczyć się, jak poinformować powłokę o tym,
+				co chcesz filtrować, a taka operacja wymaga użycia operatorów porównania powłoki.
+				Interesujące jest to, że niektóre techniki filtrowania, takie jak parametr -filter poleceń
+				z rodziny Get- z modułu Active Directory, używają tych samych operatorów porównania,
+				więc poznanie ich będzie naprawdę przydatne. Warto jednak zauważyć, że
+				niektóre polecenia (myślimy tutaj o Get-WmiObject, o którym będziemy pisać nieco później
+				w tym rozdziale) używają zupełnie innego języka filtrowania i porównywania.
+
+------------------- tu skończyłem ---- 28.10.24r ---- str. 183 -> 187 ---
+
+			11.3. Korzystanie z operatorów porównania 187
 
 
+
+
+			11.4. Filtrowanie obiektów poza potokiem 189
+
+
+
+
+			11.5. Używanie iteracyjnego modelu wiersza poleceń 190
+
+			
+
+
+			11.6. Najczęściej spotykane problemy 192
+			11.6.1. Filtr z lewej, proszę 193
+			11.6.2. Kiedy używanie symbolu $_ jest dozwolone? 193
+			11.7. Ćwiczenia 194
+			11.8. Co dalej? 195
+			11.9. Odpowiedzi 195
 
 
