@@ -4253,21 +4253,304 @@ NOWY SPOSÓB ROBIENIA NOTATEK - WZOROWANY M.IN. NA: https://lifegeek.pl/jak-robi
 				niektóre polecenia (myślimy tutaj o Get-WmiObject, o którym będziemy pisać nieco później
 				w tym rozdziale) używają zupełnie innego języka filtrowania i porównywania.
 
-------------------- tu skończyłem ---- 28.10.24r ---- str. 183 -> 187 ---
-
 			11.3. Korzystanie z operatorów porównania 187
 
+				Operacja porównania zawsze bierze dwa obiekty lub wartości i sprawdza ich wzajemne
+				relacje. Możesz sprawdzać, czy są równe, czy jedna wartość jest większa od drugiej
+				lub czy któraś z tych wartości pasuje do podanego wzorca. Korzystając z operatora porównania
+				(ang. comparison operator), wskazujesz rodzaj relacji, którą chcesz przetestować.
+				Wynik porównania jest zawsze wartością typu Boolean: True lub False. Innymi
+				słowy, albo testowany związek jest taki, jak określiłeś, albo nie jest.
 
+					Powłoka PowerShell używa wielu operatorów porównania, których zestawienie zamieszczamy
+				poniżej. Zwróć uwagę, że przy porównywaniu ciągów tekstowych nie uwzględniają
+				one wielkości liter — inaczej mówiąc, wielkie i małe litery nie są rozróżniane.
 
+					* -eq — równy; na przykład 5 -eq 5 (prawda; True) lub "hello" -eq "help" (fałsz;
+					False);
+
+					* -ne — różny; na przykład 10 -ne 5 (prawda) lub "help" -ne "help" (fałsz, ponieważ
+					oba argumenty są identyczne);
+
+					* -ge i -le — większy lub równy i mniejszy lub równy; na przykład 10 -ge 5 (prawda)
+					lub Get-Date -le "2012-12-02" (wynik tej operacji zależy od tego, kiedy uruchomisz
+					takie polecenie; jest to dobry przykład na to, jak można porównywać daty);
+					
+					* -gt i -lt — większy niż i mniejszy niż; na przykład 10 -lt 10 (fałsz) lub 100 -gt 10
+					(prawda).
+
+				W przypadku porównywania ciągów znaków możesz również używać osobnego zestawu
+				operatorów uwzględniających wielkość liter (jeżeli jest to konieczne): -ceq, -cne, -cgt,
+				-clt, -cge, -cle.
+
+					Jeśli chcesz porównać więcej niż jeden element naraz, możesz używać operatorów
+				logicznych (ang. boolean operators) -and i -or. Są to operatory dwuargumentowe, stąd
+				wymagają umieszczenia odpowiednich podwyrażeń po obu stronach operatora. Złożone
+				wyrażenia z operatorami logicznymi zwykle umieszczamy w nawiasach, tak aby całość
+				wyrażenia była bardziej przejrzysta i łatwiejsza do przeanalizowania:
+
+					* (5 -gt 10) -and (10 -gt 100) to fałsz, ponieważ co najmniej jedno z podwyrażeń
+					jest fałszywe;
+
+					* (5 -gt 10) -or (10 -lt 100) to prawda, ponieważ co najmniej jedno z podwyrażeń
+					jest prawdziwe.
+
+				Istnieje również operator negacji, -not, który zamienia wartości True i False. Taki operator
+				może być przydatny, gdy mamy do czynienia ze zmienną lub właściwością, która
+				ma określoną wartość logiczną i chcemy przetestować ją pod kątem przeciwnej wartości.
+				Na przykład jeżeli chcesz sprawdzić, czy dany proces nie odpowiada, możesz wykonać
+				następującą operację (wyrażenia $__ użyjemy jako symbolu zastępczego dla wybranego
+				obiektu procesu):
+
+				$_.Responding -eq $Fałsz
+
+				Windows PowerShell posiada predefiniowane stałe $False i $True, reprezentujące
+				wartości logiczne False i True. Innym sposobem wykonania powyższej operacji może
+				być użycie następującego wyrażenia:
+
+				-not $_.Responding
+
+				Ponieważ właściwość Responding w normalnych warunkach przyjmuje wartość True lub
+				False, użycie operatora -not odwraca False na True. Jeżeli proces nie odpowiada (czyli
+				właściwość Responding ma wartość False), takie porównanie zwróci wartość True, wskazując
+				tym samym, że proces „nie odpowiada” (ang. not responding). Preferujemy tę drugą
+				technikę. Czasami możesz się również spotkać z innym zapisem, gdzie zamiast operatora
+				-not używany jest wykrzyknik (!).
+
+					Istnieje również kilka innych operatorów porównania, które są szczególnie użyteczne,
+				gdy zachodzi potrzeba porównywania ciągów tekstu:
+
+					* -like — pozwala na używanie symbolu * zastępującego dowolny ciąg znaków,
+					dzięki czemu możesz wykonywać na przykład takie operacje porównania, jak
+					"Hello" -like "*ll*" (prawda). Operatorem przeciwnym jest -notlike. Oba operatory
+					nie uwzględniają wielkości liter; jeżeli podczas porównywania musisz
+					brać małe i wielkie litery, powinieneś użyć operatorów -clike i -cnotlike.
+
+					* -match — dokonuje porównania ciągów tekstu ze wzorcem w postaci wyrażenia
+					regularnego. Logicznym przeciwieństwem jest operator -notmatch, a jak można się
+					było spodziewać, oba operatory są dopełnione operatorami -cmatch i -cnotmatch,
+					zapewniającymi rozróżnianie wielkości liter. Niestety zagadnienia związane z tworzeniem
+					i używaniem wyrażeń regularnych wykraczają już daleko poza zakres
+					tej książki.
+
+				Ciekawą i użyteczną funkcją powłoki jest to, że prawie wszystkie testy można uruchomić
+				bezpośrednio z poziomu wiersza poleceń (wyjątkiem jest ten, w którym używamy
+				symbolu $_ — takie polecenie nie będzie działać samodzielnie, ale w kolejnym podrozdziale
+				zobaczysz, jak należy go używać).
+
+				ZRÓB TO SAM 
+				Spróbuj poeksperymentować i samodzielnie wypróbować wybrane
+				lub nawet wszystkie omówione wyżej operatory porównania. Możesz je
+				wpisywać bezpośrednio w wierszu polecenia, na przykład wpisz wyrażenie 5 -eq
+				5, naciśnij klawisz Enter i zobacz, jaki rezultat otrzymałeś.
+				Informacje o innych operatorach porównania możesz znaleźć w pliku pomocy about_
+				comparison operators, a jeszcze kilka innych operatorów poznasz w rozdziale 25.
+				Dla zainteresowanych
+				Jeżeli jakieś polecenie nie używa operatorów porównania powłoki PowerShell, omawianych
+				w podrozdziale 11.3, prawdopodobnie będzie korzystało z bardziej tradycyjnych
+				operatorów porównania używanych w wielu językach programowania (operatory te możesz
+				znać jeszcze ze szkoły średniej bądź nawet z codziennej pracy):
+
+					* = równy,
+					* <> różny,
+					* <= mniejszy lub równy,
+					* >= większy lub równy,
+					* > większy niż,
+					* < mniejszy niż.
+
+				Jeżeli polecenie obsługuje operatory logiczne, zwykle są to operatory AND i OR; niektóre
+				polecenia mogą również obsługiwać operatory takie jak LIKE. Przykładowo, wszystkie wymienione
+				operatory są obsługiwane przez parametr -filter polecenia Get-WmiObject; pełną
+				listę obsługiwanych operatorów przypomnimy podczas omawiania tego polecenia w rozdziale
+				14.
+
+				Projektanci poszczególnych poleceń muszą samodzielnie określić, czy i w jaki sposób dane
+				polecenie będzie obsługiwało filtrowanie; więcej szczegółowych informacji na temat
+				działania poszczególnych poleceń oraz przykłady ich wywołania możesz znaleźć w odpowiednich
+				plikach pomocy.
 
 			11.4. Filtrowanie obiektów poza potokiem 189
 
+				Po odpowiednim zapisaniu wyrażenia porównania gdzie możesz go używać? Jednym
+				z najczęstszych zastosowań jest parametr -filter niektórych poleceń, a zwłaszcza
+				z cmdletami rodziny Get- modułu ActiveDirectory. Możesz go także używać w poleceniu
+				Where-Object odgrywającym rolę ogólnego polecenia filtrującego powłoki PowerShell.
 
+				Na przykład aby wyświetlić listę działających usług, powinieneś z wyników działania
+				polecenia Get-Service odfiltrować wszystkie usługi, które nie zostały uruchomione:
 
+					Get-Service | Where-Object -filter { $_.Status -eq 'Running' }
+
+				Parametr -filter jest pozycjonowany, co oznacza, że często spotykamy polecenia wpisywane
+				bez podawania jego nazwy oraz z aliasem Where zamiast pełnej nazwy polecenia:
+
+					Get-Service | Where { $_.Status -eq 'Running' }
+				Jeżeli głośno przeczytasz takie polecenie (w języku angielskim), to zabrzmi ono całkiem
+				sensownie: gdzie status usługi jest równy 'uruchomiona'. Oto jak to działa: po przekazaniu
+				obiektów za pomocą potoku do polecenia Where-Object każdy z nich jest sprawdzany
+				przy użyciu filtra. Polecenie umieszcza po jednym obiekcie w miejscu symbolu zastępczego
+				$_, a następnie sprawdza, czy powstałe wyrażenie jest prawdziwe. Jeżeli
+				wynikiem porównania jest False, obiekt jest usuwany z potoku. Jeżeli wynik porównania
+				ma wartość True, obiekt jest wyprowadzany z obiektu Where i przekazywany do następnego
+				polecenia w potoku. W tym przypadku następnym poleceniem jest cmdlet
+				Out-Default, który zawsze znajduje się na końcu potoku (jak to opisywaliśmy w rozdziale
+				8.) i który rozpoczyna proces formatowania danych wyjściowych w celu ich wyświetlenia
+				na ekranie.
+					
+					Symbol zastępczy $_ jest specjalnym elementem: spotkałeś go już wcześniej w rozdziale
+				10., a zobaczysz go jeszcze w jednym lub dwóch innych zastosowaniach. Tego
+				symbolu zastępczego można używać tylko w określonych miejscach, w których powłoka
+				PowerShell go oczekuje, a nasz przykład ilustruje jedno z takich miejsc. Jak dowiedziałeś
+				się w rozdziale 10., znak kropki „mówi” powłoce, że nie chcesz porównywać
+				całego obiektu, a tylko jedną z jego właściwości, Status.
+
+					Mamy nadzieję, że zaczynasz już się orientować, gdzie przydaje się polecenie Gm.
+				Jego wyniki działania są szybkim i łatwym sposobem na odkrycie właściwości obiektu,
+				dzięki czemu możesz użyć ich w operacjach porównania, takich jak operacja pokazana
+				w naszym przykładzie. Powinieneś zawsze pamiętać, że nagłówki kolumn wyświetlane
+				w wynikach działania poleceń powłoki PowerShell nie zawsze odzwierciedlają rzeczywiste
+				nazwy poszczególnych właściwości obiektów. Na przykład po uruchomieniu polecenia
+				Get-Process w jego wynikach działania znajdziesz kolumnę o nazwie PM(MB).
+				Następnie uruchom polecenie Get-Process | Gm, a przekonasz się, że w rzeczywistości ta
+				właściwość nosi nazwę PM. To bardzo ważna uwaga: zawsze powinieneś sprawdzać nazwy
+				właściwości za pomocą polecenia Gm, a nie za pomocą poleceń z rodziny Format-.
+
+				Dla zainteresowanych
+
+					W powłoce PowerShell v3 została wprowadzona nowa, „uproszczona” składnia polecenia
+					Where-Object. Możesz jej używać tylko wtedy, gdy robisz jedno porównanie; jeżeli chcesz
+					porównywać wiele elementów, musisz nadal używać oryginalnej składni, którą omawialiśmy
+					w tym podrozdziale.
+					Użytkownicy często zastanawiają się, czy ta uproszczona składnia jest do czegoś przydatna.
+					Wygląda to mniej więcej tak:
+					Get-Service | Where Status -eq "Running"
+					Oczywiście taka forma zapisu jest nieco bardziej przejrzysta i bardziej czytelna: rezygnujemy
+					tutaj z nawiasów klamrowych {} i nie musimy używać nieco dziwacznego symbolu
+					zastępczego $_. Ale pojawienie się nowej składni nie oznacza wcale, że możesz zapomnieć
+					o starej składni, wciąż bowiem musisz jej używać do przeprowadzania bardziej
+					złożonych porównań:
+					get-service | where-object {$_.status -eq "running" -AND $_.StartType -eq "Manual"}
+					Co więcej, w sieci Internet możesz znaleźć całe mnóstwo przykładów wykorzystujących
+					starą składnię, a zatem musisz ją znać, aby z nich korzystać. Nie zmienia to jednak faktu,
+					że musisz także znać nową składnię tego polecenia, ponieważ coraz częściej zaczyna się
+					ona pojawiać w nowych przykładach. Konieczność poznania dwóch zestawów składni nie musi
+					bynajmniej wydawać się „uproszczeniem”, ale przynajmniej już wiesz, o co tutaj chodzi.
 
 			11.5. Używanie iteracyjnego modelu wiersza poleceń 190
 
-			
+				Chcielibyśmy teraz krótko omówić coś, co nazywamy iteracyjnym modelem wiersza poleceń
+				powłoki PowerShell (PSICLM — ang. PowerShell Iterative Command-Line Model;
+				w zasadzie nie ma powodu, aby tworzyć taki akronim, ale brzmi on całkiem fajnie). Idea
+				modelu PSICLM polega na tym, że nie musisz budować dużych, złożonych wierszy poleceń
+				i tworzyć ich całkowicie od zera. Zamiast tego możesz zacząć od czegoś mniejszego.
+					
+					Powiedzmy, że chcesz sprawdzić, ile pamięci wirtualnej jest używane przez 10 najbardziej
+				„pamięciożernych” procesów. Ponieważ jednak sama powłoka PowerShell jest
+				jednym z takich procesów, nie chcesz, aby była ona uwzględniona w obliczeniach.
+				Przygotujmy zatem szybką listę tego, co musisz zrobić:
+
+					1. Pobierz listę procesów.
+
+					2. Pozbądź się wszystkiego, co jest związane z powłoką PowerShell.
+
+					3. Posortuj listę procesów według zużycia pamięci wirtualnej.
+
+					4. Zachowaj tylko pierwszych 10 procesów o największym lub najmniejszym zużyciu
+					pamięci wirtualnej (w zależności od tego, w jakiej kolejności je sortujesz).
+
+					5. Zsumuj ilości pamięci wirtualnej zużywanej przez poszczególne procesy.
+					Wierzymy, że wiesz już, jak wykonać pierwsze trzy kroki. Czwarty możemy zrealizować
+					za pomocą naszego starego dobrego polecenia Select-Object.
+
+
+					--> moje polecenie ps>get-process |  sort workingset -descending  | select-object -first 10 | format-table name,@{l="PhysicalMB";e={$_.workingset/1MB}}
+
+
+				ZRÓB TO SAM
+					Zapoznaj się z zawartością pliku pomocy dla polecenia Select-Object. 
+					Czy potrafisz znaleźć parametry, które umożliwią zachowanie określonej
+					liczby obiektów, licząc od początku lub do końca kolekcji?
+
+				Mamy nadzieję, że znalazłeś odpowiedź.
+
+					Na koniec musimy zsumować rozmiary obszarów pamięci wirtualnej zużywanej przez
+				poszczególne procesy. Będzie nam do tego potrzebne nowe polecenie, które możemy
+				znaleźć, korzystając z cmdletu Get-Command i symboli wieloznacznych lub systemu pomocy.
+				We wzorcu wyszukiwania możesz użyć słów kluczowych Add, Sum lub nawet słowa
+				kluczowego Measure.
+
+				ZRÓB TO SAM 
+					Zobacz, czy uda Ci się znaleźć polecenie, które zwraca całkowitą
+					wartość określonej właściwości numerycznej, takiej jak zużycie pamięci wirtualnej.
+					Użyj polecenia Help lub Get-Command z symbolem wieloznacznym *.
+
+				Jeżeli samodzielnie wykonujesz poszczególne małe zadania składowe (i nie zaglądasz
+				z wyprzedzeniem na koniec, aby znaleźć gotową odpowiedź), nabierasz niezbędnego
+				doświadczenia, które pozwoli Ci zostać prawdziwym ekspertem w pracy z powłoką
+				PowerShell. Kiedy dojdziesz do wniosku, że masz już gotowe rozwiązanie, możesz
+				spróbować iteracyjnego podejścia do wykonania takiego zadania.
+					Aby rozpocząć, musimy uzyskać listę działających procesów. To oczywiście jest bardzo
+				proste:
+
+					Get-Process
+
+				ZRÓB TO SAM
+					Spróbuj samodzielnie wykonywać kolejne przedstawiane tutaj
+					polecenia. Uważnie przyglądaj się wynikom działania każdego z nich i zastanów
+					się, co powinieneś zmienić dla następnej iteracji polecenia.
+
+				W dalszej kolejności musimy odfiltrować to, co nie jest nam potrzebne. Pamiętaj, że
+				filtrowanie z lewej strony oznacza, że chcemy, aby filtr był jak najbliżej początku wiersza
+				poleceń. W naszym przypadku do filtrowania użyjemy polecenia Where-Object, które
+				będzie kolejnym cmdletem w naszym wierszu poleceń.
+
+					Nie jest to co prawda tak dobre rozwiązanie jak filtrowanie już w pierwszym poleceniu,
+				ale zawsze jest lepsze niż filtrowanie w dalszej części potoku.
+
+					Będąc w konsoli powłoki, naciśnij klawisz ze strzałką w górę, tak aby przywołać ostatnio
+				wykonane polecenie, po czym zmodyfikuj je w następujący sposób:
+
+				Get-Process | Where-Object -filter {$_.Name -notlike 'powershell*'}
+
+				Nie jesteśmy pewni, czy proces powłoki to powershell, czy powershell.exe, więc używamy
+				symbolu wieloznacznego, tak aby porównanie objęło wszystkie możliwości. Po
+				wykonaniu tego polecenia w potoku pozostaną tylko takie obiekty procesów, które nie
+				spełniają warunku filtrowania.
+
+					Uruchom przygotowane polecenie, aby je przetestować, a następnie naciśnij ponownie
+				klawisz ze strzałką w górę, aby do naszego wiersza polecenia dodać następny
+				element:
+
+				Get-Process | Where-Object -filter {$_.Name -notlike 'powershell*'} |
+				Sort VM -descending
+
+				Naciśnij klawisz Enter, aby sprawdzić, czy polecenie działa poprawnie, a następnie
+				kolejny raz naciśnij klawisz ze strzałką w górę, aby dodać kolejny element układanki:
+
+				Get-Process | Where-Object -filter {$_.Name -notlike 'powershell*'} |
+				Sort VM -descending | Select -first 10
+
+				Jeżeli posortowalibyśmy listę w domyślnej kolejności rosnącej, należałoby użyć parametru
+				-last 10. Ostatni element wiersza polecenia ma taką postać:
+
+				Get-Process | Where-Object -filter {$_.Name -notlike 'powershell*'} |
+				Sort VM -descending | Select -first 10 |
+				Measure-Object -property VM -sum
+
+				Mamy nadzieję, że udało Ci się wcześniej znaleźć przynajmniej nazwę tego ostatniego
+				cmdletu (Measure-Object), a może nawet użytą w naszym przykładzie składnię.
+					Taki model działania, polegający na uruchamianiu polecenia, badaniu jego wyników
+				działania, a następnie przywoływaniu wykonanego polecenia i odpowiednim modyfikowaniu
+				go w celu wykonania kolejnego kroku operacji, odróżnia powłokę PowerShell
+				od bardziej tradycyjnych języków skryptowych. Ponieważ PowerShell jest powłoką wiersza
+				polecenia, wyniki działania poleceń otrzymujesz natychmiast, dzięki czemu masz
+				możliwość szybkiego i łatwego modyfikowania polecenia w sytuacji, kiedy wyniki nie
+				są zgodne z Twoimi oczekiwaniami. Szybko przekonasz się, jak ogromne możliwości
+				daje łączenie ze sobą nawet kilku prostych cmdletów, które poznałeś do tej pory.
+
+
+------------------- tu skończyłem ---- 29.10.24r ---- str. 187 -> 192 ---
+
 
 
 			11.6. Najczęściej spotykane problemy 192
@@ -4276,5 +4559,3 @@ NOWY SPOSÓB ROBIENIA NOTATEK - WZOROWANY M.IN. NA: https://lifegeek.pl/jak-robi
 			11.7. Ćwiczenia 194
 			11.8. Co dalej? 195
 			11.9. Odpowiedzi 195
-
-
