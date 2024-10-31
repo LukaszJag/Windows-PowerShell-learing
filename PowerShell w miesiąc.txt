@@ -4548,14 +4548,359 @@ NOWY SPOSÓB ROBIENIA NOTATEK - WZOROWANY M.IN. NA: https://lifegeek.pl/jak-robi
 				są zgodne z Twoimi oczekiwaniami. Szybko przekonasz się, jak ogromne możliwości
 				daje łączenie ze sobą nawet kilku prostych cmdletów, które poznałeś do tej pory.
 
-
-------------------- tu skończyłem ---- 29.10.24r ---- str. 187 -> 192 ---
-
-
-
 			11.6. Najczęściej spotykane problemy 192
+
+				Za każdym razem, kiedy podczas naszych szkoleń przechodzimy do omawiania polecenia
+				Where-Object, nasi studenci borykają się z dwoma głównymi zagadnieniami. Staraliśmy
+				się je dokładnie omówić w dyskusji, ale jeśli masz jakiekolwiek wątpliwości, spróbujemy
+				je teraz rozwiać.
+
 			11.6.1. Filtr z lewej, proszę 193
+
+				Zawsze powinieneś się starać, aby kryteria filtrowania znajdowały się tak blisko początku
+				wiersza poleceń, jak to możliwe. Jeżeli możesz wykonać niezbędne filtrowanie w pierwszym
+				cmdlecie, zrób to; jeżeli nie, spróbuj filtrować w drugim cmdlecie, tak aby kolejne
+				polecenia miały jak najmniej pracy do wykonania.
+					
+					Spróbuj również przeprowadzać filtrowanie tak blisko źródła danych, jak to tylko
+				możliwe. Przykładowo, jeżeli sprawdzasz, jakie usługi działają na komputerze zdalnym
+				i chcesz użyć polecenia Where-Object, tak jak to robiliśmy w jednym z przykładów tego
+				rozdziału, rozważ możliwość zdalnego wykonywania poleceń powłoki PowerShell, żeby
+				filtrowanie odbywało się na komputerze zdalnym, dzięki czemu nie będziesz musiał
+				przesyłać wszystkich obiektów przez sieć i filtrować ich dopiero na swoim komputerze.
+				W rozdziale 13. będziemy zajmować się zagadnieniami związanymi z dostępem zdalnym
+				i powrócimy tam do idei filtrowania danych u źródła.
+
 			11.6.2. Kiedy używanie symbolu $_ jest dozwolone? 193
+
+				Specjalny symbol zastępczy $_ może być używany tylko w takich miejscach, w których
+				powłoka PowerShell go oczekuje. Jeżeli lokalizacja jest poprawna, w jego miejscu pojawia
+				się jeden obiekt jednocześnie spośród tych, które zostały przekazane za pomocą
+				potoku. Pamiętaj, że zawartość potoku może i z pewnością będzie się zmieniać, w miarę
+				jak kolejne polecenia będą wykonywane i będą przekazywać do potoku wyniki swojego
+				działania.
+
+					Powinieneś również uważać na zagnieżdżone potoki, czyli takie, które występują
+				w nawiasach. Na przykład na pierwszy rzut oka wyniki działania poniższego polecenia
+				mogą być trudne do przewidzenia:
+
+					Get-Service -computername (Get-Content c:\names.txt |
+					Where-Object -filter { $_ -notlike '*dc' }) |
+					Where-Object -filter { $_.Status -eq 'Running' }
+
+				Spróbujmy zatem przyjrzeć się temu bliżej:
+
+					1. Wiersz polecenia rozpoczyna się od polecenia Get-Service, ale to nie jest pierwsze
+					polecenie, które zostanie wykonane. Ze względu na umieszczenie w nawiasach
+					jako pierwsze zostanie wykonane polecenie Get-Content.
+
+					2. Polecenie Get-Content przekazuje wyniki swojego działania, składające się z prostych
+					obiektów typu String, na wejście polecenia Where-Object. Polecenie Where-Object 
+					również znajduje się wewnątrz nawiasów, a symbol $_ umieszczony
+					w jego filtrze reprezentuje obiekty String przesyłane z polecenia Get-Content.
+					Wynikiem działania polecenia Where-Object są tylko takie ciągi znaków, które nie
+					kończą się znakami dc.
+
+					3. Wynik działania polecenia Where-Object staje się wynikiem działania całego polecenia
+					w nawiasie, ponieważ Where-Object jest ostatnim cmdletem w nawiasach,
+					zatem wszystkie nazwy komputerów, które nie kończą się ciągiem znaków dc,
+					będą przekazywane do parametru -computername polecenia Get-Service.
+
+					4. Dopiero teraz wykonywane jest polecenie Get-Service, a obiekty typu ServiceController, 
+					które będą wynikiem jego działania, zostaną przekazane do drugiego
+					polecenia Where-Object, gdzie będą kolejno umieszczane w miejscu symbolu $_.
+					Wynikiem działania będzie lista usług uruchomionych na komputerach zdalnych,
+					których właściwość Status ma wartość Running.
+					Czasami mamy wrażenie, że te wszystkie nawiasy klamrowe, kropki i nawiasy okrągłe
+					powodują, że całe polecenie jest trochę niezrozumiałe, ale w ten sposób właśnie działa
+					powłoka PowerShell. Jeżeli będziesz w stanie przeanalizować przebieg procesu wykonania
+					polecenia, będziesz w stanie zrozumieć, co ono robi i jakie mogą być wyniki jego
+					działania.
+
 			11.7. Ćwiczenia 194
+
+				UWAGA Do wykonania opisanych niżej ćwiczeń potrzebny Ci będzie komputer
+				działający pod kontrolą systemu Windows 8, Windows Server 2012 lub nowszego
+				oraz z zainstalowaną powłoką PowerShell w wersji 3 lub nowszej.
+
+				Pamiętaj, że polecenie Where-Object nie jest jedynym sposobem filtrowania, co więcej,
+				nie jest to nawet sposób, z którego w pierwszej kolejności powinieneś korzystać. Staraliśmy
+				się, aby ten rozdział był stosunkowo krótki, tak aby dać Ci więcej czasu na pracę
+				z przykładami praktycznymi. Zatem pamiętając o zasadzie filtrowania z lewej strony, spróbuj
+				samodzielnie wykonać następujące zadania:
+
+				1. Zaimportuj moduł NetAdapter (dostępny w najnowszych wersjach systemu Windows
+				zarówno dla komputerów, jak i serwerów). Za pomocą polecenia Get-NetAdapter
+				wyświetl listę kart sieciowych, których właściwość Virtual ma wartość False (powłoka
+				PowerShell reprezentuje ją za pomocą specjalnej stałej $False).
+
+				2. Zaimportuj moduł DnsClient (dostępny w najnowszych wersjach systemu Windows
+				zarówno dla komputerów, jak i serwerów). Za pomocą polecenia Get-DnsClientCache wyświetl listę rekordów A i AAAA z pamięci podręcznej. Wskazówka:
+				jeżeli pamięć podręczna jest pusta, spróbuj odwiedzić kilka stron internetowych,
+				aby wymusić zapisanie niektórych elementów w pamięci podręcznej.
+
+				3. Wyświetl wszystkie pliki typu EXE znajdujące się w folderze C:\Windows\System32,
+				które mają rozmiar większy niż 5 MB.
+
+				4. Wyświetl listę wszystkich poprawek, które są aktualizacjami zabezpieczeń.
+
+				5. Wyświetl listę poprawek, które zostały zainstalowane przez użytkownika Administrator
+				i które są aktualizacjami. Jeżeli nie znajdziesz żadnych, spróbuj wyszukać
+				poprawki zainstalowane w kontekście użytkownika SYSTEM. Zauważ, że
+				w przypadku niektórych poprawek właściwość InstalledBy nie ma przypisanej
+				żadnej wartości — jest to najzupełniej normalne.
+
+				6. Wyświetl listę wszystkich działających procesów o nazwach conhost lub svchost.
+
+			11.7.1 Ćwiczenia - moje odpowiedzi
+
+				1 - musiałem sprawdzić składnie: where-object -filter {$_.virtual -eq $false} i flage -eq w książce
+				Get-NetAdapter | Select name,virutal | where-object -filter {$_.virtual -eq $false}
+
+					-> 0,5/1
+
+				2 - próbowałem to ale nie działa:
+				Get-DnsClientCache | Where-object -filter {$_.type -match 'A'}
+
+				3 - doszedłem do tego ale nie działa:
+				Get-Item * | select size,name,length | where-object -filter{(($_.name -like "*exe") -and ($_.lenght/1MB -gt 5MB))}
+
+					-> 0,2/1
+
+				4  - poszukałem w necie - Get-CimInstance -Class win32_quickfixengineering 
+				Get-CimInstance -Class win32_quickfixengineering | where-object -filter {$_.Description -like "*security*"}
+
+					-> 0,7/1
+				
+				5 - chyba dobrze
+				Get-CimInstance -Class win32_quickfixengineering | where-object -filter {$_.InstalledBy -like "*system*"}
+
+					-> 0,7/1
+
+				6 - raczej dobrze
+				Get-Process | where-object -filter {($_.name -like "svchost") -or ($_.name -like "conhost")}
+
+					->0,9/1
+
 			11.8. Co dalej? 195
+
+				Praktyka czyni mistrza, zatem spróbuj samodzielnie na różne sposoby filtrować wybrane
+				wyniki działania znanych Ci poleceń, takich jak Get-Hotfix, Get-EventLog, Get-Process,
+				Get-Service, a nawet Get-Command. Możesz chociażby spróbować filtrować wyniki działania
+				polecenia Get-Command, tak aby wyświetlić tylko cmdlety. Możesz również użyć
+				polecenia Test-Connection do pingowania szeregu komputerów i wyświetlać wyniki tylko
+				dla komputerów, które nie odpowiedziały. Nie sugerujemy, że w każdym przypadku musisz
+				używać polecenia Where-Object, aczkolwiek powinieneś nabierać praktyki w używaniu
+				go, gdy jest to właściwe.
+
 			11.9. Odpowiedzi 195
+
+				1. import-module NetAdapter
+				get-netadapter -physical
+				
+				2. Import-Module DnsClient
+				
+				
+				3. Dir c:\windows\system32\*.exe | where {$_.length -gt 5MB}
+				
+				4. Get-Hotfix -Description 'Security Update'
+				
+				5. get-hotfix -Description Update | where {$_.InstalledBy -match "administrator"}
+				lub dowolne z poniższych:
+				get-hotfix -Description Update | where {$_.InstalledBy -match "system"}
+				get-hotfix -Description Update | where {$_.InstalledBy -eq "NT Authority\System"}
+				
+				6. get-process -name svchost,conhost
+
+			11.9.1  Moje odpowiedzi a klucz odpowiedzi
+
+
+				1 Źle
+				2 Źle
+				3 Żle - pomiliłem ścieżki + napisałem złą komende
+				4 Inaczej ale dobrze
+				5 Źle
+				6 Icznej ale dobrze
+
+		Rozdział 12. Trochę praktyki 197
+
+			Najwyższy czas zacząć wykorzystywać nowo nabytą wiedzę w praktyce. W tym rozdziale
+			nie będziemy nawet próbować uczyć Cię czegoś nowego. Zamiast tego spróbujemy
+			szczegółowo omówić przykładowe zadanie, które możesz wykonać, korzystając z tego,
+			czego się do tej pory nauczyłeś. Będzie to przykład wzięty z codziennego życia administratora
+			systemu, gdzie postawimy sobie określone zadanie, a następnie pokażemy, jak
+			można je wykonać w praktyce. Ten rozdział jest dobrym przykładem idei, jaka przyświecała
+			nam podczas pisania tej książki, ponieważ zamiast po prostu przedstawiać Ci
+			gotowe rozwiązania, wskazujemy Ci właściwą drogę postępowania, dzięki czemu możesz je
+			wykonać samodzielnie.
+
+			12.1. Definiowanie zadania 197
+
+				Przyjmujemy założenie, że używasz komputera działającego pod kontrolą systemu
+				Windows 10, Windows Server 2012 R2 lub nowszego i masz zainstalowaną powłokę
+				PowerShell v5 lub nowszą. Przykład, który będziemy omawiać, może dobrze działać
+				z wcześniejszymi wersjami systemu Windows i powłoki PowerShell, ale wszystkie testy
+				przeprowadzaliśmy w systemie Windows 10 z powłoką PowerShell v5. Wiemy, że
+				to nie będzie działać w systemie Linux lub macOS, ponieważ te systemy operacyjne
+				używają innego modelu uprawnień użytkownika niż system Windows.
+				
+					Naszym zadaniem jest użycie powłoki PowerShell do modyfikacji niektórych domyślnych
+				uprawnień użytkownika w systemie lokalnym. Tak naprawdę to nie są uprawnienia,
+				ale raczej ogólne zadania systemowe, które może wykonywać użytkownik lub grupa.
+
+			12.2. Wyszukiwanie odpowiednich poleceń 198
+
+				Pierwszym krokiem do rozwiązania dowolnego zadania jest ustalenie listy poleceń, za
+				pomocą których można takie zadanie wykonać. W zależności od używanego środowiska
+				wyniki Twoich poszukiwań mogą się nieco różnić od naszych, ale ważny jest przebieg
+				samego procesu wyszukiwania poleceń. Ponieważ wiemy, że chcemy modyfikować
+				uprawnienia użytkownika, poszukiwania zaczniemy od słowa kluczowego privilege:
+
+				PS C:\> help *privilege*
+				Name Category Module
+				---- -------- ------
+				Update-Help Cmdlet Microsoft.PowerShell.Core
+				ConvertTo-Csv Cmdlet Microsoft.PowerShell.U...
+				Import-Counter Cmdlet Microsoft.PowerShell.D...
+				about_Remote_Requirements HelpFile
+				about_Remote_Troubleshooting HelpFile
+
+				Hm. Zbyt wiele nam to nie pomogło. Nic tutaj nie wygląda tak, jakby miało coś wspólnego
+				z uprawnieniami. No dobrze, spróbujmy innego podejścia — tym razem skoncentrujemy
+				się na poleceniach, a nie na plikach pomocy, i spróbujemy użyć nieco
+				mniej dokładnego wzorca wyszukiwania:
+
+				PS C:\> get-command -noun *priv*
+				PS C:\>
+
+				OK, zatem nie ma żadnych poleceń, których nazwy zawierają ciąg znaków priv. Co za
+				rozczarowanie! Teraz musimy zobaczyć, co można znaleźć na stronie internetowej PowerShell
+				Gallery. Zauważ, że ten krok opiera się na założeniu, że masz zainstalowanego
+				menedżera pakietów PowerShell Package Manager. Jest to część powłoki PowerShell
+				v5, ale możesz też zainstalować ją w starszych wersjach powłoki. Na stronie
+				http://powershellgallery.com znajdziesz łącza do pobierania odpowiednich plików.
+
+				PS C:\> find-module *privilege* | format-table -auto
+				Version Name Repository Description
+				------- ---- ---------- -----------
+				0.3.0.0 PoshPrivilege PSGallery Module designed to use allow easi...
+				O, to wygląda znacznie bardziej zachęcająco! Spróbujmy zatem zainstalować ten moduł:
+				PS C:\> install-module poshprivilege
+				You are installing the module(s) from an untrusted repository. If you trust this repository, change its InstallationPolicy value by running the Set-PSRepository cmdlet.
+				Are you sure you want to install software from
+				'https://go.microsoft.com/fwlink/?LinkID=397631&clcid=0x409'?
+				[Y] Yes [A] Yes to All [N] No [L] No to All [S] Suspend [?] Help(default is "N"): y
+
+				Teraz musimy zachować ostrożność. Chociaż to firma Microsoft udostępnia i prowadzi
+				stronę PowerShell Gallery, nie sprawdza poprawności kodu modułów publikowanych
+				przez strony trzecie. Zrobiliśmy więc przerwę w realizacji zadania, poświęciliśmy trochę
+				czasu na dokładne sprawdzenie kodu nowo zainstalowanego modułu i upewniliśmy się,
+				że jest bezpieczny. W tym przedsięwzięciu pomogło nam także to, że autorem tego
+				modułu jest inny MVP, Boe Prox, którego znamy i któremu ufamy.
+
+					Teraz zobaczmy polecenia, które właśnie otrzymaliśmy po zainstalowaniu modułu
+				poshprivilege:
+
+				PS C:\> get-command -module PoshPrivilege | format-table -auto
+				CommandType Name Version Source
+				----------- ---- ------- ------
+				Function Add-Privilege 0.3.0.0 PoshPrivilege
+				Function Disable-Privilege 0.3.0.0 PoshPrivilege
+				Function Enable-Privilege 0.3.0.0 PoshPrivilege
+				Function Get-Privilege 0.3.0.0 PoshPrivilege
+				Function Remove-Privilege 0.3.0.0 PoshPrivilege
+
+				No dobrze, poszczególne polecenia wydają się dosyć proste i oczywiste. W naszym
+				przypadku będziemy chcieli dodawać bądź włączać uprawnienia, zatem pozostaje nam
+				odpowiedzieć na pytanie, jakie uprawnienia będą nam potrzebne.
+
+			12.3. Uczymy się, jak korzystać z nowych poleceń 199
+
+				Na szczęście Boe zatroszczył się o przygotowanie odpowiednich plików pomocy do
+				swojego modułu. Programiści, którzy piszą moduły, ale nie dołączają plików pomocy, są
+				naprawdę paskudami. W książce Learn PowerShell Toolmaking in a Month of Lunches
+				(wyd. Manning, 2012) omawiamy sposoby tworzenia modułów i dołączania do nich plików
+				pomocy — a tworzenie plików pomocy jest ze wszech miar zalecane i słuszne. Zobaczmy
+				zatem, czy Boe postąpił, jak nakazują dobre obyczaje programistów:
+
+				PS C:\> help Add-Privilege
+				NAME
+					Add-Privilege
+				SYNOPSIS
+					Adds a specified privilege for a user or group
+				SYNTAX
+					Add-Privilege [[-AccountName] <String>] [-Privilege]
+					<Privileges[]> [-WhatIf] [-Confirm] [<CommonParameters>]
+
+				Jak widać, Boe zrobił co trzeba! Oczywiście nie zamieszczamy tutaj całej treści pliku
+				pomocy, ale zdecydowanie przeczytaliśmy to wszystko. Wygląda na to, że możemy podać
+				nazwę użytkownika lub grupy jako wartość parametru -AccountName, a następnie
+				musimy podać nazwę lub nazwy żądanych uprawnień. Chodzi jednak o to, że nie wiemy,
+				jakie one są. W module dostępne jest jednak polecenie Get, zatem spróbujemy go użyć:
+
+				PS C:\> Get-Privilege
+				Computername Privilege Accounts
+				------------ --------- --------
+				DESKTOP-GDI89IG SeAssignPrimaryTokenPrivilege {NT AUTHORIT...
+				DESKTOP-GDI89IG SeAuditPrivilege {NT AUTHORIT...
+				DESKTOP-GDI89IG SeBackupPrivilege {BUILTIN\Bac...
+				DESKTOP-GDI89IG SeBatchLogonRight {BUILTIN\Per...
+				DESKTOP-GDI89IG SeChangeNotifyPrivilege {BUILTIN\Bac...
+				DESKTOP-GDI89IG SeCreateGlobalPrivilege {NT AUTHORIT...
+				DESKTOP-GDI89IG SeCreatePagefilePrivilege {BUILTIN\Adm...
+
+				Pełne wyniki działania zajmują kilka ekranów, ale w zamian otrzymujemy listę wszystkich
+				dostępnych uprawnień oraz — zupełnie nieprzypadkowo — listę wszystkich
+				użytkowników, którzy posiadają nadane uprawnienia. No dobrze. Spróbujmy zatem
+				wykonać następujące polecenie:
+
+				PS C:\> Add-Privilege -AccountName Administrators -Privilege SeDenyBatchLogonRight
+
+				Świetnie, to było proste. Sprawdzimy teraz, czy przyniosło oczekiwany efekt:
+
+				PS C:\> Get-Privilege -Privilege SeDenyBatchLogonRight
+				Computername Privilege Accounts
+				------------ --------- --------
+				DESKTOP-GDI89IG SeDenyBatchLogonRight {BUILTIN\Adm...
+
+				Działa!
+					
+					W tym miejscu musimy jednak przyznać, że to nie jest zbyt skomplikowane zadanie.
+				Ale samo zadanie nie było tutaj najważniejsze. Chodziło nam bardziej o to, w jaki
+				sposób doszliśmy do tego, jak je wykonać. Podsumujmy zatem, jak to zrobiliśmy.
+
+					1. Zaczęliśmy od przeszukiwania lokalnych plików pomocy pod kątem występowania
+					określonego słowa kluczowego. Kiedy okazało się, że podane słowo kluczowe
+					nie pasuje do nazwy żadnego polecenia, powłoka PowerShell rozpoczęła przeszukiwanie
+					pełnej zawartości wszystkich plików pomocy. Jest to bardzo przydatne,
+					ponieważ pozwala na znalezienie poszukiwanych słów kluczowych również
+					w opisach poleceń.
+
+					2. Następnie przeszliśmy do poszukiwania konkretnych nazw poleceń. Dzięki takiemu
+					postępowaniu możemy znaleźć polecenia, dla których nie zainstalowano
+					żadnych plików pomocy. Teoretycznie wszystkie polecenia powinny mieć zainstalowane
+					pliki pomocy, ale nie żyjemy w idealnym świecie, więc zawsze robimy
+					ten dodatkowy krok.
+
+					3. Nie znaleźliśmy żadnego pasującego polecenia, zatem przeszukaliśmy zasoby
+					strony PowerShell Gallery i znaleźliśmy moduł, który wyglądał bardzo obiecująco.
+					Następnie zainstalowaliśmy ten moduł i sprawdziliśmy, jakie udostępnia
+					polecenia.
+
+					4. Ponieważ autor nowo zainstalowanego modułu był dobrym człowiekiem i przygotował
+					do niego odpowiednie pliki pomocy, mogliśmy sprawdzić, jakiego polecenia
+					należy użyć do wyświetlenia listy dostępnych uprawnień. Dzięki systemowi
+					pomocy mogliśmy również zobaczyć, jak uporządkowane są poszczególne
+					polecenia i jakich parametrów wywołania oczekują. Takie poszukiwania często
+					zaczynamy od polecenia Get, które (jeśli oczywiście jest dostępne) pozwala zobaczyć,
+					jak wygląda sytuacja.
+
+					5. Wykorzystując zebrane do tej chwili informacje, byliśmy już w stanie wprowadzić
+					żądane zmiany i tym samym wykonać zadanie.
+
+------------------- tu skończyłem ---- 31.10.24r ---- str. 192 -> 201 ---
+
+			12.4. Wskazówki dotyczące samodzielnej nauki 201
+
+			12.5. Ćwiczenia 201
+			12.6. Odpowiedzi 202
