@@ -4898,9 +4898,223 @@ NOWY SPOSÓB ROBIENIA NOTATEK - WZOROWANY M.IN. NA: https://lifegeek.pl/jak-robi
 					5. Wykorzystując zebrane do tej chwili informacje, byliśmy już w stanie wprowadzić
 					żądane zmiany i tym samym wykonać zadanie.
 
-------------------- tu skończyłem ---- 31.10.24r ---- str. 192 -> 201 ---
-
 			12.4. Wskazówki dotyczące samodzielnej nauki 201
 
+
+				Jak już wspominaliśmy, prawdziwym celem tej książki jest nauczyć Cię, że możesz
+				uczyć się samodzielnie — i takie właśnie było założenie tego rozdziału. Oto kilka dodatkowych
+				wskazówek:
+
+					* Nie bój się plików pomocy i zawsze zapoznawaj się z ich treścią oraz zamieszczonymi
+					w nich przykładami. Powtarzamy to uparcie w kółko, a i tak nikt nam
+					nie wierzy. Na naszych kursach ciągle widzimy studentów, którzy na naszych
+					oczach poszukują opisów poleceń czy przykładów ich zastosowania w wyszukiwarkach
+					sieciowych takich jak Google. Co jest tak przerażającego w plikach pomocy?
+					Jeżeli masz odwagę przeglądać posty na czyimś blogu, dlaczego nie
+					chcesz najpierw zajrzeć do przykładów zamieszczonych w plikach pomocy?
+					
+					* Zwracaj uwagę na szczegóły. Każda informacja wyświetlana na ekranie jest potencjalnie
+					ważna — spróbuj machinalnie nie pomijać rzeczy, które nie są bezpośrednio
+					powiązane z tym, czego szukasz. To nie takie proste, ale spróbuj tak nie
+					robić. Zamiast tego zwracaj uwagę na wszystko, co pojawia się na ekranie, i spróbuj
+					dowiedzieć się, do czego to służy i jakie informacje możesz z tego uzyskać.
+					
+					* Nie bój się, że coś Ci się nie uda. Mamy nadzieję, że dysponujesz odpowiednią
+					maszyną wirtualną, której możesz używać do testowania — więc korzystaj z niej.
+					Studenci stale zadają nam pytania typu „Hej, jeśli zrobię coś takiego, to co się
+					stanie?”. Często na takie pytania odpowiadamy po prostu: „Nie mam pojęcia,
+					spróbuj”. Eksperymentowanie jest dobre. W końcu jeżeli coś pójdzie mocno nie
+					tak, to w maszynie wirtualnej zawsze możesz się cofnąć do ostatniej migawki,
+					prawda? Zatem nie przejmuj się i idź śmiało do przodu niezależnie od tego, nad
+					czym pracujesz.
+					
+					* Jeżeli coś nie działa, nie wal głową w ścianę — spróbuj czegoś innego.
+
+				Po pewnym czasie i przy odpowiedniej dozie cierpliwości popartej praktyką wszystko
+				staje się łatwe i oczywiste przy założeniu, że zawsze myślisz nad tym, co robisz.
+
+
+
 			12.5. Ćwiczenia 201
+
+				UWAGA Do wykonania opisanych niżej ćwiczeń potrzebny Ci będzie komputer
+				działający pod kontrolą systemu Windows 8, Windows Server 2012 lub nowszego
+				oraz z zainstalowaną powłoką PowerShell w wersji 3 lub nowszej.
+
+				Teraz Twoja kolej. Zakładamy, że pracujesz na maszynie wirtualnej lub innym komputerze,
+				który możesz trochę zepsuć w imię nauki. Nie rób tego w środowisku produkcyjnym
+				na żadnym komputerze o krytycznym znaczeniu dla jego funkcjonowania!
+
+					W systemach Windows 8 i Windows Server 2012 (oraz nowszych) znajduje się moduł
+				do pracy z udziałami sieciowymi. Twoim zadaniem jest utworzenie na swoim komputerze
+				katalogu o nazwie LABS i udostępnienie go poprzez sieć innym użytkownikom.
+				W tym ćwiczeniu można założyć, że zarówno sam folder, jak i udział sieciowy
+				jeszcze nie istnieją. Nie martw się o uprawnienia NTFS, ale upewnij się, że uprawnienia
+				na poziomie udziału są ustawione tak, że każdy użytkownik ma dostęp do odczytu i zapisu
+				plików, a lokalni administratorzy mają nad nim pełną kontrolę. Ponieważ w udostępnianym
+				katalogu będą się znajdować pliki, możesz ustawić tryb buforowania udziału na
+				Documents. Twój skrypt powinien wyświetlić obiekt reprezentujący nowy udział i jego
+				uprawnienia.
+
+			12.5.1 Moje odpowiedzi
+
+				Brak - nie mam jeszcze postawionej maszyny virtualnej z Windowsem
+
 			12.6. Odpowiedzi 202
+
+				#Tworzenie folderu
+				New-item -Path C:\Labs -Type Directory | Out-Null
+
+				#Tworzenie udziału sieciowego
+				$myShare = New-SmbShare -Name Labs -Path C:\Labs\ `
+				-Description "MoL Lab Share" -ChangeAccess Everyone `
+				-FullAccess Administrators -CachingMode Documents
+
+				#Pobieranie i wyświetlanie uprawnień udziału sieciowego
+				$myShare | Get-SmbShareAccess
+
+		Rozdział 13. Komunikacja zdalna — jeden-do-jednego i jeden-do-wielu 203
+
+			Kiedy po raz pierwszy, dawno temu, zaczynaliśmy przygodę z powłoką PowerShell
+			(w wersji 1), podczas pracy z poleceniem Get-Service zauważyliśmy, że ma ono parametr
+			-computerName. Hm... zaczęliśmy się zastanawiać, czy to oznacza, że możemy również
+			uzyskać listę usług działających na innych komputerach. Po kilku eksperymentach
+			okazało się, że działa to dokładnie tak, jak nam się wydawało. Byliśmy tym bardzo podekscytowani
+			i zaczęliśmy szukać parametru -computerName w innych poleceniach. Spotkało
+			nas jednak spore rozczarowanie, kiedy się okazało, że tylko kilka innych poleceń posiada
+			taki parametr. W wersji v2 pojawiło się co prawda kilka kolejnych, ale nadal liczba poleceń,
+			które mają ten parametr, jest znacznie mniejsza niż poleceń, które go nie mają.
+
+				Po pewnym czasie zdaliśmy sobie sprawę z tego, że twórcy powłoki PowerShell są
+			nieco leniwi — i że wyszło to wszystkim na dobre. Ponieważ nie chcieli dodawać parametru
+			-computerName dla każdego cmdletu, stworzyli dla całej powłoki specjalny mechanizm
+			o nazwie remoting, który umożliwia uruchamianie dowolnego polecenia na
+			komputerze zdalnym. W rzeczywistości można nawet uruchamiać polecenia dostępne
+			na komputerze zdalnym, których nie ma na komputerze lokalnym, co oznacza, że nie
+			zawsze musimy instalować wszystkie polecenia na lokalnej stacji roboczej. Taki mechanizm
+			zdalnego dostępu jest naprawdę potężny i daje administratorom ogromne możliwości
+			zdalnego zarządzania komputerami.
+
+			UWAGA Mechanizm zdalnego dostępu to ogromna, złożona technologia. W tym
+			rozdziale spróbujemy Ci ją nieco przybliżyć i omówić najczęściej spotykane
+			scenariusze użycia, które stanowią jakieś 80% do 90% przypadków zastosowań.
+			Z oczywistych powodów nie jesteśmy jednak w stanie omówić wszystkich możliwych
+			zastosowań, stąd w sekcji „Co dalej”, znajdującej się na końcu tego rozdziału,
+			zamieszczamy kilka wskazówek i źródeł, w których znajdziesz bardziej szczegółowe
+			informacje na temat mechanizmu komunikacji zdalnej w powłoce PowerShell.
+
+			13.1. Koncepcja komunikacji zdalnej w powłoce PowerShell 204
+
+				Zdalna sesja powłoki PowerShell działa podobnie jak Telnet i inne tradycyjne technologie
+				komunikacji zdalnej. Po wywołaniu danego polecenia jest ono uruchamiane na
+				komputerze zdalnym, a do Twojego komputera są przesyłane tylko wyniki jego działania.
+				Jednak zamiast używać protokołu Telnet lub Secure Shell (SSH), powłoka PowerShell
+				stosuje nowy protokół komunikacyjny o nazwie Web Services for Management (WS-MAN).
+
+					Protokół WS-MAN działa całkowicie za pośrednictwem protokołu HTTP lub HTTPS,
+				dzięki czemu w razie potrzeby można łatwo przepuścić go przez zaporę sieciową (ponieważ
+				każdy z tych protokołów wykorzystuje do komunikacji tylko jeden port). Implementacja
+				protokołu WS-MAN została dokonana przez Microsoft w postaci usługi
+				Windows Remote Management (WinRM) działającej w tle. Usługa WinRM jest instalowana
+				wraz z powłoką PowerShell v2 i jest domyślnie uruchamiana w serwerowych
+				systemach operacyjnych, takich jak Windows Server 2008 R2. Jest ona także domyślnie
+				zainstalowana w systemie Windows 7, ale sama usługa jest wyłączona. Usługa WinRM
+				jest również dołączona do powłoki PowerShell w wersji 3 oraz nowszych i jest domyślnie
+				włączona w systemie Windows Server 2012 i nowszych wersjach (ogólnie rzecz
+				biorąc, usługa WinRM jest domyślnie włączona na serwerach i domyślnie wyłączona
+				na klientach).
+
+				Komunikacja zdalna za pośrednictwem protokołu SSH
+
+					W czasie kiedy oryginalne wydanie tej książki było przygotowywane do druku, firma
+					Microsoft ogłosiła, że mechanizm komunikacji zdalnej powłoki PowerShell oprócz protokołu
+					WS-MAN będzie mógł działać również z wykorzystaniem protokołu SSH. To dobra
+					wiadomość dla firm, które mają już doświadczenie w pracy z protokołem SSH, ale nie
+					mają pewności co do protokołu WS-MAN i usługi WinRM. Z perspektywy użytkownika nie
+					powinno to jednak wpływać na sposób korzystania z mechanizmów zdalnego dostępu;
+					różnice w używanych protokołach komunikacyjnych powinny być dla Ciebie czymś zupełnie
+					niezauważalnym.
+					Zachęcamy Cię do zapoznania się z dokumentacją poleceń Invoke-Command i New-PSSessionOption
+					zaraz po tym, jak wsparcie dla protokołu SSH zostanie oficjalnie uruchomione.
+					Pamiętaj, że w tym rozdziale skupimy się wyłącznie na pracy zdalnej z wykorzystaniem
+					protokołu WS-MAN i usługi WinRM.
+
+				Dowiedziałeś się już, że wynikiem działania poleceń powłoki Windows PowerShell są
+				obiekty. Po uruchomieniu zdalnego polecenia obiekty będące wynikiem jego działania
+				muszą zostać zamienione na postać, w której mogą być łatwo przesłane przez sieć przy
+				użyciu protokołu HTTP (lub HTTPS). Okazuje się, że świetnym rozwiązaniem jest zastosowanie
+				języka XML, stąd powłoka PowerShell automatycznie dokonuje serializacji
+				obiektów wyjściowych do postaci danych w formacie XML. Dane XML są przesyłane
+				przez sieć do Twojego komputera, a następnie zostają automatycznie zdeserializowane do
+				postaci obiektów, z którymi możesz pracować z poziomu powłoki PowerShell. Serializacja
+				i deserializacja to tak naprawdę tylko forma konwersji formatu danych: z postaci obiektów
+				na format XML (serializacja) i z formatu XML na postać obiektów (deserializacja).
+
+					Dlaczego powinieneś uważać na to, w jaki sposób przekazywane są dane wyjściowe?
+				Ponieważ obiekty serializowane, a następnie deserializowane są tylko swego rodzaju
+				migawkami, które nie podlegają ciągłej aktualizacji. Przykładowo, jeżeli w wyniku
+				działania jakiegoś polecenia otrzymasz serię obiektów reprezentujących procesy działające
+				na komputerze zdalnym, to takie informacje będą aktualne tylko w chwili, w której
+				te obiekty zostały wygenerowane. Wartości takie jak zużycie pamięci i wykorzystanie
+				CPU nie będą aktualizowane i nie będą tym samym automatycznie odzwierciedlać
+				zmieniających się warunków. Powinieneś również pamiętać, że nie możesz zmusić deserializowanego
+				obiektu do wykonania jakiejś operacji — na przykład nie możesz nakazać
+				zatrzymania takiego procesu.
+
+					Są to podstawowe ograniczenia zdalnego dostępu, które jednak nie powstrzymują
+				Cię od robienia naprawdę niesamowitych rzeczy. W rzeczywistości możesz nakazać
+				zatrzymanie działania zdalnego procesu, ale musisz wiedzieć, co robisz. Nieco później
+				w tym rozdziale pokażemy, jak to wykonać.
+
+					Aby pracować z wykorzystaniem komunikacji zdalnej, musisz spełnić dwa podstawowe
+				wymagania:
+
+					* Zarówno Twój komputer, jak i komputer, na którym chcesz zdalnie wykonywać
+					polecenia, muszą mieć zainstalowaną powłokę Windows PowerShell v2 lub nowszą.
+					Windows XP jest najstarszą wersją systemu Windows, w której można zainstalować
+					powłokę PowerShell v2, więc tym samym Windows XP jest najstarszą wersją
+					systemu Windows, której możemy używać do zdalnego wykonywania poleceń.
+
+					* W idealnej sytuacji oba komputery powinny być członkami tej samej domeny
+					lub zaufanych domen. Istnieje co prawda możliwość uzyskania zdalnego dostępu
+					do komputerów znajdujących poza domeną, ale jest to znacznie trudniejsze
+					i nie będziemy o tym mówić w tym rozdziale. Więcej szczegółowych informacji
+					na ten temat znajdziesz w pliku pomocy po wykonaniu polecenia help about_remote_trouble-shooting.
+
+				ZRÓB TO SAM
+				Mamy nadzieję, że będziesz w stanie samodzielnie wykonywać
+				przynajmniej niektóre przykłady spośród omawianych w tym rozdziale. Aby mieć
+				taką możliwość, powinieneś przygotować drugi komputer testowy lub maszynę
+				wirtualną, które będą się znajdować w tej samej domenie usługi Active Directory
+				co komputer testowy, którego używasz do tej pory. Na tym drugim komputerze
+				możesz zainstalować dowolną wersję systemu Windows, pod warunkiem jednak,
+				że będzie obsługiwała powłokę PowerShell v2 lub jej nowszą wersję. Jeżeli nie
+				możesz użyć dodatkowego komputera lub maszyny wirtualnej, użyj hosta lokalnego
+				(localhost), aby utworzyć połączenie „zdalne” z Twoim własnym komputerem.
+				W ten sposób nadal będziesz używał „zdalnego” dostępu, aczkolwiek z pewnością
+				takie „zdalne” sterowanie swoim własnym komputerem, przy którym siedzisz,
+				nie jest tak ekscytujące.
+
+------------------- tu skończyłem ---- 6.11.24r ---- str. 201 -> 192 ---
+
+			13.2. Usługa WinRM 206
+
+
+
+
+			13.3. Używanie poleceń Enter-PSSession i Exit-PSSession do połączeń zdalnych typu jeden-do-jednego 210
+
+
+
+			13.4. Zastosowanie polecenia Invoke-Command do komunikacji zdalnej
+			typu jeden-do-wielu 213
+			13.5. Różnice między poleceniami zdalnymi i lokalnymi 216
+			13.5.1. Polecenie Invoke-Command kontra parametr -computerName 216
+			13.5.2. Przetwarzanie lokalne kontra zdalne 217
+			13.5.3. Obiekty po deserializacji 219
+			13.6. Ale poczekaj, jest jeszcze coś więcej 220
+			13.7. Opcje komunikacji zdalnej 221
+			13.8. Najczęściej spotykane problemy 222
+			13.9. Ćwiczenia 223
+			13.10. Co dalej? 224
+			13.11. Odpowiedzi 224
