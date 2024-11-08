@@ -5095,11 +5095,183 @@ NOWY SPOSÓB ROBIENIA NOTATEK - WZOROWANY M.IN. NA: https://lifegeek.pl/jak-robi
 				takie „zdalne” sterowanie swoim własnym komputerem, przy którym siedzisz,
 				nie jest tak ekscytujące.
 
-------------------- tu skończyłem ---- 6.11.24r ---- str. 201 -> 192 ---
-
 			13.2. Usługa WinRM 206
 
 
+				Porozmawiajmy teraz o usłudze WinRM, ponieważ będziesz musiał ją odpowiednio
+				skonfigurować, aby używać połączenia zdalnego. Pamiętaj jednak, że usługę WinRM
+				oraz powłokę PowerShell musisz skonfigurować tylko na tych komputerach, które będą
+				odbierać przychodzące polecenia. W większości środowisk, w których mieliśmy okazję
+				pracować, administratorzy włączali możliwość komunikacji zdalnej na każdym komputerze
+				z systemem Windows (należy pamiętać, że komunikacja zdalna w powłoce
+				PowerShell jest obsługiwana na wszystkich systemach Windows począwszy od wersji XP).
+				Dzięki takiemu rozwiązaniu możesz zdalnie wykonywać operacje w tle na różnych
+				komputerach, a ich użytkownicy nie będą wiedzieli, że to robisz, co może być niezwykle
+				przydatne.
+
+					Usługa WinRM nie jest przeznaczona wyłącznie dla powłoki PowerShell. Firma
+				Microsoft zaczyna ją wykorzystywać do wykonywania coraz większej ilości zadań związanych
+				ze zdalnym zarządzaniem systemami — nawet do takich, które obecnie używają
+				innych protokołów komunikacyjnych. Mając to na uwadze, firma Microsoft zaimplementowała
+				w usłudze WinRM możliwość kierowania ruchu do wielu aplikacji związanych
+				z zarządzaniem komputerem, a nie tylko do powłoki PowerShell. Usługa WinRM działa
+				jako dyspozytor: kiedy nadchodzi takie połączenie, WinRM decyduje, która aplikacja
+				musi je obsługiwać. Cały ruch związany z WinRM jest oznaczony nazwą aplikacji odbiorcy.
+				Wszystkie takie aplikacje muszą się wcześniej zarejestrować w usłudze WinRM
+				jako punkty końcowe (ang. endpoints), tak aby mogła ona nasłuchiwać, odbierać i odpowiednio
+				kierować przeznaczony dla nich ruch przychodzący. W praktyce oznacza to,
+				że na stacji końcowej musisz nie tylko włączyć usługę WinRM, ale również nakazać powłoce
+				PowerShell zarejestrować się jako punkt końcowy dla tej usługi. Na rysunku 13.1
+				pokazujemy, w jaki sposób poszczególne elementy są ze sobą połączone.
+
+					Jak widać, w swoim systemie możesz mieć dziesiątki lub nawet setki punktów końcowych
+				WinRM (powłoka PowerShell nazywa je konfiguracjami sesji). Każdy punkt
+				końcowy może wskazywać na inną aplikację, ale możesz również mieć punkty końcowe,
+				które wskazują tę samą aplikację, ale zapewniają różne uprawnienia i funkcjonalności.
+				Na przykład można utworzyć punkt końcowy powłoki PowerShell, który pozwala
+				tylko na wykonywanie jednego lub dwóch poleceń, i udostępnić go konkretnym
+				użytkownikom w danym środowisku. W tym rozdziale nie będziemy się jednak zbytnio
+				zagłębiać w takie zagadnienia, ale nadrobimy to w rozdziale 23.
+
+					Na rysunku 13.1 możesz zobaczyć również listenera usługi WinRM, który w tym
+				przypadku wykorzystuje protokół HTTP. Listener oczekuje na przychodzący ruch sieciowy
+				przeznaczony dla usługi WinRM — co przypomina nieco rolę serwera internetowego
+				oczekującego na nadejście żądania. Listener nasłuchuje na określonym porcie
+
+
+				-----------------------------------------------------------------------------------------
+				Rysunek 13.1. Powiązania pomiędzy WinRM, WS-MAN, punktami końcowymi
+				i powłoką PowerShell
+				-----------------------------------------------------------------------------------------
+
+
+				i na określonym adresie IP, chociaż listener domyślny utworzony przez polecenie Enable-PSRemoting nasłuchuje na wszystkich lokalnych adresach IP.
+
+					Listener łączy się z określonym punktem końcowym. Jednym ze sposobów utworzenia
+				punktu końcowego jest uruchomienie z poziomu administratora systemu osobnej
+				sesji powłoki PowerShell i uruchomienie polecenia Enable-PSRemoting. Czasami możesz
+				spotkać się w tym kontekście z innym poleceniem, o nazwie Set-WSManQuickConfig. Nie
+				musisz jednak jego uruchamiać; cmdlet Enable-PSRemoting zrobi to za Ciebie i dodatkowo
+				wykona kilka innych kroków, które są niezbędne do uruchomienia komunikacji
+				zdalnej. Krótko mówiąc, polecenie Enable-PSRemoting uruchomi usługę WinRM, skonfiguruje
+				ją tak, aby uruchamiała się automatycznie po załadowaniu systemu, zarejestruje
+				powłokę PowerShell jako punkt końcowy, a nawet w razie potrzeby skonfiguruje
+				odpowiedni wyjątek dla zapory sieciowej systemu Windows, żeby zezwolić na przychodzący
+				ruch WinRM.
+
+				ZRÓB TO SAM:
+					Spróbuj samodzielnie włączyć mechanizm komunikacji zdalnej
+					na drugim komputerze (lub na pierwszym, jeżeli pracujesz z jedną maszyną).
+					Upewnij się, że uruchomiłeś powłokę PowerShell jako administrator (na pasku
+					tytułu okna widnieje napis Administrator). Jeżeli tak nie jest, zamknij okno powłoki,
+					kliknij prawym przyciskiem myszy ikonę powłoki PowerShell w menu Start,
+					a następnie z menu podręcznego wybierz opcję Uruchom jako administrator. Jeżeli
+					po włączeniu zdalnego dostępu pojawi się komunikat o błędzie, zatrzymaj
+					się i sprawdź jego przyczynę. Nie będziesz mógł kontynuować, dopóki polecenie
+					Enable-PSRemoting nie zostanie wykonane bez błędu.
+
+				Na rysunku 13.2 przedstawiono jeden z najczęstszych błędów, które mogą się pojawić
+				po uruchomieniu polecenia Enable-PSRemoting.
+
+
+				------------------------------------------------------------------------------------
+				Rysunek 13.2. Najczęstszy błąd pojawiający się po włączeniu komunikacji zdalnej
+				na komputerze klienckim
+				------------------------------------------------------------------------------------
+
+
+				Ten błąd zwykle występuje tylko na komputerach klienckich, a sam komunikat o błędzie
+				dokładnie wskazuje, na czym polega problem. W naszym przypadku mamy co
+				najmniej jeden interfejs sieciowy skonfigurowany do sieci typu Public. Należy pamiętać,
+				że w systemie Windows Vista i nowszych wersjach do każdego interfejsu sieciowego
+				przypisywany jest typ sieci — Praca (Work), Dom (Home) lub Publiczna (Public).
+				Dla sieci zdefiniowanych jako publiczne nie możemy tworzyć wyjątków zapory sieciowej
+				systemu Windows, zatem kiedy uruchamiamy polecenie Enable-PSRemoting, próba
+				utworzenia wyjątków kończy się niepowodzeniem. Jedynym rozwiązaniem jest przejście
+				do systemu Windows i zmodyfikowanie ustawień interfejsu sieciowego tak, aby
+				dowolna sieć, z której korzystamy, miała status Praca lub Dom. Pamiętaj jednak, że nie
+				powinieneś tego robić, jeżeli masz połączenie z siecią publiczną (na przykład w publicznym
+				punkcie dostępowym sieci bezprzewodowej), ponieważ w taki sposób wyłączasz
+				ważne zabezpieczenia Twojego komputera.
+
+				UWAGA:
+					W przypadku włączania komunikacji zdalnej dla powłoki PowerShell
+					na serwerowych systemach operacyjnych nie musisz się przejmować ustawieniami
+					sieci publicznych, ponieważ takie systemy nie mają tego typu ograniczeń.
+
+				Jeżeli nie uśmiecha Ci się konieczność chodzenia od komputera do komputera i ręcznego
+				włączania obsługi zdalnego dostępu, nie martw się: możesz to zrobić także za pomocą
+				odpowiednio ustawionego obiektu reguł grupy (GPO — ang. Group Policy Object).
+				Niezbędne ustawienia GPO są wbudowane w kontrolery domeny działające pod kontrolą
+				systemu Windows Server 2008 R2 i nowszych (aby dodać takie ustawienia GPO
+				do kontrolerów domeny działających pod kontrolą starszych systemów, możesz ze strony
+				http://download.microsoft.com pobrać odpowiedni szablon ADM). Uruchom edytor
+				GPO i zajrzyj do sekcji Konfiguracja komputera/Szablony administracyjne/Składniki
+				systemu Windows. U dołu listy znajdziesz zarówno opcję Powłoka zdalna systemu
+				Windows, jak i Zdalne zarządzanie systemem Windows (WinRM). Na razie zakładamy
+				jednak, że po prostu uruchomisz polecenie Enable-PSRemoting na tych komputerach,
+				które chcesz skonfigurować do komunikacji zdalnej, ponieważ w tym momencie prawdopodobnie
+				korzystasz tylko z jednej czy dwóch maszyn wirtualnych.
+
+				UWAGA:
+				W pliku pomocy about_remote_troubleshooting powłoki PowerShell znajdziesz
+				wiele szczegółowych informacji na temat używania obiektów GPO. Poszukaj
+				tam sekcji zatytułowanych How to enable remoting in an enterprise (jak
+				włączyć obsługę zdalnego dostępu w przedsiębiorstwie) oraz How to enable listeners
+				by using a Group Policy (jak uruchomić listenery przy użyciu zasad grupy).
+
+				Usługa WinRM v2 (z której korzysta powłoka PowerShell v2 i nowsze wersje) domyślnie
+				używa portu TCP 5985 dla połączeń HTTP i portu 5986 dla połączeń HTTPS. Takie
+				numery portów zapewniają, że listener nie będzie w konflikcie z lokalnie zainstalowanymi
+				serwerami WWW, które używają portów 80 i 443. Domyślna konfiguracja
+				zdalnego połączenia włączana przez polecenie Enable-PSRemoting uruchamia tylko listenera
+				nasłuchującego nieszyfrowanej komunikacji HTTP na porcie 5985. Oczywiście
+				w razie potrzeby możesz skonfigurować usługę WinRM tak, aby używała innych numerów
+				portów, ale nie zalecamy takiego postępowania. Jeżeli pozostawisz porty domyślne,
+				masz pewność, że wszystkie polecenia komunikacji zdalnej powłoki PowerShell będą
+				działać normalnie. Jeśli zmienisz numery portów, zawsze podczas uruchamiania zdalnego
+				polecenia będziesz musiał podawać odpowiedni numer portu, co może być uciążliwe
+				i będzie wymagało dodatkowego klikania.
+					
+					Jeżeli jednak z takiego czy innego powodu staniesz przed koniecznością zmiany
+				domyślnych numerów portów, możesz to zrobić, uruchamiając następujące polecenie:
+
+				Winrm set winrm/config/listener?Address=*+Transport=HTTP@{Port="1234"}
+
+				W tym przykładzie zmieniamy domyślny numer portu usługi WinRM na 1234. Teraz
+				samodzielnie spróbuj zmodyfikować to polecenie tak, aby zamiast nieszyfrowanego
+				protokołu HTTP korzystać z protokołu HTTPS.
+
+				Nie próbuj tego teraz:
+					Choć w środowisku produkcyjnym zmiana domyślnego portu usługi WinRM może się okazać
+					niezbędna, nie zmieniaj go na swoim komputerze testowym. Jeżeli pozostawisz
+					ustawienia usługi WinRM w domyślnej konfiguracji, będziesz miał pewność, że pozostałe
+					przykłady z tej książki będą działały bez żadnych modyfikacji.
+
+				Musimy tutaj przyznać, że w praktyce istnieje również możliwość takiego skonfigurowania
+				usługi WinRM na komputerach klienckich, aby domyślnie używała innego numeru
+				portu, dzięki czemu nie będziesz musiał przy każdym wywołaniu polecenia zdalnego
+				podawać odpowiedniego numeru portu komunikacyjnego. Na razie jednak trzymajmy
+				się domyślnych ustaleń firmy Microsoft. Istnieje również możliwość tworzenia wielu
+				listenerów dla usługi WinRM — na przykład jednego dla ruchu HTTP i jednego dla zaszyfrowanego
+				ruchu HTTPS lub kolejnych listenerów dla różnych adresów IP. Wszystkie
+				utworzone w taki sposób listenery będą dostarczały ruch do odpowiednich punktów
+				końcowych skonfigurowanych na komputerze.
+
+				UWAGA:
+					Jeżeli przyglądałeś się ustawieniom obiektu zasad grupy dla powłoki
+					zdalnej, z pewnością zauważyłeś, że możesz określić, jak długo sesja zdalna może
+					pozostać bezczynna, zanim serwer ją zakończy, ilu równoczesnych użytkowników
+					może zdalnie połączyć się z serwerem, ile pamięci oraz ile procesów może
+					wykorzystywać każda powłoka zdalna, ile powłok zdalnych może otworzyć
+					jednocześnie dany użytkownik i tak dalej. Są to świetne ustawienia pozwalające
+					zapewnić, że Twoje serwery nie będą zbyt obciążone przez zapominalskich administratorów.
+					Domyślnie jednak, aby używać połączeń zdalnych, musisz być
+					administratorem systemu, a więc nie musisz się martwić, że zwykli użytkownicy
+					będą zapychać Twoje serwery.
+
+
+------------------- tu skończyłem ---- 8.11.24r ---- str. 206 -> 210 ---
 
 
 			13.3. Używanie poleceń Enter-PSSession i Exit-PSSession do połączeń zdalnych typu jeden-do-jednego 210
