@@ -5271,15 +5271,295 @@ NOWY SPOSÓB ROBIENIA NOTATEK - WZOROWANY M.IN. NA: https://lifegeek.pl/jak-robi
 					będą zapychać Twoje serwery.
 
 
-------------------- tu skończyłem ---- 8.11.24r ---- str. 206 -> 210 ---
-
-
 			13.3. Używanie poleceń Enter-PSSession i Exit-PSSession do połączeń zdalnych typu jeden-do-jednego 210
 
+				Powłoka PowerShell używa dwóch różnych modeli połączeń zdalnych. Pierwszy z nich
+				nazywa się jeden-do-jednego lub 1:1 (ang. one-to-one). Drugi model to jeden-do-wielu
+				lub 1:N (ang. one-to-many) i będziemy o nim pisać w kolejnym podrozdziale. Przy połączeniach
+				typu jeden-do-jednego uzyskujesz dostęp do powłoki na jednym komputerze
+				zdalnym. Wszelkie wykonywane polecenia będą uruchamiane bezpośrednio na tym
+				komputerze zdalnym, a wyniki będą wyświetlane w Twoim oknie powłoki. Jest to trochę
+				podobne do korzystania z usługi pulpitu zdalnego (ang. Remote Desktop Connection),
+				z tym że ogranicza się tylko do środowiska wiersza poleceń powłoki Windows PowerShell.
+				Z drugiej jednak strony taki rodzaj połączenia zdalnego wykorzystuje tylko
+				niewielką część zasobów, których wymaga uruchomienie pełnego pulpitu zdalnego,
+				zatem narzut na obciążenie serwera jest znacznie mniejszy.
 
+					Aby nawiązać połączenie typu jeden-do-jednego z komputerem zdalnym, uruchom
+				następujące polecenie:
+
+				Enter-PSSession -computerName Server-R2
+
+				(Oczywiście zamiast Server-R2 musisz podać nazwę odpowiedniego komputera).
+
+					Przy założeniu, że włączona usługa dostępu zdalnego została uruchomiona na komputerze
+				zdalnym, oba komputery znajdują się w tej samej domenie, a sieć działa poprawnie,
+				połączenie powinno zostać nawiązane prawidłowo. Powłoka PowerShell poinformuje
+				Cię o tym, odpowiednio zmieniając znak zachęty:
+
+				[Server-r2] PS C:\>
+
+				Znak zachęty powłoki wskazuje teraz, że wszystko, co robisz, będzie wykonywane na
+				maszynie zdalnej o nazwie Server-R2 (lub dowolnym innym komputerze, z którym się
+				połączyłeś). Możesz teraz uruchamiać dowolne polecenia, a nawet importować dowolne
+				moduły lub dodawać przystawki PSSnapin, które są zainstalowane na tym komputerze
+				zdalnym.
+
+				ZRÓB TO SAM
+					Spróbuj samodzielnie utworzyć połączenie zdalne z drugim
+					komputerem lub maszyną wirtualną. Jeżeli jeszcze tego nie zrobiłeś do tej pory,
+					przed dokonaniem próby połączenia powinieneś włączyć usługę dostępu zdalnego
+					na tym komputerze. Pamiętaj, że musisz znać prawdziwą nazwę komputera
+					zdalnego; usługa WinRM domyślnie nie zezwala na łączenie się przy użyciu
+					adresu IP lub aliasu DNS.
+
+				Twoje uprawnienia są przenoszone przez połączenie zdalne. Twoja powłoka PowerShell
+				będzie przekazywać każdy token bezpieczeństwa, z którym została uruchomiona (będzie
+				to robić za pomocą usługi Kerberos, więc nie przekaże nazwy Twojego konta
+				użytkownika ani hasła poprzez sieć). Każde polecenie uruchomione na komputerze
+				zdalnym będzie działało w kontekście Twojego konta użytkownika, dzięki czemu będziesz
+				mógł wykonywać wszystkie operacje, do których masz uprawnienia. To tak samo,
+				jakbyś zalogował się do konsoli tego komputera i bezpośrednio używał na nim swojej
+				konsoli PowerShell.
+
+				No prawie tak samo. Przyjrzyjmy się zatem, jakie są różnice:
+
+					* Nawet jeżeli na komputerze zdalnym masz swój skrypt profilu powłoki PowerShell,
+					to po nawiązaniu połączenia za pomocą dostępu zdalnego nie będzie
+					on działał. Nie opisywaliśmy jeszcze szczegółowo skryptów profilów (będziemy
+					o tym mówić w rozdziale 25.), ale wystarczy tutaj powiedzieć, że skrypt profilu
+					to zestaw poleceń uruchamianych automatycznie przy każdym uruchomieniu
+					powłoki. Użytkownicy wykorzystują takie skrypty do automatycznego ładowania
+					rozszerzeń i modułów powłoki oraz wykonywania wielu innych operacji. Jeżeli
+					jednak nawiązujesz połączenie zdalne z takim komputerem, skrypt profilu nie
+					jest uruchamiany. Pamiętaj o tym.
+
+					* Po nawiązaniu połączenia nadal podlegasz ograniczeniom wprowadzanym na
+					komputerze zdalnym przez reguły polityki wykonywania skryptów (ang. execution
+					policy). Załóżmy, że polityka wykonywania skryptów na Twoim komputerze
+					lokalnym jest ustawiona na opcję RemoteSigned, co oznacza, że możesz uruchamiać
+					lokalne skrypty bez podpisu cyfrowego. To świetnie, ale jeżeli na komputerze
+					zdalnym polityka wykonywania skryptów jest ustawiona na domyślną opcję
+					Restricted, to nie będziesz mógł uruchomić na nim żadnych skryptów.
+
+				Oprócz tych dwóch dość niewielkich zastrzeżeń cała reszta powinna działać normalnie.
+				Ale czekaj — co zrobisz, kiedy wykonasz już wszystkie niezbędne polecenia na komputerze
+				zdalnym? Bardzo wiele poleceń powłoki PowerShell występuje w parach,
+				gdzie jedno polecenie wykonuje określoną operację, a drugie, komplementarne polecenie
+				realizuje operację odwrotną. No dobrze, w takim przypadku, skoro polecenie Enter-
+				PSSession pozwala na nawiązanie połączenia z komputerem zdalnym, czy możesz odgadnąć,
+				za pomocą jakiego polecenia możesz taką sesję zakończyć? Jeżeli odpowiedziałeś,
+				że będzie to polecenie Exit-PSSession, to zasłużyłeś na nagrodę. Polecenie
+				Exit-PSSession nie wymaga podawania żadnych parametrów wywołania; wystarczy je
+				po prostu uruchomić i połączenie zdalne zostanie zakończone, a znak zachęty powłoki
+				powróci do normalnego stanu.
+
+				ZRÓB TO SAM
+					Jeżeli wcześniej utworzyłeś połączenie zdalne, spróbuj je teraz
+					zakończyć. Na razie to wszystko na ten temat.
+
+				A co powinieneś zrobić, jeżeli zapomniałeś wykonać polecenie Exit-PSSession i zamiast
+				tego po prostu zamknąłeś okno powłoki PowerShell? Nie martw się. Powłoka PowerShell
+				i usługa WinRM są wystarczająco inteligentne, aby zorientować się, co się stało, i połączenie
+				zdalne zostanie zamknięte automatycznie.
+					
+					Mamy dla Ciebie jedną, ważną uwagę: jeżeli nawiązałeś połączenie zdalne, nie
+				próbuj uruchamiać kolejnego polecenia Enter-PSSession z poziomu komputera zdalnego,
+				chyba że naprawdę wiesz, co robisz. Załóżmy, że pracujesz na komputerze A, na
+				którym działa system Windows 7, i nawiązałeś połączenie zdalne z maszyną o nazwie
+				Server-R2. Następnie, pracując na zdalnej konsoli PowerShell, uruchamiasz poniższe
+				polecenie:
+
+				[server-r2] PS C:\>enter-pssession server-dc4
+
+				Wykonanie takiego polecenia spowoduje, że Server-R2 utworzy połączenie zdalne
+				z maszyną o nazwie Server-DC4, co może rozpocząć tworzenie trudnego do prześledzenia
+				łańcucha zdalnych połączeń, który w dodatku spowoduje niepotrzebne obciążenie
+				serwerów. Czasami jednak można to zrobić — myślimy tutaj głównie o sytuacjach,
+				w których komputer taki jak Server-DC4 znajduje się za zaporą sieciową i nie możesz
+				uzyskać do niego bezpośredniego dostępu. W takiej sytuacji możesz użyć komputera
+				Server-R2 jako swego rodzaju pośrednika, za pomocą którego nawiązujesz połączenie
+				z Serwer-DC4. Zasadniczo jednak powinieneś starać się unikać tworzenia takiego łańcucha
+				połączeń zdalnych.
+
+
+				OSTRZEŻENIE 
+					Niektórzy użytkownicy określają taką sekwencję połączeń zdalnych
+					jako „drugi przeskok”, jednak utworzenie takiego połączenia może być dla
+					użytkownika nieco mylące. Nasza recepta na uniknięcie nieporozumień jest prosta:
+					jeżeli w znaku zachęty powłoki PowerShell wyświetlana jest nazwa komputera,
+					to nie powinieneś tworzyć kolejnego połączenia zdalnego dopóty, dopóki
+					nie zakończysz tej sesji i „nie powrócisz” do swojego komputera. Włączanie
+					możliwości tworzenia połączeń zdalnych z wykorzystaniem wielu hostów pośrednich
+					(ang. multihop remoting) zostanie omówione w rozdziale 23.
+
+				Jeżeli korzystasz z połączeń zdalnych typu jeden-do-jednego, nie musisz się martwić
+				o serializację i deserializację obiektów. Z punktu widzenia użytkownika po nawiązaniu
+				połączenia po prostu piszesz bezpośrednio na konsoli komputera zdalnego. Jeżeli pobierzesz
+				obiekt procesu i przekażesz go za pomocą potoku do polecenia Stop-Process,
+				to taki proces zostanie zatrzymany, tak jak mógłbyś tego oczekiwać.
 
 			13.4. Zastosowanie polecenia Invoke-Command do komunikacji zdalnej
 			typu jeden-do-wielu 213
+
+				Kolejną sztuczką — i szczerze mówiąc, jest to jedna z najfajniejszych rzeczy, jakie możesz
+				zrobić przy użyciu powłoki Windows PowerShell — jest wysyłanie polecenia do
+				wielu komputerów zdalnych w tym samym czasie. Zgadza się, możemy to już nazwać
+				przetwarzaniem rozproszonym na pełną skalę. Każdy z komputerów zdalnych samodzielnie
+				wykona otrzymane polecenie i odeśle jego wyniki działania z powrotem do Twojego
+				komputera. Wszystko odbywa się za pomocą polecenia Invoke-Command; taki rodzaj
+				komunikacji zdalnej nazywamy połączeniami typu jeden-do-wielu lub po prostu 1:N.
+
+					Samo polecenie ma taką oto postać:
+
+				Invoke-Command -computerName Server-R2,Server-DC4,Server12
+				-command { Get-EventLog Security -newest 200 |
+				Where { $_.EventID -eq 1212 }}
+
+				ZRÓB TO SAM 
+					Spróbuj samodzielnie uruchomić takie polecenie. W miejsce naszych
+					przykładowych maszyn wstaw odpowiednie nazwy swoich komputerów.
+
+				Wszystko, co znajduje się w najbardziej zewnętrznych nawiasach klamrowych {}, zostaje
+				przekazane do komputerów zdalnych — wszystkich trzech. Domyślnie powłoka PowerShell
+				może komunikować się maksymalnie z 32 komputerami naraz; jeżeli w wierszu
+				wywołania polecenia podasz ich więcej, to powłoka automatycznie ustawi je w kolejce
+				i będzie sukcesywnie wysyłała to polecenie do następnych maszyn, w miarę jak
+				poprzednie komputery będą kończyły jego wykonywanie. Jeżeli jednak masz szybką sieć
+				i mocne komputery, możesz zwiększyć maksymalną liczbę uruchamianych jednocześnie
+				maszyn, zmieniając wartość parametru -throttleLimit polecenia Invoke-Command;
+				więcej szczegółowych informacji na ten temat znajdziesz w pliku pomocy dla tego
+				polecenia.
+
+				Uważaj na składnię poleceń
+
+					Chcielibyśmy nieco bardziej szczegółowo omówić przykład realizujący zdalne połączenie
+					typu jeden-do-wielu, ponieważ w takich sytuacjach składnia poleceń powłoki PowerShell
+					może być nieco myląca, co w efekcie może prowadzić do nieporozumień i pomyłek podczas
+					samodzielnego tworzenia takich poleceń.
+
+					Rozważmy następujący przykład:
+					
+					Invoke-Command -computerName Server-R2,Server-DC4,Server12
+					-command { Get-EventLog Security -newest 200 |
+					Where { $_.EventID -eq 1212 }}
+					
+					Dwa polecenia w tym przykładzie używają nawiasów klamrowych: Invoke-Command i Where
+					(alias dla polecenia Where-Object). Polecenie Where jest całkowicie zagnieżdżone w zewnętrznym
+					zestawie nawiasów klamrowych, który zamyka wszystko, co jest wysyłane do
+					zdalnych komputerów w celu wykonania:
+					Get-EventLog Security -newest 200 | Gdzie {$_. EventID -eq 1212}
+					
+					Analizowanie zagnieżdżonych poleceń może być trudne, szczególnie w książce takiej jak
+					ta, gdzie ograniczenia związane z fizyczną szerokością strony powodują konieczność podzielenia
+					polecenia i rozpisania go w kilku wierszach tekstu.
+					
+					Zawsze powinieneś się upewnić, że potrafisz dokładne zidentyfikować polecenie wysyłane
+					do zdalnego komputera i że rozumiesz, do czego służy każdy z użytych zestawów nawiasów
+					klamrowych.
+
+				W tym miejscu musimy powiedzieć, że parametru -command nie znajdziesz w pliku pomocy
+				dla polecenia Invoke-Command, ale mimo to polecenie, które Ci pokazaliśmy wcześniej,
+				działa jak najbardziej prawidłowo. Parametr -command jest aliasem parametru -scriptblock,
+				który oczywiście zobaczysz w pliku pomocy. Szczerze mówiąc, alias -command jest chyba
+				łatwiejszy do zapamiętania, więc zdecydowanie chętniej używamy go niż parametru -
+				scriptblock, ale oba działają w ten sam sposób.
+
+					Jeśli zapoznałeś się uważnie z zawartością pliku pomocy polecenia Invoke-Command
+				(jak widać, nadal konsekwentnie naciskamy na korzystanie z rodzimego systemu pomocy
+				powłoki PowerShell), z pewnością zauważyłeś także parametr, który pozwala na
+				wskazanie skryptu zapisanego w pliku, a nie tylko pojedynczego polecenia. Parametr
+				ten umożliwia wysłanie całego skryptu z komputera lokalnego na komputery zdalne, co
+				znacząco ułatwia automatyzację wielu złożonych zadań i wykonywanie ich na wielu
+				komputerach jednocześnie.
+
+				ZRÓB TO SAM 
+
+					Zapoznaj się z zawartością pliku pomocy dla polecenia Invoke-
+					Command, uważnie przeczytaj opis parametru -scriptblock oraz poszukaj parametru,
+					który umożliwiłby podanie ścieżki i nazwy skryptu zamiast pojedynczego
+					polecenia.
+
+				Teraz chcielibyśmy powrócić do parametru -computerName, o którym wspomnieliśmy na
+				początku rozdziału. Kiedy po raz pierwszy używaliśmy polecenia Invoke-Command, wpisywaliśmy
+				listę nazw komputerów, oddzielając je od siebie przecinkami, tak jak w poprzednim
+				przykładzie. Ale kiedy często pracujemy z wieloma komputerami, wpisywanie wszystkich
+				nazw za każdym razem może być bardzo uciążliwe i z pewnością nie chcemy tego robić.
+				Dobrym rozwiązaniem takiego problemu jest przechowywanie odpowiednich zestawów
+				nazw komputerów w osobnych plikach tekstowych, na przykład listy kontrolerów domen
+				w jednym pliku, listy serwerów WWW w kolejnym i tak dalej. W pliku tekstowym
+				umieszczamy po jednej nazwie komputera w każdym wierszu, i to wszystko —
+				bez przecinków, cudzysłowów i żadnych innych dodatkowych elementów. Powłoka
+				PowerShell znakomicie ułatwia i wspomaga korzystanie z takich plików:
+
+				Invoke-Command -command {dir}
+				-computerName (Get-Content webservers.txt)
+
+				Nawiasy użyte w tym poleceniu powodują, że powłoka PowerShell najpierw wykonuje
+				polecenie Get-Content — w podobny sposób nawiasy działają w matematyce. Wyniki
+				działania polecenia Get-Command są następnie przekazywane do parametru -computerName,
+				dzięki czemu główne polecenie jest wykonywane na każdym z komputerów wymienionych
+				w pliku.
+
+					Istnieje również możliwość pobierania nazw komputerów bezpośrednio z usługi
+				Active Directory, ale jest to nieco trudniejsze. Możemy do tego celu użyć polecenia
+				Get-ADComputer (dostępnego na kontrolerach domeny działających pod kontrolą systemu
+				Windows Server 2008 R2 i nowszych), jednak nie możemy go umieszczać w nawiasach,
+				tak jak to robiliśmy w poprzednim przykładzie z poleceniem Get-Content. Dlaczego nie?
+				Wynikiem działania polecenia Get-Content są proste łańcuchy tekstu, których oczekuje
+				parametr -computerName, natomiast wynikiem działania polecenia Get-ADComputer są złożone
+				obiekty, z którymi parametr -computerName po prostu nie wie, co ma zrobić.
+
+					Jeżeli chcemy korzystać z polecenia Get-ADComputer, musimy znaleźć sposób na pobieranie
+				z obiektów wynikowych tylko wartości właściwości reprezentujących nazwy
+				komputerów. Poniższy przykład pokazuje, jak możemy to zrobić:
+				Invoke-Command -command { dir } -computerName (
+				Get-ADComputer -filter * -searchBase "ou=Sales,dc=company,dc=pri" |
+				Select-Object -expand Name )
+
+				ZRÓB TO SAM 
+					Jeżeli używasz powłoki PowerShell na kontrolerze domeny
+					działającym pod kontrolą systemu Windows Server 2008 R2 (lub nowszym) albo
+					na komputerze z systemem Windows 7 (lub nowszym), na których został zainstalowany
+					pakiet Remote Server Administration Tools (RSAT), możesz wykonać
+					polecenie Import-Module ActiveDirectory i następnie spróbować uruchomić poprzednie
+					polecenie. Jeżeli w Twojej domenie nie ma jednostki organizacyjnej
+					o nazwie Sales, zmień ou=Sales na ou=Domain Controllers. Pamiętaj również, aby
+					odpowiednio zaktualizować pozostałe informacje o domenie (na przykład jeżeli
+					Twoja domena to moja_domena.org, powinieneś zamiast company wstawić moja_
+					domena, a zamiast pri — wstawić org).
+
+				W nawiasach przekazujemy za pomocą potoku obiekty do polecenia Select-Object,
+				w którym użyliśmy parametru -expand. Powoduje to, że polecenie wyodrębnia wartość
+				właściwości Name obiektów, które pojawiają się na jego wejściu, czyli w tym przypadku
+				— obiektów reprezentujących komputery. Wynikiem całego wyrażenia znajdującego
+				się w nawiasach będzie grupa nazw komputerów, a nie obiektów komputerowych —
+				a nazwy komputerów są przecież dokładnie tym, czego oczekuje parametr -computerName.
+
+				UWAGA 
+
+					Mamy nadzieję, że powyższa dyskusja na temat parametru -Expand
+					wywołała u Ciebie odczucie pewnego déjà vu — tak, z parametrem -Expand
+					spotkałeś się już wcześniej, w rozdziale 9. W razie potrzeby możesz powrócić do
+					tego rozdziału, aby sobie odświeżyć omawiane tam zagadnienia.
+
+				Nie sposób omawiać polecenia Get-ADComputer, nie wspominając o jego niezmiernie istotnym
+				parametrze -filter, który w naszym przykładzie określa, że w wynikach działania
+				tego polecenia powinny zostać zawarte wszystkie znalezione komputery. Parametr -
+				searchBase wskazuje miejsce w domenie, od którego należy rozpocząć wyszukiwanie
+				komputerów — w tym przypadku OU o nazwie Sales domeny company.pri. Jeszcze raz
+				przypominamy, że polecenie Get-ADComputer jest dostępne tylko na kontrolerach domeny
+				działających pod kontrolą systemu Windows Server 2008 R2 (i nowszych) oraz na
+				komputerach klienckich z systemem Windows 7 (i nowszymi), na których zainstalowano
+				pakiet narzędzi RSAT (ang. Remote Server Administration Tools).
+
+
+------------------- tu skończyłem ---- 12.11.24r ---- str. 210 -> 216 ---
+
+
+
+
+
 			13.5. Różnice między poleceniami zdalnymi i lokalnymi 216
 			13.5.1. Polecenie Invoke-Command kontra parametr -computerName 216
 			13.5.2. Przetwarzanie lokalne kontra zdalne 217
