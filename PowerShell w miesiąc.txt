@@ -5553,17 +5553,255 @@ NOWY SPOSÓB ROBIENIA NOTATEK - WZOROWANY M.IN. NA: https://lifegeek.pl/jak-robi
 				komputerach klienckich z systemem Windows 7 (i nowszymi), na których zainstalowano
 				pakiet narzędzi RSAT (ang. Remote Server Administration Tools).
 
-
-------------------- tu skończyłem ---- 12.11.24r ---- str. 210 -> 216 ---
-
-
-
-
-
 			13.5. Różnice między poleceniami zdalnymi i lokalnymi 216
+
+				Teraz chcielibyśmy wyjaśnić, na czym polega różnica między uruchamianiem poleceń
+				za pomocą polecenia Invoke-Command a uruchamianiem tego samego polecenia lokalnie.
+				Przy okazji wspomnimy również o różnicach między zdalnym wykonywaniem poleceń
+				a innymi formami komunikacji zdalnej. Jako przykładu bazowego w naszej dyskusji użyjemy
+				następującego polecenia:
+
+				Invoke-Command -computerName Server-R2,Server-DC4,Server12
+				-command { Get-EventLog Security -newest 200 |
+				Where { $_.EventID -eq 1212 }}
+
+				Przyjrzyjmy się wybranym alternatywom tego polecenia i zobaczmy, czym się różnią.
+
 			13.5.1. Polecenie Invoke-Command kontra parametr -computerName 216
+
+				Oto inny sposób wykonania naszego przykładowego zadania bazowego:
+
+				Get-EventLog Security -newest 200
+				-computerName Server-R2,Server-DC4,Server12
+				| Where { $_.EventID -eq 1212 }
+
+				W powyższym przykładzie zamiast zdalnego wywoływania całego polecenia używaliśmy
+				parametru -computerName polecenia Get-EventLog. Otrzymane wyniki będą mniej
+				więcej takie same, ale istnieją pewne istotne różnice w sposobie wykonywania tej wersji
+				polecenia:
+
+					* Wywołania dla poszczególnych komputerów są realizowane sekwencyjnie, a nie
+					równolegle, co oznacza, że wykonanie polecenia może potrwać znacznie dłużej.
+
+					* W wynikach działania nie znajdziemy właściwości PSComputerName, co może
+					mocno utrudnić stwierdzenie, które wyniki pochodzą z którego komputera.
+
+					* Połączenie nie jest nawiązywane za pomocą usługi WinRM, ale zamiast tego
+					wykorzystywany jest dowolny protokół bazowy, z którego korzysta .NET Framework.
+					Nie wiemy, jaki to będzie protokół, i dlatego uzyskanie połączenia przez
+					zaporę sieciową z komputerami zdalnymi może być znacznie trudniejsze.
+
+					* Pobieramy po 200 rekordów z każdego z trzech wymienionych komputerów
+					i dopiero wtedy filtrujemy je tak, aby wyszukać zdarzenia o identyfikatorze EventID
+					1212. Oznacza to, że najprawdopodobniej przesyłamy z komputerów zdalnych
+					bardzo wiele rekordów, które są nam zupełnie niepotrzebne.
+
+					* Wyniki działania zawierają obiekty dziennika zdarzeń, które są w pełni funkcjonalne.
+
+				Powyższe różnice dotyczą dowolnego polecenia z parametrem -computerName. Ogólnie
+				rzecz biorąc, użycie polecenia Invoke-Command może być znacznie bardziej wydajne i efektywne,
+				niż miałoby to miejsce w przypadku zastosowania parametru -computerName.
+				
+					A oto co się stanie, jeżeli użyjemy naszego bazowego polecenia Invoke-Command:
+
+					* Wywołania dla poszczególnych komputerów są realizowane równolegle, a zatem
+					wykonanie polecenia może potrwać znacznie krócej.
+
+					* W wynikach działania znajdziemy właściwość PSComputerName, co umożliwia łatwiejsze
+					odróżnienie danych pochodzących z poszczególnych komputerów.
+
+					* Połączenie jest nawiązywane za pośrednictwem usługi WinRM, która wykorzystuje
+					jeden predefiniowany port sieciowy, co może znacząco ułatwić uzyskiwanie
+					połączenia poprzez zaporę sieciową.
+
+					* Każdy komputer zdalny pobiera z dziennika 200 rekordów i filtruje je lokalnie,
+					dzięki temu jedynymi danymi wyjściowymi przesyłanymi przez sieć są wyniki
+					tego filtrowania, w wyniku czego przesyłane są tylko te rekordy, które są nam
+					potrzebne.
+
+					* Przed transmisją wyników każdy komputer serializuje swoje dane wyjściowe do
+					formatu XML. Nasz komputer otrzymuje dane w formacie XML i deserializuje
+					je z powrotem do postaci czegoś, co wygląda jak obiekty. W rzeczywistości jednak
+					nie są to pełnoprawne obiekty dziennika zdarzeń, co może nieco ograniczać
+					nasze możliwości ich przetwarzania po przesłaniu ich na nasz komputer lokalny.
+					Ten ostatni punkt to bardzo ważna różnica między używaniem parametru -computerName
+					a polecenia Invoke-Command. Przyjrzyjmy się temu nieco bliżej.
+
 			13.5.2. Przetwarzanie lokalne kontra zdalne 217
+			
+				Powtórzymy jeszcze raz nasz oryginalny przykład bazowy:
+
+				Invoke-Command -computerName Server-R2,Server-DC4,Server12
+				-command { Get-EventLog Security -newest 200 |
+				Where { $_.EventID -eq 1212 }}
+
+				Teraz porównajmy go z alternatywną wersją tego polecenia:
+
+				Invoke-Command -computerName Server-R2,Server-DC4,Server12
+				-command { Get-EventLog Security -newest 200 } |
+				Where { $_.EventID -eq 1212 }
+
+				Jak widać, różnice są bardzo subtelne. W zasadzie możemy tutaj znaleźć tylko jedną
+				różnicę: jedna para nawiasów klamrowych została przeniesiona w inne miejsce.
+
+					W drugiej wersji zdalnie wywoływane jest tylko polecenie Get-EventLog. Wszystkie
+				wyniki generowane przez Get-EventLog są serializowane i przekazywane do naszego
+				komputera, gdzie są ponownie przekształcane (deserializowane) do postaci obiektów,
+				a następnie przesyłane do polecenia Where, przez które są odpowiednio filtrowane.
+				Druga wersja naszego polecenia jest znacznie mniej wydajna, ponieważ wiele niepotrzebnych
+				danych jest przesyłanych przez sieć do naszego komputera, który dodatkowo
+				musi filtrować wyniki z wszystkich trzech komputerów zdalnych. Znacznie lepszym
+				rozwiązaniem byłaby sytuacja, w której komputery zdalne same filtrują wyniki działania
+				polecenia Get-EventLog i wysyłają tylko odpowiednie obiekty, pasujące do podanego
+				wzorca. Ja widać, ta druga wersja to nie jest dobry pomysł.
+
+					Przyjrzyjmy się dwóm wersjom innego polecenia:
+
+				Invoke-Command -computerName Server-R2
+				-command { Get-Process -name Notepad } |
+				Stop-Process
+
+				Zobaczmy teraz drugą wersję tego polecenia:
+
+				Invoke-Command -computerName Server-R2
+				-command { Get-Process -name Notepad |
+				Stop-Process }
+
+				Po raz kolejny jedyną różnicą między tymi dwoma poleceniami jest miejsce umieszczenie
+				nawiasów klamrowych. Jednak w tym przypadku pierwsza wersja polecenia po
+				prostu nie będzie działać.
+					
+					Przyjrzyj się uważnie: przekazujemy polecenie Get-Process -name Notepad do komputera
+				zdalnego, który pobiera określony proces, przekształca go do formatu XML i z powrotem
+				wysyła do nas przez sieć. Nasz komputer odbiera dane w formacie XML, deserializuje
+				je z powrotem do postaci obiektu i przekazuje go do polecenia Stop-Process.
+				Problem polega na tym, że zdeserializowany obiekt nie zawiera wystarczającej ilości
+				danych pozwalających naszemu komputerowi zorientować się, że ten proces pochodzi
+				z komputera zdalnego. Zamiast tego nasz komputer będzie próbował zatrzymać lokalny
+				proces Notatnika, a przecież zupełnie nie o to nam tutaj chodziło.
+
+					Morał tej historii jest taki, aby zawsze wykonywać jak najwięcej przetwarzania danych
+				na komputerze zdalnym. Jedynymi operacjami, jakie w większości przypadków
+				powinieneś wykonywać z wynikami polecenia Invoke-Command, jest wyświetlanie ich na
+				ekranie lub zapisywanie w postaci raportów lub plików danych. Druga wersja naszego
+				polecenia jest zgodna z tymi zaleceniami: do komputera zdalnego przesyłane jest polecenie
+				Get-Process -name Notepad | Stop-Process, zatem całe wyrażenie — zarówno
+				polecenie przechwytujące proces, jak i polecenie, które go zatrzymuje — jest wykonywane
+				na komputerze zdalnym. Ponieważ polecenie Stop-Process zwykle nie generuje
+				żadnych wyników działania na ekranie, nie będzie mieć tutaj żadnych obiektów do
+				serializowania i przekazywania z powrotem do nas, więc na ekranie naszej konsoli lokalnej
+				nic nie zobaczymy. Ale takie polecenie zrobi dokładnie to, czego od niego oczekujemy:
+				zatrzyma proces Notatnika działający na komputerze zdalnym, a nie na naszym
+				komputerze lokalnym.
+
+					Kiedy używamy polecenia Invoke-Command, zawsze musimy zwracać szczególną uwagę
+				na polecenia, które występują po nim. Jeżeli widzimy polecenia, których zadaniem jest
+				formatowanie lub eksport danych, wszystko jest w porządku, ponieważ możemy wykonywać
+				takie operacje z wynikami działania poleceń wywoływanych za pomocą polecenia
+				Invoke-Command. Jeżeli jednak w wierszu wywołania po poleceniu Invoke-Command następują
+				polecenia wykonania określonych akcji — czyli takie, które coś uruchamiają,
+				zatrzymują, ustawiają, zmieniają lub wykonują inne operacje o podobnym charakterze
+				— wówczas musimy dokładnie się zastanowić nad tym, co chcemy osiągnąć. W idealnym
+				scenariuszu wszystkie te działania powinny być wykonywane na komputerze
+				zdalnym, a nie na naszym komputerze lokalnym.
+
+
+------------------- tu skończyłem ---- 18.12.24r ---- str. 216 -> 219 ---
+
 			13.5.3. Obiekty po deserializacji 219
+
+Kolejnym zagadnieniem, o którym należy pamiętać, jest to, że obiekty, które po zakończeniu
+działania poleceń zdalnych są przesyłane do Twojego komputera, nie są w pełni
+funkcjonalne. Zwykle brakuje im metod, ponieważ nie są już „powiązane” z działającym
+„na żywo” oprogramowaniem.
+
+Przykładowo, jeżeli uruchomisz następujące polecenie na swoim komputerze lokalnym,
+zauważysz, że obiekt Service-Controller posiada wiele powiązanych z nim metod:
+
+PS C:\> get-service | get-member
+   TypeName: System.ServiceProcess.ServiceController
+
+Name                      MemberType    Definition
+----                      ----------    ----------
+Name                      AliasProperty Name = ServiceName
+RequiredServices          AliasProperty RequiredServices = ServicesDependedOn
+Disposed                  Event         System.EventHandler Disposed(System.Object, System.EventArgs)
+Close                     Method        void Close()
+Continue                  Method        void Continue()
+CreateObjRef              Method        System.Runtime.Remoting.ObjRef CreateObjRef(type requestedType)
+Dispose                   Method        void Dispose(), void IDisposable.Dispose()
+Equals                    Method        bool Equals(System.Object obj)
+ExecuteCommand            Method        void ExecuteCommand(int command)
+GetHashCode               Method        int GetHashCode()
+GetLifetimeService        Method        System.Object GetLifetimeService()
+GetType                   Method        type GetType()
+InitializeLifetimeService Method        System.Object InitializeLifetimeService()
+Pause                     Method        void Pause()
+Refresh                   Method        void Refresh()
+Start                     Method        void Start(), void Start(string[] args)
+Stop                      Method        void Stop()
+WaitForStatus             Method        void WaitForStatus(System.ServiceProcess.ServiceControllerStatus desiredStat...
+CanPauseAndContinue       Property      bool CanPauseAndContinue {get;}
+CanShutdown               Property      bool CanShutdown {get;}
+CanStop                   Property      bool CanStop {get;}
+Container                 Property      System.ComponentModel.IContainer Container {get;}
+DependentServices         Property      System.ServiceProcess.ServiceController[] DependentServices {get;}
+DisplayName               Property      string DisplayName {get;set;}
+MachineName               Property      string MachineName {get;set;}
+ServiceHandle             Property      System.Runtime.InteropServices.SafeHandle ServiceHandle {get;}
+ServiceName               Property      string ServiceName {get;set;}
+ServicesDependedOn        Property      System.ServiceProcess.ServiceController[] ServicesDependedOn {get;}
+ServiceType               Property      System.ServiceProcess.ServiceType ServiceType {get;}
+Site                      Property      System.ComponentModel.ISite Site {get;set;}
+StartType                 Property      System.ServiceProcess.ServiceStartMode StartType {get;}
+Status                    Property      System.ServiceProcess.ServiceControllerStatus Status {get;}
+ToString                  ScriptMethod  System.Object ToString();
+
+
+Teraz spróbujmy pozyskać te same obiekty z komputera zdalnego:
+
+PS C:\> Invoke-Command -ScriptBlock { Get-Service } -ComputerName DONJONESE408 | Get-Member
+
+TypeName: Deserialized.System.ServiceProcess.ServiceController
+Name MemberType Definition
+---- ikk---------- ----------
+ToString Method string ToString(), string ToString(string
+format, System.I
+Name NoteProperty System.String Name=AeLookupSvc
+PSComputerName NoteProperty System.String PSComputerName=DONJONESE408
+PSShowComputerName NoteProperty System.Boolean PSShowComputerName=True
+RequiredServices NoteProperty Deserialized.System.ServiceProcess
+.ServiceController[] Req
+RunspaceId NoteProperty System.Guid RunspaceId=6dc9e130-f7b2-4db4-
+8b0d-3863033d7df
+CanPauseAndContinue Property System.Boolean {get;set;}
+CanShutdown Property System.Boolean {get;set;}
+CanStop Property System.Boolean {get;set;}
+Container Property {get;set;}
+DependentServices Property Deserialized.System.ServiceProcess
+.ServiceController[] {get
+DisplayName Property System.String {get;set;}
+MachineName Property System.String {get;set;}
+ServiceHandle Property System.String {get;set;}
+ServiceName Property System.String {get;set;}
+ServicesDependedOn Property Deserialized.System.ServiceProcess
+.ServiceController[] {get
+ServiceType Property System.String {get;set;}
+Site Property {get;set;}
+Status Property System.String {get;set;}
+
+
+Jak łatwo zauważyć, praktycznie wszystkie metody obiektów zniknęły — z wyjątkiem
+uniwersalnej metody ToString(), wspólnej dla wszystkich obiektów. Element otrzymany
+w wyniku działania polecenia zdalnego to przeznaczona tylko do odczytu kopia
+obiektu, stąd nie możesz jej „poprosić”, aby wykonywała takie operacje jak zatrzymywanie,
+wstrzymywanie czy wznawianie. Wynika stąd jasno, że wszelkie działania, które
+chcesz przeprowadzić za pomocą wykonywanego zdalnie polecenia, powinny być zawarte
+w bloku skryptu wysyłanym do komputera zdalnego; w ten sposób możesz pracować
+na obiektach, które są „żywe” i nadal posiadają wszystkie swoje metody.
+
+
+
 			13.6. Ale poczekaj, jest jeszcze coś więcej 220
 			13.7. Opcje komunikacji zdalnej 221
 			13.8. Najczęściej spotykane problemy 222
