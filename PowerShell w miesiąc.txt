@@ -5705,106 +5705,243 @@ NOWY SPOSÓB ROBIENIA NOTATEK - WZOROWANY M.IN. NA: https://lifegeek.pl/jak-robi
 				scenariuszu wszystkie te działania powinny być wykonywane na komputerze
 				zdalnym, a nie na naszym komputerze lokalnym.
 
-
-------------------- tu skończyłem ---- 18.12.24r ---- str. 216 -> 219 ---
-
 			13.5.3. Obiekty po deserializacji 219
 
-Kolejnym zagadnieniem, o którym należy pamiętać, jest to, że obiekty, które po zakończeniu
-działania poleceń zdalnych są przesyłane do Twojego komputera, nie są w pełni
-funkcjonalne. Zwykle brakuje im metod, ponieważ nie są już „powiązane” z działającym
-„na żywo” oprogramowaniem.
+				Kolejnym zagadnieniem, o którym należy pamiętać, jest to, że obiekty, które po zakończeniu
+				działania poleceń zdalnych są przesyłane do Twojego komputera, nie są w pełni
+				funkcjonalne. Zwykle brakuje im metod, ponieważ nie są już „powiązane” z działającym
+				„na żywo” oprogramowaniem.
 
-Przykładowo, jeżeli uruchomisz następujące polecenie na swoim komputerze lokalnym,
-zauważysz, że obiekt Service-Controller posiada wiele powiązanych z nim metod:
+				Przykładowo, jeżeli uruchomisz następujące polecenie na swoim komputerze lokalnym,
+				zauważysz, że obiekt Service-Controller posiada wiele powiązanych z nim metod:
 
-PS C:\> get-service | get-member
-   TypeName: System.ServiceProcess.ServiceController
+				PS C:\> get-service | get-member
+				   TypeName: System.ServiceProcess.ServiceController
 
-Name                      MemberType    Definition
-----                      ----------    ----------
-Name                      AliasProperty Name = ServiceName
-RequiredServices          AliasProperty RequiredServices = ServicesDependedOn
-Disposed                  Event         System.EventHandler Disposed(System.Object, System.EventArgs)
-Close                     Method        void Close()
-Continue                  Method        void Continue()
-CreateObjRef              Method        System.Runtime.Remoting.ObjRef CreateObjRef(type requestedType)
-Dispose                   Method        void Dispose(), void IDisposable.Dispose()
-Equals                    Method        bool Equals(System.Object obj)
-ExecuteCommand            Method        void ExecuteCommand(int command)
-GetHashCode               Method        int GetHashCode()
-GetLifetimeService        Method        System.Object GetLifetimeService()
-GetType                   Method        type GetType()
-InitializeLifetimeService Method        System.Object InitializeLifetimeService()
-Pause                     Method        void Pause()
-Refresh                   Method        void Refresh()
-Start                     Method        void Start(), void Start(string[] args)
-Stop                      Method        void Stop()
-WaitForStatus             Method        void WaitForStatus(System.ServiceProcess.ServiceControllerStatus desiredStat...
-CanPauseAndContinue       Property      bool CanPauseAndContinue {get;}
-CanShutdown               Property      bool CanShutdown {get;}
-CanStop                   Property      bool CanStop {get;}
-Container                 Property      System.ComponentModel.IContainer Container {get;}
-DependentServices         Property      System.ServiceProcess.ServiceController[] DependentServices {get;}
-DisplayName               Property      string DisplayName {get;set;}
-MachineName               Property      string MachineName {get;set;}
-ServiceHandle             Property      System.Runtime.InteropServices.SafeHandle ServiceHandle {get;}
-ServiceName               Property      string ServiceName {get;set;}
-ServicesDependedOn        Property      System.ServiceProcess.ServiceController[] ServicesDependedOn {get;}
-ServiceType               Property      System.ServiceProcess.ServiceType ServiceType {get;}
-Site                      Property      System.ComponentModel.ISite Site {get;set;}
-StartType                 Property      System.ServiceProcess.ServiceStartMode StartType {get;}
-Status                    Property      System.ServiceProcess.ServiceControllerStatus Status {get;}
-ToString                  ScriptMethod  System.Object ToString();
-
-
-Teraz spróbujmy pozyskać te same obiekty z komputera zdalnego:
-
-PS C:\> Invoke-Command -ScriptBlock { Get-Service } -ComputerName DONJONESE408 | Get-Member
-
-TypeName: Deserialized.System.ServiceProcess.ServiceController
-Name MemberType Definition
----- ikk---------- ----------
-ToString Method string ToString(), string ToString(string
-format, System.I
-Name NoteProperty System.String Name=AeLookupSvc
-PSComputerName NoteProperty System.String PSComputerName=DONJONESE408
-PSShowComputerName NoteProperty System.Boolean PSShowComputerName=True
-RequiredServices NoteProperty Deserialized.System.ServiceProcess
-.ServiceController[] Req
-RunspaceId NoteProperty System.Guid RunspaceId=6dc9e130-f7b2-4db4-
-8b0d-3863033d7df
-CanPauseAndContinue Property System.Boolean {get;set;}
-CanShutdown Property System.Boolean {get;set;}
-CanStop Property System.Boolean {get;set;}
-Container Property {get;set;}
-DependentServices Property Deserialized.System.ServiceProcess
-.ServiceController[] {get
-DisplayName Property System.String {get;set;}
-MachineName Property System.String {get;set;}
-ServiceHandle Property System.String {get;set;}
-ServiceName Property System.String {get;set;}
-ServicesDependedOn Property Deserialized.System.ServiceProcess
-.ServiceController[] {get
-ServiceType Property System.String {get;set;}
-Site Property {get;set;}
-Status Property System.String {get;set;}
+				Name                      MemberType    Definition
+				----                      ----------    ----------
+				Name                      AliasProperty Name = ServiceName
+				RequiredServices          AliasProperty RequiredServices = ServicesDependedOn
+				Disposed                  Event         System.EventHandler Disposed(System.Object, System.EventArgs)
+				Close                     Method        void Close()
+				Continue                  Method        void Continue()
+				CreateObjRef              Method        System.Runtime.Remoting.ObjRef CreateObjRef(type requestedType)
+				Dispose                   Method        void Dispose(), void IDisposable.Dispose()
+				Equals                    Method        bool Equals(System.Object obj)
+				ExecuteCommand            Method        void ExecuteCommand(int command)
+				GetHashCode               Method        int GetHashCode()
+				GetLifetimeService        Method        System.Object GetLifetimeService()
+				GetType                   Method        type GetType()
+				InitializeLifetimeService Method        System.Object InitializeLifetimeService()
+				Pause                     Method        void Pause()
+				Refresh                   Method        void Refresh()
+				Start                     Method        void Start(), void Start(string[] args)
+				Stop                      Method        void Stop()
+				WaitForStatus             Method        void WaitForStatus(System.ServiceProcess.ServiceControllerStatus desiredStat...
+				CanPauseAndContinue       Property      bool CanPauseAndContinue {get;}
+				CanShutdown               Property      bool CanShutdown {get;}
+				CanStop                   Property      bool CanStop {get;}
+				Container                 Property      System.ComponentModel.IContainer Container {get;}
+				DependentServices         Property      System.ServiceProcess.ServiceController[] DependentServices {get;}
+				DisplayName               Property      string DisplayName {get;set;}
+				MachineName               Property      string MachineName {get;set;}
+				ServiceHandle             Property      System.Runtime.InteropServices.SafeHandle ServiceHandle {get;}
+				ServiceName               Property      string ServiceName {get;set;}
+				ServicesDependedOn        Property      System.ServiceProcess.ServiceController[] ServicesDependedOn {get;}
+				ServiceType               Property      System.ServiceProcess.ServiceType ServiceType {get;}
+				Site                      Property      System.ComponentModel.ISite Site {get;set;}
+				StartType                 Property      System.ServiceProcess.ServiceStartMode StartType {get;}
+				Status                    Property      System.ServiceProcess.ServiceControllerStatus Status {get;}
+				ToString                  ScriptMethod  System.Object ToString();
 
 
-Jak łatwo zauważyć, praktycznie wszystkie metody obiektów zniknęły — z wyjątkiem
-uniwersalnej metody ToString(), wspólnej dla wszystkich obiektów. Element otrzymany
-w wyniku działania polecenia zdalnego to przeznaczona tylko do odczytu kopia
-obiektu, stąd nie możesz jej „poprosić”, aby wykonywała takie operacje jak zatrzymywanie,
-wstrzymywanie czy wznawianie. Wynika stąd jasno, że wszelkie działania, które
-chcesz przeprowadzić za pomocą wykonywanego zdalnie polecenia, powinny być zawarte
-w bloku skryptu wysyłanym do komputera zdalnego; w ten sposób możesz pracować
-na obiektach, które są „żywe” i nadal posiadają wszystkie swoje metody.
+				Teraz spróbujmy pozyskać te same obiekty z komputera zdalnego:
 
+				PS C:\> Invoke-Command -ScriptBlock { Get-Service } -ComputerName DONJONESE408 | Get-Member
 
+				TypeName: Deserialized.System.ServiceProcess.ServiceController
+
+				Name 						MemberType 			Definition
+				---- 						---------- 			----------
+				ToString 					Method 				string ToString(), string ToString(string format, System.I
+				Name 						NoteProperty		 System.String  Name=AeLookupSvc
+				PSComputerName 				NoteProperty		 System.String  PSComputerName=DONJONESE408
+				PSShowComputerName 			NoteProperty		 System.Boolean  PSShowComputerName=True
+				RequiredServices 			NoteProperty		Deserialized.System.ServiceProcess.ServiceController[]  Req
+				RunspaceId 					NoteProperty		System.Guid  RunspaceId=6dc9e130-f7b2-4db4-8b0d-3863033d7df
+				CanPauseAndContinue 		Property			System.Boolean  {get;set;}
+				CanShutdown 				Property			System.Boolean  {get;set;}
+				CanStop 					Property			System.Boolean  {get;set;}
+				Container 					Property			{get;set;}
+				DependentServices 			Property			Deserialized.System.ServiceProcess.ServiceController[]  {get
+				DisplayName 				Property			System.String  {get;set;}
+				MachineName 				Property			System.String  {get;set;}
+				ServiceHandle 				Property			System.String  {get;set;}
+				ServiceName 				Property			System.String  {get;set;}
+				ServicesDependedOn 			Property			Deserialized.System.ServiceProcess.ServiceController[]  {get
+				ServiceType 				Property			System.String  {get;set;}
+				Site 						Property			{get;set;}
+				Status 						Property			System.String  {get;set;} 
+
+				Jak łatwo zauważyć, praktycznie wszystkie metody obiektów zniknęły — z wyjątkiem
+				uniwersalnej metody ToString(), wspólnej dla wszystkich obiektów. Element otrzymany
+				w wyniku działania polecenia zdalnego to przeznaczona tylko do odczytu kopia
+				obiektu, stąd nie możesz jej „poprosić”, aby wykonywała takie operacje jak zatrzymywanie,
+				wstrzymywanie czy wznawianie. Wynika stąd jasno, że wszelkie działania, które
+				chcesz przeprowadzić za pomocą wykonywanego zdalnie polecenia, powinny być zawarte
+				w bloku skryptu wysyłanym do komputera zdalnego; w ten sposób możesz pracować
+				na obiektach, które są „żywe” i nadal posiadają wszystkie swoje metody.
 
 			13.6. Ale poczekaj, jest jeszcze coś więcej 220
+
+				We wszystkich poprzednich przykładach używaliśmy połączeń zdalnych tworzonych
+				ad hoc, co oznacza, że w wierszu polecenia podawaliśmy nazwy komputerów. Jeżeli
+				jednak zamierzasz ponownie łączyć się z tym samym komputerem (lub komputerami)
+				kilka razy w krótkim czasie, możesz utworzyć trwałe połączenia przeznaczone do wielokrotnego
+				użytku. Omawiamy tę technikę w rozdziale 20.
+
+					Musimy tutaj jednak zauważyć, że nie każda firma zezwala na uruchamianie komunikacji
+				zdalnej z użyciem powłoki PowerShell — a przynajmniej nie nastąpi to tak szybko.
+				Firmy, które wdrożyły bardzo restrykcyjne zasady zabezpieczeń, mogą na przykład
+				mieć zapory sieciowe działające na wszystkich komputerach klienckich i serwerach,
+				które to zapory blokują połączenia zdalne. Jeżeli Twoja firma do nich należy, powinieneś
+				sprawdzić, czy w ustawieniach zapory sieciowej istnieje wyjątek dotyczący protokołu
+				RDP (ang. Remote Desktop Protocol). Z naszych doświadczeń wynika, że jest to
+				dosyć powszechnie tworzony wyjątek, ponieważ administratorzy systemów z oczywistych
+				powodów potrzebują zdalnej łączności z serwerami. Jeżeli połączenia RDP są
+				dozwolone, spróbuj porozmawiać z administratorami o zezwoleniu na komunikację
+				zdalną przy użyciu powłoki PowerShell. Ponieważ połączenia zdalne mogą być kontrolowane
+				(takie połączenia, podobnie jak dostęp do udziałów sieciowych, mogą się pojawiać
+				w dziennikach zdarzeń), są zazwyczaj domyślnie udostępniane tylko administratorom.
+				Takie połączenia pod względem bezpieczeństwa nie różnią się wiele od połączeń
+				RDP, a jednocześnie wnoszą znacznie mniejszy narzut na obciążenie komputerów
+				zdalnych niż połączenia RDP.
+
 			13.7. Opcje komunikacji zdalnej 221
+
+				Jeżeli uważnie zapoznasz się z plikami pomocy, z pewnością zauważysz, że zarówno
+				polecenie Invoke-Command, jak i Enter-PSSession mają parametr -SessionOption, który akceptuje
+				obiekt <PSSessionOption>. O co w tym wszystkim chodzi?
+
+				Jak już wcześniej wspominaliśmy, po uruchomieniu każde z tych poleceń tworzy
+				nowe połączenie powłoki PowerShell lub — inaczej mówiąc — nową sesję połączenia,
+				a następnie po wykonaniu zadania automatycznie zamyka taką sesję. Jeżeli chcesz zmodyfikować
+				sposób tworzenia sesji, możesz to zrobić przy użyciu odpowiedniego zestawu
+				opcji, definiowanego za pomocą polecenia New-PSSessionOption. Możesz go użyć do
+				określenia między innymi następujących elementów:
+
+					* definiowania limitów czasu na otwarcie, anulowania i okresu bezczynności połączenia,
+					* włączania i wyłączania kompresji i (lub) szyfrowania strumienia danych,
+
+					* definiowania różnych opcji związanych z przesyłaniem ruchu przez serwery
+					proxy,
+
+					* pomijania certyfikatów SSL komputera zdalnego, nazw i innych mechanizmów
+					bezpieczeństwa.
+
+				Przykładowo, oto jak możesz otworzyć sesję zdalną i pominąć sprawdzanie nazwy
+				komputera:
+
+				PS C:\> Enter-PSSession -ComputerName DONJONESE408 -SessionOption (New-PSSessionOption -SkipCNCheck)
+				[DONJONESE408]: PS C:\Users\donjones\Documents>
+
+				Uważnie zapoznaj się z zawartością plików pomocy polecenia New-PSSessionOption, aby
+				przekonać się, do czego jeszcze możesz go używać. W rozdziale 20. zastosujemy kilka
+				z tych opcji do wykonywania różnych zaawansowanych zadań wykorzystujących połączenia
+				zdalne.
+
 			13.8. Najczęściej spotykane problemy 222
+
+				Niemal zawsze, kiedy w trakcie naszych szkoleń rozpoczynamy omawianie zagadnień
+				związanych z komunikacją zdalną, pojawiają się niektóre typowe, związane z tym problemy:
+
+					* Domyślnie połączenia zdalne działają tylko z rzeczywistymi nazwami komputerów
+					zdalnych, co oznacza, że w takich poleceniach nie możemy używać aliasów
+					DNS ani adresów IP. W rozdziale 23. omawiamy niektóre z przyczyn tego ograniczenia
+					i pokazujemy, jak je obejść.
+
+					* Mechanizm tworzenia połączeń zdalnych powłoki PowerShell został zaprojektowany
+					tak, aby takie połączenia mogły być mniej lub bardziej automatycznie
+					konfigurowane w domenie. Jeżeli wszystkie zaangażowane komputery i konta użytkowników
+					należą do tej samej domeny (lub domen powiązanych relacjami zaufania),
+					połączenia między nimi zazwyczaj będą działać świetnie. Jeżeli tak nie jest,
+					powinieneś zapoznać się z zawartością pliku pomocy about_remote_troubleshooting
+					i uważnie zagłębić się w opisywane tam szczegóły. Jednym ze scenariuszy, w którym
+					być może będziesz musiał tak zrobić, jest tworzenie połączeń zdalnych
+					między komputerami znajdującymi się w różnych domenach. Aby takie połączenia
+					działały poprawnie, może być konieczna niewielka modyfikacja ustawień
+					konfiguracyjnych, ale na szczęście w pliku pomocy znajdziesz wszystkie niezbędne
+					szczegóły.
+
+					* Kiedy wywołujesz polecenie zdalne, nakazujesz komputerowi zdalnemu uruchomienie
+					powłoki PowerShell, wykonanie odpowiedniego polecenia, a następnie
+					zamknięcie powłoki PowerShell. Kolejne polecenie, które zostanie po pewnym
+					czasie uruchomione na tym samym komputerze zdalnym, rozpocznie całą
+					procedurę od zera — nic, co zostało uruchomione w pierwszym wywołaniu, nie
+					będzie już działać. Jeżeli musisz wykonać całą serię powiązanych ze sobą poleceń,
+					powinieneś umieścić je wszystkie w tym samym wywołaniu.
+
+					* Upewnij się, że używasz powłoki PowerShell jako administrator systemu, szczególnie
+					jeżeli Twój komputer ma włączony mechanizm kontroli konta użytkownika
+					(UAC — ang. User Account Control). Jeżeli konto, z którego korzystasz, nie ma
+					uprawnień administratora na komputerze zdalnym, powinieneś użyć parametru
+					-credential polecenia Enter-PSSession lub polecenia Invoke-Command i określić
+					alternatywne konto użytkownika, które posiada uprawnienia administratora.
+
+					* Jeśli używasz lokalnej zapory sieciowej, innej niż wbudowana zapora systemu
+					Windows, polecenie Enable-PSRemoting nie będzie w stanie automatycznie skonfigurować
+					wymaganych wyjątków zapory. W takiej sytuacji musisz to zrobić ręcznie.
+					Jeżeli połączenie zdalne będzie musiało po drodze przejść przez inną zaporę
+					sieciową, na przykład zaimplementowaną na routerze lub serwerze proxy, to
+					również najprawdopodobniej nie obejdzie się bez ręcznego utworzenia odpowiedniego
+					wyjątku dla takiego połączenia.
+
+					* Nie zapominaj, że wszelkie ustawienia lokalne mogą być odgórnie zastępowane
+					przez odpowiednie zasady grupy. Nieraz na własne oczy widzieliśmy, jak mniej
+					rozgarnięci administratorzy przez wiele godzin zmagają się z konfiguracją systemu,
+					usiłując włączyć połączenia zdalne tylko po to, aby w końcu odkryć, że ich
+					ustawienia zostały nadpisane przez GPO. Zdarzało się i tak, że takie czy inne
+					ustawienia GPO zostały utworzone dawno temu i wszyscy już o nich zapomnieli.
+					Nigdy nie zakładaj, że ustawienia GPO Ciebie nie dotyczą; zawsze najpierw
+					sprawdź, czy tak jest na pewno.
+
+-------------------------------------- tu skończyłem ---- 20.12.24r ---- str. 219 -> 223 ---
+
 			13.9. Ćwiczenia 223
+
+UWAGA Do wykonania opisanych niżej ćwiczeń potrzebny Ci będzie dowolny
+komputer z zainstalowaną powłoką PowerShell w wersji 3 lub nowszej. W idealnej
+sytuacji powinieneś mieć do dyspozycji co najmniej dwa takie komputery,
+które należą do tej samej domeny Active Directory, ale jeżeli posiadasz tylko jeden
+komputer, to też nie będzie problemu.
+Nadszedł czas, aby połączyć to, czego nauczyłeś się w tym rozdziale na temat połączeń
+zdalnych, z wiedzą i umiejętnościami, które nabyłeś w poprzednich rozdziałach. Spróbuj
+samodzielnie wykonać następujące zadania:
+1. Nawiąż połączenie typu jeden-do-jednego z komputerem zdalnym (jeżeli masz
+do dyspozycji tylko jeden komputer, w roli komputera zdalnego możesz użyć adresu
+localhost). Spróbuj zdalnie uruchomić program Notepad.exe. Co się wydarzyło?
+2. Za pomocą polecenia Invoke-Command pobierz z jednego lub dwóch komputerów
+zdalnych listę usług, które nie zostały uruchomione (jeżeli masz tylko jeden
+komputer, możesz dwa razy użyć adresu localhost). Sformatuj wyniki działania
+polecenia jako szeroką listę. (Wskazówka: możesz najpierw pobierać wyniki i formatować
+je na swoim komputerze lokalnym — nie powinieneś umieszczać poleceń
+z rodziny Format- w komendach wywoływanych zdalnie).
+3. Użyj polecenia Invoke-Command, aby uzyskać listę 10 procesów, które zużywają
+najwięcej zasobów pamięci wirtualnej (VM). Jeżeli masz taką możliwość, pobierz
+dane z jednego lub dwóch komputerów zdalnych; jeżeli dysponujesz tylko jednym
+komputerem, dwukrotnie użyj hosta localhost.
+4. Utwórz plik tekstowy zawierający nazwy trzech komputerów, po jednej nazwie
+w każdym wierszu. Jeżeli masz dostęp tylko do jednego komputera, możesz
+trzykrotnie użyć tej samej nazwy komputera bądź nawet trzy razy użyć adresu
+localhost. Następnie zastosuj polecenie Invoke-Command, aby pobrać 100 nowych
+wpisów dziennika zdarzeń aplikacji z komputerów, których nazwy zostały wymienione
+w tym pliku.
+5. Za pomocą polecenia Invoke-Command spróbuj wyświetlić wartości właściwości
+ProductName, EditionID oraz CurrentVersion z klucza rejestru HKEY_Local_Machine\
+SOFTWARE\Microsoft\Windows NT\CurrentVersion\ jednego lub kilku komputerów
+zdalnych. (Wskazówka: wykonanie zadania będzie wymagało pobrania właściwości
+wybranego elementu).
 			13.10. Co dalej? 224
+
 			13.11. Odpowiedzi 224
+
