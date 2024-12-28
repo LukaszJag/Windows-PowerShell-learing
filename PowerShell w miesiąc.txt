@@ -1386,7 +1386,6 @@ NOTATKI DO:
 
 					16. Dobrze
 
-
 		Rozdział 4. Uruchamianie poleceń 65
 
 			Spis - Rozdzaiał 4
@@ -1991,7 +1990,7 @@ NOTATKI DO:
 
 			4.8. Jak radzić sobie z błędami 78
 
-NOWY SPOSÓB ROBIENIA NOTATEK - WZOROWANY M.IN. NA: https://lifegeek.pl/jak-robic-lepsze-notatki-z-ksiazek/
+		NOWY SPOSÓB ROBIENIA NOTATEK - WZOROWANY M.IN. NA: https://lifegeek.pl/jak-robic-lepsze-notatki-z-ksiazek/
 
 		
 			W razie błedu po wpisaniu komendy zostanie wyświetlony komunikat zawierający m. in. miejsce błędu np.:
@@ -2045,10 +2044,6 @@ NOWY SPOSÓB ROBIENIA NOTATEK - WZOROWANY M.IN. NA: https://lifegeek.pl/jak-robi
 				8
 				Get-Help Get-NetFirewallRule -Detailed ->
 				Get-NetFirewallRule -Direction Inbound
-
-
-
-
 
 		Rozdział 5. Praca z dostawcami 83
 
@@ -2314,8 +2309,6 @@ NOWY SPOSÓB ROBIENIA NOTATEK - WZOROWANY M.IN. NA: https://lifegeek.pl/jak-robi
 				5. Inaczej ale dobrze
 				6. Brak mojej odpowiedzi
 
-
-
 		Rozdział 6. Potoki — łączenie poleceń 97
 
 				Powłoka PowerShell powala na łączenie wielu poleceń w potężne, jednowierszowe sekwencje.
@@ -2580,7 +2573,6 @@ NOWY SPOSÓB ROBIENIA NOTATEK - WZOROWANY M.IN. NA: https://lifegeek.pl/jak-robi
 
 
 			6.8. Odpowiedzi 111
-
 
 		Rozdział 7. Dodawanie poleceń 113
 
@@ -2894,9 +2886,6 @@ NOWY SPOSÓB ROBIENIA NOTATEK - WZOROWANY M.IN. NA: https://lifegeek.pl/jak-robi
 			7.12.2 Moje odpowiedzi
 
 				Nie byłem wstanie samemu tego zrobić ponieważ nie rozumiałem do końca polecenia ale po przeczytaniu odpowiedzi już rozumiem i byłbym w stanie sam to zrobić
-
-
-
 
 		Rozdział 8. Obiekty — dane pod inną nazwą 129
 
@@ -3311,7 +3300,6 @@ NOWY SPOSÓB ROBIENIA NOTATEK - WZOROWANY M.IN. NA: https://lifegeek.pl/jak-robi
 				8 +
 
 				punkty: 4/8
-
 
 		Rozdział 9. Potoki — zaglądamy nieco głębiej 143
 
@@ -5905,43 +5893,412 @@ NOWY SPOSÓB ROBIENIA NOTATEK - WZOROWANY M.IN. NA: https://lifegeek.pl/jak-robi
 					Nigdy nie zakładaj, że ustawienia GPO Ciebie nie dotyczą; zawsze najpierw
 					sprawdź, czy tak jest na pewno.
 
--------------------------------------- tu skończyłem ---- 20.12.24r ---- str. 219 -> 223 ---
+
 
 			13.9. Ćwiczenia 223
 
-UWAGA Do wykonania opisanych niżej ćwiczeń potrzebny Ci będzie dowolny
-komputer z zainstalowaną powłoką PowerShell w wersji 3 lub nowszej. W idealnej
-sytuacji powinieneś mieć do dyspozycji co najmniej dwa takie komputery,
-które należą do tej samej domeny Active Directory, ale jeżeli posiadasz tylko jeden
-komputer, to też nie będzie problemu.
-Nadszedł czas, aby połączyć to, czego nauczyłeś się w tym rozdziale na temat połączeń
-zdalnych, z wiedzą i umiejętnościami, które nabyłeś w poprzednich rozdziałach. Spróbuj
-samodzielnie wykonać następujące zadania:
-1. Nawiąż połączenie typu jeden-do-jednego z komputerem zdalnym (jeżeli masz
-do dyspozycji tylko jeden komputer, w roli komputera zdalnego możesz użyć adresu
-localhost). Spróbuj zdalnie uruchomić program Notepad.exe. Co się wydarzyło?
-2. Za pomocą polecenia Invoke-Command pobierz z jednego lub dwóch komputerów
-zdalnych listę usług, które nie zostały uruchomione (jeżeli masz tylko jeden
-komputer, możesz dwa razy użyć adresu localhost). Sformatuj wyniki działania
-polecenia jako szeroką listę. (Wskazówka: możesz najpierw pobierać wyniki i formatować
-je na swoim komputerze lokalnym — nie powinieneś umieszczać poleceń
-z rodziny Format- w komendach wywoływanych zdalnie).
-3. Użyj polecenia Invoke-Command, aby uzyskać listę 10 procesów, które zużywają
-najwięcej zasobów pamięci wirtualnej (VM). Jeżeli masz taką możliwość, pobierz
-dane z jednego lub dwóch komputerów zdalnych; jeżeli dysponujesz tylko jednym
-komputerem, dwukrotnie użyj hosta localhost.
-4. Utwórz plik tekstowy zawierający nazwy trzech komputerów, po jednej nazwie
-w każdym wierszu. Jeżeli masz dostęp tylko do jednego komputera, możesz
-trzykrotnie użyć tej samej nazwy komputera bądź nawet trzy razy użyć adresu
-localhost. Następnie zastosuj polecenie Invoke-Command, aby pobrać 100 nowych
-wpisów dziennika zdarzeń aplikacji z komputerów, których nazwy zostały wymienione
-w tym pliku.
-5. Za pomocą polecenia Invoke-Command spróbuj wyświetlić wartości właściwości
-ProductName, EditionID oraz CurrentVersion z klucza rejestru HKEY_Local_Machine\
-SOFTWARE\Microsoft\Windows NT\CurrentVersion\ jednego lub kilku komputerów
-zdalnych. (Wskazówka: wykonanie zadania będzie wymagało pobrania właściwości
-wybranego elementu).
+				UWAGA Do wykonania opisanych niżej ćwiczeń potrzebny Ci będzie dowolny
+				komputer z zainstalowaną powłoką PowerShell w wersji 3 lub nowszej. W idealnej
+				sytuacji powinieneś mieć do dyspozycji co najmniej dwa takie komputery,
+				które należą do tej samej domeny Active Directory, ale jeżeli posiadasz tylko jeden
+				komputer, to też nie będzie problemu.
+
+				Nadszedł czas, aby połączyć to, czego nauczyłeś się w tym rozdziale na temat połączeń
+				zdalnych, z wiedzą i umiejętnościami, które nabyłeś w poprzednich rozdziałach. Spróbuj
+				samodzielnie wykonać następujące zadania:
+
+				1. Nawiąż połączenie typu jeden-do-jednego z komputerem zdalnym (jeżeli masz
+				do dyspozycji tylko jeden komputer, w roli komputera zdalnego możesz użyć adresu
+				localhost). Spróbuj zdalnie uruchomić program Notepad.exe. Co się wydarzyło?
+
+				2. Za pomocą polecenia Invoke-Command pobierz z jednego lub dwóch komputerów
+				zdalnych listę usług, które nie zostały uruchomione (jeżeli masz tylko jeden
+				komputer, możesz dwa razy użyć adresu localhost). Sformatuj wyniki działania
+				polecenia jako szeroką listę. (Wskazówka: możesz najpierw pobierać wyniki i formatować
+				je na swoim komputerze lokalnym — nie powinieneś umieszczać poleceń
+				z rodziny Format- w komendach wywoływanych zdalnie).
+
+				3. Użyj polecenia Invoke-Command, aby uzyskać listę 10 procesów, które zużywają
+				najwięcej zasobów pamięci wirtualnej (VM). Jeżeli masz taką możliwość, pobierz
+				dane z jednego lub dwóch komputerów zdalnych; jeżeli dysponujesz tylko jednym
+				komputerem, dwukrotnie użyj hosta localhost.
+
+				4. Utwórz plik tekstowy zawierający nazwy trzech komputerów, po jednej nazwie
+				w każdym wierszu. Jeżeli masz dostęp tylko do jednego komputera, możesz
+				trzykrotnie użyć tej samej nazwy komputera bądź nawet trzy razy użyć adresu
+				localhost. Następnie zastosuj polecenie Invoke-Command, aby pobrać 100 nowych
+				wpisów dziennika zdarzeń aplikacji z komputerów, których nazwy zostały wymienione
+				w tym pliku.
+
+				5. Za pomocą polecenia Invoke-Command spróbuj wyświetlić wartości właściwości
+				ProductName, EditionID oraz CurrentVersion z klucza rejestru HKEY_Local_Machine\
+				SOFTWARE\Microsoft\Windows NT\CurrentVersion\ jednego lub kilku komputerów
+				zdalnych. (Wskazówka: wykonanie zadania będzie wymagało pobrania właściwości
+				wybranego elementu).
+
+
 			13.10. Co dalej? 224
 
+				Oczywiście moglibyśmy napisać dużo więcej na temat tworzenia połączeń zdalnych
+				z użyciem powłoki PowerShell — wystarczy wspomnieć, że w kolejnym rozdziale
+				nadal będziemy zajmować się tą tematyką. Niestety niektóre z trudniejszych zagadnień
+				związanych z komunikacją zdalną nie są dobrze udokumentowane, dlatego gorąco zachęcamy
+				Cię do odwiedzenia witryny PowerShell.org, a dokładniej sekcji e-booków,
+				gdzie Don wraz z dr. Tobiasem Weltnerem (MVP) przygotowali dla Ciebie obszerną
+				(i darmową!) publikację zatytułowaną Secrets of PowerShell Remoting. Znajdziesz tam
+				trochę podstawowych informacji zawartych również w tym rozdziale, ale przewodnik
+				ten skupia się przede wszystkim na bardzo szczegółowych instrukcjach krok po kroku
+				(łącznie z kolorowymi zrzutami ekranu), które pokazują, jak skonfigurować różne scenariusze
+				zdalnego działania. Przewodnik omawia również niektóre bardziej szczegółowe
+				informacje na temat protokołów komunikacyjnych i rozwiązywania problemów,
+				a nawet zawiera krótką sekcję o tym, jak zapytać administratora systemu o możliwość
+				włączenia zdalnego dostępu. Przewodnik jest okresowo aktualizowany, więc sprawdzaj
+				go co kilka miesięcy, aby upewnić się, że masz jego najnowszą wersję. Nie zapominaj
+				również, że na forach witryny PowerShell.org możesz dotrzeć ze swoimi pytaniami
+				bezpośrednio do Dona.
+
 			13.11. Odpowiedzi 224
+
+				1. Enter-PSSession Server01
+				[Server01] PS C:\Users\Administrator\Documents> Notepad
+				Proces Notatnika rozpocznie działanie, nie będziesz miał z nim żadnej możliwości
+				interakcji (ani lokalnie, ani zdalnie). W rzeczywistości po uruchomieniu
+				w ten sposób Notatnika znak zachęty powłoki PowerShell nie pojawi się ponownie
+				dopóty, dopóki proces Notatnika nie zakończy działania; alternatywnym poleceniem
+				pozwalającym na uruchomienie Notatnika jest Start-Process Notepad.
+				
+				2. Invoke-Command -scriptblock {get-service | where {$_.status -eq
+				"stopped"}} -computername Server01,Server02 | format-wide -Column 4
+				
+				3. Invoke-Command -scriptblock {get-process | sort VM -Descending |
+				Select-first 10} –computername Server01,Server02
+				
+				4. Invoke-Command -scriptblock {get-eventlog -LogName Application -
+				Newest 100} -ComputerName (Get-Content computers.txt)
+				
+				5. invoke-command -scriptblock{get-itemproperty
+				'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\' | Select
+				ProductName,EditionID,CurrentVersion} -computername Server01,Server02
+
+
+			13.11.2 Moje odpowiedzi
+				
+				Brak pownieważ nie działa mi remote session jednakże dalej będe kontynłować próby mimo przejścia do dalszych materiałów w książce
+
+		Rozdział 14. Zastosowanie mechanizmu WMI oraz standardu CIM 225
+
+				Z niecierpliwością oczekiwaliśmy dobrej okazji do napisania tego rozdziału i jednocześnie
+				trochę się tego obawialiśmy. Mechanizm Windows Management Instrumentation
+				(WMI) jest prawdopodobnie jedną z najlepszych rzeczy, jakie Microsoft zaoferował
+				administratorom. Z drugiej strony to także jedna z najgorszych rzeczy, którą Microsoft
+				mógł nam zrobić. Mechanizm WMI umożliwia łatwe zbieranie niesamowitych ilości
+				informacji systemowych z komputera, ale również czasami jest bardzo tajemniczy i nieprzenikniony,
+				a jego dokumentacja z pewnością nie jest przyjazna dla użytkownika.
+				W tym rozdziale pokażemy, w jaki sposób możesz korzystać z mechanizmu WMI z poziomu
+				powłoki PowerShell, objaśnimy, jak to działa, i wskażemy niektóre z jego mniej
+				pięknych aspektów, tak abyś miał pełny obraz tego, z czym masz do czynienia.
+					
+					Chcemy podkreślić, że WMI jest technologią zewnętrzną; powłoka PowerShell jedynie
+				z nią współpracuje. W niniejszym rozdziale skupimy się na tym, jak to robi powłoka
+				PowerShell, a nie będziemy omawiać wewnętrznych tajemnic samego mechanizmu
+				WMI. Jeżeli chcesz dalej badać WMI, na końcu tego rozdziału znajdziesz kilka
+				naszych sugestii. Pamiętaj, że powłoka PowerShell v3 poczyniła niesamowite postępy
+				w minimalizowaniu ilości pracy, którą musisz włożyć w to, aby korzystać z WMI.
+					
+					Należy również podkreślić, że WMI to narzędzie do zarządzania systemem Windows;
+				jest to mechanizm specyficzny dla tego systemu i nie istnieje w systemach takich
+				jak Linux czy macOS. Co prawda w niektórych wersjach Linuksa jest dostępne nieco
+				podobne rozwiązanie o nazwie OMI (ang. Open Management Instrumentation), ale
+				w chwili kiedy powstawała ta książka, powłoka PowerShell dla systemów Linux i macOS
+				jeszcze nie współdziałała z OMI.
+
+			14.1. Podstawowe elementy WMI 226
+
+				W typowym komputerze działającym pod kontrolą systemu Windows możemy znaleźć
+				dziesiątki tysięcy informacji związanych z zarządzaniem, a mechanizm WMI dąży do
+				zorganizowania tego pozornego chaosu w coś, co jest bardziej przystępne dla użytkownika.
+
+					Na najwyższym poziomie hierarchii WMI jest podzielony na tzw. przestrzenie
+				nazw (ang. namespaces). Przestrzeń nazw możesz sobie wyobrazić jako swego rodzaju
+				folder powiązany z konkretnym produktem lub technologią. Na przykład przestrzeń
+				nazw root\CIMv2 obejmuje cały system operacyjny Windows oraz informacje o sprzęcie
+				komputerowym, a przestrzeń nazw root\MicrosoftDNS zawiera wszystkie informacje
+				o serwerze DNS (przy założeniu, że zainstalowałeś tę rolę w swoim systemie). W komputerach
+				klienckich przestrzeń nazw root\SecurityCenter zawiera informacje na temat
+				zapór sieciowych, programów antywirusowych i programów antyszpiegowskich.
+
+				UWAGA 
+					Zawartość przestrzeni nazw root\SecurityCenter różni się w zależności
+					od tego, co jest zainstalowane w danym komputerze. Co więcej, nowsze wersje
+					systemu Windows używają przestrzeni root\SecurityCenter2, co jest dobrym
+					przykładem tego, jak mylący może być mechanizm WMI.
+
+				Na rysunku 14.1 pokazano niektóre przestrzenie nazw dostępne w naszym komputerze.
+				Informację o tym wygenerowaliśmy za pomocą przystawki WMI Control konsoli
+				MMC (ang. Microsoft Management Console).
+
+				----------------------------------------------------
+				Rysunek 14.1. Przeglądanie przestrzeni nazw WMI
+				----------------------------------------------------
+
+				W obrębie przestrzeni nazw WMI dzieli się na serię klas. Klasa reprezentuje komponent
+				zarządzania, który WMI potrafi odpytać. Przykładowo, klasa AntivirusProduct z przestrzeni
+				root\SecurityCenter została zaprojektowana w celu przechowywania informacji
+				o produktach antyspyware, a klasa Win32_LogicalDisk w przestrzeni root\CIMv2 jest
+				przeznaczona do przechowywania informacji o dyskach logicznych. Nawet jednak jeśli
+				dana klasa istnieje w komputerze, nie oznacza to jeszcze, że musi on posiadać taki
+				komponent; na przykład klasa Win32_TapeDrive jest obecna we wszystkich wersjach
+				systemu Windows, niezależnie od tego, czy napęd taśmowy jest zainstalowany, czy nie.
+
+				UWAGA 
+					Jeszcze raz przypominamy, że nie każdy komputer zawiera te same
+					przestrzenie nazw lub klasy WMI. Na przykład komputery z nowszym systemem
+					Windows oprócz przestrzeni nazw root\SecurityCenter mają również przestrzeń
+					nazw root\SecurityCenter2, gdzie znajdują się wszystkie użyteczne informacje
+					o produktach związanych z bezpieczeństwem systemu.
+
+				Poniżej przedstawiamy prosty przykład zapytania klasy AntiSpywareProduct z przestrzeni
+				nazw root\SecurityCenter2; uważnie przyjrzyj się wynikom działania tego polecenia:
+
+				PS C:\> Get-CimInstance -Namespace root\securitycenter2 -ClassName antispywareproduct
+
+				UWAGA 
+				Aby wykonać powyższe polecenie, musisz korzystać z powłoki PowerShell
+				v3 lub nowszej; o poleceniu Get-CimInstance dowiesz się czegoś więcej
+				już za chwilę.
+
+				Jeżeli masz jeden lub więcej zarządzalnych komponentów, będziesz mieć odpowiadającą
+				im liczbę instancji danej klasy. Instancja to rzeczywiste wystąpienie czegoś reprezentowanego
+				przez daną klasę. Jeżeli Twój komputer ma jeden BIOS (jak wszystkie
+				komputery), będziesz mieć jedną instancję klasy Win32_BIOS w przestrzeni nazw root\
+				CIMv2; jeżeli Twój komputer ma zainstalowane 100 usług działających w tle, będziesz
+				miał 100 instancji klasy Win32_Service. Zauważ, że nazwy klas w przestrzeni root\CIMv2
+				zwykle zaczynają się od ciągu znaków Win32_ (nawet na maszynach 64-bitowych) lub CIM_
+				(ang. Common Information Model; standard, na bazie którego zbudowany jest WMI).
+				W innych przestrzeniach nazw przedrostki nazw klas nie są zwykle używane. W różnych
+				przestrzeniach nazw mogą się znajdować klasy o takich samych nazwach. Jest to
+				co prawda rzadko spotykane, ale WMI na to pozwala, ponieważ każda przestrzeń nazw
+				działa jako rodzaj osobnego kontenera. Kiedy odwołujesz się do danej klasy, musisz
+				używać odpowiedniej nazwy przestrzeni nazw, aby WMI wiedział, gdzie szukać danej
+				klasy — dzięki temu nie będą mylone dwie klasy o takich samych nazwach, ale znajdujące
+				się w różnych przestrzeniach nazw.
+
+					Wszystkie te instancje, klasy i inne komponenty egzystują w czymś, co nosi nazwę
+				repozytorium WMI (ang. WMI repository). W starszych wersjach systemu Windows
+				zdarzało się, że repozytorium mogło czasami zostać uszkodzone i nie nadawało się do
+				użytku, a użytkownik musiał je przebudować; na szczęście od czasu pojawienia się systemu
+				Windows 7 nie jest to zjawisko zbyt częste.
+					
+					Na pierwszy rzut oka korzystanie z mechanizmu WMI wydaje się dość proste:
+				użytkownik sprawdza, która klasa WMI zawiera żądane informacje, wysyła zapytanie
+				do instancji tej klasy, a następnie wyświetla właściwości otrzymanych obiektów klasy.
+				W niektórych przypadkach możesz uruchamiać wybrane metody danej instancji, pozwalające
+				na wykonanie określonych akcji lub dokonanie zmian w konfiguracji.
+
+			14.2. Złe wieści na temat usługi WMI 228
+
+				Niestety przez większość czasu (ostatnio sytuacja nieco się zmieniła) firma Microsoft
+				utrzymywała mechanizm WMI pod ścisłą kontrolą. Microsoft ustanowił zestaw standardów
+				programowania, ale poszczególne grupy produktów zostały mniej lub bardziej
+				pozostawione własnemu losowi, w wyniku czego pozwolono różnym producentom na
+				określanie sposobu wdrażania nowych klas i ich dokumentowania, tak więc mechanizm
+				WMI może być dla użytkownika nieco zagmatwany i dezorientujący.
+
+					Przykładowo, w przestrzeni nazw root\CIMv2 tylko kilka klas posiada jakieś metody
+				umożliwiające zmianę ustawień konfiguracyjnych. Właściwości obiektów możemy
+				bezpośrednio tylko odczytywać, co oznacza, że do wprowadzania zmian musimy mieć
+				odpowiednią metodę; jeżeli taka metoda nie istnieje, do wprowadzania zmian nie możemy
+				użyć mechanizmu WMI. Kiedy zespół serwera IIS zaimplementował mechanizm
+				WMI (dla IIS wersji 6), jego deweloperzy wdrożyli równoległe klasy dla wielu
+				elementów. Podajmy przykład — strona internetowa może być reprezentowana przez
+				jedną klasę, która ma typowe właściwości przeznaczone tylko do odczytu, ale także
+				przez drugą klasę, posiadającą właściwości do odczytu i zapisu, których wartości można
+				zmienić, co dla użytkownika może być bardzo mylące. Całe zamieszanie pogłębia
+				się jeszcze z powodu braku dobrej dokumentacji na temat korzystania z tych klas, ponieważ
+				zgodnie z początkowymi zamierzeniami zespołu deweloperów serwera IIS takie
+				klasy miały być używane przez ich własne narzędzia, a nie bezpośrednio przez administratorów.
+				Po pewnym czasie jednak deweloperzy serwera IIS całkowicie wycofali
+				się z używania WMI jako interfejsu zarządzania, a począwszy od wersji v7.5 skupili się
+				na cmdletach powłoki PowerShell i dostawcach PSProvider.
+
+					Firma Microsoft nie ma reguły, która mówi, że każdy produkt musi korzystać z mechanizmu
+				WMI ani że jeśli korzysta z usługi WMI, musi udostępniać każdy możliwy
+				komponent za pośrednictwem WMI. Przykładowo, serwer DHCP firmy Microsoft jest
+				całkowicie niedostępny z poziomu WMI, podobnie było ze starym serwerem WINS.
+				Choć w praktyce możemy zapytać na przykład o konfigurację karty sieciowej, to nie
+				otrzymamy już informacji o prędkości łącza, ponieważ takie dane nie są dostarczane.
+				Chociaż większość klas Win32_ jest dobrze udokumentowana, to już w przypadku klas
+				znajdujących się w innych przestrzeniach nazw jest jak na lekarstwo dokumentacji.
+				Repozytorium WMI nie można przeszukiwać, więc proces wyszukiwania potrzebnej
+				klasy może być czasochłonny i frustrujący (chociaż w następnej sekcji spróbujemy Ci
+				nieco w tym pomóc).
+
+					Dobrą wiadomością jest to, że firma Microsoft stara się dostarczyć odpowiednie
+				cmdlety powłoki PowerShell dla jak największej liczby zadań związanych z zarządzaniem.
+				Jeszcze nie tak dawno temu mechanizm WMI był jedynym praktycznym sposobem
+				umożliwiającym przeprowadzenie programowego restartu komputera zdalnego; można
+				było tego dokonać przy użyciu odpowiedniej metody klasy Win32_OperatingSystem.
+				Obecnie powłoka PowerShell udostępnia polecenie Restart-Computer, pozwalające na
+				wykonanie takiego zadania. W niektórych przypadkach polecenia cmdlet wewnętrznie
+				korzystają z usług WMI, ale w takich sytuacjach użytkownik nie ma żadnej potrzeby
+				bezpośredniej interakcji z WMI. Polecenia cmdlet zapewniają bardziej spójny interfejs
+				dla użytkownika i są prawie zawsze znacznie lepiej udokumentowane. Oczywiście mechanizm
+				WMI jeszcze nie zamierza zniknąć, ale z czasem prawdopodobnie będziesz
+				coraz rzadziej musiał z niego korzystać.
+
+					W rzeczywistości począwszy od powłoki PowerShell w wersji v3 (szczególnie w najnowszych
+				wersjach systemu Windows, takich jak Windows 8, Windows Server 2012
+				i nowszych) zauważysz wiele poleceń CIM, tak jak to pokazano na rysunku 14.2, na
+				którym zamieszczono fragment wyników działania polecenia Get-Command. W większości
+				przypadków są to swego rodzaju „polecenia opakowujące” dla odpowiednich klas
+				WMI, dzięki którym możesz pracować z mechanizmem WMI w bardziej „powershellowy”
+				sposób. Takich cmdletów używa się tak, jak każdego innego polecenia, łącznie z wyświetlaniem
+				dla nich zawartości plików pomocy, co czyni je bardziej spójnymi z resztą
+				poleceń powłoki PowerShell i pomaga ukryć niektóre z najbardziej irytujących ekscentryzmów
+				mechanizmu WMI.
+
+				------------------------------------------------------------------------
+				Rysunek 14.2. Polecenia CIM są „opakowaniami” dla odpowiednich klas WMI
+				------------------------------------------------------------------------
+
+			14.3. Eksplorowanie WMI 230
+
+				Być może najłatwiejszym sposobem rozpoczęcia korzystania z WMI jest odstawienie
+				na bok powłoki PowerShell i samodzielna eksploracja mechanizmu WMI. Użyjemy do
+				tego celu darmowego narzędzia o nazwie WMI Explorer. Niestety często narzędzia takie
+				pojawiają się i przemijają jak pory roku, więc nie chcemy wskazywać żadnego z nich
+				w szczególności. Po prostu uruchom swoją ulubioną wyszukiwarkę sieciową, w polu wyszukiwania
+				wpisz WMI Explorer i zobacz, co się pojawi. Możesz również zajrzeć na stronę
+				https://powershell.org/2013/03/08/wmi-explorer/. Korzystając z takich narzędzi, możemy
+				łatwo znaleźć większość tego, czego potrzebujemy z WMI. Wymaga to jednak dużej
+				ilości przeglądania i sporej dozy cierpliwości — nie będziemy więc udawać, że jest
+				to doskonały proces, ale w ostatecznym rozrachunku pozwala osiągnąć zamierzony cel.
+
+					Ponieważ w poszczególnych komputerach mogą występować różne przestrzenie
+				nazw i klasy WMI, powinieneś uruchomić to narzędzie bezpośrednio na tym komputerze,
+				do którego chcesz wysłać zapytanie, tak aby można było sprawdzić zawartość repozytorium
+				WMI tego komputera.
+
+					Załóżmy, że musimy przesłać zapytanie do kilku komputerów klienckich, aby sprawdzić,
+				jak są ustawione domyślne odstępy między ikonami. Jest to zadanie związane z pulpitem
+				systemu Windows, który jest jednym z podstawowych części systemu operacyjnego,
+				więc zaczynamy od klasy root\CIMV2, pokazanej w widoku drzewa z lewej strony
+				okna naszego programu WMI Explorer (patrz rysunek 14.3). Kliknięcie wybranej przestrzeni
+				nazw powoduje wyświetlenie listy jej klas w panelu w prawej części okna. Możemy
+				śmiało założyć, że wyraz Desktop jest tutaj słowem kluczowym. Przewijając listę dostępnych
+				klas, w końcu odnajdujemy klasę Win32_Desktop i klikamy jej nazwę. W ten sposób
+				uaktywniamy okienko szczegółów w dolnej części okna i przechodzimy na kartę Properties
+				(właściwości), aby zobaczyć, co jest dostępne. Po krótkim sprawdzeniu odnajdujemy właściwość
+				IconSpacing, której wartość jest wyrażana w postaci liczby całkowitej.
+
+					Oczywiście użycie wyszukiwarki sieciowej to kolejny dobry sposób na znalezienie
+				klasy WMI, która Cię interesuje. Tworząc takie zapytania, zazwyczaj poprzedzamy je
+				prefiksem wmi, na przykład wmi icon spacing, co bardzo często daje dobre rezultaty
+				i wskazuje nam właściwy kierunek postępowania. Znalezione przykłady często są powiązane
+				z takimi językami jak VBScript, .NET, a nawet C# czy Visual Basic, ale to jest
+				w porządku, ponieważ jesteśmy zainteresowani nazwą odpowiedniej klasy WMI. Przykładowo,
+				szukając klasy WMI zawierającej informacje o odstępach między ikonami,
+				wpisaliśmy w wyszukiwarce sieciowej frazę wmi icon spacing i pierwszym wynikiem
+				wyszukiwania była strona https://stackoverflow.com/questions/202971/-formula-or-apifor-
+				calulating-desktop-icon-spacing-on-windows-xp, na której znaleźliśmy następujący
+				kod w języku C#:
+
+				ManagementObjectSearcher searcher = new ManagementObjectSearcher("root\\CIMV2","SELECT * FROM
+				Win32_Desktop");
+
+				Nie mamy zielonego pojęcia, co to oznacza, ale Win32_Desktop wygląda jak poprawna
+				nazwa klasy WMI. Nasze następne wyszukiwanie dotyczyło oczywiście tej nazwy klasy,
+
+				-------------------------------
+				Rysunek 14.3. WMI Explorer
+				-------------------------------
+
+				ponieważ bardzo często możemy się w ten sposób przekonać, czy taka klasa posiada
+				odpowiednią dokumentację (o dokumentacjach klas WMI będziemy mówić w nieco
+				dalszej części tego rozdziału).
+
+					Innym podejściem jest użycie samej powłoki PowerShell. Załóżmy, że chcemy wykonać
+				jakąś operację związaną z dyskami. Zaczniemy od znalezienia odpowiedniej
+				przestrzeni nazw. Wiemy jednak, że root\CIMv2 zawiera klasy reprezentujące wszystkie
+				podstawowe elementy systemu operacyjnego i sprzętu, zatem uruchamiamy następujące
+				polecenie:
+
+
+
+				PS C:\> Get-WmiObject -Namespace root\CIMv2 -list | where name -like '*dis*'
+
+
+				 NameSpace: ROOT\CIMv2
+
+				Name                                Methods              Properties
+				----                                -------              ----------
+				CIM_LogicalDisk                     {SetPowerState, R... {Access, Availability, BlockSize, Caption...}
+				Win32_LogicalDisk                   {SetPowerState, R... {Access, Availability, BlockSize, Caption...}
+				Win32_MappedLogicalDisk             {SetPowerState, R... {Access, Availability, BlockSize, Caption...}
+				CIM_DiskPartition                   {SetPowerState, R... {Access, Availability, BlockSize, Bootable...}
+				Win32_DiskPartition                 {SetPowerState, R... {Access, Availability, BlockSize, Bootable...}
+				CIM_DiskDrive                       {SetPowerState, R... {Availability, Capabilities, CapabilityDescriptions, Caption...}
+				Win32_DiskDrive                     {SetPowerState, R... {Availability, BytesPerSector, Capabilities, CapabilityDescriptions...}
+				CIM_DisketteDrive                   {SetPowerState, R... {Availability, Capabilities, CapabilityDescriptions, Caption...}
+				CIM_DiscreteSensor                  {SetPowerState, R... {AcceptableValues, Availability, Caption, ConfigManagerErrorCode...}
+				CIM_Display                         {SetPowerState, R... {Availability, Caption, ConfigManagerErrorCode, ConfigManagerUserConfig...}
+				Win32_DisplayConfiguration          {}                   {BitsPerPel, Caption, Description, DeviceName...}
+				Win32_DisplayControllerConfigura... {}                   {BitsPerPixel, Caption, ColorPlanes, Description...}
+				Win32_LogicalDiskRootDirectory      {}                   {GroupComponent, PartComponent}
+				CIM_LogicalDiskBasedOnPartition     {}                   {Antecedent, Dependent, EndingAddress, StartingAddress}
+				Win32_LogicalDiskToPartition        {}                   {Antecedent, Dependent, EndingAddress, StartingAddress}
+				CIM_LogicalDiskBasedOnVolumeSet     {}                   {Antecedent, Dependent, EndingAddress, StartingAddress}
+				Win32_DiskDriveToDiskPartition      {}                   {Antecedent, Dependent}
+				CIM_RealizesDiskPartition           {}                   {Antecedent, Dependent, StartingAddress}
+				Win32_DiskDrivePhysicalMedia        {}                   {Antecedent, Dependent}
+				Win32_LogonSessionMappedDisk        {}                   {Antecedent, Dependent}
+				Win32_DiskQuota                     {}                   {DiskSpaceUsed, Limit, QuotaVolume, Status...}
+				CIM_DiskSpaceCheck                  {Invoke}             {AvailableDiskSpace, Caption, CheckID, CheckMode...}
+				Win32_OfflineFilesDiskSpaceLimit    {}                   {AutoCacheSizeInMB, TotalSizeInMB}
+				Win32_PerfFormattedData_Counters... {}                   {Caption, Description, FileSystemBytesRead, FileSystemBytesWritten...}
+				Win32_PerfRawData_Counters_FileS... {}                   {Caption, Description, FileSystemBytesRead, FileSystemBytesWritten...}
+				Win32_PerfFormattedData_Counters... {}                   {Caption, Description, Frequency_Object, Frequency_PerfTime...}
+				Win32_PerfRawData_Counters_Stora... {}                   {Caption, Description, Frequency_Object, Frequency_PerfTime...}
+				Win32_PerfFormattedData_Distribu... {}                   {AckMessagesReceivedPersecond, AckMessagesSentPersecond, AdvertiseMessagesReceivedPersecond, AdvertiseMessagesSentPersecond...}
+				Win32_PerfRawData_DistributedRou... {}                   {AckMessagesReceivedPersecond, AckMessagesSentPersecond, AdvertiseMessagesReceivedPersecond, AdvertiseMessagesSentPersecond...}
+				Win32_PerfFormattedData_MSDTC_Di... {}                   {AbortedTransactions, AbortedTransactionsPersec, ActiveTransactions, ActiveTransactionsMaximum...}
+				Win32_PerfRawData_MSDTC_Distribu... {}                   {AbortedTransactions, AbortedTransactionsPersec, ActiveTransactions, ActiveTransactionsMaximum...}
+				Win32_PerfFormattedData_PeerDist... {}                   {BITSBytesfromcache, BITSBytesfromserver, Caption, Description...}
+				Win32_PerfRawData_PeerDistSvc_Br... {}                   {BITSBytesfromcache, BITSBytesfromserver, Caption, Description...}
+				Win32_PerfFormattedData_PerfDisk... {}                   {AvgDiskBytesPerRead, AvgDiskBytesPerTransfer, AvgDiskBytesPerWrite, AvgDiskQueueLength...}
+				Win32_PerfRawData_PerfDisk_Logic... {}                   {AvgDiskBytesPerRead, AvgDiskBytesPerRead_Base, AvgDiskBytesPerTransfer, AvgDiskBytesPerTransfer_Base...}
+				Win32_PerfFormattedData_PerfDisk... {}                   {AvgDiskBytesPerRead, AvgDiskBytesPerTransfer, AvgDiskBytesPerWrite, AvgDiskQueueLength...}
+				Win32_PerfRawData_PerfDisk_Physi... {}                   {AvgDiskBytesPerRead, AvgDiskBytesPerRead_Base, AvgDiskBytesPerTransfer, AvgDiskBytesPerTransfer_Base...}
+
+				W wynikach działania tego polecenia znajdujemy klasę o nazwie Win32_LogicalDisk.
+
+				UWAGA 
+					Klasy, których nazwy zaczynają się od ciągu znaków CIM_, są często klasami
+					bazowymi i nie używamy ich bezpośrednio. Klasy z prefiksem Win32_ są
+					specyficzne dla systemu Windows. Zwróć uwagę, że prefiks Win32_ jest używany
+					tylko w tej konkretnej przestrzeni nazw — w innych przestrzeniach nazw takie
+					prefiksy nie są zwykle używane.
+
+
+-------------------------------------- tu skończyłem ---- 28.12.24r ---- str. 223 -> 232 ---
+
+			14.4. Wybierz swoją broń: WMI lub CIM 232
+
+
+			14.5. Używanie polecenia Get-WmiObject 233
+
+
+			14.6. Używanie polecenia Get-CimInstance 237
+			14.7. Dokumentacja WMI 237
+			14.8. Najczęściej spotykane problemy 237
+			14.9. Ćwiczenia 238
+			14.10. Co dalej? 239
+			14.11. Odpowiedzi 239
+
+
+
+
+
+
+
 
