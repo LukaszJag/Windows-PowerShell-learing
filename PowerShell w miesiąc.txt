@@ -6312,9 +6312,242 @@ NOTATKI DO:
 				można ich używać, nawet jeżeli pracujemy ze starszymi maszynami.
 
 
--------------------------------------- tu skończyłem ---- 29.12.24r ---- str. 232 -> 233 ---
 
 			14.5. Używanie polecenia Get-WmiObject 233
+
+				Za pomocą polecenia Get-WmiObject można określić przestrzeń nazw, nazwę klasy, a nawet
+				nazwę komputera zdalnego, a także — w razie potrzeby — alternatywne poświadczenia
+				logowania, tak aby pobrać wszystkie wystąpienia tej klasy z określonego komputera.
+					
+					Jeżeli chcesz uzyskać tylko określone wystąpienia danej klasy, w wywołaniu polecenia
+				możesz podawać odpowiednie kryteria filtrowania. Polecenie pozwala również
+				na wyświetlenie listy klas z wybranej przestrzeni nazw. Aby to zrobić, powinieneś użyć
+				następującej składni:
+
+				Get-WmiObject -namespace root\cimv2 -list
+
+				Zwróć uwagę, że przy podawaniu nazwy przestrzeni nazw używamy lewego, a nie
+				prawego ukośnika.
+
+					Aby pobrać wybraną klasę, należy podać nazwę przestrzeni nazw i nazwę klasy, na
+				przykład:
+
+				Get-WmiObject -namespace root\cimv2 -class win32_desktop
+				Przestrzeń nazw root\CIMv2 jest domyślną przestrzenią nazw w systemach Windows
+				XP z dodatkiem Service Pack 2 i nowszych, więc jeżeli dana klasa znajduje się w tej
+				przestrzeni nazw, nie trzeba jej dodatkowo określać. Ponadto parametr -class jest pozycjonowany,
+				zatem jeżeli podasz nazwę klasy na pierwszej pozycji, to całe polecenie
+				zadziała tak samo.
+
+					Oto dwa przykłady; w drugim z nich zamiast pełnej nazwy polecenia używamy jego
+				aliasu gwmi:
+
+				PS C:\> Get-WmiObject win32_desktop
+				PS C:\> gwmi antispywareproduct -namespace root\securitycenter2
+
+				ZRÓB TO SAM 
+					Od tej chwili powinieneś próbować samodzielnie wykonywać
+					wszystkie polecenia, które omawiamy w tym rozdziale. W przypadku poleceń, które
+					zawierają nazwę komputera zdalnego, możesz ją zastąpić adresem localhost (o ile
+					nie masz innego komputera zdalnego, który możesz wykorzystać do testowania).
+
+				W przypadku wielu klas WMI powłoka PowerShell ma domyślne ustawienia określające,
+				które właściwości będą wyświetlane. Klasa Win32_OperatingSystem jest tutaj dobrym
+				przykładem, ponieważ domyślnie wyświetlanych jest tylko sześć jej właściwości. Pamiętaj,
+				że zawsze możesz przekazać obiekty WMI do polecenia Gm lub Format-List *,
+				tak aby wyświetlić wszystkie dostępne właściwości; polecenie Gm poda Ci również listę
+				dostępnych metod. Oto przykład:
+
+				PS C:\> Get-WmiObject win32_operatingsystem | gm
+				   TypeName: System.Management.ManagementObject#root\cimv2\Win32_OperatingSystem
+
+				Name                                      MemberType    Definition
+				----                                      ----------    ----------
+				PSComputerName                            AliasProperty PSComputerName = __SERVER
+				Reboot                                    Method        System.Management.ManagementBaseObject Reboot()
+				SetDateTime                               Method        System.Management.ManagementBaseObject SetDateTime(System.String LocalDateTime)
+				Shutdown                                  Method        System.Management.ManagementBaseObject Shutdown()
+				Win32Shutdown                             Method        System.Management.ManagementBaseObject Win32Shutdown(System.Int32 Flags, System.Int32 Reserved)
+				Win32ShutdownTracker                      Method        System.Management.ManagementBaseObject Win32ShutdownTracker(System.UInt32 Timeout, System.String Comment, System.UInt32 ReasonCode, Syste...
+				BootDevice                                Property      string BootDevice {get;set;}
+				BuildNumber                               Property      string BuildNumber {get;set;}
+				BuildType                                 Property      string BuildType {get;set;}
+				Caption                                   Property      string Caption {get;set;}
+				CodeSet                                   Property      string CodeSet {get;set;}
+				CountryCode                               Property      string CountryCode {get;set;}
+				CreationClassName                         Property      string CreationClassName {get;set;}
+
+				Prezentujemy tutaj tylko fragment wyników działania tego polecenia, pełne wyniki zobaczysz
+				po jego uruchomieniu na swoim komputerze.
+
+					Parametr -filter pozwala ustalić kryteria pobierania określonych instancji. Może
+				być nieco trudny w użyciu, zatem przedstawiamy trochę bardziej złożony przykład jego
+				zastosowania:
+
+				PS C:\> gwmi -class win32_desktop -filter "name='COMPANY\\Administrator'"
+				U mnie nie działa za to tak PS C:\> gwmi -class win32_desktop -filter "name='DESKTOP-LTP6932\\lukas'" | format-list *
+
+				PSComputerName        : DESKTOP-LTP6932
+				Name                  : DESKTOP-LTP6932\lukas
+				ScreenSaverActive     : False
+				__GENUS               : 2
+				__CLASS               : Win32_Desktop
+				__SUPERCLASS          : CIM_Setting
+				__DYNASTY             : CIM_Setting
+				__RELPATH             : Win32_Desktop.Name="DESKTOP-LTP6932\\lukas"
+				__PROPERTY_COUNT      : 21
+				__DERIVATION          : {CIM_Setting}
+				__SERVER              : DESKTOP-LTP6932
+				__NAMESPACE           : root\cimv2
+				__PATH                : \\DESKTOP-LTP6932\root\cimv2:Win32_Desktop.Name="DESKTOP-LTP6932\\lukas"
+				BorderWidth           : 1
+				Caption               :
+				CoolSwitch            :
+				CursorBlinkRate       : 530
+				Description           :
+				DragFullWindows       : True
+				GridGranularity       :
+				IconSpacing           : 78
+				IconTitleFaceName     : Segoe UI
+				IconTitleSize         : 9
+				IconTitleWrap         : True
+				Pattern               : 0
+				ScreenSaverExecutable :
+				ScreenSaverSecure     :
+				ScreenSaverTimeout    :
+				SettingID             :
+				Wallpaper             : C:\Users\lukas\AppData\Local\Packages\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\LocalCache\Microsoft\IrisService\2909140586039427717\133798783862144184.jpg
+				WallpaperStretched    : True
+				WallpaperTiled        : False
+				Scope                 : System.Management.ManagementScope
+				Path                  : \\DESKTOP-LTP6932\root\cimv2:Win32_Desktop.Name="DESKTOP-LTP6932\\lukas"
+				Options               : System.Management.ObjectGetOptions
+				ClassPath             : \\DESKTOP-LTP6932\root\cimv2:Win32_Desktop
+				Properties            : {BorderWidth, Caption, CoolSwitch, CursorBlinkRate...}
+				SystemProperties      : {__GENUS, __CLASS, __SUPERCLASS, __DYNASTY...}
+				Qualifiers            : {dynamic, Locale, provider, UUID}
+				Site                  :
+				Container             :
+
+				W wywołaniu polecenia oraz wynikach jego działania powinieneś zwrócić uwagę na
+				kilka szczegółów:
+
+
+					
+					* Kryteria filtrowania są zwykle ujęte w podwójny cudzysłów.
+					
+					* Operatory porównania filtrów nie są standardowymi operatorami powłoki PowerShell,
+					takimi jak -eq czy -like. Zamiast tego WMI wykorzystuje bardziej tradycyjne
+					operatory, podobne do tych stosowanych w językach programowania, takie
+					jak =, >, <, <=, >= i <>. Możesz również użyć słowa kluczowego LIKE jako operatora,
+					stosując jednocześnie znak % jako symbol wieloznaczny, na przykład "NAME LIKE '%
+					administrator%'". Zauważ, że nie możesz używać znaku * jako symbolu wieloznacznego,
+					tak jak to robiliśmy w innych poleceniach powłoki PowerShell.
+					
+					* Ciągi znaków używane w porównaniach są ujęte w apostrofy, dlatego całe wyrażenie
+					filtra musi być ujęte w cudzysłów.
+					
+					* Lewe ukośniki są traktowane przez WMI jako znaki ucieczki, więc jeżeli musisz
+					użyć samego znaku lewego ukośnika (jak w przykładzie powyżej), musisz zastosować
+					dwa lewe ukośniki (pierwszy reprezentuje znak ucieczki, a drugi — właściwy
+					znak lewego ukośnika).
+					
+					* Wyniki działania polecenia Gwmi zawsze zawierają wiele właściwości systemowych.
+					W domyślnej konfiguracji wyświetlania powłoki PowerShell są często
+					pomijane, ale można je zobaczyć, jeżeli wyświetlimy pełną listę właściwości lub
+					jeżeli dana klasa nie ma zdefiniowanej domyślnej konfiguracji wyświetlania. Nazwy
+					właściwości systemowych zaczynają się od dwóch znaków podkreślenia.
+
+					Oto dwie szczególnie przydatne właściwości z tej kategorii:
+					
+						-> __SERVER zawiera nazwę komputera, z którego została pobrana instancja. Może
+						to być bardzo przydatne podczas pobierania danych WMI z wielu komputerów
+						jednocześnie. Wartość tej właściwości jest powielana w łatwiejszej
+						do zapamiętania właściwości PSComputerName.
+						-> __PATH jest bezwzględnym odwołaniem do samej instancji klasy i może służyć
+						do ponownego wykonania zapytania.
+
+
+
+
+				Polecenie może pobierać dane nie tylko z jednego, ale także z wielu komputerów zdalnych,
+				których listę możemy podawać przy użyciu dowolnej techniki tworzącej kolekcję
+				ciągów znaków zawierających nazwy komputerów lub adresy IP. Oto przykład:
+
+				PS C:\> Gwmi Win32_BIOS -comp server-r2,server3,dc4
+
+				Połączenia z poszczególnymi komputerami są nawiązywane po kolei, a jeżeli któryś
+				z komputerów nie jest dostępny, polecenie wygeneruje błąd, pominie ten komputer
+				i przejdzie do następnego. Zanim dany komputer zostanie uznany za niedostępny,
+				zwykle musi zostać przekroczony maksymalny dozwolony czas nawiązania połączenia,
+				co oznacza, że polecenie cmdlet zanim zrezygnuje, zatrzyma się na około 30 – 45 sekund,
+				wygeneruje odpowiedni komunikat o błędzie i przejdzie dalej.
+
+					Po pobraniu zestawu instancji WMI możemy je przesłać do dowolnego polecenia
+				z rodziny -Object-, do dowolnego polecenia z rodziny Format- lub do dowolnego polecenia
+				z rodziny Out-, Export- lub ConvertTo-. Poniżej pokazujemy przykład polecenia,
+				które tworzy niestandardową tabelę właściwości klasy Win32_BIOS:
+
+				PS C:\> Gwmi Win32_BIOS | Format-Table SerialNumber,Version -auto
+
+				W rozdziale 10. pokazywaliśmy technikę, w której używane jest polecenie Format-Table
+				do tworzenia niestandardowych kolumn tabeli. Ta technika może się przydać, kiedy
+				chcesz wykonać zapytanie na kilku klasach WMI z danego komputera i połączyć wyniki
+				w jedną tabelę. Aby to zrobić, powinieneś utworzyć niestandardową kolumnę dla tabeli
+				i przypisać do niej odpowiednie zapytanie WMI. Składnia polecenia może być
+				nieco myląca, ale za to wyniki działania są naprawdę imponujące:
+
+				PS C:\> gwmi -class win32_bios -computer server-r2,localhost | format-table
+				@{label='ComputerName';expression={$_.__SERVER}}, @{label='BIOSSerial';expression=
+				{$_.SerialNumber}}, @{label='OSBuild';expression= {gwmi -class \win32_operatingsystem-
+				computer $_.__SERVER | select-object -expand BuildNumber}} –autosize
+
+
+				ComputerName    BIOSSerial             OSBuild
+				------------    ----------             -------
+				DESKTOP-LTP6932 To Be Filled By O.E.M. 19045
+
+				Składnia powyższego polecenia może zyskać na przejrzystości, jeżeli skopiujesz je do
+				środowiska PowerShell ISE i trochę przeformatujesz:
+
+				gwmi -class win32_bios -computer server-r2,localhost |
+				format-table @{label='ComputerName';expression={$_.__SERVER}},
+				@{label='BIOSSerial';expression={$_.SerialNumber}},
+				@{label='OSBuild';expression={
+				gwmi -class win32_operatingsystem -comp $_.__SERVER |
+				select-object -expand BuildNumber}
+				} -autosize
+
+				Oto co się tutaj dzieje:
+					* Polecenie Get-WmiObject wykonuje zapytanie na klasie Win32_BIOS z dwóch komputerów.
+					
+					* Wyniki są przesyłane do polecenia Format-Table, które otrzymuje instrukcje
+					utworzenia trzech niestandardowych kolumn:
+
+						-> Pierwsza kolumna nosi nazwę ComputerName i używa właściwości systemowej
+						__SERVER instancji klasy Win32_BIOS.
+						
+						-> Druga kolumna nosi nazwę BIOSSerial i używa właściwości SerialNumber instancji
+						klasy Win32_BIOS.
+						
+						-> Trzecia kolumna nosi nazwę OSBuild. Wyrażenie dla tej kolumny wykonuje całkowicie
+						nowe zapytanie Get-WmiObject, pobierając klasę Win32_OperatingSystem
+						z komputera reprezentowanego przez wartość właściwości __SERVER instancji
+						Win32_BIOS (czyli z tego samego komputera zdalnego). Wynik działania jest
+						przesyłany do polecenia Select-Object, które pobiera wartość właściwości
+						BuildNumber instancji klasy Win32_OperatingSystem i wstawia ją jako wartość
+						kolumny OSBuild.
+
+				Składnia tego polecenia jest nieco złożona, ale oferuje potężne możliwości. Jest to
+				również doskonały przykład tego, ile możesz osiągnąć, łącząc ze sobą kilka starannie
+				wyselekcjonowanych poleceń powłoki PowerShell.
+
+					Jak już wspominaliśmy, niektóre klasy WMI posiadają swoje metody. W rozdziale
+				16. opowiemy o tym, jak ich używać — może to być nieco skomplikowane, stąd cały
+				temat zasługuje na własny, osobny rozdział.
+
+
+-------------------------------------- tu skończyłem ---- 29.12.24r ---- str. 233 -> 237 ---
 
 
 			14.6. Używanie polecenia Get-CimInstance 237
@@ -6323,6 +6556,7 @@ NOTATKI DO:
 			14.9. Ćwiczenia 238
 			14.10. Co dalej? 239
 			14.11. Odpowiedzi 239
+
 
 
 
