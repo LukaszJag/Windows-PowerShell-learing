@@ -6279,11 +6279,40 @@ NOTATKI DO:
 					tylko w tej konkretnej przestrzeni nazw — w innych przestrzeniach nazw takie
 					prefiksy nie są zwykle używane.
 
-
--------------------------------------- tu skończyłem ---- 28.12.24r ---- str. 223 -> 232 ---
-
 			14.4. Wybierz swoją broń: WMI lub CIM 232
 
+				W powłoce PowerShell w wersji 3 i nowszych masz dwa sposoby interakcji z WMI:
+
+					* Cmdlety WMI, takie jak Get-WmiObject i Invoke-WmiMethod — są historycznie starszymi
+					poleceniami, co oznacza, że nadal działają, ale firma Microsoft przestała
+					już inwestować w ich dalszy rozwój. Polecenia WMI komunikują się przez zdalne
+					wywołania procedur (RPC), które mogą przechodzić przez zaporę sieciową
+					tylko wtedy, gdy jest odpowiednio skonfigurowana i obsługuje pełnostanową inspekcję
+					pakietów (innymi słowy, jest to trudne).
+
+					* Cmdlety CIM, takie jak Get-CimInstance i Invoke-CimMethod — to nowe wersje
+					poleceń powłoki PowerShell, które są mniej więcej równoważne starym cmdletom
+					WMI, mimo że zamiast RPC komunikują się za pomocą protokołu WS-MAN
+					(implementowanego przez usługę Windows Remote Management lub WinRM). Tą
+					drogą obecnie podąża Microsoft, a wykonanie polecenia Get-Command -noun CIM* jasno
+					pokazuje, że takich cmdletów jest coraz więcej i oferują coraz więcej funkcjonalności.
+
+					Nie powinieneś jednak wyciągać z tego mylnych wniosków: wszystkie te polecenia
+				używają tego samego zaplecza WMI (repozytorium WMI). Główna różnica polega na
+				tym, w jaki sposób się komunikują i jak z nich korzystasz. W starszych systemach, które
+				nie mają zainstalowanej powłoki PowerShell lub które nie mają włączonej usługi
+				WinRM, cmdlety WMI często nadal działają (technologia ta została wprowadzona już
+				w systemie Windows NT 4.0 SP3 i nowszych). W przypadku nowszych systemów z zainstalowaną
+				powłoką PowerShell i włączoną usługą WinRM cmdlety CIM zapewniają
+				najlepszą jakość obsługi, a firma Microsoft wciąż będzie zwiększała ich możliwości
+				funkcjonalne i poprawiała wydajność. W rzeczywistości w systemach Windows Server
+				2012 R2 i nowszych „stare” cmdlety WMI są domyślnie wyłączone, więc powinieneś
+				się trzymać wersji CIM, zawsze kiedy tylko możesz. Ponadto cmdlety CIM mogą komunikować
+				się również przy użyciu starszego protokołu RPC (lub DCOM), a zatem
+				można ich używać, nawet jeżeli pracujemy ze starszymi maszynami.
+
+
+-------------------------------------- tu skończyłem ---- 29.12.24r ---- str. 232 -> 233 ---
 
 			14.5. Używanie polecenia Get-WmiObject 233
 
@@ -6294,7 +6323,6 @@ NOTATKI DO:
 			14.9. Ćwiczenia 238
 			14.10. Co dalej? 239
 			14.11. Odpowiedzi 239
-
 
 
 
