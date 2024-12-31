@@ -6546,15 +6546,131 @@ NOTATKI DO:
 				16. opowiemy o tym, jak ich używać — może to być nieco skomplikowane, stąd cały
 				temat zasługuje na własny, osobny rozdział.
 
-
--------------------------------------- tu skończyłem ---- 29.12.24r ---- str. 233 -> 237 ---
-
-
 			14.6. Używanie polecenia Get-CimInstance 237
+
+				Polecenie Get-CimInstance pojawiło się jako nowość w powłoce PowerShell v3 i działa
+				podobnie jak polecenie Get-WmiObject, ale z kilkoma głównymi różnicami w składni:
+
+					* Zamiast parametru -Class używamy parametru -ClassName (chociaż w praktyce
+					wystarczy wpisać tylko -Class, więc jeśli o tym będziesz pamiętać, to będzie
+					w porządku).
+
+					* Nie mamy parametru -List do wyświetlania wszystkich klas w przestrzeni nazw.
+					Zamiast tego możesz skorzystać z polecenia Get-CimClass i do wyświetlenia listy
+					klas użyć parametru -Namespace.
+
+					* Nie mamy parametru -Credential; jeżeli zamierzasz wysyłać zapytania do komputera
+					zdalnego i musisz podać alternatywne poświadczenia logowania, powinieneś
+					wysłać polecenie Get-CimInstance za pomocą polecenia Invoke-Command
+					(o którym mówiliśmy w poprzednim rozdziale).
+
+				Na przykład:
+
+				PS C:\> Get-CimInstance -ClassName Win32_LogicalDisk
+
+				DeviceID DriveType ProviderName VolumeName      Size          FreeSpace
+				-------- --------- ------------ ----------      ----          ---------
+				C:       3                      1TB_SSDWinows   1023670218752 230499753984
+				D:       3                      2TB Toshiba     2000381014016 653458329600
+				E:       5
+				S:       3                      1TB-SSD-Silicon 1048575995904 191994511360
+				T:       3                      1TB-SSD-Games   943718395904  15971110912
+
+				Jeśli chcesz wysłać zapytanie do komputera zdalnego przy użyciu alternatywnych poświadczeń
+				logowania, możesz użyć następującego polecenia:
+
+				invoke-command -ScriptBlock { Get-CimInstance -ClassName win32_process } -ComputerName WIN8
+				-Credential DOMAIN\Administrator
+
 			14.7. Dokumentacja WMI 237
+
+				Wspominaliśmy wcześniej, że wyszukiwarka sieciowa jest często najlepszym sposobem
+				na znalezienie dokumentacji WMI. Klasy Win32_ są dobrze udokumentowane w witrynie
+				MSDN Library firmy Microsoft, ale wyszukiwarka nadal pozostaje najprostszym
+				sposobem na to, by wylądować na właściwej stronie. Wpisz nazwę poszukiwanej klasy
+				w wyszukiwarce Google lub Bing, a pierwszym trafieniem będzie prawdopodobnie
+				strona w witrynie http://msdn.microsoft.com.
+
 			14.8. Najczęściej spotykane problemy 237
+
+				Ponieważ w ostatnich dziesięciu rozdziałach uporczywie przypominaliśmy Ci o zaletach
+				korzystania z wbudowanego systemu pomocy powłoki PowerShell, być może szukając
+				opisów klas WMI, instynktownie będziesz chciał uruchomić polecenie w stylu help
+				win32_service bezpośrednio z poziomu powłoki PowerShell. Niestety tym razem to nie
+				zadziała. W systemie operacyjnym nie ma żadnej dokumentacji WMI, więc funkcja pomocy
+				PowerShell nie będzie miała gdzie jej szukać. W tej sytuacji pozostaje Ci tylko korzystanie
+				z pomocy dostępnej online — a bardzo wiele przydatnych informacji będzie pochodzić
+				od innych użytkowników, administratorów i programistów, a nie od firmy Microsoft. Przykładowo,
+				spróbuj poszukać jakichkolwiek informacji na temat przestrzeni nazw root\
+				SecurityCenter, a najprawdopodobniej nie znajdziesz w wynikach ani jednej strony dokumentacji
+				pochodzącej od firmy Microsoft, co jest bardzo zasmucające.
+
+					Kolejnym zagadnieniem, które często bywa bardzo dezorientujące dla użytkowników,
+				jest odmienna składnia kryteriów filtrowania wykorzystywanych przez WMI. Jeżeli
+				chcesz, aby w wyniku zapytania były wyświetlane wyłącznie elementy pasujące do
+				podanego wzorca, zawsze powinieneś używać odpowiedniego filtra. Problem w tym, że
+				będziesz musiał zapamiętać różne składnie filtrów. Kryteria filtrowania przekazywane
+				są do WMI i nie są przetwarzane przez powłokę PowerShell, dlatego w wywołaniu
+				polecenia należy używać składni wymaganej przez WMI zamiast natywnych operatorów
+				powłoki PowerShell.
+
+					Do pewnego stopnia powodem tego, że WMI sprawia takie kłopoty niektórym naszym
+				studentom, jest fakt, że chociaż powłoka PowerShell zapewnia łatwy sposób wyszukiwania
+				informacji z WMI, to WMI nie jest zintegrowany z powłoką PowerShell.
+				Mechanizm WMI jest technologią zewnętrzną i ma swoje własne zasady oraz własny sposób
+				działania. Chociaż można uzyskać do niego dostęp z poziomu powłoki PowerShell,
+				nigdy nie będzie jednak zachowywać się dokładnie tak samo jak inne cmdlety i techniki,
+				które są całkowicie zintegrowane z powłoką PowerShell. Miej to na względzie i uważaj
+				na te małe pułapki i różnice wynikające z odrębności mechanizmu WMI.
+
+-------------------------------------- tu skończyłem ---- 31.12.24r ---- str. 237 -> 238 ---
+
 			14.9. Ćwiczenia 238
+
+				UWAGA 
+					Do wykonania opisanych niżej ćwiczeń potrzebny Ci będzie dowolny
+					komputer z zainstalowaną powłoką PowerShell w wersji 3 lub nowszej.
+
+				Spróbuj poświęcić trochę czasu na samodzielne wykonanie opisanych niżej zadań
+				praktycznych. Duża trudność w korzystaniu z WMI polega na znalezieniu odpowiedniej
+				klasy, która da Ci potrzebne informacje, stąd zapewne dużo czasu przy rozwiązywaniu
+				zadań poświęcisz na szukanie właściwej klasy. Staraj się myśleć w kategoriach
+				słów kluczowych (podamy Ci kilka wskazówek) i użyj przeglądarki WMI do szybkiego
+				przeszukiwania klas (WMI Explorer wyświetla listy klas w porządku alfabetycznym, co
+				znacząco może ułatwić Ci weryfikację Twoich przypuszczeń). Pamiętaj również o tym, że
+				system pomocy powłoki PowerShell nie może pomóc Ci w wyszukiwaniu klas WMI.
+
+				1. Jakiej klasy można użyć do wyświetlenia bieżącego adresu IP karty sieciowej?
+				Czy ta klasa ma jakieś metody, które można zastosować do zwolnienia adresu
+				przydzielonego przez serwer DHCP? (Podpowiedź: network (sieć) to dobre słowo
+				kluczowe).
+
+				2. Utwórz tabelę zawierającą nazwę komputera, numer kompilacji systemu operacyjnego,
+				opis systemu operacyjnego (ang. caption) i numer seryjny BIOS. (Podpowiedź:
+				widziałeś już tę technikę, ale musisz ją odwrócić, aby najpierw zapytać
+				o klasę systemu operacyjnego, a dopiero potem zapytać o BIOS).
+				3. Przygotuj zapytanie wykorzystujące WMI, które będzie wyświetlało listę zainstalowanych
+				poprawek. (Podpowiedź: firma Microsoft formalnie określa takie
+				poprawki jako quick-fix engineering). Czy wygenerowana lista różni się od tej
+				zwróconej przez polecenie Get-Hotfix?
+
+				4. Wyświetl listę zainstalowanych usług obejmującą również ich bieżące statusy,
+				tryby uruchamiania i nazwy kont używane do logowania.
+
+				5. Korzystając z poleceń CIM, wyświetl w przestrzeni nazw SecurityCenter2
+				wszystkie dostępne klasy, które w swoich nazwach mają słowo Product.
+
+				6. Po znalezieniu odpowiedniej klasy użyj poleceń CIM, aby wyświetlić informacje
+				o dowolnej zainstalowanej aplikacji antyspyware. Możesz również sprawdzić
+				produkty antywirusowe.
+
+				ZRÓB TO SAM 
+					Po zakończeniu wszystkich ćwiczeń spróbuj wykonać drugi zestaw
+					dodatkowych ćwiczeń sprawdzających, które znajdziesz w dodatku.
+
 			14.10. Co dalej? 239
+
+
 			14.11. Odpowiedzi 239
 
 
