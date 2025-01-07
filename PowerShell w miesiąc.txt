@@ -6623,7 +6623,7 @@ NOTATKI DO:
 				które są całkowicie zintegrowane z powłoką PowerShell. Miej to na względzie i uważaj
 				na te małe pułapki i różnice wynikające z odrębności mechanizmu WMI.
 
--------------------------------------- tu skończyłem ---- 31.12.24r ---- str. 237 -> 238 ---
+
 
 			14.9. Ćwiczenia 238
 
@@ -6649,6 +6649,7 @@ NOTATKI DO:
 				opis systemu operacyjnego (ang. caption) i numer seryjny BIOS. (Podpowiedź:
 				widziałeś już tę technikę, ale musisz ją odwrócić, aby najpierw zapytać
 				o klasę systemu operacyjnego, a dopiero potem zapytać o BIOS).
+
 				3. Przygotuj zapytanie wykorzystujące WMI, które będzie wyświetlało listę zainstalowanych
 				poprawek. (Podpowiedź: firma Microsoft formalnie określa takie
 				poprawki jako quick-fix engineering). Czy wygenerowana lista różni się od tej
@@ -6667,6 +6668,51 @@ NOTATKI DO:
 				ZRÓB TO SAM 
 					Po zakończeniu wszystkich ćwiczeń spróbuj wykonać drugi zestaw
 					dodatkowych ćwiczeń sprawdzających, które znajdziesz w dodatku.
+
+			14.9.1 Moje odpowiedzi
+
+			1 - 
+
+				Klasa: Win32_NetworkAdapterConfiguration
+				Metoda do zwolnienia adresu przydzielonego przez serwer DHCP: ReleaseDHCPLease method of the Win32_NetworkAdapterConfiguration class
+				Na moim komputerze można uzyskać wszystkie informacje o actie network
+				Get-WmiObject -query "SELECT * FROM Win32_NetworkAdapterConfiguration WHERE Index = '16'" | Format-list -Property *
+
+			2 - 
+				Odpowiedz:
+
+				gwmi -class win32_bios |
+				format-table @{label='ComputerName';expression={$_.__SERVER}},
+				@{label='OSBuild';expression ={
+				gwmi -class win32_operatingsystem -comp $_.__SERVER |
+				select-object -expand BuildNumber}},
+				@{label='Caption'; expression={ gwmi -class win32_operatingsystem | select-object -expand Caption}},
+				@{label='BIOSSerial';expression={$_.SerialNumber}} -autosize
+			
+			3 - 
+
+				Get-WmiObject -class Win32_QuickFixEngineering
+
+				Nie różnią się, sprawdzone za pomocą:
+				Compare-Object -ReferenceObject (Get-Hotfix) -DifferenceObject (Get-WmiObject -class Win32_QuickFixEngineering)
+
+-------------------------------------- tu skończyłem ---- 7.1.25r ---- str. 238 -> 238 ---
+
+			4 - 
+
+			Notatki na brudno:
+			 Get-WmiObject -class Win32_Service | Format-Table @{label='Name'; expression={ Get-WmiObject -class Win32_Service | Select-Object Name}},
+ @{label='Status';expression ={ Get-WmiObject -class Win32_Service  | Select-Object Status}},
+ @{label='Start Mode'; expression ={ Get-WmiObject -class Win32_Service | Select-Object StartMode}} -autosize
+
+
+			5 - 
+
+
+			6 - 
+
+
+
 
 			14.10. Co dalej? 239
 
