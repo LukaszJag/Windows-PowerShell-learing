@@ -236,32 +236,34 @@ NOTATKI DO:
 
 		Rozdział 15. Wielozadaniowość z zadaniami działającymi w tle 241
 
-		15.1. Uruchamianie wielu zadań powłoki PowerShell w tym samym
-		czasie 241
-		15.2. Zadania synchroniczne i asynchroniczne 242
-		15.3. Tworzenie zadań lokalnych 243
-		15.4. Zapytania WMI jako zadania działające w tle 244
-		15.5. Komunikacja zdalna jako zadanie działające w tle 245
-		15.6. Pobieranie wyników działania zadania uruchomionego w tle 246
-		15.7. Praca z zadaniami podrzędnymi 249
-		15.8. Polecenia do zarządzania zadaniami 251
-		15.9. Zaplanowane zadania 253
-		15.10. Najczęściej spotykane problemy 254
-		15.11. Ćwiczenia 256
-		15.12. Odpowiedzi 256
+			15.1. Uruchamianie wielu zadań powłoki PowerShell w tym samym
+			czasie 241
+			15.2. Zadania synchroniczne i asynchroniczne 242
+			15.3. Tworzenie zadań lokalnych 243
+			15.4. Zapytania WMI jako zadania działające w tle 244
+			15.5. Komunikacja zdalna jako zadanie działające w tle 245
+			15.6. Pobieranie wyników działania zadania uruchomionego w tle 246
+			15.7. Praca z zadaniami podrzędnymi 249
+			15.8. Polecenia do zarządzania zadaniami 251
+			15.9. Zaplanowane zadania 253
+			15.10. Najczęściej spotykane problemy 254
+			15.11. Ćwiczenia 256
+			15.12. Odpowiedzi 256
 
 		Rozdział 16. Praca z wieloma obiektami jednocześnie 259
-		16.1. Automatyzacja zarządzania wieloma obiektami docelowymi 259
-		16.2. Preferowany sposób: polecenia „wsadowe" 260
-		16.3. Wykorzystanie mechanizmów CIM/WMI — wywoływanie metod 262
-		16.4. Plan В — wyliczanie obiektów 266
-		16.5. Najczęściej spotykane problemy 271
-		16.5.1. Który sposób postępowania jest właściwy? 271
-		16.5.2. Metody WMI a polecenia powłoki 273
-		16.5.3. Dokumentacja metod 273
-		16.5.4. Najczęstsze problemy z poleceniem ForEach-Object 274
-		16.6. Ćwiczenia 275
-		16.7. Odpowiedzi 275
+
+			16.1. Automatyzacja zarządzania wieloma obiektami docelowymi 259
+			16.2. Preferowany sposób: polecenia „wsadowe" 260
+			16.3. Wykorzystanie mechanizmów CIM/WMI — wywoływanie metod 262
+			16.4. Plan В — wyliczanie obiektów 266
+			16.5. Najczęściej spotykane problemy 271
+			16.5.1. Który sposób postępowania jest właściwy? 271
+			16.5.2. Metody WMI a polecenia powłoki 273
+			16.5.3. Dokumentacja metod 273
+			16.5.4. Najczęstsze problemy z poleceniem ForEach-Object 274
+			16.6. Ćwiczenia 275
+			16.7. Odpowiedzi 275
+
 		Rozdział 17. Rezpieczeństwo wykonywania skryptów 277
 		17.1. Zapewnienie bezpieczeństwa powłoki PowerShell 277
 		17.2. Model bezpieczeństwa powłoki Windows PowerShell 278
@@ -6669,58 +6671,107 @@ NOTATKI DO:
 					Po zakończeniu wszystkich ćwiczeń spróbuj wykonać drugi zestaw
 					dodatkowych ćwiczeń sprawdzających, które znajdziesz w dodatku.
 
-			14.9.1 Moje odpowiedzi
+			14.9.1 Moje odpowiedzi - 6/6
 
-			1 - 
+				1 - 
 
-				Klasa: Win32_NetworkAdapterConfiguration
-				Metoda do zwolnienia adresu przydzielonego przez serwer DHCP: ReleaseDHCPLease method of the Win32_NetworkAdapterConfiguration class
-				Na moim komputerze można uzyskać wszystkie informacje o actie network
-				Get-WmiObject -query "SELECT * FROM Win32_NetworkAdapterConfiguration WHERE Index = '16'" | Format-list -Property *
+					Klasa: Win32_NetworkAdapterConfiguration
+					Metoda do zwolnienia adresu przydzielonego przez serwer DHCP: ReleaseDHCPLease method of the Win32_NetworkAdapterConfiguration class
+					Na moim komputerze można uzyskać wszystkie informacje o actie network
+					Get-WmiObject -query "SELECT * FROM Win32_NetworkAdapterConfiguration WHERE Index = '16'" | Format-list -Property *
 
-			2 - 
-				Odpowiedz:
+				2 - 
+					Odpowiedz:
 
-				gwmi -class win32_bios |
-				format-table @{label='ComputerName';expression={$_.__SERVER}},
-				@{label='OSBuild';expression ={
-				gwmi -class win32_operatingsystem -comp $_.__SERVER |
-				select-object -expand BuildNumber}},
-				@{label='Caption'; expression={ gwmi -class win32_operatingsystem | select-object -expand Caption}},
-				@{label='BIOSSerial';expression={$_.SerialNumber}} -autosize
-			
-			3 - 
+					gwmi -class win32_bios |
+					format-table @{label='ComputerName';expression={$_.__SERVER}},
+					@{label='OSBuild';expression ={
+					gwmi -class win32_operatingsystem -comp $_.__SERVER |
+					select-object -expand BuildNumber}},
+					@{label='Caption'; expression={ gwmi -class win32_operatingsystem | select-object -expand Caption}},
+					@{label='BIOSSerial';expression={$_.SerialNumber}} -autosize
+				
+				3 - 
 
-				Get-WmiObject -class Win32_QuickFixEngineering
+					Get-WmiObject -class Win32_QuickFixEngineering
 
-				Nie różnią się, sprawdzone za pomocą:
-				Compare-Object -ReferenceObject (Get-Hotfix) -DifferenceObject (Get-WmiObject -class Win32_QuickFixEngineering)
-
--------------------------------------- tu skończyłem ---- 7.1.25r ---- str. 238 -> 238 ---
-
-			4 - 
-
-			Notatki na brudno:
-			 Get-WmiObject -class Win32_Service | Format-Table @{label='Name'; expression={ Get-WmiObject -class Win32_Service | Select-Object Name}},
- @{label='Status';expression ={ Get-WmiObject -class Win32_Service  | Select-Object Status}},
- @{label='Start Mode'; expression ={ Get-WmiObject -class Win32_Service | Select-Object StartMode}} -autosize
+					Nie różnią się, sprawdzone za pomocą:
+					Compare-Object -ReferenceObject (Get-Hotfix) -DifferenceObject (Get-WmiObject -class Win32_QuickFixEngineering)
 
 
-			5 - 
 
+				4 - 
 
-			6 - 
+					Get-WmiObject -class Win32_Service | Select-Object Name, Status, StartMode
 
+				5 - 
 
+					Get-WmiObject -namespace root\SecurityCenter2 -list | where name -like *product*
+
+				6 - 
+
+					gwmi antispywareproduct -namespace root\securitycenter2
 
 
 			14.10. Co dalej? 239
 
+				WMI jest ogromną, złożoną technologią i ktoś mógłby z łatwością napisać o niej całą
+				książkę. W rzeczywistości niejedna taka książka już powstała, czego przykładem może
+				być PowerShell and WMI Richarda Siddawaya (wyd. Manning, 2012). Książka ta zawiera
+				mnóstwo przykładów i omawia niektóre nowe możliwości poleceń CIM wprowadzonych
+				w powłoce PowerShell v3. Serdecznie polecamy tę książkę wszystkim, którzy
+				chcą dowiedzieć się więcej na temat usługi WMI.
+
+					Jeżeli stwierdzisz, że korzystanie z WMI jest mocno frustrujące i dezorientujące,
+				nie martw się. To powszechna reakcja. Ale mamy dobrą wiadomość: w powłoce PowerShell
+				v3 i późniejszych bardzo często można już korzystać z WMI bez konieczności
+				jego bezpośredniego „dotykania”. Dzieje się tak, ponieważ firma Microsoft udostępnia
+				już setki cmdletów, które „opakowują” WMI. Te polecenia cmdlet zapewniają pomoc,
+				umożliwiają odkrywanie potrzebnych klas, zawierają przykłady i przydatne opisy, ale
+				wewnętrznie wykorzystują WMI. Ułatwia to korzystanie z możliwości WMI bez konieczności
+				radzenia sobie z jego frustrującymi przypadłościami.
 
 			14.11. Odpowiedzi 239
 
+		Rozdział 15. Wielozadaniowość z zadaniami działającymi w tle 241
+
+				Wszyscy zawsze mówią Ci, żebyś działał wielozadaniowo, prawda? Dlaczego więc powłoka
+				PowerShell nie mogłaby Ci w tym pomóc, robiąc więcej niż jedną rzecz jednocześnie?
+				Okazuje się, że powłoka PowerShell może tak działać, szczególnie w przypadku
+				dłuższych zadań, które mogą obejmować wiele komputerów docelowych. Zanim
+				jednak zagłębisz się w lekturze tego rozdziału, upewnij się, że uważnie przeczytałeś
+				rozdziały 13. i 14., ponieważ będziemy tutaj wykorzystywać i dalej rozwijać omawiane
+				tam koncepcje komunikacji zdalnej oraz WMI.
 
 
+
+-------------------------------------- tu skończyłem ---- 29.1.25r ---- str. 238 -> 241 ---
+
+
+			15.1. Uruchamianie wielu zadań powłoki PowerShell w tym samym czasie 241
+
+
+
+			15.2. Zadania synchroniczne i asynchroniczne 242
+
+
+
+			15.3. Tworzenie zadań lokalnych 243
+
+
+
+			15.4. Zapytania WMI jako zadania działające w tle 244
+
+
+
+			15.5. Komunikacja zdalna jako zadanie działające w tle 245
+			15.6. Pobieranie wyników działania zadania uruchomionego w tle 246
+			15.7. Praca z zadaniami podrzędnymi 249
+			15.8. Polecenia do zarządzania zadaniami 251
+			15.9. Zaplanowane zadania 253
+			15.10. Najczęściej spotykane problemy 254
+			15.11. Ćwiczenia 256
+			15.12. Odpowiedzi 256
 
 
 
