@@ -6743,37 +6743,271 @@ NOTATKI DO:
 				rozdziały 13. i 14., ponieważ będziemy tutaj wykorzystywać i dalej rozwijać omawiane
 				tam koncepcje komunikacji zdalnej oraz WMI.
 
-
-
--------------------------------------- tu skończyłem ---- 29.1.25r ---- str. 238 -> 241 ---
-
-
 			15.1. Uruchamianie wielu zadań powłoki PowerShell w tym samym czasie 241
 
+				Powłokę PowerShell powinieneś traktować jako aplikację jednowątkową, co oznacza,
+				że może ona wykonywać tylko jedno zadanie naraz. Wpisujesz polecenie, naciskasz klawisz
+				Enter i powłoka rozpoczyna jego wykonywanie. Nie możesz uruchomić drugiego
+				polecenia, dopóki pierwsze polecenie nie zakończy działania.
 
+					Jednak dzięki możliwości uruchamiania zadań do działania w tle, powłoka PowerShell
+				może przenieść wykonywanie danego polecenia do osobnego wątku tła (czyli inaczej
+				mówiąc, do osobnego procesu powłoki PowerShell działającego w tle). Dzięki temu takie
+				polecenie może działać na drugim planie, a Ty możesz użyć powłoki do wykonania
+				innego zadania. Pamiętaj jednak, że taką decyzję musisz podjąć przed uruchomieniem
+				polecenia; po naciśnięciu klawisza Enter nie można przesuwać uruchomionego polecenia
+				do działania w tle.
+					
+					Po uruchomieniu zadania w tle powłoka PowerShell zapewnia mechanizmy sprawdzania
+				ich statusu, pobierania wyników i tak dalej.
+
+				UWAGA
+					Wczesne wydania powłoki PowerShell dla systemu Linux posiadają
+					niektóre mechanizmy pozwalające na korzystanie z zadań działających w tle, ale nie
+					są one jeszcze w pełni funkcjonalne. Oczekujemy, że powłoka PowerShell dla
+					systemu Linux w końcu kiedyś będzie w pełni obsługiwać zadania w tle tej powłoki,
+					ale nie możemy zagwarantować, że będzie zachowywać się w stu procentach
+					tak samo jak jej odpowiednik w systemie Windows. Na szczęście wiesz już jednak
+					doskonale, jak korzystać z systemu pomocy powłoki PowerShell, a w tym
+					rozdziale objaśnimy wszystkie niezbędne, dodatkowe zagadnienia.
 
 			15.2. Zadania synchroniczne i asynchroniczne 242
 
+				Najpierw musimy wprowadzić nieco nowej terminologii. Powłoka PowerShell uruchamia
+				normalne polecenia synchronicznie, co oznacza, że naciskamy klawisz Enter, a następnie
+				czekamy na zakończenie działania polecenia. Przeniesienie zadania do działania w tle
+				umożliwia jego pracę asynchroniczną, czyli po uruchomieniu takiego polecenia w tle
+				możemy dalej używać powłoki do wykonywania innych zadań.
+					
+					Przyjrzyjmy się teraz kilku ważnym różnicom między uruchamianiem zadań synchronicznych
+				i asynchronicznych:
 
+					- -> Po uruchomieniu polecenia synchronicznie możesz odpowiadać na żądania wprowadzenia
+					danych wejściowych. Kiedy uruchamiasz polecenia do działania w tle,
+					nie ma możliwości wyświetlenia i zobaczenia żądania wprowadzenia danych
+					wejściowych — w rzeczywistości próba „wyświetlenia” takiego żądania spowoduje
+					zatrzymanie wykonywania polecenia.
+
+					- -> Jeżeli coś pójdzie nie tak, jak powinno, polecenia synchroniczne generują i od
+					razu wyświetlają odpowiednie komunikaty o błędach. Polecenia działające w tle
+					również generują komunikaty o błędach, ale nie zobaczysz ich od razu. Aby je
+					wyświetlić, będziesz musiał podjąć odpowiednie kroki (więcej szczegółowych
+					informacji na ten temat znajdziesz w rozdziale 22.).
+
+					- -> Jeżeli podczas wywoływania polecenia synchronicznego pominiesz jakiś wymagany
+					parametr, powłoka PowerShell może poprosić Cię o brakujące informacje.
+					W przypadku polecenia uruchomionego do pracy w tle powłoka nie może tego
+					zrobić, więc taka próba wykonania polecenia zakończy się niepowodzeniem.
+
+					- -> Wyniki działania polecenia synchronicznego są wyświetlane na ekranie od razu,
+					gdy staną się dostępne. W przypadku poleceń działających w tle musisz poczekać,
+					aż polecenie zakończy działanie, i dopiero wtedy możesz pobrać wyniki działania
+					z pamięci podręcznej.
+
+				Zazwyczaj najpierw uruchamiamy polecenia synchronicznie, tak aby sprawdzić, czy
+				działają poprawnie, a uruchamiamy je do działania w tle dopiero wtedy, gdy wiemy, że
+				są w pełni przetestowane i funkcjonują zgodnie z naszymi oczekiwaniami. Postępujemy
+				w ten sposób po to, aby zagwarantować, że polecenie uruchomione do pracy w tle
+				będzie działać bez żadnych problemów i że będzie miało maksymalnie dużą szansę na
+				poprawne zakończenie działania.
+
+					Jak już wspominaliśmy, w powłoce PowerShell polecenia działające w tle są określane
+				mianem zadań (ang. jobs). Zadania takie możesz tworzyć na kilka sposobów, a do
+				zarządzania nimi możesz użyć kilku ciekawych poleceń.
+
+				Dla zainteresowanych
+					Technicznie rzecz biorąc, zadania omawiane w tym rozdziale są tylko jednym z rodzajów
+					zadań, z którymi możesz się spotkać w codziennej pracy. Zadania są po prostu mechanizmem
+					rozszerzającym funkcjonalność powłoki PowerShell, co oznacza, że istnieje możliwość,
+					aby ktoś inny (niezależnie od tego, czy to będzie deweloper firmy Microsoft, czy
+					programista innej firmy) utworzył inne komponenty nazywane zadaniami, które będą
+					wyglądały i działały nieco inaczej niż to, co opisujemy w tym rozdziale. Przykładowo, zadania
+					zaplanowane, które będziemy omawiać w dalszej części tego rozdziału, również
+					działają nieco inaczej niż „normalne” zadania, którymi będziemy się zajmować w pierwszej
+					kolejności, a instalując różne rozszerzenia powłoki PowerShell, możesz napotkać jeszcze
+					inne rodzaje zadań. Chcielibyśmy, abyś dobrze to zrozumiał i pamiętał, że to, czego się
+					tutaj uczysz, odnosi się tylko do rodzimych, standardowych zadań powłoki PowerShell.
 
 			15.3. Tworzenie zadań lokalnych 243
 
+				Najprostszym rodzajem zadań, które to weźmiemy na pierwszy ogień, są zadania lokalne.
+				Są to polecenia uruchamiane niemal wyłącznie na komputerze lokalnym (z wyjątkami,
+				które omówimy już za moment) i działające w tle.
 
+					Aby uruchomić jedno z takich zadań, powinieneś użyć polecenia Start-Job. Parametr
+				-scriptblock umożliwia określenie polecenia (lub poleceń), które powinny zostać
+				wykonane. Powłoka PowerShell tworzy domyślną nazwę zadania (Job1, Job2 i tak dalej),
+				ale w razie potrzeby za pomocą parametru -Name możesz określić swoją własną, niestandardową
+				nazwę zadania. Jeżeli chcesz, aby zadanie działało z alternatywnymi poświadczeniami
+				logowania, możesz użyć parametru -credential, który akceptuje nazwę konta
+				użytkownika w formacie Domena\użytkownik i wyświetla monit o podanie hasła. Zamiast
+				bezpośrednio definiować polecenia za pomocą parametru -scriptblock, możesz użyć
+				parametru -FilePath do wskazania odpowiedniego skryptu zawierającego cały zestaw
+				odpowiednich poleceń.
+
+					Oto przykład uruchomienia prostego zadania do działania w tle:
+
+				PS C:\> start-job -scriptblock { dir }
+				Id Name State HasMoreData Location
+				-- ---- ----- ----------- --------
+				1 Job1 Running True localhost
+
+
+
+				Nasze polecenie tworzy obiekt zadania i jak widać w przykładzie, zadanie zaczyna
+				działać natychmiast. Nowo utworzone zadanie ma również przypisany kolejny numer
+				identyfikacyjny, który jest pokazany w tabeli.
+
+					Powiedzieliśmy, że takie zadania działają całkowicie na komputerze lokalnym, i jest
+				to prawda. Jeżeli jednak polecenia uruchamiane w zadaniu lokalnym obsługują parametr
+				-computerName, to takie zadanie może mieć również dostęp do komputerów zdalnych.
+				Oto przykład:
+
+				PS C:\> start-job -scriptblock {
+				get-eventlog security -computer server-r2
+				}
+				Id Name State HasMoreData Location
+				-- ---- ----- ----------- --------
+				3 Job3 Running True localhost
+
+				ZRÓB TO SAM 
+					Mamy nadzieję, że podążasz za nimi i samodzielnie uruchamiasz
+					wszystkie opisywane tutaj polecenia. Jeżeli masz do dyspozycji tylko jeden komputer,
+					odwołuj się do jego nazwy i używaj adresu localhost jako alternatywy, dzięki
+					czemu powłoka PowerShell będzie działała tak, jakby miała do czynienia
+					z dwoma komputerami.
+
+				Przetwarzanie takiego zadania odbywa się na komputerze lokalnym. Komunikuje się
+				ono z określonym komputerem zdalnym (w tym przykładzie SERVER-R2), więc takie zadanie
+				jest w pewnym sensie „zadaniem zdalnym”. Ze względu jednak na fakt, że samo
+				polecenie działa lokalnie, nadal nazywamy to zadaniem lokalnym.
+
+					Uważni czytelnicy z pewnością zauważyli, że pierwsze utworzone przez nas zadanie
+				nosi nazwę Job1 i otrzymało identyfikator 1, ale drugie zadanie to Job3 z identyfikatorem
+				3. Okazuje się, że każde zadanie ma co najmniej jedno zadanie podrzędne (ang.
+				child job), stąd nasze pierwsze zadanie podrzędne (dla zadania Job1) otrzymało nazwę
+				Job2 oraz identyfikator 2. Zadania podrzędne będziemy bardziej szczegółowo omawiać
+				w dalszej części tego rozdziału.
+
+					A oto coś, o czym zawsze powinieneś pamiętać: chociaż zadania lokalne, jak sama
+				nazwa wskazuje, są uruchamiane lokalnie, to jednak wymagają całej infrastruktury
+				systemu komunikacji zdalnej powłoki PowerShell, o której mówiliśmy w rozdziale 13.
+				Jeżeli mechanizm komunikacji zdalnej nie został włączony, uruchamianie zadań lokalnych
+				nie będzie możliwe.
 
 			15.4. Zapytania WMI jako zadania działające w tle 244
 
+				Innym sposobem na uruchomienie zadania w tle jest użycie polecenia Get-WmiObject.
+				Jak wyjaśniliśmy w poprzednim rozdziale, polecenie Get-WmiObject może komunikować
+				się z jednym lub większą liczbą komputerów zdalnych, ale robi to sekwencyjnie. Oznacza
+				to, że w przypadku długiej listy nazw komputerów wykonanie polecenia może zająć
+				dużo czasu, więc naturalnym wyborem jest przeniesienie takiego polecenia do pracy w tle.
+				Aby to zrobić, użyj polecenia Get-WmiObject jak zwykle, ale dodatkowo powinieneś
+				umieścić w wierszu wywołania parametr -AsJob. Niestety w tym przypadku nie będziesz
+				miał możliwości określenia własnej, niestandardowej nazwy zadania, zatem jesteś
+				skazany na nazwę domyślną, którą utworzy powłoka PowerShell.
 
+				ZRÓB TO SAM 
+					Jeżeli chcesz spróbować samodzielnie wykonać opisywane polecenia
+					w systemie testowym, powinieneś utworzyć plik tekstowy o nazwie allservers.
+					txt. W naszym przykładzie umieściliśmy go w katalogu głównym dysku C:
+					(ponieważ tego katalogu używamy jako katalogu roboczego powłoki PowerShell
+					w naszych przykładach). W pliku umieściliśmy kilka nazw komputerów, po jednej
+					w każdym wierszu. Jeżeli nie dysponujesz kilkoma komputerami, możesz
+					umieścić w pliku nazwę swojego komputera oraz adres localhost.
+
+				PS C:\> get-wmiobject win32_operatingsystem -computername
+				(get-content allservers.txt) –asjob
+				WARNING: column "Command" does not fit into the display and was removed.
+				Id Name State HasMoreData Location
+				-- ---- ----- ----------- --------
+				5 Job5 Running False server-r2,lo...
+
+				Tym razem powłoka tworzy jedno zadanie nadrzędne (o nazwie Job5, która jest wyświetlana
+				w tabeli bezpośrednio w wynikach działania polecenia) oraz po jednym zadaniu
+				podrzędnym dla każdego wskazanego komputera zdalnego. Jak widać, w kolumnie
+				Location (lokalizacja) w tabeli wyników znajduje się tyle nazw komputerów, ile się
+				zmieściło, co wskazuje, że zadanie będzie wykonywane na wielu komputerach.
+
+					Bardzo ważne jest to, abyś zrozumiał, że polecenie Get-WmiObject działa tylko na
+				Twoim komputerze i używa normalnej komunikacji WMI do kontaktowania się z określonymi
+				komputerami zdalnymi. Wciąż jednak robi to po jednym jednocześnie, postępuje
+				zgodnie ze standardowymi regułami pomijania niedostępnych komputerów i tak
+				dalej. W rzeczywistości działa to identycznie jak przy synchronicznym wywołaniu polecenia
+				Get-WmiObject, z tym wyjątkiem, że w naszym przykładzie polecenie to funkcjonuje
+				w tle.
+
+				ZRÓB TO SAM 
+				Istnieją również inne polecenia niż Get-WmiObject, które można bezpośrednio
+				uruchomić do pracy w tle. Spróbuj wykonać polecenie Help * -parameter
+				asjob i samodzielnie poszukaj takich poleceń.
+
+				Zwróć uwagę, że nowsze polecenie Get-CimInstance, o którym mówiliśmy już w rozdziale
+				14., nie ma parametru -AsJob. Jeżeli chcesz użyć tego polecenia w zadaniu działającym
+				w tle, powinieneś zastosować polecenie Start-Job lub Invoke-Command (które
+				poznasz już za chwilę) i w parametrze -scriptblock umieścić odpowiednie polecenie
+				Get-CimInstance (lub dowolne inne polecenie CIM).
 
 			15.5. Komunikacja zdalna jako zadanie działające w tle 245
+
+				Przeanalizujmy jeszcze jedną technikę, której można użyć do utworzenia nowego zadania,
+				wykorzystującą mechanizm komunikacji zdalnej powłoki PowerShell (omawialiśmy
+				go w rozdziale 13.). Podobnie jak w przypadku polecenia Get-WmiObject, tworzenie takiego
+				zadania rozpoczynamy od dodania parametru -AsJob, z tym że tym razem dodajemy
+				go do cmdletu Invoke-Command.
+
+					Mamy tutaj bardzo ważną różnicę: bez względu na to, jakie polecenie zostanie
+				umieszczone w bloku parametru -scriptblock (lub -command, który — jak pamiętasz —
+				jest aliasem parametru -scriptblock), zostanie ono przesłane równolegle do wszystkich
+				wskazanych komputerów. Maksymalnie można nawiązać połączenie z 32 komputerami
+				jednocześnie (chyba że odpowiednio zmodyfikujesz parametr -throttleLimit, aby zezwolić
+				na większą lub mniejszą liczbę równoległych sesji), więc jeżeli podasz więcej
+				niż 32 nazwy komputerów, działanie polecenia rozpocznie się na pierwszych 32 i będzie
+				sukcesywnie uruchamiane na kolejnych maszynach, w miarę jak zadanie będzie
+				kończyć działanie na poszczególnych maszynach z pierwszego zestawu. Po zakończeniu
+				działania na wszystkich komputerach zadanie najwyższego poziomu wyświetli informacje
+				o statusie ukończonego zadania.
+
+					W przeciwieństwie do dwóch pozostałych sposobów uruchamiania zadań działających
+				w tle taka technika wymaga zainstalowania powłoki PowerShell v2 lub v3 na każdym
+				komputerze docelowym oraz uruchomienia mechanizmu komunikacji zdalnej
+				powłoki PowerShell na każdym z tych komputerów. Ponieważ samo polecenie fizycznie
+				wykonuje się na każdym komputerze zdalnym, całkowite obciążenie obliczeniowe zostaje
+				rozłożone na wiele maszyn, co może znacząco poprawić wydajność w przypadku złożonych
+				lub długo działających poleceń. Wyniki działania są przesyłane na Twój komputer
+				i są przechowywane razem z zadaniem, dopóki nie będziesz gotowy do ich wyświetlenia.
+
+					W poniższym przykładzie używamy również parametru -JobName, który pozwala
+				określić nazwę zadania inną niż niewiele mówiąca nazwa domyślna:
+
+				PS C:\> invoke-command -command { get-process }
+				-computername (get-content .\allservers.txt )
+				-asjob -jobname MyRemoteJob
+
+				WARNING: column "Command" does not fit into the display and was removed.
+				Id Name State HasMoreData Location
+				-- ---- ----- ----------- --------
+				8 MyRemoteJob Running False server-r2,lo...
+
+
+-------------------------------------- tu skończyłem ---- 30.1.25r ---- str. 241 -> 246 ---
+
 			15.6. Pobieranie wyników działania zadania uruchomionego w tle 246
+
+
+
+
+
 			15.7. Praca z zadaniami podrzędnymi 249
+
+
+
+
 			15.8. Polecenia do zarządzania zadaniami 251
 			15.9. Zaplanowane zadania 253
 			15.10. Najczęściej spotykane problemy 254
 			15.11. Ćwiczenia 256
 			15.12. Odpowiedzi 256
-
-
 
 
 
