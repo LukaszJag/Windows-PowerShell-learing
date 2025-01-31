@@ -6989,25 +6989,380 @@ NOTATKI DO:
 				-- ---- ----- ----------- --------
 				8 MyRemoteJob Running False server-r2,lo...
 
-
--------------------------------------- tu skończyłem ---- 30.1.25r ---- str. 241 -> 246 ---
-
 			15.6. Pobieranie wyników działania zadania uruchomionego w tle 246
 
+				Pierwszą rzeczą, którą prawdopodobnie będziesz chciał zrobić po uruchomieniu zadania
+				drugoplanowego, jest sprawdzenie, czy zakończyło ono już swoje działanie. Polecenie
+				Get-Job pobiera wszystkie zadania aktualnie zdefiniowane w systemie i pokazuje
+				status każdego z nich:
+
+				PS C:\> get-job
+				Id Name State HasMoreData Location
+				-- ---- ----- ----------- --------
+				1 Job1 Completed True localhost
+				3 Job3 Completed True localhost
+				5 Job5 Completed True server-r2,lo...
+				8 MyRemoteJob Completed True server-r2,lo...
+
+				Możesz także pobrać określone zadanie, używając jego identyfikatora lub nazwy. Sugerujemy,
+				abyś to zrobił i za pomocą potoku przekazał wyniki do polecenia Format-List
+				*, ponieważ w ten sposób możesz zobaczyć kilka cennych informacji:
+
+				PS C:\> get-job -id 1 | format-list *
+				State : Completed
+				HasMoreData : True
+				StatusMessage :
+				Location : localhost
+				Command : dir
+				JobStateInfo : Completed
+				Finished : System.Threading.ManualResetEvent
+				InstanceId : e1ddde9e-81e7-4b18-93c4-4c1d2a5c372c
+				Id : 1
+				Name : Job1
+				ChildJobs : {Job2}
+				Output : {}
+				Error : {}
+				Progress : {}
+				Verbose : {}
+				Debug : {}
+				Warning : {}
+
+				ZRÓB TO SAM 
+					Jeżeli na swoim komputerze wykonujesz wszystkie nasze przykładowe
+					polecenia, pamiętaj, że Twoje identyfikatory i nazwy zadań mogą różnić
+					się od naszych. Skup się na wynikach zadania Get-Job, aby pobrać swoje identyfikatory
+					i nazwy zadań oraz odpowiednio zastąpić je w przykładach. Powinieneś
+					również pamiętać, że firma Microsoft w kolejnych wersjach powłoki PowerShell
+					sukcesywnie rozbudowuje obiekty zadania, więc wyniki działania tych poleceń
+					podczas przeglądania wszystkich właściwości mogą być nieco inne.
+
+				Właściwość ChildJobs jest jedną z najważniejszych informacji, więc zajmiemy się nią
+				już za chwilę.
+
+					Aby pobrać wyniki działania zadania, powinieneś użyć polecenia Receive-Job. Zanim
+				jednak to zrobisz, musisz wiedzieć kilka rzeczy:
+
+					- -> Musisz wskazać zadanie, którego wyniki działania chcesz otrzymać. Możesz to
+					zrobić, używając identyfikatora ID lub nazwy zadania albo pobierając zadanie za
+					pomocą funkcji Get-Job i przesyłając je za pomocą potoku do polecenia Receive-Job.
+
+					- -> Jeżeli pobierzesz wyniki działania zadania nadrzędnego, będą one zawierały
+					wyniki działania wszystkich zadań podrzędnych. Zamiast tego możesz oczywiście
+					wybrać opcję pobierania wyników z jednego zadania podrzędnego lub z ich
+					większej liczby.
+
+					- -> Zazwyczaj pobranie wyników działania zadania usuwa je z pamięci podręcznej
+					zadań, tak że nie można ich pozyskać po raz drugi. Aby jednak zachować kopię
+					wyników w pamięci, powinieneś użyć parametru -keep. Zamiast tego możesz
+					również zapisać wyniki w pliku CliXML, którego możesz później użyć do dalszego
+					przetwarzania danych.
 
 
 
+					- -> Wyniki zadania mogą mieć postać obiektów zdeserializowanych (mówiliśmy
+					o nich w rozdziale 13.), będących migawkami reprezentującymi stan obiektów
+					w chwili wygenerowania. Takie zdeserializowane obiekty nie posiadają żadnych
+					metod, które można wykonać. W razie potrzeby możesz potokować wyniki
+					działania zadania bezpośrednio do poleceń takich jak Sort-Object, Format-List,
+					Export-CSV, ConvertTo-HTML czy Out-File.
+
+				Oto prosty przykład pobierania wyników działania zadania:
+
+				PS C:\> receive-job -id 1
+				Directory: C:\Users\Administrator\Documents
+				Mode LastWriteTime Length Name
+				---- ------------- ------ ----
+				d---- 11/21/2015 11:53 AM Integration Services Script Component
+				d---- 11/21/2015 11:53 AM Integration Services Script Task
+				d---- 4/23/2010 7:54 AM SQL Server Management Studio
+				d---- 4/23/2010 7:55 AM Visual Studio 2005
+				d---- 11/21/2009 11:50 AM Visual Studio 2008
+
+				Powyższy listing pokazuje interesujący zestaw wyników działania. Oto krótkie przypomnienie
+				polecenia, które uruchomiło nasze zadanie:
+
+				PS C:\> start-job -scriptblock { dir }
+
+				Chociaż katalog roboczy naszej powłoki był ustawiony na główny katalog dysku C:, katalog
+				widoczny w wynikach działania polecenia to C:\Users\Administrator\Documents. Jak
+				widać, po uruchomieniu nawet lokalne polecenia zyskują nieco inny kontekst, co może
+				skutkować zmianą lokalizacji katalogu roboczego i innych ustawień. Nigdy nie powinieneś
+				z góry przyjmować żadnych założeń dotyczących ścieżek plików dla zadań
+				działających w tle — zamiast tego powinieneś zawsze używać ścieżek bezwzględnych,
+				tak aby upewnić się, że zawsze możesz prawidłowo odwoływać się do plików niezbędnych
+				do wykonania zadania. Jeżeli chcesz, aby zadanie działające w tle wyświetliło zawartość
+				katalogu C:\, powinieneś zatem uruchomić następujące polecenie:
+
+				PS C:\> start-job -scriptblock { dir c:\ }
+
+				Podczas pobierania wyników zadania 1., nie użyliśmy parametru -keep. Z tego powodu,
+				jeżeli teraz ponownie spróbujemy uzyskać te same wyniki, nie otrzymamy nic, ponieważ
+				wyniki nie są już przechowywane w pamięci podręcznej razem z zadaniem:
+
+				PS C:\> receive-job -id 1
+
+				Aby po zakończeniu pobierania zachować wyniki działania w pamięci podręcznej zadania,
+				powinieneś użyć następującego polecenia:
+
+				PS C:\> receive-job -id 3 –keep
+				Index Time EntryType Source InstanceID Message
+				----- ---- --------- ------ ---------- -----
+				6542 Oct 04 11:55 SuccessA... Microsoft-Windows... 4634 An...
+				6541 Oct 04 11:55 SuccessA... Microsoft-Windows... 4624 An...
+				6540 Oct 04 11:55 SuccessA... Microsoft-Windows... 4672 Sp...
+				6539 Oct 04 11:54 SuccessA... Microsoft-Windows... 4634 An...
+
+
+
+				Kiedy wyniki działania danego zadania nie będą Ci już potrzebne, zapewne będziesz
+				chciał zwolnić pamięć używaną do ich buforowania, musimy więc również powiedzieć
+				kilka słów na ten temat. Najpierw jednak przyjrzyjmy się prostemu przykładowi potokowania
+				wyników pracy bezpośrednio do innego polecenia:
+
+				PS C:\> receive-job -name myremotejob | sort-object PSComputerName |
+				Format-Table -groupby PSComputerName
+				PSComputerName: localhost
+				Handles NPM(K) PM(K) WS(K) VM(M) CPU(s) Id ProcessN PSComput
+				ame erName
+				------- ------ ----- ----- ----- ------ -- -------- -------
+				195 10 2780 5692 30 0.70 484 lsm loca...
+				237 38 40704 36920 547 3.17 1244 Micro... loca...
+				146 17 3260 7192 60 0.20 3492 msdtc loca...
+				1318 100 42004 28896 154 15.31 476 lsass loca...
+
+				Są to wyniki działania zadania, które utworzyliśmy przy użyciu polecenia Invoke-Command. 
+				Jak zwykle cmdlet ten dodał właściwość PSComputerName, dzięki czemu możemy
+				śledzić, które obiekty pochodzą z danego komputera. Ponieważ pobieraliśmy
+				wyniki zadania nadrzędnego, wyniki działania zawierają informacje otrzymane ze
+				wszystkich wskazanych przez nas komputerów, a polecenie sortuje je według nazwy
+				komputera, po czym tworzy indywidualną grupę tabel dla każdej z maszyn.
+
+					Polecenie Get-Job może również informować Cię o tym, które zadania mają gotowe
+				wyniki działania:
+
+				PS C:\> get-job
+				WARNING: column "Command" does not fit into the display and was removed.
+				Id Name State HasMoreData Location
+				-- ---- ----- ----------- --------
+				1 Job1 Completed False localhost
+				3 Job3 Completed True localhost
+				5 Job5 Completed True server-r2,lo...
+				8 MyRemoteJob Completed False server-r2,lo...
+
+				Kolumna HasMoreData będzie miała wartość False, jeżeli wyniki działania tego zadania
+				nie są buforowane. W przypadku zadań Job1 i MyRemoteJob wyniki już zostały pobrane,
+				a podczas pobierania nie używaliśmy parametru -keep.
 
 			15.7. Praca z zadaniami podrzędnymi 249
 
+				Wspomnieliśmy wcześniej, że wszystkie zadania składają się z jednego zadania nadrzędnego
+				i przynajmniej jednego zadania podrzędnego. Spójrzmy ponownie na przykładowe
+				zadanie:
 
+				PS C:\> get-job -id 1 | format-list *
+				State : Completed
+				HasMoreData : True
+				StatusMessage :
+				Location : localhost
+				Command : dir
+				JobStateInfo : Completed
+				Finished : System.Threading.ManualResetEvent
+				InstanceId : e1ddde9e-81e7-4b18-93c4-4c1d2a5c372c
+				Id : 1
+				Name : Job1
+				ChildJobs : {Job2}
+				Output : {}
+				Error : {}
+				Progress : {}
+				Verbose : {}
+				Debug : {}
+				Warning : {}
 
+				ZRÓB TO SAM 
+					Nie próbuj teraz samodzielnie wykonywać opisywanych niżej
+					poleceń, ponieważ jeżeli robiłeś to konsekwentnie do tej pory, pobrałeś już wyniki
+					zadania Job1. Jeżeli chcesz jednak spróbować, uruchom nowe zadanie, wykonując
+					polecenie Start-Job -script {Get-Service} i użyj identyfikatora tego nowego
+					zadania zamiast identyfikatora ID 1, którego użyliśmy w naszym przykładzie.
+
+				Wyniki działania powyższego polecenia pokazują, że zadanie nadrzędne Job1 ma swoje
+				zadanie podrzędne o nazwie Job2. Znasz już jego nazwę, więc możesz bezpośrednio
+				pobrać wyniki jego działania:
+
+				PS C:\> get-job -name job2 | format-list *
+				State : Completed
+				StatusMessage :
+				HasMoreData : True
+				Location : localhost
+				Runspace : System.Management.Automation.RemoteRunspace
+				Command : dir
+				JobStateInfo : Completed
+				Finished : System.Threading.ManualResetEvent
+				InstanceId : a21a91e7-549b-4be6-979d-2a896683313c
+				Id : 2
+				Name : Job2
+				ChildJobs : {}
+				Output : {Integration Services Script Component, Integration Services
+				Script Task, SQL Server Management Studio, Visual Studio 2005...}
+				Error : {}
+				Progress : {}
+				Verbose : {}
+				Debug : {}
+				Warning : {}
+
+				Czasami określone zadanie nadrzędne ma zbyt wiele zadań podrzędnych, aby wyświetlać
+				je w tej formie, a zatem możesz wyświetlić je w nieco inny sposób, tak jak to zostało
+				pokazane poniżej:
+
+				PS C:\> get-job -id 1 | select-object -expand childjobs
+				WARNING: column "Command" does not fit into the display and was removed.
+				Id Name State HasMoreData Location
+				-- ---- ----- ----------- --------
+				2 Job2 Completed True localhost
+
+				Takie polecenie tworzy tabelę zadań podrzędnych dla zadania o identyfikatorze ID
+				równym 1; taka tabela może swobodnie pomieścić informacje o wszystkich zadaniach
+				podrzędnych, niezależnie od ich ilości.
+
+					W razie potrzeby możesz bezpośrednio pobierać wyniki działania wybranych zadań
+				podrzędnych, przekazując odpowiednią nazwę lub identyfikator zadania do polecenia
+				Receive-Job.
 
 			15.8. Polecenia do zarządzania zadaniami 251
+
+				Istnieją jeszcze trzy dodatkowe polecenia pozwalające na zarządzanie zadaniami. Dla
+				każdego z tych poleceń możemy wskazać określone zadanie, podając jego identyfikator,
+				nazwę lub pobierając zadanie i przekazując za pomocą potoku do jednego z następujących
+				poleceń:
+
+					- -> Remove-Job — usuwa zadanie wraz ze wszystkimi jego wynikami działania zapisanymi
+					w pamięci podręcznej.
+
+					- -> Stop-Job — jeżeli próba wykonania zadania zakończyła się jego zawieszeniem
+					czy zablokowaniem działania, to wykonanie tego polecenia zakończy działanie
+					tego zadania. Nadal możesz jednak pobrać wszelkie wyniki jego działania, które
+					zostały wygenerowane do tego momentu.
+
+					- -> Wait-Job — to polecenie jest bardzo przydatne w sytuacji, kiedy skrypt ma uruchomić
+					określone zadanie i powinien kontynuować pracę dopiero po zakończeniu
+					działania zadania. Polecenie to powoduje, że powłoka zatrzymuje się, czeka
+					na zakończenie działania danego zadania i dopiero wtedy wznawia działanie.
+
+				Przykładowo, aby usunąć zadania, których wyniki działania już pobraliśmy, możemy
+				użyć następującego polecenia:
+
+				PS C:\> get-job | where { -not $_.HasMoreData } | remove-job
+				PS C:\> get-job
+				WARNING: column "Command" does not fit into the display and was removed.
+				Id Name State HasMoreData Location
+				-- ---- ----- ----------- --------
+				3 Job3 Completed True localhost
+				5 Job5 Completed True server-r2,lo...
+
+				Próba wykonania zadania może również zakończyć się niepowodzeniem, co zwykle
+				oznacza, że coś poszło nie tak, jak powinno. Rozważmy następujący przykład:
+
+				PS C:\> invoke-command -command { nothing } -computer notonline -asjob -jobname ThisWillFail
+				WARNING: column "Command" does not fit into the display and was removed.
+				Id Name State HasMoreData Location
+				-- ---- ----- ----------- --------
+				11 ThisWillFail Failed False notonline
+
+				W tym przykładzie utworzyliśmy zadanie z nieistniejącym poleceniem i próbowaliśmy
+				je uruchomić na nieistniejącym komputerze. Oczywiście próba wykonania takiego zadania
+				nie powiodła się, co można zobaczyć w jego statusie. W takiej sytuacji nie musi-
+				my używać polecenia Stop-Job; takie zadanie nie działa. W razie potrzeby możemy
+				jednak uzyskać listę jego zadań podrzędnych:
+
+				PS C:\> get-job -id 11 | format-list *
+				State : Failed
+				HasMoreData : False
+				StatusMessage :
+				Location : notonline
+				Command : nothing
+				JobStateInfo : Failed
+				Finished : System.Threading.ManualResetEvent
+				InstanceId : d5f47bf7-53db-458d-8a08-07969305820e
+				Id : 11
+				Name : ThisWillFail
+				ChildJobs : {Job12}
+				Output : {}
+				Error : {}
+				Progress : {}
+				Verbose : {}
+				Debug : {}
+				Warning : {}
+
+				Mając odpowiednią nazwę, możemy pobrać zadanie podrzędne:
+
+				PS C:\> get-job -name job12
+				WARNING: column "Command" does not fit into the display and was removed.
+				Id Name State HasMoreData Location
+				-- ---- ----- ----------- --------
+				12 Job12 Failed False notonline
+
+				Jak widać, to zadanie podrzędne nie ma żadnych wyników działania, zatem nie mamy
+				żadnych wyników do pobrania. Warto jednak pamiętać, że komunikaty o błędach wykonania
+				zadania również są przechowywane w danych wyjściowych i można je uzyskać
+				za pomocą polecenia Receive-Job:
+
+				PS C:\> receive-job -name job12
+				Receive-Job : [notonline] Connecting to remote server failed with the following error message
+				: WinRM cannot process the request. The following error occured while using Kerberos
+				authentication: The network path was not found.
+
+				Pełny komunikat o błędzie jest znacznie dłuższy; skróciliśmy go tutaj, aby zaoszczędzić
+				trochę miejsca. Zauważ, że komunikat zawiera nazwę komputera, z którego pochodzi
+				błąd — [notonline]. Co się jednak stanie, jeżeli zadanie nie będzie mogło nawiązać
+				połączenia z jednym z komputerów? Spróbujmy:
+
+				PS C:\> invoke-command -command { nothing }
+				-computer notonline,server-r2 -asjob -jobname ThisWilLFail
+				WARNING: column "Command" does not fit into the display and was removed.
+				Id Name State HasMoreData Location
+				-- ---- ----- ----------- --------
+				13 ThisWillFail Running True notonline,se...
+
+				Po uruchomieniu zadania czekamy chwilę i wykonujemy następujące polecenie:
+
+				PS C:\> get-job
+				WARNING: column "Command" does not fit into the display and was removed.
+				Id Name State HasMoreData Location
+				-- ---- ----- ----------- --------
+				13 ThisWillFail Failed False notonline,se...
+
+				Próba wykonania zadania nadal kończy się niepowodzeniem, ale spójrzmy na poszczególne
+				zadania podrzędne:
+
+				PS C:\> get-job -id 13 | select -expand childjobs
+				WARNING: column "Command" does not fit into the display and was removed.
+				Id Name State HasMoreData Location
+				-- ---- ----- ----------- --------
+				14 Job14 Failed False notonline
+				15 Job15 Failed False server-r2
+
+				No dobrze, oba zadania zakończyły się niepowodzeniem. Wydaje nam się, że wiemy,
+				dlaczego zadanie Job14 nie działa, ale co jest nie tak z zadaniem Job15?
+
+				PS C:\> receive-job -name job15
+				Receive-Job : The term 'nothing' is not recognized as the name of a cmdlet, function, script
+				file, or operable program. Check the spelling of the name, or if a path was included, verify
+				that the path is correct and try again.
+
+				No tak, wszystko się zgadza — przecież nakazaliśmy, aby zadanie dokonało próby uruchomienia
+				fałszywego polecenia. Jak widać, poszczególne zadania podrzędne mogą nie
+				działać poprawnie z różnych powodów, a powłoka PowerShell śledzi każde z nich
+				osobno.
+
+-------------------------------------- tu skończyłem ---- 31.1.25r ---- str. 246 -> 253 ---
+
 			15.9. Zaplanowane zadania 253
 			15.10. Najczęściej spotykane problemy 254
 			15.11. Ćwiczenia 256
 			15.12. Odpowiedzi 256
+
+
+
 
 
 
