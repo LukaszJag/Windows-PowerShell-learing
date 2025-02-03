@@ -265,53 +265,61 @@ NOTATKI DO:
 			16.7. Odpowiedzi 275
 
 		Rozdział 17. Rezpieczeństwo wykonywania skryptów 277
-		17.1. Zapewnienie bezpieczeństwa powłoki PowerShell 277
-		17.2. Model bezpieczeństwa powłoki Windows PowerShell 278
-		17.3. Polityka wykonywania skryptów i podpisywanie kodu 280
-		17.3.1. Ustawienia polityki wykonywania skryptów 280
-		17.3.2. Cyfrowe podpisywanie kodu 283
-		17.4. Inne mechanizmy bezpieczeństwa 287
-		17.5. Inne luki w zabezpieczeniach? 287
-		17.6. Zalecenia bezpieczeństwa 288
-		17.7. Ćwiczenia 289
+
+			17.1. Zapewnienie bezpieczeństwa powłoki PowerShell 277
+			17.2. Model bezpieczeństwa powłoki Windows PowerShell 278
+			17.3. Polityka wykonywania skryptów i podpisywanie kodu 280
+			17.3.1. Ustawienia polityki wykonywania skryptów 280
+			17.3.2. Cyfrowe podpisywanie kodu 283
+			17.4. Inne mechanizmy bezpieczeństwa 287
+			17.5. Inne luki w zabezpieczeniach? 287
+			17.6. Zalecenia bezpieczeństwa 288
+			17.7. Ćwiczenia 289
+
 		Rozdział 18. Zmienne — miejsca do przechowywania danych 291
-		18.1. Wprowadzenie do zmiennych 291
-		18.2. Przechowywanie wartości w zmiennych 292
-		18.3. Używanie zmiennych: zabawne sztuczki z apostrofami
-		i cudzysłowami 294
-		18.4. Przechowywanie wielu obiektów w zmiennej 297
-		18.4.1. Praca z pojedynczymi obiektami w zmiennej 297
-		18.4.2. Praca z wieloma obiektami w zmiennej 298
-		18.4.3. Inne sposoby pracy z wieloma obiektami 299
-		18.4.4. Rozwijanie właściwości i metod obiektów w powłoce
-		PowerShell v3 300
-		18.5. Więcej trików z cudzysłowami 301
-		18.6. Deklarowanie typu zmiennej 303
-		18.7. Polecenia do pracy ze zmiennymi 305
-		18.8. Dobre praktyki w pracy ze zmiennymi 306
-		18.9. Najczęściej spotykane problemy 306
-		18.10. Ćwiczenia 307
-		18.11. Co dalej? 307
-		18.12. Odpowiedzi 307
+
+			18.1. Wprowadzenie do zmiennych 291
+			18.2. Przechowywanie wartości w zmiennych 292
+			18.3. Używanie zmiennych: zabawne sztuczki z apostrofami
+			i cudzysłowami 294
+			18.4. Przechowywanie wielu obiektów w zmiennej 297
+			18.4.1. Praca z pojedynczymi obiektami w zmiennej 297
+			18.4.2. Praca z wieloma obiektami w zmiennej 298
+			18.4.3. Inne sposoby pracy z wieloma obiektami 299
+			18.4.4. Rozwijanie właściwości i metod obiektów w powłoce
+			PowerShell v3 300
+			18.5. Więcej trików z cudzysłowami 301
+			18.6. Deklarowanie typu zmiennej 303
+			18.7. Polecenia do pracy ze zmiennymi 305
+			18.8. Dobre praktyki w pracy ze zmiennymi 306
+			18.9. Najczęściej spotykane problemy 306
+			18.10. Ćwiczenia 307
+			18.11. Co dalej? 307
+			18.12. Odpowiedzi 307
+
 		Rozdział 19. Wejście i wyjście 309
-		19.1. Pobieranie i wyświetlanie informacji 309
-		19.2. Polecenie Read-Host 310
-		19.3. Polecenie Write-Host 313
-		19.4. Polecenie Write-Output 315
-		19.5. Inne sposoby wyświetlania danych 317
-		19.6. Ćwiczenia 318
-		19.7. Co dalej? 319
-		19.8. Odpowiedzi 319
+
+			19.1. Pobieranie i wyświetlanie informacji 309
+			19.2. Polecenie Read-Host 310
+			19.3. Polecenie Write-Host 313
+			19.4. Polecenie Write-Output 315
+			19.5. Inne sposoby wyświetlania danych 317
+			19.6. Ćwiczenia 318
+			19.7. Co dalej? 319
+			19.8. Odpowiedzi 319
+
 		Rozdział 20. Sesje — ułatwienie komunikacji zdalnej 321
-		20.1. Ułatwienie komunikacji zdalnej z użyciem powłoki PowerShell 321
-		20.2. Tworzenie sesji wielokrotnego użytku i praca z nimi 322
-		20.3. Używanie sesji z poleceniem Enter-PSSession 323
-		20.4. Używanie sesji z poleceniem Invoke-Command 325
-		20.5. Niejawna komunikacja zdalna — importowanie sesji 327
-		20.6. Korzystanie z rozłączonych sesji 328
-		20.7. Ćwiczenia 330
-		20.8. Co dalej? 331
-		20.9. Odpowiedzi 332
+
+			20.1. Ułatwienie komunikacji zdalnej z użyciem powłoki PowerShell 321
+			20.2. Tworzenie sesji wielokrotnego użytku i praca z nimi 322
+			20.3. Używanie sesji z poleceniem Enter-PSSession 323
+			20.4. Używanie sesji z poleceniem Invoke-Command 325
+			20.5. Niejawna komunikacja zdalna — importowanie sesji 327
+			20.6. Korzystanie z rozłączonych sesji 328
+			20.7. Ćwiczenia 330
+			20.8. Co dalej? 331
+			20.9. Odpowiedzi 332
+
 		Rozdział 21. Nazywasz to pisaniem skryptów? 333
 		21.1. Nie tworzymy programów, ale raczej pliki wsadowe 333
 		21.2. Tworzenie poleceń wielokrotnego użytku 334
@@ -7354,15 +7362,237 @@ NOTATKI DO:
 				działać poprawnie z różnych powodów, a powłoka PowerShell śledzi każde z nich
 				osobno.
 
--------------------------------------- tu skończyłem ---- 31.1.25r ---- str. 246 -> 253 ---
-
 			15.9. Zaplanowane zadania 253
+
+				W powłoce PowerShell v3 wprowadzona została obsługa zaplanowanych zadań — przyjazny
+				dla użytkownika „powershellowy” sposób tworzenia zadań w harmonogramie zadań
+				systemu Windows. Takie zadania działają nieco inaczej niż zadania drugoplanowe,
+				które omawialiśmy do tej pory; jak pisaliśmy wcześniej, zadania są mechanizmem rozszerzającym
+				funkcjonalność powłoki PowerShell, co oznacza, że może istnieć wiele rodzajów
+				zadań, z których każde działa nieco inaczej. Zadania zaplanowane są jednymi
+				z tych innych rodzajów zadań. Są one również nieco inne niż standardowe zadania
+				programu Task Scheduler, ponieważ wyniki działania tych zadań są przechowywane na
+				dysku, dzięki czemu powłoka PowerShell może je później pobierać. W języku angielskim
+				istnieją nawet dwa nieco różniące się od siebie określenia: scheduled jobs, odnoszące
+				się do zaplanowanych zadań powłoki PowerShell, oraz scheduled tasks, bardziej
+				odnoszące się do starych dobrych zadań programu Task Scheduler, z których zapewne
+				często już korzystałeś.
+
+					Tworzenie zaplanowanego zadania rozpoczynamy od utworzenia odpowiedniego
+				wyzwalacza (New-JobTrigger), określającego, kiedy zadanie zostanie uruchomione. Następnie
+				możesz ustawić opcje dla zadania (New-ScheduledTaskOption) i wreszcie rejestrujesz
+				zadanie (Register-ScheduledJob) w programie Task Scheduler. Spowoduje to utworzenie
+				definicji zadania w formacie XML programu Task Scheduler, zapisanie go na dysku
+				i utworzenie hierarchii folderów, w których będą przechowywane wyniki zadania
+				po każdym uruchomieniu.
+
+					Spójrzmy na prosty przykład:
+
+				PS C:\> Register-ScheduledJob -Name DailyProcList -ScriptBlock { Get-Process } -Trigger
+				(New-JobTrigger -Daily -At 2am) -ScheduledJobOption (New-ScheduledJobOption -WakeToRun
+				-RunElevated)
+
+				WARNING: column "Enabled" does not fit into the display and was removed.
+				Id Name JobTriggers Command
+				-- ---- ----------- -------
+				1 DailyProcList {1} Get-Process
+
+				Wykonanie tego polecenia spowoduje utworzenie nowego zadania, które uruchamia
+				polecenie Get-Process codziennie o godzinie 2:00, w razie potrzeby budzi komputer ze
+				stanu uśpienia i działa z podwyższonymi uprawnieniami. Po uruchomieniu zadania
+				możesz powrócić do powłoki PowerShell i uruchomić polecenie Get-Job, aby wyświetlić
+				listę standardowych zadań powiązanych z każdym zakończonym zaplanowanym
+				zadaniem
+				:
+				PS C:\> get-job
+
+				WARNING: column "Command" does not fit into the display and was removed.
+				Id Name State HasMoreData Location
+				-- ---- ----- ----------- --------
+				6 DailyProcList Completed True localhost
+				9 DailyProcList Completed True localhost
+
+				W przeciwieństwie do normalnych zadań powłoki pobieranie wyników zaplanowanych
+				zadań nie powoduje ich usunięcia, ponieważ są one buforowane na dysku twardym
+				komputera, a nie w jego pamięci operacyjnej, zatem w razie potrzeby możesz pobierać
+				takie wyniki, ile razy zechcesz. Po usunięciu zadania wyniki również zostaną usunięte
+				z dysku. Jak pokazano na rysunku 15.1, wyniki działania znajdują się w określonym
+				folderze na dysku, a polecenie Receive-Job może je odczytywać.
+
+					Ilość zapisanych i przechowywanych zestawów wyników możesz kontrolować,
+				używając parametru -MaxResultCount polecenia Register-ScheduledJob.
+
 			15.10. Najczęściej spotykane problemy 254
+
+				Korzystanie z zadań zazwyczaj nie sprawia większych kłopotów, ale na szkoleniach
+				czasami zdarzało się, że nasi studenci miewali problemy z jednym zagadnieniem. Nigdy
+				nie postępuj w taki sposób:
+
+				PS C:\> invoke-command -command { Start-Job -scriptblock { dir } } -computername Server-R2
+
+
+				------------------------------------------------------------------------
+				Rysunek 15.1. Wyniki działania zaplanowanego zadania zapisane na dysku
+				------------------------------------------------------------------------
+
+
+				Próba wykonania takiego polecenia spowoduje uruchomienie tymczasowego połączenia
+				z komputerem o nazwie SERVER-R2 i uruchomienie zadania lokalnego. Niestety, natychmiast
+				po utworzeniu zadania połączenie zostanie zakończone, więc nie będziesz
+				miał możliwości ponownego połączenia się z tą sesja i pobrania wyników tego zadania.
+				Ogólnie rzecz ujmując, nigdy nie powinieneś mieszać i próbować dopasowywać do siebie
+				opisywanych wcześniej trzech sposobów uruchamiania zadań.
+				A oto kolejny nie najlepszy pomysł:
+
+				PS C:\> start-job -scriptblock { invoke-command -command { dir } -computername SERVER-R2 }
+
+				Takie polecenie jest niepotrzebnie nadmiarowe; zachowaj z niego tylko sekcję Invoke-
+				Command i dodaj parametr -AsJob, aby uruchomić zadanie w tle.
+
+					Mniej zagmatwane, ale równie interesujące są pytania na temat zadań, które to pytania
+				często zadają nasi studenci. Prawdopodobnie najważniejszym z nich jest „Czy
+				możemy zobaczyć zadania uruchomione przez kogoś innego?”. Odpowiedź brzmi:
+				„Nie, z wyjątkiem zaplanowanych zadań”. Normalne zadania funkcjonują w całości
+				wewnątrz procesu powłoki PowerShell i chociaż można zobaczyć, że inny użytkownik
+				uruchomił tę powłokę, nie można zobaczyć działania zadania uruchomionego wewnątrz
+				tego procesu. To tak, jak w przypadku każdej innej aplikacji — możesz zobaczyć,
+				że inny użytkownik używa na przykład edytora Microsoft Word, ale nie widzisz,
+				jakie edytuje dokumenty, ponieważ istnieją one w całości wyłącznie w procesie Worda.
+
+
+					Poszczególne zadania „żyją” dopóty, dopóki otwarta jest dana sesja powłoki PowerShell.
+				Po jej zamknięciu wszystkie zdefiniowane w niej zadania znikną. Definicja zadań
+				nie jest przechowywana nigdzie poza powłoką PowerShell, więc ich istnienie jest uzależnione
+				od działania procesu ich macierzystej powłoki.
+
+					Wyjątkiem od przedstawionej w poprzednim akapicie reguły są zaplanowane zadania
+				programu Task Manager — każdy użytkownik z odpowiednimi uprawnieniami może
+				je przeglądać, modyfikować, usuwać i pobierać wyniki ich działania, ponieważ są
+				zapisywane na dysku. Pamiętaj, że definicje takich zadań wraz z wynikami są przechowywane
+				w Twoim profilu użytkownika, więc modyfikowanie czy usuwanie takich plików
+				zwykle wymaga uprawnień administratora systemu.
+
 			15.11. Ćwiczenia 256
+
+				UWAGA 
+					Do wykonania opisanych niżej ćwiczeń potrzebny Ci będzie komputer
+					działający pod kontrolą systemu Windows 8, Windows Server 2012 lub nowszego
+					oraz z zainstalowaną powłoką PowerShell w wersji 3 lub nowszej.
+
+				Ćwiczenia przedstawione poniżej pomogą Ci zrozumieć, jak pracować z różnymi typami
+				zadań w powłoce PowerShell. Pracując nad tymi ćwiczeniami, nie musisz tworzyć
+				rozwiązania, które zmieści się w jednym wierszu — czasami znacznie łatwiej jest
+				rozwiązać złożony problem, rozbijając go na szereg prostszych elementów składowych.
+
+				1. Utwórz jednorazowe zadanie działające w tle, którego celem będzie znalezienie
+				wszystkich skryptów powłoki PowerShell znajdujących się na dysku C:. Każde
+				zadanie, którego wykonanie może zająć dużo czasu, jest doskonałym kandydatem
+				do uruchomienia w tle.
+
+				2. Załóżmy, że bardzo przydałaby Ci się możliwość zidentyfikowania wszystkich
+				skryptów powłoki PowerShell przechowywanych na niektórych Twoich serwerach.
+				Jak uruchomić polecenie z ćwiczenia 1. na grupie komputerów zdalnych?
+
+				3. Utwórz zadanie działające w tle, które będzie pobierało z dziennika systemowego
+				Twojego komputera 25 najnowszych zdarzeń powiązanych z błędami i eksportowało
+				je do pliku CliXML. Zadanie powinno być uruchamiane codziennie,
+				od poniedziałku do piątku, o godzinie 6:00, tak aby wyniki były gotowe do przeglądania,
+				kiedy przyjdziesz do pracy.
+
+				4. Jakiego polecenia użyjesz, aby pobrać wyniki działania zadania, i jak możesz
+				spowodować, aby po zakończeniu pobierania wyniki nadal były dostępne?
+
+			15.11.1 Moje odpowiedzi - 3/4
+
+				1 dobrze
+				cd c:/
+				dir | select name | where name -like "*ps1"
+				start-job -scriptblock { dir | select name | where name -like "*ps1" }
+
+				2 dobrze
+				invoke-command -command { start-job -scriptblock { dir | select name | where name -like "*ps1" } }
+				-computername (get-content .\allservers.txt )
+				-asjob -jobname MyRemoteJob
+
+				3 dobrze
+				Get-EventLog -LogName System -Newest 25
+
+				Register-ScheduledJob -Name SystemLog -ScriptBlock { Get-EventLog -LogName System -Newest 25 } -Trigger
+				(New-JobTrigger -Daily -At 2am) -ScheduledJobOption (New-ScheduledJobOption -WakeToRun
+				-RunElevated)
+
+				Register-ScheduledJob -Name SystemLog -ScriptBlock { Get-EventLog -LogName System -Newest 25 | Export-Clixml -Path .\sample.xml } -Trigger ( New-JobTrigger -Weekly -DaysOfWeek 1,2,3,4,5 -At 6:00AM)
+
+				4 no nie do końca - źle
+				Wykorzystam zaplanowane zadanie 
+
+					"Tworzenie zaplanowanego zadania rozpoczynamy od utworzenia odpowiedniego
+					wyzwalacza (New-JobTrigger), określającego, kiedy zadanie zostanie uruchomione. Następnie
+					możesz ustawić opcje dla zadania (New-ScheduledTaskOption) i wreszcie rejestrujesz
+					zadanie (Register-ScheduledJob) w programie Task Scheduler."
+
+				PS C:\> get-job
+
+					"W przeciwieństwie do normalnych zadań powłoki pobieranie wyników zaplanowanych
+					zadań nie powoduje ich usunięcia, ponieważ są one buforowane na dysku twardym
+					komputera, a nie w jego pamięci operacyjnej, zatem w razie potrzeby możesz pobierać
+					takie wyniki, ile razy zechcesz."
+
 			15.12. Odpowiedzi 256
 
+				1. Start-Job {dir c:\ -recurse -filter '*.ps1'}
+
+				2. Invoke-Command -scriptblock {dir c:\ -recurse -filter *.ps1} –computername
+				(get-content computers.txt) -asjob
+
+				3. $Trigger=New-JobTrigger -At "6:00AM" -DaysOfWeek "Monday", "Tuesday",
+				"Wednesday","Thursday","Friday" –Weekly
+				$command={ Get-EventLog -LogName System -Newest 25 -EntryType Error
+				| Export-Clixml c:\work\25SysErr.xml}
+				Register-ScheduledJob -Name "Get 25 System Errors" -ScriptBlock
+				$Command -Trigger $Trigger
+				# sprawdzenie, co zostało utworzone
+				Get-ScheduledJob | Select *
+
+				4. Receive-Job -id 1 -keep
+				Oczywiście zamiast naszego ID równego 1 powinieneś wstawić odpowiedni
+				identyfikator zadania.
+
+		Rozdział 16. Praca z wieloma obiektami jednocześnie 259
+
+				Przeznaczeniem powłoki PowerShell jest automatyzacja zadań związanych z zarządzaniem
+				systemami, co często oznacza, że będziesz chciał wykonywać określone zadania
+				na wielu obiektach docelowych. Przykładowo, możesz zrestartować kilka komputerów,
+				zmienić konfigurację kilku usług, zmodyfikować kilka skrzynek pocztowych i tak dalej.
+				W tym rozdziale nauczysz się trzech różnych technik wykonywania zadań operujących
+				na wielu obiektach docelowych. Są to polecenia wsadowe, metody WMI (i innych
+				obiektów) oraz wyliczanie obiektów. Pamiętaj, że większość przykładów w tym rozdziale
+				nie będzie działać w systemie Linux ani macOS — wszystkie przykłady przeznaczone
+				są (przynajmniej obecnie) tylko dla systemu Windows. Warto jednak zauważyć,
+				że omawiane tutaj pojęcia, koncepty i techniki pozostają takie same, niezależnie
+				od tego, jakiego systemu operacyjnego używasz.
+
+-------------------------------------- tu skończyłem ---- 3.2.25r ---- str. 253 -> 259 ---
+
+			16.1. Automatyzacja zarządzania wieloma obiektami docelowymi 259
 
 
+			16.2. Preferowany sposób: polecenia „wsadowe" 260
+
+
+			16.3. Wykorzystanie mechanizmów CIM/WMI — wywoływanie metod 262
+
+
+			16.4. Plan В — wyliczanie obiektów 266
+
+
+			16.5. Najczęściej spotykane problemy 271
+			16.5.1. Który sposób postępowania jest właściwy? 271
+			16.5.2. Metody WMI a polecenia powłoki 273
+			16.5.3. Dokumentacja metod 273
+			16.5.4. Najczęstsze problemy z poleceniem ForEach-Object 274
+			16.6. Ćwiczenia 275
+			16.7. Odpowiedzi 275
 
 
 
