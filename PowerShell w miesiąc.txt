@@ -7572,18 +7572,330 @@ NOTATKI DO:
 				że omawiane tutaj pojęcia, koncepty i techniki pozostają takie same, niezależnie
 				od tego, jakiego systemu operacyjnego używasz.
 
--------------------------------------- tu skończyłem ---- 3.2.25r ---- str. 253 -> 259 ---
-
 			16.1. Automatyzacja zarządzania wieloma obiektami docelowymi 259
 
+				Doskonale zdajemy sobie sprawę z tego, że nie jest to książka o programowaniu w języku
+				VBScript, ale chcemy użyć przykładowego skryptu napisanego w tym języku, aby
+				krótko zilustrować sposób, w jaki zarządzanie wieloma obiektami docelowymi (które
+				Don lubi określać mianem zarządzania masowego) było realizowane w przeszłości. Przyjrzyj
+				się uważnie temu przykładowi (nie musisz wpisywać tego kodu ani go uruchamiać
+				— chcemy tutaj omówić samo podejście do zagadnienia, a nie wyniki działania skryptu):
+
+				For Each varService in colServices
+					varService.ChangeStartMode("Automatic")
+				Next
+
+				Takie podejście jest powszechnie stosowane nie tylko w języku VBScript, ale praktycznie
+				w całym świecie programowania. Poniżej zamieszczamy krótki opis sposobu
+				działania tego fragmentu kodu:
+
+					1. Zakładamy, że zmienna colServices zawiera kolekcję wielu usług. Nie ma znaczenia,
+					jak się tam znalazły, ponieważ można to zrobić na wiele różnych sposobów.
+					Ważne jest to, że pobrałeś już odpowiednie usługi i umieściłeś je w tej zmiennej.
+
+					2. Pętla ForEach przechodzi przez wszystkie usługi i w każdej iteracji umieszcza
+					w zmiennej varService kolejną usługę z kolekcji. Wewnątrz ciała pętli zmienna
+					varService zawiera tylko jedną usługę jednocześnie. Przykładowo, jeżeli w kolekcji
+					colServices znajduje się 50 usług, kod wewnątrz pętli będzie wykonywany
+					50 razy, a w każdej iteracji zmienna varService będzie zawierała inną z 50 usług.
+
+					3. Wewnątrz pętli w każdej iteracji wykonywany jest odpowiedni kod realizujący
+					zadanie; w naszym przykładzie jest to metoda ChangeStartMode().
+
+				Jeżeli się nad tym dobrze zastanowisz, uświadomisz sobie, że przedstawiony fragment
+				kodu nie wykonuje żadnej operacji na wszystkich usługach jednocześnie. Zamiast tego
+				odpowiednia metoda jest wywoływana dla jednej usługi w tym samym czasie, niemal
+				dokładnie tak, jakbyś to robił ręcznie, rekonfigurując poszczególne usługi przy użyciu
+				graficznego interfejsu użytkownika. Jedyna różnica polega na tym, że poszczególne
+				usługi są kolejno modyfikowane przez komputer, po jednej jednocześnie.
+
+					Komputery znakomicie radzą sobie z wykonywaniem w kółko tych samych, nudnych
+				i powtarzalnych zadań, więc nie ma w tym niczego złego. Problem polega na tym,
+				że takie podejście wymaga od nas przekazywania komputerowi dość skomplikowanego
+				zestawu instrukcji. Nauka języka niezbędnego do wydania takiego zestawu instrukcji
+				może zająć trochę czasu, dlatego wielu administratorów próbuje unikać używania języka
+				VBScript i innych języków skryptowych.
+
+					W przypadku powłoki PowerShell również możemy pisać skrypty w opisany wyżej
+				sposób i w dalszej części tego rozdziału pokażemy, jak to zrobić, ponieważ czasami
+				trzeba uciec się do tej metody. Jednak podejście polegające na tym, że komputer po
+				kolei przetwarza obiekty z kolekcji, zdecydowanie nie jest najskuteczniejszym sposobem
+				użycia powłoki PowerShell. W rzeczywistości powłoka ta oferuje dwie inne techniki,
+				które nie dość, że są łatwiejsze do opanowania i „wpisania w komputer”, to jeszcze
+				do tego są często bardziej wydajne.
 
 			16.2. Preferowany sposób: polecenia „wsadowe" 260
 
+				Jak już wspominaliśmy w kilku poprzednich rozdziałach, wiele poleceń powłoki PowerShell
+				może wykonywać swoje operacja na grupach lub inaczej mówiąc — na kolekcjach
+				obiektów. Przykładowo, w rozdziale 6. dowiedziałeś się, że obiekty mogą być przesyłane
+				za pomocą potoku z wyjścia jednego polecenia bezpośrednio na wejście drugiego polecenia,
+				tak jak to zostało pokazane poniżej (uwaga: nie uruchamiaj tego polecenia —
+				może ono spowodować awarię systemu!):
+
+				Get-Service | Stop-Service
+
+				Jest to przykład wsadowego wykonywania operacji przy użyciu odpowiedniego polecenia
+				powłoki. W tym przypadku polecenie Stop-Service zostało specjalnie zaprojektowane
+				do pobierania jednego lub więcej obiektów reprezentujących usługi bezpośrednio
+				z potoku, a następnie ich zatrzymywania. Polecenia Set-Service, Stop-Process,
+				Move-ADObject czy Move-Mailbox są przykładami poleceń, które pobierają jeden lub więcej
+				obiektów wejściowych, a następnie wykonują odpowiednią akcję na każdym z nich.
+				Nie ma tutaj żadnej potrzeby wyliczania obiektów za pomocą pętli, tak jak to zrobiliśmy
+				w przykładzie ze skryptem w języku VBScript w poprzednim podrozdziale. Powłoka
+				PowerShell „wie”, jak pracować z kolekcjami obiektów, i może obsługiwać je za
+				pomocą znacznie mniej złożonej składni.
+
+					Te tak zwane polecenia wsadowe (to nasza nazwa dla nich, a nie oficjalne określenie)
+				to nasz preferowany sposób wykonywania operacji na wielu obiektach docelowych.
+				Załóżmy, że musimy zmienić tryb uruchamiania trzech usług. Zamiast używać
+				podejścia takiego jak w skryptach VBScript, możemy to zrobić w następujący sposób:
+
+				Get-Service -name BITS,Spooler,W32Time | Set-Service -startuptype Automatic
+
+				W pewnym sensie polecenie Get-Service jest także rodzajem polecenia wsadowego,
+				ponieważ jest w stanie pobierać usługi z wielu komputerów. Przyjmijmy, że musisz
+				zmienić te same trzy usługi na trzech różnych komputerach:
+
+				Get-Service -name BITS,Spooler,W32Time -computer Server1,Server2,Server3 |
+				Set-Service -startuptype Automatic
+
+				Jedną z potencjalnych wad takiego podejścia jest to, że polecenia wykonujące interesujące
+				nas operacje często nie generują żadnych wyników, które wskazują, że wykonały
+				swoją pracę. Inaczej mówiąc, nie będziesz miał żadnego wizualnego powiadomienia,
+				że dane polecenie zrobiło to, co do niego należało, a to może być dosyć frustrujące.
+				Na szczęście polecenia takie często posiadają parametr -passThru powodujący, że
+				wszystkie obiekty, które pojawiły się na wejściu polecenia, są przekazywane na jego
+				wyjście. Po użyciu takiego parametru na wyjściu polecenia Set-Service pojawią się te
+				same usługi, które zostały przez to polecenie zmodyfikowane, dzięki czemu będziemy
+				je ponownie mogli pobrać przy użyciu polecenia Get-Service i sprawdzić, czy zmiana
+				weszła w życie.
+
+					Oto przykład użycia parametru -passThru z innym poleceniem:
+
+				Get-Service -name BITS -computer Server1,Server2,Server3 |
+				Start-Service -passthru |
+				Out-File NewServiceStatus.txt
+				Powyższe polecenie pobiera określoną usługę z trzech komputerów. Zebrane usługi są
+				następnie przesyłane do polecenia Start-Service, które nie tylko je uruchamia, ale także
+				przekazuje zaktualizowane obiekty na swoje wyjście, gdzie są przejmowane przez
+				kolejne polecenie, zapisujące w pliku tekstowym zaktualizowane informacje o stanie
+				tych usług.
+
+					Jeszcze raz przypominamy — to jest nasz sugerowany sposób pracy z powłoką PowerShell.
+				Jeżeli istnieje gotowe polecenie, które potrafi wykonać potrzebną Ci operację,
+				powinieneś go użyć. W idealnym scenariuszu wszystkie polecenia powinny być dostosowane
+				do pracy z wieloma obiektami, ale niestety nie zawsze tak jest (choć projektanci
+				cmdletów starają się tworzyć polecenia jak najlepiej dostosowane do potrzeb użytkowników
+				i wciąż dbają o to, aby je sukcesywnie ulepszać).
 
 			16.3. Wykorzystanie mechanizmów CIM/WMI — wywoływanie metod 262
 
+				Niestety nie zawsze mamy pod ręką gotowe polecenia, które mogą zrobić to, czego
+				potrzebujemy. Jest to prawda, zwłaszcza jeżeli chodzi o komponenty, którymi możemy
+				zarządzać za pomocą Windows Management Instrumentation (WMI, o którym mówiliśmy
+				w rozdziale 14.).
 
+				UWAGA 
+					W tym podrozdziale przedstawimy krótką historię, która ma pomóc Ci
+					w zrozumieniu, w jaki sposób użytkownicy korzystają z powłoki PowerShell. Niektóre
+					rzeczy mogą wydawać się nieco nadmiarowe i omawiane już wcześniej, ale
+					mimo to spróbuj przez to przebrnąć razem z nami raz jeszcze — samo nabieranie
+					doświadczenia jest bardzo cenne.
+
+				Na przykład przyjrzyjmy się klasie Win32_NetworkAdapterConfiguration WMI, która reprezentuje
+				określoną konfigurację karty sieciowej (karty sieciowe mogą mieć wiele zestawów
+				konfiguracji, ale na razie załóżmy, że mają tylko jedną konfigurację, co jest powszechnie
+				stosowane na komputerach klienckich). Przyjmijmy, że naszym celem jest
+				włączenie DHCP na wszystkich kartach sieciowych Intel naszego komputera — nie
+				chcemy włączać żadnych kart RAS ani innych wirtualnych adapterów sieciowych.
+
+					Możemy zacząć od próby wysłania zapytania o konfiguracje kart sieciowych, co
+				w naszym przypadku pozwoliło uzyskać następujące wyniki:
+
+				DHCPEnabled : False
+				IPAddress : {192.168.10.10, fe80::ec31:bd61:d42b:66f}
+				DefaultIPGateway :
+				DNSDomain :
+				ServiceName : E1G60
+				Description : Intel(R) PRO/1000 MT Network Connection
+				Index : 7
+				DHCPEnabled : True
+				IPAddress :
+				DefaultIPGateway :
+				DNSDomain :
+				ServiceName : E1G60
+				Description : Intel(R) PRO/1000 MT Network Connection
+				Index : 12
+
+				Aby osiągnąć takie wyniki, musimy wysłać zapytanie do odpowiedniej klasy WMI i przefiltrować
+				wyniki tak, aby uwzględniały tylko konfigurację kart, w których opisie występuje
+				słowo Intel. Możemy to zrobić przy użyciu następującego polecenia (zauważ, że
+				w składni filtra WMI znak % odgrywa rolę symbolu wieloznacznego):
+
+				PS C:\> gwmi win32_networkadapterconfiguration -filter "description like '%intel%'"
+
+				ZRÓB TO SAM 
+					Gorąco zachęcamy Cię do samodzielnego wykonywania poleceń,
+					które omawiamy w tym podrozdziale. Być może będziesz musiał nieco zmodyfikować
+					niektóre polecenia, żeby je dostosować do swojego systemu. Na przykład
+					jeżeli na Twoim komputerze nie ma żadnych kart sieciowych firmy Intel, będziesz
+					musiał odpowiednio zmienić kryteria filtra.
+
+				Mając obiekty reprezentujące konfigurację poszczególnych kart w potoku, możemy
+				włączyć na nich DHCP (widać, że na jednej z naszych kart DHCP nie jest włączone).
+				Możemy zacząć od szukania polecenia o nazwie zbliżonej do Enable-DHCP. Niestety nie
+				znajdziemy takiego polecenia, ponieważ po prostu powłoka PowerShell go nie ma. Nie
+				istnieją żadne polecenia cmdlet, które mogą bezpośrednio obsługiwać wiele obiektów
+				WMI jednocześnie.
+
+					Następnym krokiem jest sprawdzenie, czy sam obiekt konfiguracji ma metodę, która
+				jest w stanie włączyć DHCP. Aby się tego dowiedzieć, przesyłamy obiekty konfiguracyjne
+				do polecenia Get-Member (lub jego aliasu Gm):
+
+				PS C:\> gwmi win32_networkadapterconfiguration -filter "description like '%intel%'" | gm
+
+				Zaraz na początku listy powinniśmy zobaczyć metodę, której szukamy — EnableDHCP():
+
+				TypeName: System.Management.ManagementObject#root\cimv2\Win32_NetworkAdapterConfiguration
+				Name MemberType Definition
+				---- ---------- ----------
+				DisableIPSec Method System.Management.ManagementB...
+				EnableDHCP Method System.Management.ManagementB...
+				EnableIPSec Method System.Management.ManagementB...
+				EnableStatic Method System.Management.ManagementB...
+
+				Następnym krokiem, który często próbuje wykonać wielu początkujących użytkowników
+				powłoki PowerShell, jest przekazywanie za pomocą potoku obiektów konfiguracyjnych
+				bezpośrednio do tej metody:
+
+				PS C:\> gwmi win32_networkadapterconfiguration -filter "description like '%intel%'"
+				| EnableDHCP()
+
+				Niestety to nie zadziała. Nie można przekazywać obiektów do metody za pomocą potoku;
+				w ten sposób możesz przekazywać obiekty tylko do poleceń. EnableDHCP nie jest
+				cmdletem powłoki PowerShell, a jest raczej swego rodzaju akcją bezpośrednio związaną
+				z samym obiektem reprezentującym konfigurację karty sieciowej. Stare podejście
+				w stylu skryptów języka VBScript byłoby podobne do przykładu, który pokazaliśmy na
+				początku tego rozdziału, ale dzięki powłoce PowerShell możesz zrobić coś znacznie
+				prostszego.
+
+					Chociaż nie mamy „wsadowego” polecenia o nazwie Enable-DHCP, do wywołania
+				dowolnej metody WMI możemy użyć ogólnego polecenia Invoke-WmiMethod. To polecenie
+				zostało specjalnie zaprojektowane do pobierania wielu obiektów WMI, takich jak
+				nasze obiekty Win32_NetworkAdapterConfiguration, i wywoływania jednej z metod tych
+				obiektów. Oto polecenie, którego użyjemy:
+
+				PS C:\> gwmi win32_networkadapterconfiguration
+				-filter "description like '%intel%'" |
+				Invoke-WmiMethod -name EnableDHCP
+
+				Musisz pamiętać o kilku rzeczach:
+
+					- -> Po nazwie metody nie umieszczamy nawiasów.
+
+					- -> W nazwach metod nie jest rozróżniana wielkość liter.
+
+					- -> Polecenie Invoke-WmiMethod może pobierać tylko jeden rodzaj obiektów WMI
+					w tej samej chwili. W tym przypadku wysyłamy tylko obiekty Win32_Network
+
+					- -> AdapterConfiguration, co oznacza, że nasze polecenie będzie działać zgodnie
+					z oczekiwaniami. Oczywiście możemy przesyłać więcej niż jeden obiekt (w końcu
+					o to przecież tutaj chodzi), ale wszystkie obiekty muszą być tego samego typu.
+
+					- -> Można używać opcji -WhatIf i -Confirm polecenia Invoke-WmiMethod, z tym że nie
+					możemy ich stosować podczas bezpośredniego wywoływania metody obiektu.
+
+				Wyniki działania polecenia Invoke-WmiMethod mogą być trochę mylące. WMI zawsze
+				tworzy obiekt wynikowy, który posiada wiele właściwości systemowych (ich nazwy zaczynają
+				się od dwóch znaków podkreślenia). W naszym przypadku wyniki działania tego
+				polecenia są następujące:
+
+				__GENUS : 2
+				__CLASS : __PARAMETERS
+				__SUPERCLASS :
+				__DYNASTY : __PARAMETERS
+				__RELPATH :
+				__PROPERTY_COUNT : 1
+				__DERIVATION : {}
+				__SERVER :
+				__NAMESPACE :
+				__PATH :
+				ReturnValue : 0
+				__GENUS : 2
+				__CLASS : __PARAMETERS
+				__SUPERCLASS :
+				__DYNASTY : __PARAMETERS
+				__RELPATH :
+				__PROPERTY_COUNT : 1
+				__DERIVATION : {}
+				__SERVER :
+				__NAMESPACE :
+				__PATH :
+				ReturnValue : 84
+
+				Użyteczną informacją w tych wynikach działania jest jedyna właściwość, której nazwa
+				nie rozpoczyna się od dwóch znaków podkreślenia: ReturnValue. Liczba będąca wartością
+				tej właściwości reprezentuje wynik całej operacji. Szybkie poszukiwania klasy
+				Win32_NetworkAdapterConfiguration w wyszukiwarce Google pozwalają na odkrycie i wyświetlenie
+				strony z jej dokumentacją, gdzie możemy przejść do metody EnableDHCP
+				i sprawdzić, jakie wartości zwraca i jakie jest ich znaczenie. Na rysunku 16.1 pokazujemy
+				fragment wyników naszych poszukiwań.
+
+
+				-------------------------------------------------------------------------
+				Rysunek 16.1. Poszukiwanie opisów wartości zwracanych przez metodę WMI
+				-------------------------------------------------------------------------
+
+
+				Wartość 0 oznacza pomyślne zakończenie działania, natomiast wartość 84 wskazuje, że
+				protokół IP nie jest włączony w tej konfiguracji karty i nie można włączyć DHCP. Ale
+				jak dopasować poszczególne wyniki do naszych dwóch konfiguracji kart sieciowych?
+				Trudno powiedzieć, ponieważ wyniki działania nie wskazują, który obiekt konfiguracyjny
+				je wygenerował. Jest to irytujące, ale niestety tak działa WMI.
+
+					Polecenie Invoke-WmiMethod funkcjonuje w większości sytuacji, gdzie istnieje obiekt
+				WMI posiadający metodę, którą chcesz wykonać. Działa to poprawnie nawet wtedy,
+				kiedy zapytanie pobiera obiekty WMI również z komputerów zdalnych. Nasza podstawowa
+				reguła brzmi: „Jeżeli możesz uzyskać dostęp do obiektu za pomocą polecenia
+				Get-WmiObject, to również polecenie Invoke-WmiObject będzie mogło wywołać metody
+				takiego obiektu”.
+
+					Jeżeli przypomnisz sobie, czego nauczyłeś się w rozdziale 14., szybko zorientujesz
+				się, że polecenia Get-WmiObject i Invoke-WmiMethod są „starszymi” cmdletami, przeznaczonymi
+				do pracy z WMI; ich następcami są polecenia Get-CimInstance oraz Invoke-
+				CimMethod, które działają mniej więcej w ten sam sposób:
+
+				PS C:\> Get-CimInstance -classname win32_networkadapterconfiguration -filter "description
+				like '%intel%'" | Invoke-CimMethod -methodname EnableDHCP
+
+				W rozdziale 14. pokazywaliśmy, kiedy należy korzystać z WMI, a kiedy z CIM. Nasze
+				sugestie mają zastosowanie i tutaj: WMI działa z najszerszą gamą komputerów (obecnie),
+				chociaż wymaga trudniejszych do skonfigurowania na zaporach sieciowych połączeń
+				RPC; CIM wykorzystuje znacznie nowszy i łatwiejszy do skonfigurowania protokół
+				WS-MAN, ale za to nie jest domyślnie instalowany w starszych wersjach systemu
+				Windows.
+
+					Ale poczekaj — jest jeszcze jedna rzecz. W tym podrozdziale omawiamy WMI,
+				a przecież w rozdziale 14. wspomnieliśmy, że firma Microsoft zrobiła naprawdę wiele,
+				aby ukryć warstwę WMI przed użytkownikiem poprzez opakowywanie kluczowych
+				funkcjonalności WMI w odpowiednie polecenia powłoki PowerShell (no dobrze, technicznie
+				rzecz biorąc, są to funkcjonalności CIM, ale jesteśmy wystarczająco blisko). Przykładowo,
+				spróbuj z poziomu powłoki PowerShell wykonać polecenie Help Set-NetIPAddress.
+				W nowszych wersjach systemu Windows znajdziesz w ten sposób szereg doskonałych
+				poleceń, które „ukrywają” przed użytkownikiem znaczną część zawiłości mechanizmów
+				WMI/CIM. W takiej sytuacji zamiast wykonywać te wszystkie opisane wcześniej
+				operacje WMI/CIM, do zmiany adresu IP moglibyśmy użyć tego jednego, prostego
+				polecenia. To jedna z naprawdę cennych lekcji: nawet jeżeli przeczytałeś w sieci
+				Internet o tym, jak coś zrobić, nie zakładaj z góry, że powłoka PowerShell v3 lub v4 (lub
+				inne) nie oferuje jakiegoś lepszego rozwiązania. Niestety bardzo wiele informacji opublikowanych
+				w Internecie opiera się na dokumentacji powłoki PowerShell w wersjach
+				v1 i v2, a przecież możliwości powłoki w wersji 3 (i nowszych) są wielokrotnie większe.
+
+-------------------------------------- tu skończyłem ---- 4.2.25r ---- str. 259 -> 266 ---
 			16.4. Plan В — wyliczanie obiektów 266
+
+
 
 
 			16.5. Najczęściej spotykane problemy 271
@@ -7593,6 +7905,7 @@ NOTATKI DO:
 			16.5.4. Najczęstsze problemy z poleceniem ForEach-Object 274
 			16.6. Ćwiczenia 275
 			16.7. Odpowiedzi 275
+
 
 
 
