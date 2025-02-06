@@ -7892,14 +7892,303 @@ NOTATKI DO:
 				w Internecie opiera się na dokumentacji powłoki PowerShell w wersjach
 				v1 i v2, a przecież możliwości powłoki w wersji 3 (i nowszych) są wielokrotnie większe.
 
--------------------------------------- tu skończyłem ---- 4.2.25r ---- str. 259 -> 266 ---
 			16.4. Plan В — wyliczanie obiektów 266
 
+				Niestety natknęliśmy się na kilka sytuacji, w których polecenie Invoke-WmiMethod nie było
+				w stanie wykonać wybranej metody i zwracało dziwne komunikaty o błędach (polecenie
+				Invoke-CimMethod jest bardziej niezawodne). Zdarzały się też sytuacje, gdzie użytkownik
+				miał cmdlet mogący wytwarzać obiekty, ale nie znał odpowiedniego polecenia
+				wsadowego, do którego można by było hurtem przekazać te obiekty w celu wykonania
+				jakiegoś działania. W obu przypadkach będziesz mógł nadal osiągnąć zamierzony cel,
+				ale będziesz musiał powrócić do starego podejścia w stylu języka VBScript, instruując
+				komputer, aby po kolei pobierał obiekty z kolekcji i wykonywał odpowiednie operacje
+				na jednym obiekcie jednocześnie. Powłoka PowerShell pozwala na zrobienie tego na
+				dwa sposoby: pierwszy z nich wymaga użycia odpowiedniego cmdletu, a drugi wykorzystuje
+				rozwiązanie skryptowe. W tym rozdziale skoncentrujemy się na tej pierwszej
+				technice, a o drugiej opowiemy w rozdziale 21., w którym będziemy omawiać zagadnienia
+				związane z wbudowanym językiem skryptowym powłoki PowerShell.
+
+					W naszym przykładzie ilustrującym, jak to zrobić, użyjemy klasy WMI o nazwie
+				Win32_Service, a w szczególności użyjemy jej metody Change(). Jest to złożona metoda,
+				która może zmienić kilka elementów usługi jednocześnie. Rysunek 16.2 pokazuje
+				fragment dokumentacji online (którą znaleźliśmy, wpisując w wyszukiwarce sieciowej
+				nazwę klasy Win32_Service, a następnie klikając metodę Change). Kiedy zapoznasz się z tą
 
 
+				-------------------------------------------------------------------------
+				Rysunek 16.2. Strona dokumentacji metody Change() klasy Win32_Service
+				-------------------------------------------------------------------------
+
+
+				dokumentacją, szybko odkryjesz, że nie musisz podawać wszystkich parametrów metody
+				— dla dowolnych parametrów, które chcesz pominąć, możesz podać wartość Null (która
+				w powłoce PowerShell jest reprezentowana za pomocą wbudowanej zmiennej o nazwie
+				$null).
+
+					W naszym przykładzie chcemy zmienić hasło logowania usługi, które jest ósmym
+				parametrem wywołania metody. Aby to zrobić, dla pierwszych siedmiu parametrów
+				musimy podać wartość $null. Oznacza to, że wywołanie naszej metody może wyglądać tak:
+
+				Change($ null, $ null, $ null, $ null, $ null, $ null, $ null, "P@ssw0rd")
+
+				Nawiasem mówiąc, ani polecenie Get-Service, ani polecenie Set-Service nie mogą wyświetlać
+				ani ustawiać hasła logowania usługi. Ale można to zrobić za pomocą WMI,
+				więc używamy WMI.
+
+					Ponieważ nie możemy użyć polecenia wsadowego Set-Service, które zwykle byłoby
+				naszym preferowanym rozwiązaniem, wypróbujemy nasze drugie podejście, które polega
+				na użyciu polecenia Invoke-WmiMethod. Polecenie to ma parametr -ArgumentList,
+				w którym możemy podać argumenty dla wywoływanej metody. Poniżej przedstawiamy
+				zapis naszej próby wraz z wynikami działania, które otrzymaliśmy:
+
+				PS C:\> gwmi win32_service -filter "name = 'BITS'" | invoke-wmimethod -name change -arg
+				$null,$null,$null,$null,$null,$null,$null,"P@ssw0rd"
+				Invoke-WmiMethod : Input string was not in a correct format.
+				At line:1 char:62
+				+ gwmi win32_service -filter "name = 'BITS'" | invoke-wmimethod <<<< -name change -arg
+				$null,$null,$null,$null,$null,$null,$null,"P@ssw0rd"
+				+ CategoryInfo : NotSpecified: (:) [Invoke-WmiMethod], FormatException
+				+ FullyQualifiedErrorId : System.FormatException,Microsoft.PowerShell
+				.Commands.InvokeWmiMethod
+
+				UWAGA 
+					W naszym przykładzie używamy polecenia Get-WmiObject, ale polecenie
+					Get-CimInstance ma praktycznie taką samą składnię.
+
+				W tym momencie musimy podjąć decyzję. Możliwe, że jednak używamy tego polecenia
+				w nieprawidłowy sposób, więc musimy się zastanowić, czy nie warto by było poświęcić
+				chwili czasu na zapoznanie się z jego dokumentacją. Teoretycznie istnieje również możliwość,
+				że polecenie Invoke-WmiMethod nie współpracuje zbyt dobrze z metodą Change(),
+				a w takim przypadku możemy zmarnować dużo czasu, próbując naprawić coś, nad czym
+				nie mamy kontroli.
+
+					Naszym typowym wyborem w takich sytuacjach jest wypróbowanie innego podejścia:
+				zamierzamy poprosić komputer (no dobrze, może nie sam komputer, a po prostu powłokę
+				PowerShell), aby w pętli przeszedł przez odpowiednie obiekty usług i dla każdego
+				z nich po kolei wykonał metodę Change(). Aby to zrobić, użyjemy cmdletu ForEach-Object:
+
+				PS C:\> gwmi win32_service -filter "name = 'BITS'" |
+				foreach-object {$_.change($null,$null,$null,$null,$null,$null,$null,"P@ssw0rd") }
+				__GENUS : 2
+				__CLASS : __PARAMETERS
+				__SUPERCLASS :
+				__DYNASTY : __PARAMETERS
+				__RELPATH :
+				__PROPERTY_COUNT : 1
+				__DERIVATION : {}
+				__SERVER :
+				__NAMESPACE :
+				__PATH :
+				ReturnValue : 0
+
+				Według dokumentacji wartość właściwości ReturnValue równa 0 wskazuje na pomyślne
+				wykonanie polecenia, a zatem osiągnęliśmy nasz cel. Spójrzmy jednak na to polecenie bardziej
+				szczegółowo, zmieniając nieco formatowanie, żeby całość była bardziej przejrzysta:
+
+				Get-WmiObject Win32_Service -filter "name = 'BITS'" |
+				ForEach-Object -process {
+				$_.change($null,$null,$null,$null,$null,$null,$null,"P@ssw0rd")
+				}
+
+				W tym poleceniu naprawdę wiele się dzieje. Pierwszy wiersz jest dosyć oczywisty: używamy
+				polecenia Get-WmiObject do pobierania wszystkich instancji klasy Win32_Service
+				pasujących do podanych kryteriów filtrowania, które poszukują usługi o nazwie BITS (jak
+				zwykle w takich przykładach wybieramy usługę BITS, ponieważ jest ona mniej ważna
+				niż wiele innych, które mogliśmy wybrać, a jej przypadkowe zatrzymanie nie spowoduje
+				awarii naszego komputera). Otrzymane obiekty Win32_Service przekazujemy za
+				pomocą potoku do cmdletu ForEach-Object.
+
+					Spróbujemy teraz rozłożyć to polecenie na jego elementy składowe:
+
+						- -> Wiersz polecenia zaczynamy od nazwy cmdletu: ForEach-Object.
+
+						- -> Następnie używamy parametru -process do zdefiniowania bloku skryptu. W pierwszym
+						przykładzie nie wpisywaliśmy nazwy tego parametru, ponieważ jest to parametr
+						pozycyjny. Musimy jednak pamiętać, że cały blok skryptu, czyli wszystko,
+						co jest zawarte w nawiasach klamrowych, jest wartością parametru -process,
+						dlatego w kolejnym przykładzie, dla zwiększenia czytelności polecenia, zdecydowaliśmy
+						się na użycie pełnej nazwy tego parametru.
+
+						- -> Polecenie ForEach-Object wykonuje cały blok skryptu osobno dla każdego obiektu
+						przekazanego na wejście tego polecenia. W każdej iteracji pętli kolejny obiekt
+						otrzymany za pośrednictwem potoku jest umieszczany w specjalnym obiekcie
+						zastępczym $_.
+
+						- -> Po nazwie obiektu zastępczego ($_) następuje kropka i nazwa właściwości lub
+						metody bieżącego obiektu, do której chcemy uzyskać dostęp.
+
+						- -> W naszym przykładzie używamy metody o nazwie Change(). Zwróć uwagę, że
+						parametry metody są przekazywane jako lista wartości oddzielonych od siebie
+						przecinkami i umieszczona w nawiasach. Dla wszystkich parametrów, których
+						nie chcemy zmienić, wstawiamy zmienną $null, a jako ósmy parametr podajemy
+						nowe hasło. Metoda może pobierać więcej parametrów, ale ponieważ nie chcemy
+						zmieniać dziewiątego, dziesiątego ani jedenastego parametru, możemy całkowicie
+						je pominąć (aczkolwiek równie dobrze możemy wstawić wartość $null
+						dla tych trzech ostatnich parametrów).
+
+				Jak widać, składnia całego polecenia jest dosyć złożona — dla lepszego zilustrowania
+				prezentujemy ją jeszcze raz, na rysunku 16.3.
+
+
+				-------------------------------------------------------------------------------------
+				Rysunek 16.3. Składnia polecenia ForEach-Object
+				-------------------------------------------------------------------------------------
+
+
+				Tego samego wzorca postępowania możesz użyć dla dowolnej metody WMI. Dlaczego
+				więc miałbyś zamiast tego używać polecenia Invoke-WmiMethod? Cóż, to polecenie zwykle
+				działa całkiem nieźle, jest łatwiejsze w użyciu, a cały wiersz polecenia z jego zastosowaniem
+				jest bardziej przejrzysty. Jeżeli jednak wolisz zapamiętać tylko jeden sposób
+				wykonywania takich operacji, to metoda z użyciem polecenia ForEach-Object sprawdzi
+				się bardzo dobrze.
+
+					Musimy Cię ostrzec, że przykłady, które możesz znaleźć w sieci Internet, często są
+				o wiele mniej czytelne. Różni guru powłoki PowerShell często używają aliasów, parametrów
+				pozycyjnych i skróconych nazw parametrów, co znacznie zmniejsza czytelność
+				całego polecenia (ale oszczędza też pisania na klawiaturze). Dla przykładu pokazujemy
+				to samo polecenie, ale zapisane w mocno skróconej formie:
+
+				PS C:\> gwmi win32_service -fi "name = 'BITS'" |
+				% {$_.change($null,$null,$null,$null,$null,$null,$null,"P@ssw0rd") }
+
+				Przyjrzyjmy się zmianom w tym zapisie:
+
+					- -> Zamiast polecenia Get-WmiObject używamy aliasu Gwmi.
+
+					- -> Nazwę parametru -filtr skracamy do -fi.
+
+					- -> Zamiast polecenia ForEach-Object używamy znaku %. Tak, znak % jest aliasem tego
+					polecenia. Naszym zdaniem użycie tego aliasu powoduje, że polecenie staje
+					się mało czytelne, ale wielu użytkowników z niego korzysta.
+
+					- -> Usuwamy nazwę parametru -process, ponieważ jest to parametr pozycyjny.
+
+				Nie lubimy używać aliasów i skróconych nazw parametrów w skryptach, które umieszczamy
+				w naszych blogach i udostępniamy innym użytkownikom, ponieważ sprawia to,
+				że stają się trudniejsze do przeanalizowania. Jeżeli zamierzasz zapisać coś w pliku
+				skryptu, warto poświęcić trochę czasu na wpisanie pełnych nazw poleceń i parametrów
+				(lub po prostu korzystać z mechanizmu dopełniania poleceń, który posiada przecież
+				powłoka PowerShell).
+
+					Jeśli kiedykolwiek będziesz chciał użyć tego przykładu w swoim środowisku, możesz
+				zmienić kilka rzeczy (jak pokazano na rysunku 16.4):
+
+					- -> Zmień nazwę klasy WMI i podaj odpowiednie kryteria filtru tak, aby pobrać żądane
+					obiekty WMI.
+
+					- -> Zmień nazwę metody Change na nazwę dowolnej innej metody, którą chcesz wykonać.
+
+					- -> Zmodyfikuj listę parametrów metody (zwanych również argumentami) tak, aby
+					odpowiadała wymaganiom wywołania danej metody. Jest to zawsze lista wartości
+					oddzielonych od siebie przecinkami i umieszczona w nawiasach. W przypadku
+					wywoływania metod, które nie posiadają żadnych parametrów wywołania,
+					nawiasy mogą być całkowicie puste (na przykład dla metody EnableDHCP(), którą
+					omawialiśmy we wcześniejszej części tego rozdziału).
+
+
+				-------------------------------------------------------------------------------------
+				Rysunek 16.4. Zmiany w poleceniu, których musisz dokonać, aby wywołać inną metodę
+				-------------------------------------------------------------------------------------
+
+
+				Czy takie podejście było najlepszym sposobem na osiągnięcie założonego przez nas
+				celu? Przeglądając zawartość pliku pomocy polecenia Set-Service, widzimy, że nie oferuje
+				ona żadnego sposobu na zmianę haseł, co jednak możemy wykonać zarówno przy
+				użyciu polecenia Get-WmiObject, jak i Get-CimInstance. Można stąd wyciągnąć wniosek,
+				że nawet w przypadku stosowania powłoki PowerShell v3 takie zadanie musimy wykonać
+				przy użyciu WMI.
 
 			16.5. Najczęściej spotykane problemy 271
+
+				Techniki opisywane w tym rozdziale należą do najtrudniejszych technik powłoki PowerShell
+				i często sprawiają wiele problemów podczas naszych szkoleń. Przyjrzymy się teraz
+				niektórym problemom, z którymi borykają się nasi studenci, i spróbujemy udzielić dodatkowych
+				wyjaśnień, które pomogą Ci uniknąć tych samych problemów w Twojej pracy.
+
 			16.5.1. Który sposób postępowania jest właściwy? 271
+
+				W naszym przykładach używamy określenia polecenie wsadowe, odwołując się do dowolnego
+				polecenia cmdlet wykonującego operację na grupie czy, inaczej mówiąc, na kolekcji
+				wielu obiektów jednocześnie. W przypadku takich poleceń zamiast instruowania komputera,
+				aby „przeglądał listę obiektów i wykonywał jedną akcję na każdym z tych obiektów po
+				kolei”, możesz od razu wysłać całą grupę obiektów do cmdletu, który zajmie się resztą.
+
+					Firma Microsoft robi duże postępy w dostarczaniu tego typu poleceń dla swoich
+				produktów, ale niestety daleko jeszcze do tego, aby takie możliwości miały wszystkie
+				polecenia (i prawdopodobnie z taką sytuacją będziemy musieli sobie jeszcze radzić
+				przez wiele lat ze względu na liczbę złożonych produktów tej firmy). Jeżeli jednak istnieje
+				odpowiednie polecenie, które może wykonać interesujące nas zadanie, to z pewnością
+				będziemy chcieli go użyć. Nie zmienia to jednak w niczym faktu, że wielu deweloperów
+				preferuje różne alternatywne sposoby postępowania w zależności od tego,
+				czego sami kiedyś się nauczyli i co wydaje im się najwygodniejszym rozwiązaniem danego
+				zadania. Aby to zilustrować, poniżej przedstawiamy kilka różnych wariantów poleceń,
+				które wykonują dokładnie takie samo zadanie: zatrzymują działanie wszystkich
+				usług, których nazwy rozpoczynają się na literę B:
+
+
+				-------------------------------------------------------------------------------------------------------------------
+				16.5.1. Który sposób postępowania jest właściwy - kilka różnych wariantów poleceń, wykonujących to samo zadanie
+				-------------------------------------------------------------------------------------------------------------------
+
+
+				Spójrzmy, jak działa każde z tych poleceń:
+
+					- -> Pierwszy sposób polega na użyciu polecenia wsadowego . W tym przypadku korzystamy
+					z polecenia Get-Service, za pomocą którego pobieramy wszystkie usługi
+					z nazwą rozpoczynającą się na literę B i następne przekazujemy je do polecenia
+					Stop-Service, aby je zatrzymać.
+
+					- -> Drugie podejście jest podobne. Zamiast używać polecenia wsadowego, przekazujemy
+					otrzymane obiekty do polecenia ForEach-Object, które wywołuje metodę
+					.Stop() kolejnych obiektów .
+
+					- -> Trzecia technika polega na wykorzystaniu WMI zamiast natywnych cmdletów
+					powłoki PowerShell . Za pomocą polecenia Get-WmiObject pobieramy żądane
+					usługi (których nazwy rozpoczynają się na literę B) i przekazujemy je do polecenia
+					Invoke-WmiMethod, które wywołuje metodę StopService obiektów WMI.
+
+					- -> Czwarty sposób zamiast polecenia Invoke-WmiMethod wykorzystuje pętlę ForEach-
+					Object, która podobnie jak w poprzednim przypadku wywołuje metodę
+					StopService obiektów WMI . Jest to swego rodzaju połączenie metod i ,
+					a nie zupełnie nowy sposób postępowania.
+
+					- -> Piąta technika bezpośrednio wykorzystuje polecenie Stop-Service , ponieważ
+					jego parametr -Name pozwala na stosowanie symboli wieloznacznych (w przypadku
+					powłoki PowerShell v3 i nowszych).
+
+				W zasadzie istnieje jeszcze nawet szóste podejście — użycie języka skryptowego powłoki
+				PowerShell do wykonania takiego zadania. Jak widać, pracując z powłoką PowerShell,
+				możesz wykonywać poszczególne zadania na wiele różnych sposobów i żaden z nich nie
+				jest zły. Niektóre z nich są jednak łatwiejsze do nauczenia się, zapamiętania i powtórzenia,
+				dlatego skupiliśmy się na opisywaniu technik w preferowanej przez nas kolejności.
+
+					Nasze przykłady ilustrują również istotne różnice między sposobem użycia natywnych
+				poleceń powłoki i poleceń WMI:
+
+					- -> Kryteria filtrowania w natywnych poleceniach powłoki używają znaku * jako
+					symbolu wieloznacznego, podczas gdy przy filtrowaniu WMI używamy znaku
+					procentu (%). Pamiętaj, aby nie mylić tego znaku z aliasem polecenia ForEach-Object.
+					W przypadku kryteriów filtrowania WMI znak % występuje w wartościach parametru
+					-filter polecenia Get-WmiObject i w żadnym razie nie jest to alias.
+
+					- -> Obiekty często mają metody podobne do klas WMI, ale ich składnia wywołania
+					może być różna. W naszym przykładzie obiekty ServiceController utworzone
+					przez polecenie Get-Service posiadają metodę Stop(); kiedy jednak uzyskujemy
+					dostęp do tych samych usług za pośrednictwem klasy WMI Win32_Service, odpowiadająca
+					jej metoda nosi nazwę StopService().
+
+					- -> W kryteriach filtrowania powłoki PowerShell wykorzystujemy natywne operatory
+					porównania, takie jak -eq; WMI stosuje operatory używane w językach programowania,
+					takie jak = czy LIKE.
+
+				Które podejście powinieneś najczęściej stosować? Na to pytanie nie ma jednoznacznej
+				odpowiedzi, bo nie można wskazać tylko jednej, właściwej drogi. W praktyce możesz
+				wykonywać określone zadania na wiele różnych sposobów, a nawet używać ich kombinacji
+				w zależności od tego, jakie zadanie chcesz wykonać i jakimi narzędziami dysponuje
+				powłoka.
+
+-------------------------------------- tu skończyłem ---- 6.2.25r ---- str. 266 -> 273 ---
+
 			16.5.2. Metody WMI a polecenia powłoki 273
 			16.5.3. Dokumentacja metod 273
 			16.5.4. Najczęstsze problemy z poleceniem ForEach-Object 274
