@@ -8187,10 +8187,106 @@ NOTATKI DO:
 				w zależności od tego, jakie zadanie chcesz wykonać i jakimi narzędziami dysponuje
 				powłoka.
 
--------------------------------------- tu skończyłem ---- 6.2.25r ---- str. 266 -> 273 ---
-
 			16.5.2. Metody WMI a polecenia powłoki 273
+
+				Kiedy należy używać metod WMI, a kiedy poleceń cmdlet? Tutaj odpowiedź jest prosta:
+
+					- - > Jeżeli pobierasz obiekty za pomocą polecenia Get-WmiObject, podejmij odpowiednie
+					działania, używając metod WMI. Dostępne metody możesz uruchamiać
+					za pomocą polecenia Invoke-WmiMethod lub pętli ForEach-Object.
+
+					- - > Jeżeli pobierasz obiekty za pomocą innych poleceń niż Get-WmiObject, do wykonania
+					zadania użyj odpowiedniego, natywnego polecenia powłoki. Jeżeli nie
+					znajdziesz takiego polecenia, ale pobrane obiekty będą posiadać odpowiednie
+					metody, do ich wywołania możesz użyć polecenia ForEach-Object.
+
+				Zauważ, że wspólnym mianownikiem tych rozwiązań jest polecenie ForEach-Object —
+				jego składnia jest być może najtrudniejsza do opanowania, ale zawsze możesz go użyć
+				do wykonania praktycznie każdego zadania.
+
+					Pamiętaj, że za pomocą potoku nie możesz przekazywać niczego bezpośrednio do
+				metody. W taki sposób można przekazywać obiekty wyłącznie z jednego polecenia do
+				drugiego. Jeżeli polecenie, które mogłoby wykonać określone zadanie, nie istnieje, ale
+				pobrane obiekty posiadają odpowiednie metody, możesz przekazać takie obiekty za
+				pomocą potoku do polecenia ForEach-Object i zlecić wywołanie tej metody.
+
+					Załóżmy, że pobierasz obiekty przy użyciu fikcyjnego polecenia Get-Something (pobierz-
+				coś). Chciałbyś to „coś” usunąć, ale powłoka nie ma odpowiedniego polecenia
+				Delete-Something (skasuj-coś) czy Remove-Something (usuń-coś). Zauważyłeś jednak, że
+				obiekty Something mają metodę Delete. W takiej sytuacji możesz ją wywołać w następujący
+				sposób:
+
+				Get-Something | ForEach-Object { $_.Delete() }
+
+-------------------------------------- tu skończyłem ---- 11.2.25r ---- str. 273 -> 273 ---
+
+
 			16.5.3. Dokumentacja metod 273
+
+Pamiętaj, że aby sprawdzić dostępne metody obiektów, możesz przekazać je za pomocą
+potoku do polecenia Get-Member. W naszym przykładzie ponownie użyjmy fikcyjnego
+polecenia Get-Something:
+
+Get-Something | Get-Member
+
+Wbudowany system pomocy PowerShell nie zawiera żadnej dokumentacji metod
+WMI; aby znaleźć opisy i przykłady użycia takich metod, musisz skorzystać z wyszukiwarki
+sieciowej (zazwyczaj jako kryterium wyszukiwania powinieneś wpisać nazwę
+klasy WMI). W systemie pomocy powłoki PowerShell nie znajdziesz również opisów
+metod innych obiektów, które nie mają nic wspólnego z WMI. Na przykład jeżeli wyświetlisz
+listę elementów składowych obiektu usługi, przekonasz się, że posiadają one
+metody Stop i Start:
+
+TypeName: System.ServiceProcess.ServiceController
+Name MemberType Definition
+---- ---------- ----------
+Name AliasProperty Name = ServiceName
+RequiredServices AliasProperty RequiredServices = ServicesDepe...
+Disposed Event System.EventHandler Disposed(Sy...
+Close Method System.Void Close()
+Continue Method System.Void Continue()
+CreateObjRef Method System.Runtime.Remoting.ObjRef ...
+Dispose Method System.Void Dispose()
+Equals Method bool Equals(System.Object obj)
+ExecuteCommand Method System.Void ExecuteCommand(int ...
+GetHashCode Method int GetHashCode()
+GetLifetimeService Method System.Object GetLifetimeService()
+GetType Method type GetType()
+InitializeLifetimeService Method System.Object InitializeLifetim...
+Pause Method System.Void Pause()
+Refresh Method System.Void Refresh()
+Start Method System.Void Start(), System.Voi...
+Stop Method System.Void Stop()
+ToString Method string ToString()
+WaitForStatus Method System.Void WaitForStatus(Syste...
+
+
+Name                      AliasProperty Name                           =                      ServiceName    
+RequiredServices          AliasProperty RequiredServices               =                      ServicesDepe...
+Disposed                  Event         System.EventHandler            Disposed(Sy...                        
+Close                     Method        System.Void                    Close()                               
+Continue                  Method        System.Void                    Continue()                            
+CreateObjRef              Method        System.Runtime.Remoting.ObjRef ...                                   
+Dispose                   Method        System.Void                    Dispose()                             
+Equals                    Method        bool                           Equals(System.Object   obj)           
+ExecuteCommand            Method        System.Void                    ExecuteCommand(int     ...            
+GetHashCode               Method        int                            GetHashCode()                         
+GetLifetimeService        Method        System.Object                  GetLifetimeService()                  
+GetType                   Method        type                           GetType()                             
+InitializeLifetimeService Method        System.Object                  InitializeLifetim...                  
+Pause                     Method        System.Void                    Pause()                               
+Refresh                   Method        System.Void                    Refresh()                             
+Start                     Method        System.Void                    Start(),               System.Voi...  
+Stop                      Method        System.Void                    Stop()                                
+ToString                  Method        string                         ToString()                            
+WaitForStatus             Method        System.Void                    WaitForStatus(Syste... 
+Aby znaleźć dokumentację tych metod, powinieneś skupić się na typie obiektu (właściwość
+TypeName), który w tym przypadku nosi nazwę System.ServiceProcess.ServiceController.
+Wpisz pełną nazwę typu obiektu w wyszukiwarce sieciowej, a zwykle natkniesz się na
+oficjalną dokumentację takich obiektów dla programistów i deweloperów, gdzie zazwyczaj
+znajdziesz dokumentację interesującej Cię konkretnej metody.
+
+
 			16.5.4. Najczęstsze problemy z poleceniem ForEach-Object 274
 			16.6. Ćwiczenia 275
 			16.7. Odpowiedzi 275
