@@ -8218,77 +8218,124 @@ NOTATKI DO:
 
 				Get-Something | ForEach-Object { $_.Delete() }
 
--------------------------------------- tu skończyłem ---- 11.2.25r ---- str. 273 -> 273 ---
-
-
 			16.5.3. Dokumentacja metod 273
 
-Pamiętaj, że aby sprawdzić dostępne metody obiektów, możesz przekazać je za pomocą
-potoku do polecenia Get-Member. W naszym przykładzie ponownie użyjmy fikcyjnego
-polecenia Get-Something:
+				Pamiętaj, że aby sprawdzić dostępne metody obiektów, możesz przekazać je za pomocą
+				potoku do polecenia Get-Member. W naszym przykładzie ponownie użyjmy fikcyjnego
+				polecenia Get-Something:
 
-Get-Something | Get-Member
+				Get-Something | Get-Member
 
-Wbudowany system pomocy PowerShell nie zawiera żadnej dokumentacji metod
-WMI; aby znaleźć opisy i przykłady użycia takich metod, musisz skorzystać z wyszukiwarki
-sieciowej (zazwyczaj jako kryterium wyszukiwania powinieneś wpisać nazwę
-klasy WMI). W systemie pomocy powłoki PowerShell nie znajdziesz również opisów
-metod innych obiektów, które nie mają nic wspólnego z WMI. Na przykład jeżeli wyświetlisz
-listę elementów składowych obiektu usługi, przekonasz się, że posiadają one
-metody Stop i Start:
+				Wbudowany system pomocy PowerShell nie zawiera żadnej dokumentacji metod
+				WMI; aby znaleźć opisy i przykłady użycia takich metod, musisz skorzystać z wyszukiwarki
+				sieciowej (zazwyczaj jako kryterium wyszukiwania powinieneś wpisać nazwę
+				klasy WMI). W systemie pomocy powłoki PowerShell nie znajdziesz również opisów
+				metod innych obiektów, które nie mają nic wspólnego z WMI. Na przykład jeżeli wyświetlisz
+				listę elementów składowych obiektu usługi, przekonasz się, że posiadają one
+				metody Stop i Start:
 
-TypeName: System.ServiceProcess.ServiceController
-Name MemberType Definition
----- ---------- ----------
-Name AliasProperty Name = ServiceName
-RequiredServices AliasProperty RequiredServices = ServicesDepe...
-Disposed Event System.EventHandler Disposed(Sy...
-Close Method System.Void Close()
-Continue Method System.Void Continue()
-CreateObjRef Method System.Runtime.Remoting.ObjRef ...
-Dispose Method System.Void Dispose()
-Equals Method bool Equals(System.Object obj)
-ExecuteCommand Method System.Void ExecuteCommand(int ...
-GetHashCode Method int GetHashCode()
-GetLifetimeService Method System.Object GetLifetimeService()
-GetType Method type GetType()
-InitializeLifetimeService Method System.Object InitializeLifetim...
-Pause Method System.Void Pause()
-Refresh Method System.Void Refresh()
-Start Method System.Void Start(), System.Voi...
-Stop Method System.Void Stop()
-ToString Method string ToString()
-WaitForStatus Method System.Void WaitForStatus(Syste...
+				TypeName: System.ServiceProcess.ServiceController
 
+				Name                      MemberType    Definition
+				----                      ----------    ----------
+				Name                      AliasProperty Name = ServiceName
+				RequiredServices          AliasProperty RequiredServices = ServicesDependedOn
+				Disposed                  Event         System.EventHandler Disposed(System.Object, System.EventArgs)
+				Close                     Method        void Close()
+				Continue                  Method        void Continue()
+				CreateObjRef              Method        System.Runtime.Remoting.ObjRef CreateObjRef(type requestedType)
+				Dispose                   Method        void Dispose(), void IDisposable.Dispose()
+				Equals                    Method        bool Equals(System.Object obj)
+				ExecuteCommand            Method        void ExecuteCommand(int command)
+				GetHashCode               Method        int GetHashCode()
+				GetLifetimeService        Method        System.Object GetLifetimeService()
+				GetType                   Method        type GetType()
+				InitializeLifetimeService Method        System.Object InitializeLifetimeService()
+				Pause                     Method        void Pause()
+				Refresh                   Method        void Refresh()
+				Start                     Method        void Start(), void Start(string[] args)
+				Stop                      Method        void Stop()
+				WaitForStatus             Method        void WaitForStatus(System.ServiceProcess.ServiceControllerStatus desiredStatus), void WaitForStatus(System.ServiceProcess.ServiceControllerStatus desiredStatus, time...
+				CanPauseAndContinue       Property      bool CanPauseAndContinue {get;}
+				CanShutdown               Property      bool CanShutdown {get;}
+				CanStop                   Property      bool CanStop {get;}
+				Container                 Property      System.ComponentModel.IContainer Container {get;}
+				DependentServices         Property      System.ServiceProcess.ServiceController[] DependentServices {get;}
+				DisplayName               Property      string DisplayName {get;set;}
+				MachineName               Property      string MachineName {get;set;}
+				ServiceHandle             Property      System.Runtime.InteropServices.SafeHandle ServiceHandle {get;}
+				ServiceName               Property      string ServiceName {get;set;}
+				ServicesDependedOn        Property      System.ServiceProcess.ServiceController[] ServicesDependedOn {get;}
+				ServiceType               Property      System.ServiceProcess.ServiceType ServiceType {get;}
+				Site                      Property      System.ComponentModel.ISite Site {get;set;}
+				StartType                 Property      System.ServiceProcess.ServiceStartMode StartType {get;}
+				Status                    Property      System.ServiceProcess.ServiceControllerStatus Status {get;}
+				ToString                  ScriptMethod  System.Object ToString();
 
-Name                      AliasProperty Name                           =                      ServiceName    
-RequiredServices          AliasProperty RequiredServices               =                      ServicesDepe...
-Disposed                  Event         System.EventHandler            Disposed(Sy...                        
-Close                     Method        System.Void                    Close()                               
-Continue                  Method        System.Void                    Continue()                            
-CreateObjRef              Method        System.Runtime.Remoting.ObjRef ...                                   
-Dispose                   Method        System.Void                    Dispose()                             
-Equals                    Method        bool                           Equals(System.Object   obj)           
-ExecuteCommand            Method        System.Void                    ExecuteCommand(int     ...            
-GetHashCode               Method        int                            GetHashCode()                         
-GetLifetimeService        Method        System.Object                  GetLifetimeService()                  
-GetType                   Method        type                           GetType()                             
-InitializeLifetimeService Method        System.Object                  InitializeLifetim...                  
-Pause                     Method        System.Void                    Pause()                               
-Refresh                   Method        System.Void                    Refresh()                             
-Start                     Method        System.Void                    Start(),               System.Voi...  
-Stop                      Method        System.Void                    Stop()                                
-ToString                  Method        string                         ToString()                            
-WaitForStatus             Method        System.Void                    WaitForStatus(Syste... 
-Aby znaleźć dokumentację tych metod, powinieneś skupić się na typie obiektu (właściwość
-TypeName), który w tym przypadku nosi nazwę System.ServiceProcess.ServiceController.
-Wpisz pełną nazwę typu obiektu w wyszukiwarce sieciowej, a zwykle natkniesz się na
-oficjalną dokumentację takich obiektów dla programistów i deweloperów, gdzie zazwyczaj
-znajdziesz dokumentację interesującej Cię konkretnej metody.
-
+				Aby znaleźć dokumentację tych metod, powinieneś skupić się na typie obiektu (właściwość
+				TypeName), który w tym przypadku nosi nazwę System.ServiceProcess.ServiceController.
+				Wpisz pełną nazwę typu obiektu w wyszukiwarce sieciowej, a zwykle natkniesz się na
+				oficjalną dokumentację takich obiektów dla programistów i deweloperów, gdzie zazwyczaj
+				znajdziesz dokumentację interesującej Cię konkretnej metody.
 
 			16.5.4. Najczęstsze problemy z poleceniem ForEach-Object 274
+
+				Polecenie ForEach-Object ma dosyć złożoną składnię, wymagającą dużej uwagi, a dołożenie
+				do tego odpowiedniej składni wywoływania różnych metod może spowodować,
+				że wiersz polecenia będzie wyglądał naprawdę paskudnie. Aby ułatwić Ci życie, przygotowaliśmy
+				kilka porad, jak sobie z tym radzić:
+
+					- -> Zamiast aliasów % lub ForEach zawsze staraj się używać pełnej nazwy polecenia.
+					Takie postępowanie powoduje, że całe polecenie staje się bardziej przejrzyste
+					i łatwiejsze do przeanalizowania. Jeżeli używasz cudzych fragmentów kodu,
+					przed uruchomieniem polecenia staraj się pozamieniać wszystkie aliasy na pełne
+					nazwy poleceń.
+
+					- -> Blok skryptu ujęty w nawiasy klamrowe wykonuje się po jednym razie dla każdego
+					obiektu przekazanego za pomocą potoku do polecenia ForEach-Object.
+
+					- -> W bloku skryptu wyrażenie $_ reprezentuje jeden z obiektów przekazanych za
+					pomocą potoku.
+
+					- -> Wyrażenia $_ używaj do pracy z całymi obiektami; wyrażenia $_. (z kropką)
+					używaj do pracy z poszczególnymi metodami lub właściwościami obiektów.
+
+					- -> Po nazwach metod zawsze występuje para nawiasów okrągłych, nawet jeżeli dana
+					metoda nie wymaga podawania żadnych parametrów wywołania. Jeżeli metoda
+					wymaga podania określonych parametrów, poszczególne wartości są oddzielane
+					od siebie przecinkami, a cała lista jest zawarta w nawiasach.
+
 			16.6. Ćwiczenia 275
+
+				UWAGA Do wykonania opisanych niżej ćwiczeń potrzebny Ci będzie dowolny
+				komputer z zainstalowaną powłoką PowerShell w wersji 3 lub nowszej.
+
+				Spróbuj samodzielnie odpowiedzieć na poniższe pytania i wykonać powiązane z nimi
+				zadania. Jest to bardzo ważny zestaw ćwiczeń, ponieważ opiera się na wiedzy, którą
+				zdobyłeś podczas pracy z poprzednimi rozdziałami tej książki. Pamiętaj, że kluczem do
+				sukcesu jest konsekwentne pogłębianie swojej wiedzy i wykorzystywanie swoich
+				umiejętności w praktyce.
+
+				1. Jaka metoda obiektu ServiceController (będącego wynikiem działania polecenia
+				Get-Service) może wstrzymać działanie usługi bez całkowitego jej zatrzymywania?
+
+				2. Jaka metoda obiektu Process (będącego wynikiem działania polecenia Get-Process)
+				może zakończyć działanie danego procesu?
+
+				3. Jaka metoda obiektu WMI klasy Win32_Process może zakończyć działanie danego
+				procesu?
+
+				4. Napisz cztery polecenia, które mogą zostać użyte do zakończenia działania
+				wszystkich procesów o nazwie Notepad, przy założeniu, że jednocześnie może
+				działać wiele procesów o tej nazwie.
+
+				5. Załóżmy, że w pliku tekstowym masz listę nazw komputerów, ale chcesz wyświetlać
+				wszystkie nazwy przy użyciu wielkich liter. Jakie polecenie powłoki PowerShell
+				możesz zastosować?
+
+-------------------------------------- tu skończyłem ---- 11.2.25r ---- str. 273 -> 275 ---
+			16.7.0 Moje odpowiedzi
+
 			16.7. Odpowiedzi 275
 
 
