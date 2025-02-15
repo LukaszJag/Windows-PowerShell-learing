@@ -8333,8 +8333,27 @@ NOTATKI DO:
 				wszystkie nazwy przy użyciu wielkich liter. Jakie polecenie powłoki PowerShell
 				możesz zastosować?
 
--------------------------------------- tu skończyłem ---- 11.2.25r ---- str. 273 -> 275 ---
 			16.7.0 Moje odpowiedzi
+
+				1. Get-Service | gm -membertype method
+
+					Odpowiedz -> Pause()
+				
+				2. Get-Service | gm -membertype method
+
+					Odpowiedz -> Stop()
+
+				3. Odpowiedz znaleziona za pomocą programu - WMI Explorer 2.0.0.2
+
+					Znalezienie Win32_Process -> ROOT\CIMV2:Win32_Process
+
+					Odpowiedz -> Metoda - Terminate
+					
+-------------------------------------- tu skończyłem ---- 15.2.25r ---- str. 275 -> 275 ---
+
+				4.
+
+				5.
 
 			16.7. Odpowiedzi 275
 
