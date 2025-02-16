@@ -4,3 +4,5 @@ Linki do stron:
 	
 Flimiki na yt:
 
+	Powershell Foreach Tutorial
+		https://www.youtube.com/watch?v=cZG9MuLVDFE
