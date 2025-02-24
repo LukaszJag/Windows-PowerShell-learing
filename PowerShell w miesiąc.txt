@@ -8349,14 +8349,73 @@ NOTATKI DO:
 
 					Odpowiedz -> Metoda - Terminate
 					
--------------------------------------- tu skończyłem ---- 15.2.25r ---- str. 275 -> 275 ---
+				4. brak mojej odpowiedzi - zadanie łatwe wymagające tylko szukania w internecie podpowiedzi
 
-				4.
+				5. brak mojej odpowiedzi - zadanie łatwe wymagające tylko szukania w internecie podpowiedzi
 
-				5.
+			16.7.0 Moje odpowiedzi - sprawdznie z kluczem z książki
+
+				1. Dobrze - 1/1
+				2. Dobrze - 1/1
+				3. Dobrze - 1/1
+				4. nic
+				5.nic
 
 			16.7. Odpowiedzi 275
 
+				1. Aby wyświetlić listę dostępnych metod, możesz wykonać następujące polecenie:
+				get-service | Get-Member -MemberType Method
+				W wynikach działania powinieneś znaleźć metodę Pause().
+
+				2. Aby wyświetlić listę dostępnych metod, możesz wykonać następujące polecenie:
+				get-process | Get-Member -MemberType Method
+				W wynikach działania powinieneś znaleźć metodę Kill(). Możesz to zweryfikować,
+				sprawdzając dokumentację MSDN dla obiektów typu Process. Oczywiście
+				zazwyczaj nie będziesz musiał wywoływać tej metody, ponieważ istnieje polecenie
+				Stop-Process, które może wykonać to za Ciebie.
+
+				3. Poszukaj dokumentacji MSDN dla klasy Win32_Process. Do wyświetlenia listy
+				metod możesz również użyć poleceń CIM, ponieważ one również współpracują
+				z WMI, na przykład:
+				Get-CimClass win32_process | select -ExpandProperty methods
+				Wynikiem Twoich poszukiwań (niezależnie od użytego sposobu) powinna być
+				metoda Terminate().
+
+				4. get-process Notepad | stop-process stop-process -name Notepad
+				get-process notepad | foreach {$_.Kill()}
+				Get-WmiObject win32_process -filter {name='notepad.exe'} |
+				Invoke-WmiMethod -Name Terminate
+
+				5. Get-content computers.txt | foreach {$_.ToUpper()}
+
+		Rozdział 17. Rezpieczeństwo wykonywania skryptów 277
+
+			17.1. Zapewnienie bezpieczeństwa powłoki PowerShell 277
+
+				Po przeczytaniu kilkunastu poprzednich rozdziałów tej książki prawdopodobnie zdajesz
+				sobie już sprawę z tego, jak ogromne możliwości ma powłoka PowerShell, i zapewne
+				zastanawiasz się, czy ta cała jej moc może stanowić jakiś problem z punktu widzenia
+				bezpieczeństwa systemu. Zdecydowanie tak. Naszym celem w tym rozdziale jest pomóc
+				Ci zrozumieć, jaki wpływ na bezpieczeństwo Twojego środowiska może mieć powłoka
+				PowerShell i jak ją skonfigurować, aby zapewnić równowagę między wymaganiami
+				bezpieczeństwa a możliwościami użytkowania. Warto zauważyć, że prawie wszystko
+				w tym rozdziale dotyczy powłoki PowerShell dla systemu Windows — systemy macOS
+				i Linux nie obsługują większości omawianych mechanizmów, ponieważ sposób działania
+				powłoki na tych platformach jest zupełnie inny.
+
+-------------------------------------- tu skończyłem ---- 24.2.25r ---- str. 275 -> 277 ---
+
+			17.2. Model bezpieczeństwa powłoki Windows PowerShell 278
 
 
+			17.3. Polityka wykonywania skryptów i podpisywanie kodu 280
 
+
+			17.3.1. Ustawienia polityki wykonywania skryptów 280
+
+
+			17.3.2. Cyfrowe podpisywanie kodu 283
+			17.4. Inne mechanizmy bezpieczeństwa 287
+			17.5. Inne luki w zabezpieczeniach? 287
+			17.6. Zalecenia bezpieczeństwa 288
+			17.7. Ćwiczenia 289
