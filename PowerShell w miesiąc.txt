@@ -1999,9 +1999,6 @@ NOTATKI DO:
 					Na szczęście nie jest to coś, z czego będziesz musiał korzystać zbyt często.
 
 			4.8. Jak radzić sobie z błędami 78
-
-		NOWY SPOSÓB ROBIENIA NOTATEK - WZOROWANY M.IN. NA: https://lifegeek.pl/jak-robic-lepsze-notatki-z-ksiazek/
-
 		
 			W razie błedu po wpisaniu komendy zostanie wyświetlony komunikat zawierający m. in. miejsce błędu np.:
 
@@ -8390,8 +8387,6 @@ NOTATKI DO:
 
 		Rozdział 17. Rezpieczeństwo wykonywania skryptów 277
 
-			17.1. Zapewnienie bezpieczeństwa powłoki PowerShell 277
-
 				Po przeczytaniu kilkunastu poprzednich rozdziałów tej książki prawdopodobnie zdajesz
 				sobie już sprawę z tego, jak ogromne możliwości ma powłoka PowerShell, i zapewne
 				zastanawiasz się, czy ta cała jej moc może stanowić jakiś problem z punktu widzenia
@@ -8403,19 +8398,259 @@ NOTATKI DO:
 				i Linux nie obsługują większości omawianych mechanizmów, ponieważ sposób działania
 				powłoki na tych platformach jest zupełnie inny.
 
--------------------------------------- tu skończyłem ---- 24.2.25r ---- str. 275 -> 277 ---
+			17.1. Zapewnienie bezpieczeństwa powłoki PowerShell 277
+
+				Pod koniec 2006 roku, kiedy pierwsza wersja powłoki PowerShell pojawiła się na rynku,
+				firma Microsoft nie miała najlepszych doświadczeń z bezpieczeństwem rozwiązań
+				skryptowych. W końcu VBScript i środowisko Windows Script Host (WSH) były w owym
+				czasie jednymi z najpopularniejszych wektorów ataku dla wirusów i złośliwego oprogramowania,
+				wykorzystywanych między innymi przez takie niesławne wirusy jak I Love You,
+				Melissa i wiele innych. Jesteśmy więc pewni, że kiedy zespół deweloperów PowerShella
+				ogłosił, że pracuje nad utworzeniem nowej powłoki wiersza poleceń, która będzie posiadała
+				niespotykane do tej pory możliwości i ogromną funkcjonalność, a w dodatku
+				będzie wyposażona w możliwości tworzenia i wykonywania skryptów, wszędzie odezwały
+				się syreny alarmowe, w siedzibach wielu firm komputerowych ogłoszono ewakuację
+				i wszyscy zgrzytali zębami z przerażenia.
+
+					Ale okazało się, że wszystko jest OK. Powłoka PowerShell została utworzona już po
+				ogłoszeniu przez Billa Gatesa słynnego programu Trustworthy Computing Initiative,
+				który miał na celu zwiększenie bezpieczeństwa aplikacji przez ulepszenie procesów
+				tworzenia ich kodu i stawiał na pierwszym miejscu bezpieczeństwo rozwoju i użytkowania
+				oprogramowania. Program przynosił wymierne efekty, wymuszając między innymi,
+				aby każdy zespół deweloperów miał wykwalifikowanego eksperta do spraw bezpieczeństwa
+				oprogramowania, który uczestniczy we wszystkich spotkaniach projektowych,
+				przeglądach kodu i tak dalej. W wewnętrznym języku firmy Microsoft taki ekspert
+				do spraw bezpieczeństwa produktu jest nazywany — to nie jest nasz wymysł —
+				The Security Buddy (kumpel od bezpieczeństwa).
+
+					Ekspert do spraw bezpieczeństwa powłoki PowerShell (ang. PowerShell’s Security
+				Buddy) był jednocześnie jednym z autorów książki Writing Secure Code (tworzenie
+				bezpiecznego kodu), będącej swego rodzaju wewnętrzną „biblią” firmy Microsoft opisującą
+				zasady tworzenia bezpiecznego oprogramowania, które jest mniej podatne na ataki.
+				Możesz być pewny, że powłoka PowerShell jest produktem bezpiecznym, a przynajmniej,
+				że firma Microsoft zrobiła wszystko, aby takie domyślne bezpieczeństwo jej zapewnić.
+				Oczywiście w każdej chwili możesz zmienić ustawienia domyślne, ale zanim
+				to zrobisz, powinieneś rozważyć, jakie będą tego konsekwencje w zakresie bezpieczeństwa,
+				a nie tylko funkcjonalności, i właśnie w tym spróbujemy Ci tutaj pomóc.
 
 			17.2. Model bezpieczeństwa powłoki Windows PowerShell 278
 
+				Musimy mieć jasność względem tego, co powłoka PowerShell może i czego nie może,
+				jeżeli chodzi o bezpieczeństwo, a najlepszym sposobem na to jest zdefiniowanie niektórych
+				celów jej bezpieczeństwa.
+
+					Przede wszystkim powłoka PowerShell nie nakłada żadnych dodatkowych warstw
+				uprawnień na komponenty, z którymi wchodzi w interakcję. PowerShell pozwoli Ci
+				wykonywać tylko to, do czego już masz odpowiednie uprawnienia. Jeżeli z poziomu konsoli
+				graficznej nie możesz tworzyć nowych użytkowników w usłudze Active Directory, nie
+				będziesz mógł tego zrobić również z poziomu powłoki PowerShell. Inaczej mówiąc,
+				powłoka PowerShell to po prostu kolejny sposób korzystania z posiadanych uprawnień.
+
+					Powłoka PowerShell nie jest również sposobem na ominięcie jakichkolwiek istniejących
+				uprawnień. Załóżmy, że zamierzasz wdrożyć nowy skrypt dla użytkowników
+				i chcesz, aby ten skrypt wykonywał operacje, do których wykonania Twoi użytkownicy
+				nie mają odpowiednich uprawnień. Taki skrypt nie zadziała. Jeżeli chcesz, aby Twoi
+				użytkownicy mogli wykonać określone zadanie, musisz dać im do tego uprawnienia;
+				powłoka PowerShell może wykonywać tylko takie operacje, do których użytkownik
+				wykonujący polecenie lub skrypt ma już odpowiednie uprawnienia.
+					
+					Model bezpieczeństwa powłoki PowerShell nie został zaprojektowany po to, aby
+				uniemożliwiać czy utrudniać użytkownikom wykonywanie zadań, do których wykonania
+				mają uprawnienia. Chodzi o to, że dosyć trudno jest skłonić użytkownika do wpisywania
+				długich, złożonych poleceń, stąd powłoka PowerShell nie stosuje tutaj żadnych
+				dodatkowych zabezpieczeń poza uprawnieniami użytkownika. Ale z doświadczenia
+				wiemy, że o wiele łatwiej jest nakłonić użytkownika do uruchomienia skryptu, który
+				mógłby zawierać potencjalnie szkodliwe polecenia. Właśnie dlatego większość zabezpieczeń
+				powłoki PowerShell została zaprojektowana, aby uniemożliwić użytkownikom
+				niezamierzone, przypadkowe uruchamianie skryptów. Kluczowym elementem jest tutaj
+				słowo niezamierzone, ponieważ zabezpieczenia powłoki PowerShell nie mają przecież
+				na celu zupełnego zablokowania skryptów — chodzi o to, aby chronić użytkownika
+				przed możliwością mniej lub bardziej przypadkowego uruchamiania skryptów pochodzących
+				z niezaufanych źródeł.
+
+				Dla zainteresowanych
+					Choć wykracza to daleko poza zakres tej książki, to jednak chcielibyśmy, abyś poznał
+					również inne sposoby zezwalania użytkownikom na uruchamianie skryptów działających
+					z innymi poświadczeniami logowania niż ich własne. Zazwyczaj można to osiągnąć za
+					pomocą techniki nazywanej pakowaniem skryptów, która jest dostępna w niektórych
+					komercyjnych środowiskach programowania skryptów, takich jak SAPIEN PowerShell
+					Studio (zobacz https://www.sapien.com/).
+					Po utworzeniu skryptu można użyć specjalnego programu pakującego, który „kompiluje”
+					skrypt do postaci pliku wykonywalnego (.EXE). Nie jest to kompilacja w dosłownym,
+					programistycznym tego słowa znaczeniu — tak „skompilowany” plik wykonywalny nie
+					jest całkowicie autonomiczny i do jego uruchomienia wymagana jest obecność zainstalowanej
+					powłoki PowerShell. W takim scenariuszu zazwyczaj możesz skonfigurować program
+					pakujący do osadzenia w pliku wykonywalnym zaszyfrowanych poświadczeń alternatywnych.
+					Dzięki takiemu rozwiązaniu, kiedy ktoś uruchomi tak spreparowany plik wykonywalny,
+					spakowany skrypt zostanie uruchomiony z użyciem osadzonych poświadczeń logowania,
+					a nie w kontekście użytkownika, który go uruchomił.
+					Takie „zapakowane” poświadczenia logowania nie są jednak w 100% bezpieczne —
+					w końcu pakiet zawiera osadzone: nazwę użytkownika i hasło dostępu, chociaż zwykle są
+					one w taki czy inny sposób zaszyfrowane bądź przynajmniej zakodowane. Możemy zatem
+					bezpiecznie założyć, że większość użytkowników nie zdoła odczytać nazwy użytkownika
+					i hasła, ale jest całkowicie możliwe, że wykwalifikowany specjalista z dziedziny kryptografii
+					czy informatyki śledczej będzie jednak w stanie takie poświadczenia odszyfrować.
+
+				Mechanizmy zabezpieczające powłoki PowerShell nie stanowią również ochrony przed
+				złośliwym oprogramowaniem (ang. malware). Gdy masz już złośliwe oprogramowanie
+				w swoim systemie, to może ono zrobić wszystko, do czego masz uprawnienia. Malware
+				może używać powłoki PowerShell do wykonywania złośliwych poleceń, ale równie dobrze
+				może wykorzystywać dowolną z tuzina innych technik pozwalających na uszkodzenie
+				danych bądź nawet samego komputera. Jeżeli złośliwe oprogramowanie pojawiło się
+				w Twoim systemie, jesteś w poważnych tarapatach, a powłoka PowerShell w żadnej
+				mierze nie jest kolejną linią obrony i nadal będziesz potrzebował solidnego oprogramowania
+				antywirusowego, aby zapobiegać przedostawaniu się szkodliwego oprogramowania
+				do Twojego systemu. Jest to niezwykle ważna koncepcja, której wielu użytkowników
+				nie rozumie: nawet jeżeli jakiś wirus czy inne złośliwe oprogramowanie
+				użyje powłoki PowerShell do wyrządzenia szkody w systemie, to nadal nie oznacza to, że
+				winę za to ponosi sama powłoka. Ochrona systemu przed wirusami i innymi złośliwymi
+				programami jest zadaniem Twojego oprogramowania antywirusowego. Powłoka PowerShell
+				nie posiada żadnych mechanizmów, których zadaniem byłaby ochrona już raz
+				skompromitowanego systemu.
 
 			17.3. Polityka wykonywania skryptów i podpisywanie kodu 280
 
+				Pierwszym mechanizmem bezpieczeństwa powłoki PowerShell jest polityka wykonywania
+				skryptów (ang. execution policy). Jest to ustawienie dotyczące całego komputera,
+				które określa, jakie skrypty mogą być wykonywane przez powłokę PowerShell. Jak już
+				wspominaliśmy wcześniej w tym rozdziale, głównym celem tego ustawienia jest ochrona
+				użytkownika przed możliwością przypadkowego uruchamiania skryptów pochodzących
+				z niezaufanych źródeł.
 
 			17.3.1. Ustawienia polityki wykonywania skryptów 280
 
+				Domyślnie polityka wykonywania skryptów jest ustawiona na wartość Restricted, która
+				w ogóle uniemożliwia wykonywanie skryptów. Zgadza się: domyślnie możesz używać
+				powłoki PowerShell do interaktywnego uruchamiania poleceń, ale nie możesz tego robić
+				do uruchamiania skryptów. Jeżeli spróbujesz to zrobić, na ekranie pojawi się następujący
+				komunikat:
+
+				File C:\test.ps1 cannot be loaded because the execution of scripts is disabled
+				on this system. Please see "get-help about_signing" for more details. At line:1 char:7
+				+ ./test <<<<
+				+ CategoryInfo : NotSpecified: (:) [], PSSecurityException
+				+ FullyQualifiedErrorId : RuntimeException
+
+				Bieżącą politykę wykonywania skryptów można wyświetlić, uruchamiając polecenie
+				Get-ExecutionPolicy. W zależności od potrzeb możesz zmienić te ustawienia na jeden
+				z trzech sposobów:
+
+					--> Za pomocą polecenia Set-ExecutionPolicy — wykonanie tego polecenia zmienia
+					ustawienie polityki wykonywania skryptów w kluczu HKEY_LOCAL_MACHINE rejestru
+					systemu Windows i zazwyczaj musi być uruchamiane przez administratora, ponieważ
+					zwykli użytkownicy nie mają uprawnień do zapisu w tej części rejestru.
+
+					--> Korzystając z ustawień zasad grupy (GPO) — obsługa ustawień GPO związanych
+					z powłoką Windows PowerShell została wprowadzona począwszy od systemu
+					Windows Server 2008 R2. Jeżeli z jakiegoś powodu utknąłeś w starszej
+					domenie (nasze kondolencje), możesz poszukać odpowiedniego szablonu PowerShell
+					ADM na stronie download.microsoft.com.
+					Jak pokazano na rysunku 17.1, ustawienia powłoki PowerShell znajdują się
+					w gałęzi Konfiguracja komputera/Szablony administracyjne/Składniki systemu
+					Windows/Windows PowerShell. Na rysunku 17.2 pokazano włączoną opcję wykonywania
+					skryptów. Po skonfigurowaniu tego ustawienia w zasadach grupy zastępuje
+					ono wszelkie ustawienia lokalne. W praktyce po skonfigurowaniu w GPO ustawień
+					wykonywania skryptów możesz uruchomić polecenie Set-ExecutionPolicy, ale na
+					ekranie pojawi się komunikat z ostrzeżeniem, że próba zmiany ustawień nie
+					przyniosła efektu z powodu nadrzędnych ustawień zasad grupy.
+
+					--------------------------------------------------------------------------------------------
+					Rysunek 17.1. Wyszukiwanie ustawień powłoki PowerShell w zasadach grupy
+					--------------------------------------------------------------------------------------------
+
+					--------------------------------------------------------------------------------------------
+					Rysunek 17.2. Zmiana polityki wykonywania skryptów powłoki PowerShell w zasadach grupy
+					--------------------------------------------------------------------------------------------
+
+					--> Za pomocą ręcznego uruchomienia programu PowerShell.exe z przełącznikiem
+					-ExecutionPolicy — po uruchomieniu powłoki w ten sposób reguły wykonywania
+					skryptów zdefiniowane w wierszu wywołania polecenia zastępują wszelkie ustawienia
+					lokalne, jak również wszelkie ustawienia zdefiniowane w zasadach grupy.
+					Politykę wykonywania skryptów możesz ustawić na jednym z pięciu poziomów (zauważ,
+					że w zasadach grupy masz dostęp tylko do trzech środkowych ustawień z poniższej
+					listy):
+
+					--> Restricted — jest to ustawienie domyślne, które powoduje, że uruchamianie
+					skryptów jest blokowane. Jedynym wyjątkiem od tej reguły jest kilka skryptów
+					dostarczonych przez firmę Microsoft, które modyfikują ustawienia konfiguracji
+					powłoki PowerShell. Skrypty te są podpisane cyfrowo przez firmę Microsoft,
+					dzięki czemu wprowadzenie do nich jakichkolwiek modyfikacji powoduje, że
+					nie będą mogły zostać uruchomione.
+
+					--> AllSigned — po wybraniu tego ustawienia powłoka PowerShell wykona każdy
+					skrypt, który został podpisany cyfrowo przy użyciu certyfikatu wydanego przez
+					zaufany urząd certyfikacji (CA).
+
+					--> RemoteSigned — wybranie tego ustawienia powoduje, że powłoka PowerShell
+					wykona każdy skrypt lokalny i skrypty zdalne, które zostały podpisane cyfrowo przy
+					użyciu certyfikatu wydanego przez zaufany urząd certyfikacji. Skrypty zdalne to
+					takie skrypty, które są dostępne za pośrednictwem ścieżki UNC (ang. Universal
+					Naming Convention) na komputerach zdalnych. Skrypty oznaczone jako pochodzące
+					z sieci Internet są również traktowane jako skrypty zdalne; przeglądarki
+					sieciowe, takie jak Internet Explorer, Firefox, czy programy pocztowe (na przykład
+					Outlook) w specjalny sposób oznaczają wszystkie pliki pobierane z sieci Internet.
+					Niektóre wersje systemu Windows mogą rozróżniać ścieżki internetowe i ścieżki
+					UNC; w takich przypadkach ścieżki UNC w sieci lokalnej nie są uważane za zdalne.
+
+					--> Unrestricted — pozwala na uruchamianie wszystkich skryptów.
+
+					--> Bypass — to specjalne ustawienie, które jest przeznaczone dla deweloperów,
+					którzy osadzają powłokę PowerShell w swoich aplikacjach. To ustawienie pozwala
+					na pominięcie ustawień aktualnej polityki wykonywania skryptów i powinno
+					być używane tylko wtedy, gdy aplikacja hostująca zapewnia własną warstwę
+					zabezpieczeń skryptów. Używając tego ustawienia, dajesz powłoce PowerShell
+					jasny przekaz: „Nie przejmuj się. Sprawy bezpieczeństwa biorę na siebie!”.
+
+				Zaraz, zaraz, że co?
+					Czy zwróciłeś uwagę na to, że nawet jeżeli ustawisz politykę wykonywania skryptów w zasadach
+					grupy, możesz ją nadpisać przy użyciu odpowiedniego parametru wywołania programu
+					PowerShell.exe? Jakie więc zalety ma tworzenie ustawień kontrolowanych przez
+					GPO, które użytkownicy mogą tak łatwo ominąć? Takie rozwiązanie dodatkowo podkreśla
+					to, że polityka wykonywania skryptów ma tylko na celu ochronę niefrasobliwych użytkowników
+					przed niezamierzonym uruchamianiem skryptów pochodzących z niezaufanych,
+					anonimowych źródeł.
+					Polityka wykonywania skryptów nie ma na celu powstrzymywania świadomego użytkownika
+					od wykonywania jakichkolwiek zamierzonych operacji. To nie jest tego rodzaju mechanizm.
+
+					W praktyce inteligentny autor złośliwego oprogramowania mógłby równie łatwo uzyskać
+					dostęp do funkcjonalności platformy .NET Framework bezpośrednio, bez konieczności
+					wykorzystywania powłoki PowerShell jako pośrednika — inaczej mówiąc, jeżeli nieautoryzowany
+					użytkownik uzyska dostęp do Twojego komputera na poziomie uprawnień administratora
+					i będzie w stanie uruchomić dowolny kod, to masz poważne kłopoty.
+
+
+				Jeżeli chcesz korzystać ze skryptów, firma Microsoft zaleca ustawienie polityki wykonywania
+				na wartość RemoteSigned, ale tylko na komputerach, na których takie skrypty
+				mają być uruchamiane. Zgodnie z zaleceniami Microsoftu na wszystkich innych komputerach
+				powinieneś pozostawić poziom Restricted. Microsoft twierdzi, że poziom RemoteSigned
+				zapewnia dobrą równowagę między bezpieczeństwem skryptów a wygodą
+				użytkowania; poziom AllSigned jest jeszcze bardziej rygorystyczny i wymaga, aby
+				wszystkie Twoje skrypty były podpisane cyfrowo. W obszernej społeczności użytkowników
+				powłoki PowerShell opinie na ten temat są bardziej podzielone i wielu użytkowników
+				ma nieco odmienne zdanie na temat dobrych ustawień polityki wykonywania
+				skryptów. Na razie jednak pozostaniemy przy rekomendacjach firmy Microsoft i pozwolimy
+				Ci odkrywać kulisy tego zagadnienia samodzielnie, jeżeli oczywiście zechcesz.
+
+					A skoro już o tym mowa, to nadszedł dobry moment, aby nieco bardziej szczegółowo
+				omówić proces podpisywania cyfrowego.
+
+				UWAGA 
+					Wielu uznanych ekspertów, w tym dobrze znany i popularny Scripting
+					Guy z firmy Microsoft, sugeruje ustawienie polityki wykonywania skryptów na poziomie
+					Unrestricted. Swoje stanowisko uzasadniają tym, że mechanizm ten nie zapewnia
+					żadnej dodatkowej warstwy bezpieczeństwa i w związku z tym nie powinieneś
+					robić sobie nadziei, że będzie ona w stanie Cię przed czymkolwiek uchronić.
 
 			17.3.2. Cyfrowe podpisywanie kodu 283
+
+-------------------------------------- tu skończyłem ---- 25.2.25r ---- str. 277 -> 283 ---
+
 			17.4. Inne mechanizmy bezpieczeństwa 287
+
+
+
 			17.5. Inne luki w zabezpieczeniach? 287
+
+
 			17.6. Zalecenia bezpieczeństwa 288
 			17.7. Ćwiczenia 289
