@@ -8643,14 +8643,219 @@ NOTATKI DO:
 
 			17.3.2. Cyfrowe podpisywanie kodu 283
 
--------------------------------------- tu skończyłem ---- 25.2.25r ---- str. 277 -> 283 ---
+				Cyfrowe podpisywanie kodu lub w skrócie po prostu podpisywanie kodu (ang. code
+				signing) to proces zastosowania podpisu kryptograficznego do pliku tekstowego. Podpisy
+				pojawiają się na końcu pliku i wyglądają mniej więcej tak:
+
+				<!-- SIG # Begin signature block -->
+				<!-- MIIXXAYJKoZIhvcNAQcCoIIXTTCCF0kCAQExCzAJBgUrDgMCGgUAMGkGCisGAQQB -->
+				<!-- gjcCAQSgWzBZMDQGCisGAQQBgjcCAR4wJgIDAQAABBAfzDtgWUsITrck0sYpfvNR -->
+				<!-- AgEAAgEAAgEAAgEAAgEAMCEwCQYFKw4DAhoFAAQUJ7qroHx47PI1dIt4lBg6Y5Jo -->
+				<!-- UVigghIxMIIEYDCCA0ygAwIBAgIKLqsR3FD/XJ3LwDAJBgUrDgMCHQUAMHAxKzAp -->
+				<!-- YjcCn4FqI4n2XGOPsFq7OddgjFWEGjP1O5igggyiX4uzLLehpcur2iC2vzAZhSAU -->
+				<!-- DSq8UvRB4F4w45IoaYfBcOLzp6vOgEJydg4wggR6MIIDYqADAgECAgphBieBAAAA -->
+				<!-- ZngnZui2t++Fuc3uqv0SpAtZIikvz0DZVgQbdrVtZG1KVNvd8d6/n4PHgN9/TAI3 -->
+				<!-- an/xvmG4PNGSdjy8Dcbb5otiSjgByprAttPPf2EKUQrFPzREgZabAatwMKJbeRS4 -->
+				<!-- kd6Qy+RwkCn1UWIeaChbs0LJhix0jm38/pLCCOo1nL79E1sxJumCe6GtqjdWOIBn -->
+				<!-- KKe66D/GX7eGrfCVg2Vzgp4gG7fHADFEh3OcIvoILWc= -->
+				<!-- SIG # End signature block -->
+
+				Podpis cyfrowy zawiera dwie ważne informacje: po pierwsze, są to dane identyfikujące
+				tożsamość firmy lub organizacji, która podpisała skrypt; po drugie, jest to zaszyfrowana
+				kopia skryptu, którą PowerShell może odszyfrować. Zrozumienie, jak to działa, wymaga
+				nieco dodatkowych informacji, które pomogą Ci również podjąć ważne decyzje dotyczące
+				bezpieczeństwa w Twoim środowisku.
+					
+					Aby utworzyć podpis cyfrowy, musisz posiadać odpowiedni certyfikat do podpisywania
+				kodu (ang. code signing certificate). Takie certyfikaty, nazywane również certyfikatami
+				cyfrowymi klasy 3. (ang. Class 3 certificates), są dostępne za pośrednictwem
+				komercyjnych urzędów certyfikacji, takich jak DigiCert, GoDaddy, Thawte czy Verisign.
+				Odpowiedni certyfikat możesz również uzyskać z wewnętrznej infrastruktury klucza
+				publicznego Twojej firmy (PKI — ang. Public Key Infrastructure), jeżeli oczywiście
+				Twoja firma taką infrastrukturę posiada. Certyfikaty klasy 3. są zwykle wydawane
+				tylko organizacjom i firmom, a nie osobom fizycznym, chociaż Twoja firma może je
+				wewnętrznie wydawać również określonym użytkownikom. Przed wydaniem certyfikatu
+				urząd certyfikacji jest odpowiedzialny za weryfikację tożsamości odbiorcy — certyfikat
+				to rodzaj cyfrowej karty identyfikacyjnej, wymieniającej nazwisko posiadacza i inne
+				dane. Na przykład przed wydaniem certyfikatu dla korporacji XY urząd certyfikacji
+				musi zweryfikować, że żądanie wystawienia certyfikatu zostało wystawione przez upoważnionego
+				przedstawiciela korporacji XYZ. Proces weryfikacji tożsamości jest najważniejszym
+				krokiem w całym systemie zabezpieczeń. Określony urząd certyfikacji powinieneś
+				traktować jako zaufany tylko wtedy, gdy wiesz, że przeprowadza szczegółową
+				weryfikację tożsamości firm, którym wystawia certyfikaty. Jeżeli nie znasz procedur
+				weryfikacyjnych danego urzędu certyfikacji, nie powinieneś ufać takiemu urzędowi.
+
+					W systemie Windows listę zaufanych urzędów certyfikacji możesz skonfigurować
+				w oknie opcji programu Internet Explorer (możesz to również zrobić za pomocą zasad
+				grupy). Po otwarciu okna właściwości przejdź na kartę Zawartość, a następnie naciśnij
+				przycisk Wydawcy. Na ekranie pojawi się okno Certyfikaty. Przejdź na kartę Zaufane
+				główne urzędy certyfikacji, gdzie zobaczysz listę urzędów certyfikacji, którym Twój
+				komputer ufa (zobacz rysunek 17.3).
+
+					Ufając danemu urzędowi certyfikacji, obdarzasz zaufaniem także wszystkie wydane
+				przez niego certyfikaty. Jeżeli ktoś używa certyfikatu do podpisania złośliwego skryptu,
+				możesz użyć tego podpisu do wyśledzenia autora — dlatego podpisane skrypty są uważane
+				za bardziej „zaufane” niż niepodpisane. Ale jeżeli zaufasz urzędowi, który nie dba
+				o właściwą weryfikację tożsamości, autor złośliwego skryptu może otrzymać certyfikat,
+				podając fałszywe dane, i w takiej sytuacji nie będziesz w stanie go zidentyfikować na
+				podstawie podpisanego skryptu. Z tego właśnie względu wybór zaufanych urzędów
+				certyfikacji to taka duża odpowiedzialność.
+
+					Po uzyskaniu certyfikatu klasy 3. (a w szczególności potrzebny Ci będzie pakiet spakowany
+				jako tzw. certyfikat Authenticode — urzędy certyfikacji zwykle oferują różne rodzaje
+				certyfikatów przeznaczonych dla różnych systemów operacyjnych i języków programowania)
+				musisz zainstalować go na swoim komputerze. Po zainstalowaniu możesz rozpocząć
+				cyfrowe podpisywanie skryptów, korzystając z polecenia Set-AuthenticodeSignature
+
+				----------------------------------------------------------------------------------------------------
+				Rysunek 17.3. Konfigurowanie listy zaufanych głównych urzędów certyfikacji
+				----------------------------------------------------------------------------------------------------
+
+				powłoki PowerShell. Aby dowiedzieć się czegoś więcej na ten temat, powinieneś zapoznać
+				się z zawartością pliku pomocy about_signing. Komercyjne środowiska programowania
+				wspomagające tworzenie skryptów (PowerShell Studio, PowerShell Plus, Power-
+				GUI i inne) również pozwalają na cyfrowe podpisywanie skryptów, a wiele z nich
+				może to robić automatycznie podczas zapisywania skryptu, dzięki czemu proces podpisywania
+				staje się bardziej wygodny.
+
+					Podpisy cyfrowe nie tylko dostarczają informacji o tożsamości autora skryptu, ale
+				również zapewniają, że skrypt nie został zmodyfikowany od momentu jego podpisania
+				przez autora. Działa to w następujący sposób:
+
+					1. Autor skryptu posiada certyfikat cyfrowy, który składa się z dwóch kluczy kryptograficznych:
+					klucza publicznego i klucza prywatnego.
+
+					2. Podczas podpisywania skryptu podpis jest szyfrowany przy użyciu klucza prywatnego,
+					do którego dostęp ma tylko autor skryptu. Zaszyfrowany podpis może
+					zostać odszyfrowany wyłącznie przy użyciu klucza publicznego. Podpis zawiera
+					kopię skryptu.
+
+					3. Kiedy powłoka PowerShell podejmuje próbę uruchomienia skryptu, do odszyfrowania
+					podpisu używa klucza publicznego autora, który to klucz jest dołączony
+					do podpisu. Jeżeli odszyfrowanie się nie powiedzie, oznacza to, że podpis został
+					zmodyfikowany, i w takiej sytuacji skrypt nie zostanie uruchomiony. Jeżeli kopia
+					skryptu zawarta w podpisie nie jest zgodna z nieszyfrowaną wersją kodu, podpis
+					jest uznawany za uszkodzony i skrypt również nie zostanie uruchomiony.
+
+				Rysunek 17.4 ilustruje cały proces weryfikacji, przez który przechodzi powłoka PowerShell
+				podczas próby uruchomienia skryptu. Możesz się tutaj przekonać, dlaczego
+				ustawienie polityki wykonywania skryptów na wartość AllSigned jest bezpieczniejszym
+
+				----------------------------------------------------------------------------------------------------
+				Rysunek 17.4. Proces weryfikacji podejmowany przez powłokę PowerShell przed uruchomieniem skryptu
+				----------------------------------------------------------------------------------------------------
+
+				rozwiązaniem — ponieważ wykonywane są wtedy tylko skrypty, które zostały podpisane
+				cyfrowo, tak więc zawsze możesz zidentyfikować autora takiego skryptu. W takim
+				scenariuszu musisz jednak podpisywać również wszystkie swoje skrypty, które chcesz
+				uruchamiać, a co gorsza, musisz je ponownie podpisywać po wprowadzeniu każdej
+				modyfikacji, a to już może być nieco uciążliwe.
 
 			17.4. Inne mechanizmy bezpieczeństwa 287
 
+				Powłoka PowerShell ma dwa inne kluczowe mechanizmy bezpieczeństwa, które działają
+				przez cały czas i nie powinny być modyfikowane.
 
+					Po pierwsze, system Windows nie traktuje plików z rozszerzeniem .PS1 (które jest
+				używane przez powłokę do identyfikowania skryptów powłoki PowerShell) jako plików
+				wykonywalnych. Dwukrotne kliknięcie pliku .PS1 zamiast uruchamiać skrypt, zazwyczaj
+				powoduje otwarcie go do edycji w Notatniku lub innym, domyślnym edytorze. Taka
+				konfiguracja pomaga użytkownikom uniknąć przypadkowego, nieświadomego uruchomienia
+				skryptu, nawet jeżeli polityka wykonywania skryptów na to zezwala.
+
+						Po drugie, nie możesz uruchomić skryptu z poziomu konsoli powłoki, wpisując
+				w wierszu polecenia jego nazwę. Powłoka nigdy nie wyszukuje skryptów w bieżącym
+				katalogu, co oznacza, że jeżeli masz skrypt o nazwie test.ps1, to przejście do jego folderu
+				i wpisanie „polecenia” test czy nawet test.ps1 nie spowoduje uruchomienia takiego
+				skryptu.
+
+					Oto przykład:
+
+				PS C:\> test
+
+				The term 'test' is not recognized as the name of a cmdlet, function, scrip t file,
+				or operable program. Check the spelling of the name, or if a path was included, verify
+				that the path is correct and try again.
+				At line:1 char:5
+				+ test <<<<
+				+ CategoryInfo : ObjectNotFound: (test:String) [], CommandNo tFoundException
+				+ FullyQualifiedErrorId : CommandNotFoundException
+				Suggestion [3,General]: The command test was not found, but does exist in t he current
+				location. Windows PowerShell doesn't load commands from the curr ent location by default.
+				If you trust this command, instead type ".\test". See "get-help about_Command_Precedence"
+				for more details.
+				PS C:\>
+
+				Jak widać, powłoka PowerShell wykrywa nasz skrypt, ale ostrzega, że aby go uruchomić,
+				należy podać jego względną lub bezwzględną ścieżkę. Ponieważ skrypt znajduje
+				się w głównym katalogu dysku C:, można go uruchomić, wpisując polecenie C:\test
+				(ścieżka bezwzględna) lub .\test, które jest ścieżką względną wskazującą na bieżący folder.
+
+					Celem takiego mechanizmu jest zabezpieczenie przed atakami typu command hijacking.
+				Taki atak polega na umieszczeniu złośliwego skryptu w wybranym folderze
+				i nadaniu mu tej samej nazwy co wbudowane polecenie, na przykład Dir. Pracując z powłoką
+				PowerShell, nigdy nie umieszczasz ścieżki przed nazwą polecenia — jeżeli w wierszu
+				polecenia wpiszesz Dir, wiesz, że uruchamiasz polecenie; jeżeli wpiszesz .\Dir,
+				wiesz, że uruchamiasz skrypt o nazwie Dir.ps1.
 
 			17.5. Inne luki w zabezpieczeniach? 287
 
+				Jak wspominaliśmy wcześniej w tym rozdziale, mechanizmy bezpieczeństwa powłoki
+				PowerShell koncentrują się przede wszystkim na zapobieganiu nieświadomemu uruchamianiu
+				niezaufanych skryptów przez użytkownika. Żadne zabezpieczenia nie mogą
+				jednak powstrzymać użytkownika od ręcznego wpisywania komend w wierszu poleceń
+				powłoki, kopiowania fragmentów lub całych skryptów i wklejania ich do powłoki (chociaż
+				niektóre polecenia mogą nie działać tak samo, gdy są uruchamiane w ten sposób).
+				Mimo wszystko znacznie trudniej jest przekonać użytkownika, aby tak postąpił, i wyjaśnić
+				mu, jak to zrobić, dlatego Microsoft nie traktuje takiego scenariusza jako potencjalnego
+				wektora ataku. Pamiętaj jednak, że powłoka PowerShell nie daje użytkownikom
+				żadnych dodatkowych uprawnień — będą mogli wykonywać tylko te czynności,
+				do których wykonania otrzymali uprawnienia od administratora systemu.
+
+					Teoretycznie złośliwy „ktoś” mógłby próbować zadzwonić do użytkownika lub za pośrednictwem
+				poczty elektronicznej wysłać odpowiednio spreparowaną wiadomość opisującą,
+				jak uruchomić powłokę PowerShell, a użytkownik w dobrej wierze mógłby wpisać
+				odpowiednią sekwencję poleceń, które uszkodziłyby system lub przechowywane w nim
+				dane. Równie dobrze ten sam „ktoś” mógłby przeprowadzić taki atak za pomocą czegoś
+				innego niż powłoka PowerShell. Skala trudności przeprowadzenia takiego ataku przy
+				użyciu powłoki PowerShell byłaby mniej więcej taka sama, jakby nasz złośliwy „ktoś”
+				próbował namówić użytkownika do uruchomienia Eksploratora Windows, zaznaczenia
+				folderu Program Files i naciśnięcia klawisza Delete. W pewnym sensie taki dosyć niedorzeczny
+				scenariusz ataku byłby może nawet łatwiejszy do przeprowadzenia niż namówienie
+				użytkownika do wykonania równoważnej sekwencji poleceń z użyciem powłoki
+				PowerShell.
+
+					Zwracamy na to uwagę tylko dlatego, że przeciętny użytkownik komputera często
+				podświadomie odczuwa jakiś atawistyczny lęk przed używaniem wiersza poleceń konsoli
+				i jego pozornie nieograniczonych możliwości, choć w praktyce przecież ani Ty, ani
+				żaden z Twoich użytkowników nie może za pomocą powłoki zrobić niczego, czego nie
+				można by było zrobić na tuzin innych sposobów.
+
+-------------------------------------- tu skończyłem ---- 26.2.25r ---- str. 283 -> 288 ---
 
 			17.6. Zalecenia bezpieczeństwa 288
 			17.7. Ćwiczenia 289
+
+
+
+		Rozdział 18. Zmienne — miejsca do przechowywania danych 291
+
+			18.1. Wprowadzenie do zmiennych 291
+			18.2. Przechowywanie wartości w zmiennych 292
+			18.3. Używanie zmiennych: zabawne sztuczki z apostrofami
+			i cudzysłowami 294
+			18.4. Przechowywanie wielu obiektów w zmiennej 297
+			18.4.1. Praca z pojedynczymi obiektami w zmiennej 297
+			18.4.2. Praca z wieloma obiektami w zmiennej 298
+			18.4.3. Inne sposoby pracy z wieloma obiektami 299
+			18.4.4. Rozwijanie właściwości i metod obiektów w powłoce
+			PowerShell v3 300
+			18.5. Więcej trików z cudzysłowami 301
+			18.6. Deklarowanie typu zmiennej 303
+			18.7. Polecenia do pracy ze zmiennymi 305
+			18.8. Dobre praktyki w pracy ze zmiennymi 306
+			18.9. Najczęściej spotykane problemy 306
+			18.10. Ćwiczenia 307
+			18.11. Co dalej? 307
+			18.12. Odpowiedzi 307
+
