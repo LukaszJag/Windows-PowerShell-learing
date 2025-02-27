@@ -8831,20 +8831,96 @@ NOTATKI DO:
 				żaden z Twoich użytkowników nie może za pomocą powłoki zrobić niczego, czego nie
 				można by było zrobić na tuzin innych sposobów.
 
--------------------------------------- tu skończyłem ---- 26.2.25r ---- str. 283 -> 288 ---
-
 			17.6. Zalecenia bezpieczeństwa 288
+
+				Jak już wspominaliśmy wcześniej, firma Microsoft zaleca ustawienie polityki wykonywania
+				skryptów na poziom RemoteSigned na tych komputerach, na których trzeba uruchamiać
+				skrypty. W zależności od potrzeb możesz jednak dla takich maszyn rozważyć
+				także ustawienie tej polityki na poziomie AllSigned lub nawet Unrestricted.
+
+					Poziom AllSigned jest nieco mniej wygodny, ale możesz ułatwić korzystanie z niego
+				dzięki następującym wskazówkom:
+
+				--> Komercyjne urzędy certyfikacji pobierają nawet do 900 USD opłat rocznie za
+				certyfikat do podpisywania kodu. Jeżeli Twoja organizacja nie ma wewnętrznej
+				infrastruktury PKI, która może zapewnić uzyskanie bezpłatnego certyfikatu, możesz
+				utworzyć swój własny. Zapoznaj się z zawartością pliku pomocy about_signing,
+				gdzie znajdziesz informacje na temat używania programu Makecert.exe, czyli
+				narzędzia pozwalającego na tworzenie własnych certyfikatów, które będą traktowane
+				jako zaufane tylko przez Twój komputer lokalny. Jeżeli jest to jedyne
+				miejsce, w którym musisz uruchomić skrypty, to użycie tego narzędzia jest szybkim
+				i całkowicie darmowym sposobem na uzyskanie potrzebnego certyfikatu.
+				W zależności od tego, której wersji powłoki PowerShell używasz, możesz również
+				skorzystać z polecenia o nazwie New-SelfSignedCertificate, spełniającego tę
+				samą rolę co makecert.
+
+				--> Jeżeli posiadasz już odpowiedni certyfikat do podpisywania kodu, swoje skrypty
+				powinieneś pisać w jednym z edytorów, o których wspominaliśmy wcześniej.
+				Wszystkie te edytory potrafią automatycznie podpisywać skrypt za każdym razem,
+				gdy zapisujesz plik. Dzięki temu taki proces jest całkowicie niezauważalny
+				dla użytkownika i znacząco ułatwia cyfrowe podpisywanie skryptów.
+
+				Wspominaliśmy również, że nie powinieneś zmieniać skojarzenia rozszerzenia .PS1.
+				Zdarzało nam się widywać, jak niektórzy użytkownicy modyfikowali system Windows
+				tak, aby traktował pliki z rozszerzeniem .PS1 jako pliki wykonywalne, co oznaczało, że
+				taki skrypt można było uruchomić poprzez dwukrotne kliknięcie jego ikony. Takie rozwiązanie,
+				choć pozornie wygodne, przenosi nas jednak z powrotem do starych, nie najlepszych
+				czasów skryptów w języku VBScript, a tego prawdopodobnie będziesz chciał
+				uniknąć.
+
+					Chcemy podkreślić, że żaden ze skryptów dostarczanych jako materiały do tej książki
+				nie jest podpisany cyfrowo. Można je zatem modyfikować bez naszej (lub Twojej) wiedzy.
+				Zanim uruchomisz któryś z tych skryptów, powinieneś poświęcić trochę czasu na
+				ich sprawdzenie, zrozumienie, co mają robić, i upewnienie się, że pasują do opisów
+				w książce (tam, gdzie to konieczne). Specjalnie nie podpisywaliśmy tych skryptów, ponieważ
+				chcemy, abyś poświęcił trochę czasu na ich sprawdzenie — powinieneś wyrobić
+				w sobie nawyk dokładnego sprawdzania każdego skryptu, który pobrałeś z sieci Internet,
+				bez względu na to, jak „zaufany” może się wydawać jego autor.
+
 			17.7. Ćwiczenia 289
 
+				UWAGA Do wykonania opisanych niżej ćwiczeń potrzebny Ci będzie dowolny
+				komputer z zainstalowaną powłoką PowerShell w wersji 3 lub nowszej.
 
+				Twoje zadanie do wykonania tym razem jest bardzo proste — tak proste, że nawet nie
+				dajemy przykładowego rozwiązania. Chcemy, abyś skonfigurował swoją powłokę tak,
+				aby umożliwić wykonywanie skryptów. Użyj polecenia Set-ExecutionPolicy — naszym
+				zdaniem powinieneś ustawić politykę wykonywania skryptów na poziomie RemoteSi
+				gned. Jeżeli chcesz, możesz użyć poziomu AllSigned, ale będzie to dosyć niepraktyczne
+				pod kątem wykonywania pozostałych ćwiczeń w dalszej części książki. Oczywiście
+				możesz także wybrać poziom Unrestricted.
+
+					Przypominamy, że jeżeli używasz powłoki PowerShell w środowisku produkcyjnym,
+				powinieneś się upewnić, że wybrane ustawienie polityki wykonywania skryptów
+				jest zgodne z zasadami i procedurami bezpieczeństwa Twojej organizacji. Nie chcemy,
+				abyś wpadł w tarapaty podczas wykonywania ćwiczeń z tej książki.
 
 		Rozdział 18. Zmienne — miejsca do przechowywania danych 291
 
+			Wspominaliśmy już, że powłoka PowerShell posiada wbudowany język skryptowy. Będziemy
+			się nim zajmować w kilku kolejnych rozdziałach. Jeżeli jednak zaczynasz pisanie
+			skryptów, to wcześniej czy później będziesz potrzebować zmiennych, którymi zajmiemy
+			się już teraz. Poza skryptami ze zmiennych możesz korzystać w wielu innych miejscach,
+			więc w tym rozdziale pokażemy Ci również kilka praktycznych sposobów ich użycia.
+
+-------------------------------------- tu skończyłem ---- 27.2.25r ---- str. 288 -> 291 ---
+
 			18.1. Wprowadzenie do zmiennych 291
+
+
+
 			18.2. Przechowywanie wartości w zmiennych 292
-			18.3. Używanie zmiennych: zabawne sztuczki z apostrofami
-			i cudzysłowami 294
+
+
+
+			18.3. Używanie zmiennych: zabawne sztuczki z apostrofami i cudzysłowami 294
+
+
+
 			18.4. Przechowywanie wielu obiektów w zmiennej 297
+
+
+
 			18.4.1. Praca z pojedynczymi obiektami w zmiennej 297
 			18.4.2. Praca z wieloma obiektami w zmiennej 298
 			18.4.3. Inne sposoby pracy z wieloma obiektami 299
