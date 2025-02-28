@@ -8897,33 +8897,413 @@ NOTATKI DO:
 
 		Rozdział 18. Zmienne — miejsca do przechowywania danych 291
 
-			Wspominaliśmy już, że powłoka PowerShell posiada wbudowany język skryptowy. Będziemy
-			się nim zajmować w kilku kolejnych rozdziałach. Jeżeli jednak zaczynasz pisanie
-			skryptów, to wcześniej czy później będziesz potrzebować zmiennych, którymi zajmiemy
-			się już teraz. Poza skryptami ze zmiennych możesz korzystać w wielu innych miejscach,
-			więc w tym rozdziale pokażemy Ci również kilka praktycznych sposobów ich użycia.
-
--------------------------------------- tu skończyłem ---- 27.2.25r ---- str. 288 -> 291 ---
+				Wspominaliśmy już, że powłoka PowerShell posiada wbudowany język skryptowy. Będziemy
+				się nim zajmować w kilku kolejnych rozdziałach. Jeżeli jednak zaczynasz pisanie
+				skryptów, to wcześniej czy później będziesz potrzebować zmiennych, którymi zajmiemy
+				się już teraz. Poza skryptami ze zmiennych możesz korzystać w wielu innych miejscach,
+				więc w tym rozdziale pokażemy Ci również kilka praktycznych sposobów ich użycia.
 
 			18.1. Wprowadzenie do zmiennych 291
 
+				W najprostszy sposób zmienną możesz sobie wyobrazić jako szufladkę czy może raczej
+				pudełko w pamięci komputera, posiadające swoją unikatową nazwę. W takim „pudełku”
+				możesz umieścić wszystko, co chcesz: nazwę wybranego komputera, kolekcję usług,
+				dokument XML i tak dalej. Dostęp do zmiennej uzyskujesz za pośrednictwem jej nazwy
+				i możesz w niej umieszczać dowolne elementy lub pobierać elementy w niej przechowywane.
+				Elementy umieszczone w takim „pudełku” pozostają w nim dopóty, dopóki
+				nie zostaną zmienione lub usunięte, dzięki czemu możesz je pobierać wielokrotnie.
 
+					Powłoka PowerShell nie narzuca zmiennym zbyt wielu wymogów formalnych. Na
+				przykład nie musisz jawnie deklarować zmiennej przed jej pierwszym użyciem. Możesz
+				dowolnie zmieniać typy wartości przechowywanych w zmiennej — w jednej chwili
+				w wybranej zmiennej możesz przechowywać obiekt procesu, a już chwilę później możesz
+				zapisać w niej ciąg alfanumeryczny reprezentujący nazwy kilku komputerów. Zmienna
+				może nawet zawierać wiele różnych elementów, takich jak kolekcja usług i kolekcja
+				procesów (chociaż przyznajemy, że wówczas użycie takiej zmiennej może być trudne).
 
 			18.2. Przechowywanie wartości w zmiennych 292
 
+				Wszystko w powłoce PowerShell — i mamy na myśli wszystko — jest traktowane jako
+				obiekt. Nawet prosty ciąg znaków, taki jak nazwa komputera, jest uważany za obiekt.
+				Na przykład przekazanie ciągu znaków za pomocą potoku do polecenia Get-Member (lub
+				jego aliasu Gm) ujawnia, że taki ciąg znaków jest obiektem typu System.String i posiada
+				wiele metod, z którymi można pracować (ze względu na długość pełnej listy zamieszczamy
+				poniżej tylko jej fragment):
 
+				PS C:\Users\lukas> "SERVER-R2" | gm
+
+
+				   TypeName: System.String
+
+				Name             MemberType            Definition
+				----             ----------            ----------
+				Clone            Method                System.Object Clone(), System.Object ICloneable.Clone()
+				CompareTo        Method                int CompareTo(System.Object value), int CompareTo(string strB), int IComparable.CompareTo(System.Object obj), int IComparable[string].CompareTo(string other)
+				Contains         Method                bool Contains(string value)
+				CopyTo           Method                void CopyTo(int sourceIndex, char[] destination, int destinationIndex, int count)
+				EndsWith         Method                bool EndsWith(string value), bool EndsWith(string value, System.StringComparison comparisonType), bool EndsWith(string value, bool ignoreCase, cultureinfo culture)
+				Equals           Method                bool Equals(System.Object obj), bool Equals(string value), bool Equals(string value, System.StringComparison comparisonType), bool IEquatable[string].Equals(string other)
+				GetEnumerator    Method                System.CharEnumerator GetEnumerator(), System.Collections.IEnumerator IEnumerable.GetEnumerator(), System.Collections.Generic.IEnumerator[char] IEnumerable[char].GetEnumerator()
+				GetHashCode      Method                int GetHashCode()
+				GetType          Method                type GetType()
+				GetTypeCode      Method                System.TypeCode GetTypeCode(), System.TypeCode IConvertible.GetTypeCode()
+				IndexOf          Method                int IndexOf(char value), int IndexOf(char value, int startIndex), int IndexOf(string value), int IndexOf(string value, int startIndex), int IndexOf(string value, int startIndex, int c...
+				IndexOfAny       Method                int IndexOfAny(char[] anyOf), int IndexOfAny(char[] anyOf, int startIndex), int IndexOfAny(char[] anyOf, int startIndex, int count)
+
+				ZRÓB TO SAM 
+					Spróbuj samodzielnie uruchomić to polecenie w powłoce PowerShell,
+					żeby przekonać się, jak wyglądają: kompletna lista metod i właściwości
+					obiektu System.String.
+
+				Chociaż ciąg znaków, tak jak wszystko inne w powłoce, z technicznego punktu widzenia
+				jest obiektem, to wielu użytkowników odwołuje się do niego jako do prostej wartości.
+				Dzieje się tak dlatego, że w większości przypadków użytkownik jest zainteresowany
+				samym ciągiem znaków — w naszym przykładzie SERVER-R2 — a mniej zależy mu na
+				pobieraniu informacji z jego właściwości. Różni się to na przykład od procesów, gdzie
+				cały obiekt procesu jest dużą, abstrakcyjną strukturą danych, a Ty zazwyczaj zajmujesz
+				się jego poszczególnymi właściwościami, takimi jak VM, PM, Name, CPU czy ID. Ciąg znaków
+				String jest obiektem, ale jest znacznie mniej skomplikowany niż na przykład Process.
+
+					Powłoka PowerShell pozwala przechowywać takie proste wartości w zmiennej. Aby to
+				zrobić, powinieneś podać nazwę zmiennej i użyć znaku równości — czyli inaczej mówiąc,
+				operatora przypisania — po którym następuje to, co chcesz umieścić w zmiennej.
+				Oto przykład:
+
+				PS C:\> $var = "SERVER-R2"
+
+				ZRÓB TO SAM 
+					Spróbuj samodzielnie wykonywać wszystkie opisywane tutaj
+					przykłady, ponieważ wtedy będziesz w stanie zweryfikować wyniki, które pokazujemy.
+					Pamiętaj, że zamiast SERVER-R2 powinieneś używać nazwy swojego serwera
+					testowego.
+
+				Ważne jest, aby pamiętać, że znak dolara ($) nie jest częścią nazwy zmiennej. W naszym
+				przykładzie nazwa zmiennej to var. Znak dolara jest wskazówką dla powłoki, że
+				to, co po nim następuje, będzie nazwą zmiennej i że chcemy uzyskać dostęp do zawartości
+				tej zmiennej. W tym przypadku ustawiamy wartość zmiennej.
+
+					Poniżej zamieszczamy krótkie zestawienie najważniejszych informacji o zmiennych
+				i ich nazwach:
+
+				 Nazwy zmiennych zwykle zawierają litery, cyfry i znaki podkreślenia, a najczęściej
+				zaczynają się od litery lub znaku podkreślenia.
+
+				 Nazwy zmiennych mogą zawierać spacje, ale w takim przypadku nazwa musi
+				być ujęta w nawiasy klamrowe. Na przykład wyrażenie ${Moja zmienna} reprezentuje
+				zmienną o nazwie Moja zmienna. Osobiście nie przepadamy za nazwami
+				zmiennych, które zawierają spacje, ponieważ wymagają one zwykle więcej pisania
+				i są trudniejsze do odczytania.
+
+				 Zmienne nie są przechowywane między poszczególnymi sesjami powłoki. Po zamknięciu
+				bieżącej sesji powłoki wszystkie zmienne, które w niej utworzyłeś, znikają.
+
+				 Nazwy zmiennych mogą być dość długie — na tyle długie, że nie musisz się
+				martwić, że będą za długie. Postaraj się jednak, aby nazwy zmiennych były sensowne.
+				Przykładowo, jeżeli używasz zmiennej do przechowywania nazwy komputera,
+				możesz nadać takiej zmiennej nazwę na przykład computername. Jeżeli
+				dana zmienna przechowuje informacje o procesach, wówczas dobrą nazwą dla
+				niej może być processes.
+
+				 Z wyjątkiem osób, które mają doświadczenia z językiem VBScript, użytkownicy
+				powłoki PowerShell zwykle nie używają prefiksów nazw zmiennych wskazujących
+				typ wartości przechowywanych w zmiennej. Na przykład w języku VBScript nazwa
+				strComputerName była typowym przykładem nazwy zmiennej wskazującej, że
+				jej wartością jest ciąg znaków (wskazuje na to prefiks str). Powłoka PowerShell
+				nie zwraca uwagi na to, czy to robisz, ale w społeczności użytkowników powłoki
+				taka praktyka nie jest już powszechnie stosowana ani oczekiwana.
+
+				Aby pobrać zawartość zmiennej, użyj znaku dolara, a następnie nazwy zmiennej, tak jak
+				pokazano w poniższym przykładzie. I znów, znak dolara informuje powłokę, że chcesz
+				uzyskać dostęp do zawartości zmiennej, której nazwa została umieszczona po tym znaku.
+
+				PS C:\> $var
+				SERVER-R2
+
+				Niemal zawsze zamiast podawać określoną wartość, możesz użyć zmiennej. Na przykład
+				korzystając z usługi WMI, możesz określić nazwę komputera, na którym zostanie
+				wykonane zapytanie. W „normalnym” wydaniu przykładowe polecenie może wyglądać tak:
+
+				PS C:\> get-wmiobject win32_computersystem -comp SERVER-R2
+				Domain 					: company.pri
+				Manufacturer 			: VMware, Inc.
+				Model 					: VMware Virtual Platform
+				Name 					: SERVER-R2
+				PrimaryOwnerName 		: Windows User
+				TotalPhysicalMemory 	: 3220758528
+
+				W wierszu wywołania polecenia zamiast dowolnej wartości możemy jednak podstawić
+				odpowiednią zmienną:
+
+				PS C:\> get-wmiobject win32_computersystem -comp $var
+				Domain 						: company.pri
+				Manufacturer 				: VMware, Inc.
+				Model 						: VMware Virtual Platform
+				Name 						: SERVER-R2
+				PrimaryOwnerName 			: Windows User
+				TotalPhysicalMemory 		: 3220758528
+
+				Nawiasem mówiąc, oczywiście doskonale zdajemy sobie sprawę z tego, że var jest dosyć
+				ogólną nazwą zmiennej. Normalnie użylibyśmy tutaj zapewne zmiennej o nazwie
+				computername, ale w tym konkretnym przypadku planujemy ponowne użycie zmiennej
+				$var jeszcze w kilku innych sytuacjach, więc zdecydowaliśmy się zachować jej ogólną
+				nazwę. Nie pozwól jednak, aby ten przykład powstrzymał Cię od używania lepiej dobranych
+				i bardziej przejrzystych nazw zmiennych.
+
+					Nieco wcześniej umieściliśmy w zmiennej $var ciąg znaków, ale możemy to zmienić
+				w dowolnym momencie:
+
+				PS C:\> $var = 5
+				PS C:\> $var | gm
+
+				TypeName: System.Int32
+
+				Name        MemberType Definition
+				----        ---------- ----------
+				CompareTo   Method     int CompareTo(System.Object value), int CompareTo(int value), int IComparable.CompareTo(System.Object obj), int IComparable[int].CompareTo(int other)
+				Equals      Method     bool Equals(System.Object obj), bool Equals(int obj), bool IEquatable[int].Equals(int other)
+				GetHashCode Method     int GetHashCode()
+				GetType     Method     type GetType()
+				GetTypeCode Method     System.TypeCode GetTypeCode(), System.TypeCode IConvertible.GetTypeCode()
+				ToString    Method     string ToString(), string ToString(string format...
+
+				W poprzednim przykładzie w zmiennej $var umieściliśmy liczbę całkowitą, a następnie
+				za pomocą potoku przekazaliśmy jej wartość do polecenia Gm. Łatwo zauważyć, że powłoka
+				rozpoznaje zawartość zmiennej $var jako obiekt typu System.Int32 lub inaczej
+				mówiąc, jako 32-bitową liczbę całkowitą.
 
 			18.3. Używanie zmiennych: zabawne sztuczki z apostrofami i cudzysłowami 294
 
+				Ponieważ mówimy o zmiennych, nadszedł dobry moment na omówienie ciekawej
+				funkcjonalności powłoki PowerShell. Do tego momentu doradzaliśmy, aby ogólnie zamykać
+				ciągi znaków w cudzysłowach. Powodem było to, że powłoka PowerShell traktuje
+				wszystko ujęte w znaki apostrofu jako literały znakowe.
 
+					Rozważmy następujący przykład:
+
+				PS C:\> $var = 'Co zawiera zmienna $var?'
+				PS C:\> $var
+				Co zawiera zmienna $var?
+
+				Łatwo zauważyć, że zmienna $var w ciągu znaków umieszczonym w apostrofach jest
+				traktowana jako literał. Jednak w przypadku umieszczenia ciągu znaków w cudzysłowie
+				już tak nie jest. Przyjrzyj się następującemu przykładowi:
+
+				PS C:\> $computername = 'SERVER-R2'
+				PS C:\> $phrase = "Nazwa komputera to $computername"
+				PS C:\> $phrase
+				Nazwa komputera to SERVER-R2
+
+				Nasz przykład rozpoczynamy od umieszczenia ciągu znaków SERVER-R2 w zmiennej o nazwie
+				$computername. Następnie w zmiennej o nazwie $phrase umieszczamy ciąg znaków
+				"Nazwa komputera to $computername". Tym razem jednak zamiast apostrofów używamy
+				cudzysłowu. Powłoka PowerShell automatycznie wyszukuje znaki dolara w ciągach
+				znaków ujętych w cudzysłowy i zastępuje wszystkie znalezione zmienne ich wartościami.
+				Ponieważ wyświetlamy treść wyrażenia $phrase, zmienna $computername zostaje zastąpiona
+				przez jej zawartość, czyli ciąg znaków SERVER-R2.
+					
+					Operacja podstawiania wartości w miejsce zmiennych jest wykonywana, kiedy powłoka
+				rozpoczyna parsowanie ciągu znaków. Po jej wykonaniu wartością zmiennej $phrase
+				jest ciąg znaków "Nazwa komputera to SERVER-R2", który nie zawiera już nazwy zmiennej
+				$computername. Możemy się o tym przekonać, zmieniając zawartość zmiennej $computername
+				i sprawdzając, czy zawartość zmiennej $phrase zostanie zaktualizowana:
+
+				PS C:\> $computername = 'SERVER1'
+				PS C:\> $phrase
+				Nazwa komputera to SERVER-R2
+
+				Jak łatwo zauważyć, zawartość zmiennej $phrase pozostała niezmieniona.
+					
+					Kolejną sprawą związaną z umieszczaniem ciągów znaków w cudzysłowie jest zastosowanie
+				odwróconego apostrofu (`), który w powłoce PowerShell odgrywa rolę znaku
+				ucieczki. Na standardowych klawiaturach znajduje się on na jednym z klawiszy w lewym
+				górnym rogu klawiatury, zwykle poniżej klawisza Esc (najczęściej na tym samym
+				klawiszu co znak tyldy ~). Problem polega na tym, że w przypadku niektórych krojów
+				czcionek jest praktycznie nie do odróżnienia od zwykłego apostrofu. W praktyce najczęściej
+				konfigurujemy powłokę tak, aby używała czcionki Consolas, ponieważ dzięki
+				temu znacznie łatwiej odróżnić od siebie te dwa znaki niż w przypadku innych czcionek,
+				takich jak Lucida Console czy Raster.
+
+				ZRÓB TO SAM 
+					Kliknij ikonę znajdującą się z lewej strony paska tytułowego
+					okna powłoki PowerShell i z menu podręcznego wybierz polecenie Właściwości.
+					Przejdź na kartę Czcionka i wybierz z listy czcionkę Consolas, tak jak przedstawiono
+					na rysunku 18.1. Naciśnij przycisk OK i wpisz apostrof oraz odwrotny
+					apostrof, aby zobaczyć różnicę między tymi znakami. Rysunek 18.1 pokazuje,
+					jak to wygląda w naszym systemie. Nie widzisz różnicy? Nam też jest ją trudno
+					zauważyć, nawet kiedy używamy dużego rozmiaru czcionki. Rozróżnienie tych
+					dwóch znaków może faktycznie być nieco utrudnione, ale upewnij się, że potrafisz
+					to zrobić niezależnie od wybranego kroju i rozmiaru czcionki.
+
+				-------------------------------------------------------------------------------------------------------------
+				Rysunek 18.1. Ustawianie czcionki pozwalającej na łatwiejsze rozróżnienie apostrofu i odwrotnego apostrofu
+				-------------------------------------------------------------------------------------------------------------
+
+				Spójrzmy, do czego możemy używać znaku ucieczki. Użycie tego znaku powoduje, że
+				znak umieszczony bezpośrednio po nim jest traktowany jak zwykły znak (choć w niektórych
+				przypadkach znak ucieczki nadaje następującemu po nim znakowi specjalne
+				znaczenie). Poniżej zamieszczamy przykład pierwszego zastosowania znaku ucieczki:
+
+				PS C:\> $computername = 'SERVER-R2'
+				PS C:\> $phrase = "`$computername to $computername"
+				PS C:\> $phrase
+				$computername contains SERVER-R2
+
+				Kiedy przypisujemy ciąg znaków do zmiennej $phrase, dwukrotnie używamy nazwy
+				$computername. Za pierwszym razem poprzedzamy znak dolara znakiem ucieczki (odwrotnym
+				apostrofem). W ten sposób odbieramy specjalne znaczenie znaku $ jako wskaźnika
+				zmiennej i powodujemy, że powłoka traktuje go literalnie jako znak dolara. Zmienna
+				$computername przechowuje nazwę komputera. W drugim przypadku nie używamy
+				znaku ucieczki, więc zamiast zmiennej $computername zostaje podstawiona jej wartość.
+
+					Przyjrzyjmy się teraz drugiemu sposobowi zastosowania znaku ucieczki powłoki
+				PowerShell:
+
+				PS C:\> $phrase = "`$computername`nzawiera `n$computername"
+				PS C:\> $phrase
+				$computername
+				zawiera
+				SERVER-R2
+
+				Jeżeli uważnie przyjrzysz się powyższemu przykładowi, zauważysz, że w pierwszym wyrażeniu
+				dwukrotnie używamy ciągu znaków `n — pierwszy raz po pierwszym wystąpieniu
+				zmiennej $computername, a drugi raz po słowie zawiera. W tym przykładzie znak ucieczki
+				nadaje literze n specjalne znaczenie. Zwykle znak n jest traktowany jako litera, ale
+				poprzedzony znakiem ucieczki staje się znakiem reprezentującym powrót karetki i wysunięcie
+				nowego wiersza.
+
+					Więcej szczegółowych informacji na ten temat znajdziesz w pliku pomocy about_
+				escape, gdzie zamieszczona jest również lista innych znaków specjalnych. Na przykład
+				za pomocą ciągu znaków `t możesz wstawić tabulator, a użycie ciągu znaków `a
+				powoduje wygenerowanie przez komputer krótkiego dźwięku (a jak alarm).
 
 			18.4. Przechowywanie wielu obiektów w zmiennej 297
 
+				Do tej pory pracowaliśmy ze zmiennymi, które przechowują pojedynczy obiekt, a wszystkie
+				te obiekty były prostymi wartościami. Co więcej, pracowaliśmy bezpośrednio
+				z obiektami, a nie z ich właściwościami lub metodami. Teraz spróbujemy umieścić kilka
+				obiektów w jednej zmiennej.
 
+					Jednym ze sposobów na zrobienie tego jest użycie listy wartości oddzielonych od
+				siebie przecinkami, ponieważ powłoka PowerShell rozpoznaje takie listy jako kolekcje
+				obiektów:
+
+				PS C:\> $computers = 'SERVER-R2','SERVER1','localhost'
+				PS C:\> $computers
+				SERVER-R2
+				SERVER1
+				Localhost
+
+				Zwróć uwagę, że w tym przykładzie przecinki zostały umieszczone poza cudzysłowami.
+				Gdybyśmy umieścili je wewnątrz cudzysłowów, otrzymalibyśmy pojedynczy obiekt
+				zawierający przecinki i trzy nazwy komputerów. Dzięki naszej metodzie otrzymujemy
+				trzy różne obiekty typu String. Jak widać, kiedy sprawdzamy zawartość zmiennej, powłoka
+				PowerShell wyświetla każdy obiekt w osobnej linii.
 
 			18.4.1. Praca z pojedynczymi obiektami w zmiennej 297
+
+				W razie potrzeby możesz uzyskać dostęp do poszczególnych obiektów przechowywanych
+				w zmiennej, po jednym na raz. Aby to zrobić, w nawiasach kwadratowych powinieneś
+				podać numer indeksu żądanego elementu. Pierwszy obiekt ma zawsze numer
+				indeksu równy 0, drugi obiekt ma numer indeksu 1 i tak dalej. Możesz również użyć
+				indeksu o wartości -1, aby uzyskać dostęp do ostatniego obiektu, -2 dla przedostatniego
+				obiektu i tak dalej. Oto przykład:
+
+				PS C:\> $computers[0]
+				SERVER-R2
+				PS C:\> $computers[1]
+				SERVER1
+				PS C:\> $computers[-1]
+				localhost
+				PS C:\> $computers[-2]
+				SERVER1
+
+				Sama zmienna posiada właściwość pozwalającą sprawdzić, ile obiektów jest w niej
+				przechowywanych:
+
+				PS C:\> $computers.count
+				3
+
+				Możesz także uzyskać dostęp do właściwości i metod obiektów przechowywanych
+				w zmiennej, tak jakby były właściwościami i metodami samej zmiennej. Na początku
+				łatwiej się o tym przekonać, jeżeli zmienna zawiera tylko pojedynczy obiekt:
+
+				PS C:\> $computername.length
+				9
+				PS C:\> $computername.toupper()
+				SERVER-R2
+				PS C:\> $computername.tolower()
+				server-r2
+				PS C:\> $computername.replace('R2','2008')
+				SERVER-2008
+				PS C:\> $computername
+				SERVER-R2
+
+				W tym przykładzie używamy zmiennej $computername, którą utworzyliśmy wcześniej
+				w tym rozdziale. Jak zapewne pamiętasz, ta zmienna zawiera obiekt typu System.String,
+				którego pełną listę właściwości i metod możemy wyświetlić po przekazaniu go za pomocą
+				potoku do polecenia Gm (tak jak to robiliśmy w podrozdziale 18.2). Używamy tutaj
+				właściwości Length, a także metod ToUpper(), ToLower() i Replace(). W każdym przypadku
+				po nazwie metody musimy umieścić parę nawiasów okrągłych, nawet jeżeli
+				metody takie jak ToUpper() czy ToLower() nie wymagają podawania żadnych parametrów
+				wywołania. Ponadto żadna z tych metod nie zmienia oryginalnej zawartości zmiennej,
+				co widać w ostatnim wierszu powyższego przykładu. Zamiast tego każde wywołanie
+				metody tworzy nowy obiekt String bazujący na oryginalnej wartości zmiennej i odpowiednio
+				zmodyfikowany przez metodę.
+
 			18.4.2. Praca z wieloma obiektami w zmiennej 298
+
+				Nawet jeżeli wszystkie obiekty przechowywane w zmiennej są tego samego typu (tak
+				jak to ma miejsce w przypadku naszej zmiennej $computers), powłoka PowerShell v2
+				nie pozwoli na wywołanie metody lub uzyskanie dostępu do właściwości wielu obiektów
+				w tym samym czasie. Każda próba wykonania takiej operacji zakończy się błędem:
+
+				PS C:\> $computers.toupper()
+				Method invocation failed because [System.Object[]] doesn't contain a method named
+				'toupper'.
+				At line:1 char:19
+				+ $computers.toupper <<<< ()
+					+ CategoryInfo : InvalidOperation: (toupper:String) [], RuntimeException
+					+ FullyQualifiedErrorId : MethodNotFound
+
+				Zamiast tego musisz określić, z którym obiektem przechowywanym w zmiennej chcesz
+				pracować, i dopiero wtedy możesz uzyskać dostęp do jego właściwości lub wykonać metodę
+				tego konkretnego obiektu:
+
+				PS C:\> $computers[0].tolower()
+				server-r2
+				PS C:\> $computers[1].replace('SERVER','CLIENT')
+				CLIENT1
+
+				Podobnie jak poprzednio, wykonanie takich metod tworzy nowe ciągi znaków, nie zmieniając
+				oryginalnych zawartości zmiennych. Możesz to sprawdzić, wyświetlając zawartość
+				zmiennej $computers:
+
+				PS C:\> $computers
+				SERVER-R2
+				SERVER1
+				Localhost
+
+				Co się stanie, jeżeli zechcesz zmienić zawartość zmiennej? W takiej sytuacji możesz
+				przypisać nową wartość do jednego z istniejących obiektów:
+
+				PS C:\> $computers[1] = $computers[1].replace('SERVER','CLIENT')
+				PS C:\> $computers
+				SERVER-R2
+				CLIENT1
+				Localhost
+
+				W tym przykładzie widać, że zamiast tworzyć nowy ciąg znaków, zmieniamy drugi obiekt
+				przechowywany w zmiennej. Pokazujemy to na wypadek, gdybyś miał do czynienia
+				z komputerami, na których zainstalowano tylko powłokę PowerShell w wersji v2; powłoka
+				w wersji v3 zachowuje się nieco inaczej, o czym przekonasz się już niebawem.
+
+-------------------------------------- tu skończyłem ---- 28.2.25r ---- str. 291 -> 299 ---
+
 			18.4.3. Inne sposoby pracy z wieloma obiektami 299
+
+
+
+
 			18.4.4. Rozwijanie właściwości i metod obiektów w powłoce
 			PowerShell v3 300
 			18.5. Więcej trików z cudzysłowami 301
