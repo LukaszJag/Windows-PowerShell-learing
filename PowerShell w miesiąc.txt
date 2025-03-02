@@ -9297,19 +9297,295 @@ NOTATKI DO:
 				z komputerami, na których zainstalowano tylko powłokę PowerShell w wersji v2; powłoka
 				w wersji v3 zachowuje się nieco inaczej, o czym przekonasz się już niebawem.
 
--------------------------------------- tu skończyłem ---- 28.2.25r ---- str. 291 -> 299 ---
-
 			18.4.3. Inne sposoby pracy z wieloma obiektami 299
 
+				Chcielibyśmy teraz pokazać Ci dwa inne sposoby pracy z właściwościami i metodami
+				wielu obiektów przechowywanych w zmiennej. W poprzednich przykładach wykonywaliśmy
+				metody tylko jednego obiektu wewnątrz zmiennej. Jeżeli chcesz uruchomić
+				metodę ToLower() dla każdego obiektu przechowywanego w zmiennej i zapisać wyniki
+				z powrotem w tej zmiennej, możesz użyć następującego polecenia:
 
+				PS C:\> $computers = $computers | ForEach-Object { $_.ToLower()}
+				PS C:\> $computers
+				server-r2
+				client1
+				localhost
 
+				Przedstawiony przykład jest nieco skomplikowany, więc na rysunku 18.2 rozłożyliśmy
+				go na czynniki pierwsze. Potok rozpoczynamy od wyrażenia $computers =, co oznacza,
+				że wyniki działania całego polecenia będą przechowywane w tej zmiennej i nadpiszą
+				wszystko, co było w niej przed uruchomieniem polecenia.
 
-			18.4.4. Rozwijanie właściwości i metod obiektów w powłoce
-			PowerShell v3 300
+				----------------------------------------------------------------------------------------------------------------------------
+				Rysunek 18.2. Zastosowanie polecenia ForEach-Object do wykonania metody na wszystkich obiektach przechowywanych w zmiennej
+				----------------------------------------------------------------------------------------------------------------------------
+
+				Nasze polecenie rozpoczyna się od przekazania za pomocą potoku zawartości zmiennej
+				$computers do polecenia ForEach-Object, które wylicza wszystkie obiekty w potoku (nasza
+				zmienna przechowuje trzy obiekty typu String, reprezentujące nazwy komputerów)
+				i wykonuje dla każdego z nich blok skryptu. W bloku skryptu do zmiennej zastępczej
+				$_ podstawiane są kolejno pojedyncze obiekty, na których wykonywana jest metoda
+				ToLower(). Nowe obiekty typu String tworzone przez metodę ToLower() są umieszczane
+				w potoku i finalnie zapisywane w zmiennej $computers.
+
+					Przy użyciu polecenia Select-Object możesz zrobić coś podobnego z właściwościami
+				obiektów. W przykładzie zamieszczonym poniżej wybierana jest właściwość Length
+				każdego obiektu przekazanego do polecenia za pomocą potoku:
+
+				PS C:\> $computers | select-object length
+															Length
+															------
+																9
+																7
+																9
+
+				Ponieważ wartość właściwości Length jest liczbą, powłoka PowerShell wyrównuje wyniki
+				do prawej strony.
+
+			18.4.4. Rozwijanie właściwości i metod obiektów w powłoce PowerShell v3 300
+
+				Cała ta sprawa, że PowerShell nie pozwala na wywołanie metody lub uzyskanie dostępu
+				do właściwości wielu obiektów w tym samym czasie, okazała się bardzo kłopotliwa dla
+				użytkowników powłoki w wersjach v1 i v2. Było to do tego stopnia kłopotliwe, że w wersji
+				v3 powłoki PowerShell firma Microsoft dokonała ważnej zmiany, implementując nowy
+				mechanizm pozwalający na automatyczne rozwijanie metod i właściwości obiektów
+				(ang. automatic unrolling), dzięki któremu możesz uzyskać dostęp do właściwości i metod
+				poszczególnych obiektów za pomocą nazwy przechowującej je zmiennej:
+
+				$services = Get-Service
+				$services.Name
+
+				Jeżeli próbujesz wykonać takie polecenie, powłoka PowerShell „widzi”, że starasz się
+				uzyskać dostęp do właściwości obiektów przechowywanych w zmiennej. Co więcej,
+				powłoka „widzi” także, że kolekcja obiektów przechowywanych w zmiennej $services
+				nie ma właściwości Name, ale że mają ją poszczególne obiekty w tej kolekcji, stąd rozwija
+				poszczególne obiekty i pobiera właściwość Name każdego z nich. Jest to równoważne
+				wykonaniu następującego polecenia:
+
+				Get-Service | ForEach-Object {Write-Output $_. Name}
+
+				...lub takiego:
+
+				Get-Service | Select-Object -ExpandProperty Name
+
+				czyli dwóm opisywanym wcześniej metodom wykonania takiego zadania w powłoce
+				PowerShell w wersji v1 lub v2. Automatyczne rozwijanie działa również w odniesieniu
+				do metod:
+
+				$objects = Get-WmiObject -class Win32_Service -filter "name = 'BITS'"
+				$objects.ChangeStartMode("Disabled")
+
+				Pamiętaj jednak, że opisywany mechanizm jest dostępny w powłoce PowerShell w wersji
+				v3 i nowszych, nie powinieneś zatem oczekiwać, że będzie to działać w ten sposób
+				w starszych wersjach tej powłoki.
+
 			18.5. Więcej trików z cudzysłowami 301
+
+				Chcielibyśmy pokazać Ci jeszcze kolejną fajną technikę użycia cudzysłowu, która jest
+				nieco koncepcyjnym rozszerzeniem mechanizmu podstawiania odpowiednich wartości
+				w miejsce zmiennych. Załóżmy na przykład, że w zmiennej $service umieściliśmy kilka
+				usług, a teraz chcemy do nowej zmiennej wstawić tylko nazwę pierwszej usługi:
+
+				PS C:\> $services = get-service
+				PS C:\> $firstname = "$services[0].name"
+				PS C:\> $firstname
+
+				AeLookupSvc ALG AllUserInstallAgent AppIDSvc Appinfo AppMgmt AudioEndpoint
+				Builder Audiosrv AxInstSV BDESVC BFE BITS BrokerInfrastructure Browser bth
+				serv CertPropSvc COMSysApp CryptSvc CscService DcomLaunch defragsvc Device
+				AssociationService DeviceInstall Dhcp Dnscache dot3svc DPS DsmSvc Eaphost
+				EFS ehRecvr ehSched EventLog EventSystem Fax fdPHost FDResPub fhsvc FontCa
+				che gpsvc hidserv hkmsvc HomeGroupListener HomeGroupProvider IKEEXT iphlps
+				vc KeyIso KtmRm LanmanServer LanmanWorkstation lltdsvc lmhosts LSM Mcx2Svc
+				MMCSS MpsSvc MSDTC MSiSCSI msiserver napagent NcaSvc NcdAutoSetup Netlogo
+				n Netman netprofm NetTcpPortSharing NlaSvc nsi p2pimsvc p2psvc Parallels C
+				oherence Service Parallels Tools Service PcaSvc PeerDistSvc PerfHost pla P
+				lugPlay PNRPAutoReg PNRPsvc PolicyAgent Power PrintNotify ProfSvc QWAVE Ra
+				sAuto RasMan RemoteAccess RemoteRegistry RpcEptMapper RpcLocator RpcSs Sam
+				Ss SCardSvr Schedule SCPolicySvc SDRSVC seclogon SENS SensrSvc SessionEnv
+				SharedAccess ShellHWDetection SNMPTRAP Spooler sppsvc SSDPSRV SstpSvc stis
+				vc StorSvc svsvc swprv SysMain SystemEventsBroker TabletInputService TapiS
+				rv TermService Themes THREADORDER TimeBroker TrkWks TrustedInstaller UI0De
+				tect UmRdpService upnphost VaultSvc vds vmicheartbeat vmickvpexchange vmic
+				rdv vmicshutdown vmictimesync vmicvss VSS W32Time wbengine WbioSrvc Wcmsvc
+				wcncsvc WcsPlugInService WdiServiceHost WdiSystemHost WdNisSvc WebClient
+				Wecsvc wercplsupport WerSvc WiaRpc WinDefend WinHttpAutoProxySvc Winmgmt W
+				inRM WlanSvc wlidsvc wmiApSrv WMPNetworkSvc WPCSvc WPDBusEnum wscsvc WSear
+				ch WSService wuauserv wudfsvc WwanSvc[0].name
+
+				Ups, chyba jednak nie o to nam chodziło. Znak [ otwierający nawias kwadratowy, umieszczony
+				bezpośrednio po nazwie zmiennej $services, nie jest traktowany jako legalna
+				część nazwy zmiennej, w wyniku czego powłoka PowerShell próbuje zastąpić zmienną
+				$services jej zawartością, co powoduje umieszczenie nazw wszystkich usług w ciągu
+				znaków. Wyrażenie [0].name jest traktowane jako literał i nie zostaje zamienione.
+
+					Rozwiązaniem jest użycie następującego wyrażenia:
+
+				PS C:\> $services = get-service
+				PS C:\> $firstname = "Pierwsza nazwa usługi to $($services[0].name)"
+				PS C:\> $firstname
+				Pierwsza nazwa usługi to AeLookupSvc
+
+				Wszystko wewnątrz wyrażenia $() jest traktowane jako normalne polecenie powłoki
+				PowerShell, a wynik jest umieszczany w ciągu znaków, zastępując wszystko, co istniało
+				do tej pory. Wykonanie takiej operacji jest możliwe tylko z użyciem znaków cudzysłowu.
+				Konstrukcja $() jest nazywana podwyrażeniem (ang. subexpression).
+
+					Mamy jeszcze w zanadrzu kolejną fajną sztuczkę, z której możesz skorzystać, pracując
+				z powłoką PowerShell v3. Czasami niezbędne okazuje się umieszczenie czegoś
+				bardziej skomplikowanego w zmiennej, a następnie wyświetlenie zawartość tej zmiennej
+				w cudzysłowie. W wersji v3 powłoka jest wystarczająco inteligentna, aby wyliczyć
+				wszystkie obiekty w kolekcji, nawet jeśli odwołujesz się do pojedynczej właściwości
+				lub metody, pod warunkiem jednak, że wszystkie obiekty w kolekcji są tego samego
+				typu. Przykładowo, pobierzemy listę usług i wstawimy ją do zmiennej $service, a następnie
+				w ciągu znaków w cudzysłowie umieścimy odwołanie do nazw usług:
+
+				PS C:\> $services = get-service
+				PS C:\> $var = "Nazwy usług: $services.name"
+				PS C:\> $var
+				Nazwy usług: AeLookupSvc ALG AllUserInstallAgent AppIDSvc Appinfo App
+				Mgmt AudioEndpointBuilder Audiosrv AxInstSV BDESVC BFE BITS BrokerInfrastr
+				ucture Browser bthserv CertPropSvc COMSysApp CryptSvc CscService DcomLaunc
+				h defragsvc DeviceAssociationService DeviceInstall Dhcp Dnscache dot3svc D
+				PS DsmSvc Eaphost EFS ehRecvr ehSched EventLog EventSystem Fax fdPHost FDR
+				esPub fhsvc FontCache FontCache3.0.0.0 gpsvc hidserv hkmsvc HomeGroupListe
+				ner HomeGroupProvider IKEEXT iphlpsvc KeyIso KtmRm LanmanServer LanmanWork
+				station lltdsvc lmhosts LSM Mcx2Svc MMCSS MpsSvc MSDTC MSiSCSI msiserver M
+				SSQL$SQLEXPRESS napagent NcaSvc NcdAutoSetup Netlogon Netman netprofm NetT
+				cpPortSharing NlaSvc nsi p2pimsvc p2psvc Parallels Coherence Service Paral
+				lels Tools Service PcaSvc PeerDistSvc PerfHost pla PlugPlay PNRPAutoReg PN
+				RPsvc PolicyAgent Power PrintNotify ProfSvc QWAVE RasAuto RasMan RemoteAcc
+				ess RemoteRegistry RpcEptMapper RpcLocator RpcSs SamSs SCardSvr Schedule S
+				CPolicySvc SDRSVC seclogon SENS SensrSvc SessionEnv SharedAccess ShellHWDe
+
+				Wyniki działania poprzedniego polecenia zostały celowo obcięte, by zaoszczędzić nieco
+				miejsca, ale mamy nadzieję, że zrozumiałeś, jak to działa. Oczywiście nie jest to do
+				końca to, czego szukałeś, ale łącząc tę technikę z podwyrażeniami, które pokazaliśmy Ci
+				nieco wcześniej w tej sekcji, powinieneś być w stanie z łatwością uzyskać zamierzony efekt.
+
 			18.6. Deklarowanie typu zmiennej 303
+
+				Do tej pory wstawialiśmy obiekty do zmiennych i pozwalaliśmy powłoce PowerShell samodzielnie
+				określić, jakich typów obiektów używaliśmy. Powłoka PowerShell nie dba
+				o to, jakiego typu obiekty umieszczasz w zmiennych, ale dla Ciebie może to być jednak
+				ważne.
+
+					Załóżmy przykładowo, że masz zmienną, która powinna zawierać liczbę, ponieważ
+				z użyciem tej wartości chcesz wykonać kilka obliczeń. Spójrzmy na przykład, który
+				możesz wpisać bezpośrednio w wierszu poleceń:
+
+				PS C:\> $number = Read-Host "Wprowadź liczbę:"
+				Wprowadź liczbę: 100
+				PS C:\> $number = $number * 10
+				PS C:\> $number
+				100100100100100100100100100100
+
+				ZRÓB TO SAM 
+					Nie omawialiśmy jeszcze polecenia Read-Host — zrobimy to już
+					w następnym rozdziale — ale jeżeli samodzielnie spróbujesz wykonać ten przykład,
+					to jego działanie powinno być dla Ciebie oczywiste.
+
+				Co za licho? Jak to się stało, że w wyniku pomnożenia liczby 100 przez 10 otrzymujemy
+				100100100100100100100100100100? Co to za zwariowana nowa matematyka?
+
+					Jeżeli przyjrzałeś się uważnie wynikowi działania tego polecenia, z pewnością zauważyłeś,
+				co się dzieje. Powłoka PowerShell nie traktuje wartości wpisanej przez użytkownika
+				jak liczbę, tylko jako ciąg znaków, stąd zamiast mnożyć liczbę 100 razy 10, powłoka
+				PowerShell dziesięciokrotnie powiela ciąg znaków 100. Rezultatem takiej operacji
+				jest oczywiście ciąg znaków 100 powtórzony dziesięć razy z rzędu. Ups.
+
+					Na wszelki wypadek możemy jednak sprawdzić, czy powłoka rzeczywiście traktuje
+				dane wejściowe jako ciąg znaków:
+
+				PS C:\> $number = Read-Host "Wprowadź liczbę: "
+				Enter a number: 100
+				PS C:\> $number | gm
+
+				   TypeName: System.String
+
+				Name             MemberType            Definition
+				----             ----------            ----------
+				Clone            Method                System.Object Clone(), System.Object ICloneable.Clone()
+				CompareTo        Method                int CompareTo(System.Object valu...
+				Contains         Method                bool Contains(string value)
+
+				No tak, przekazanie zmiennej $number za pomocą potoku do polecenia Gm potwierdza,
+				że powłoka „widzi” zawartość tej zmiennej jako obiekt typu System.String, a nie System.
+				Int32. Istnieje kilka sposobów radzenia sobie z tym problemem, a my pokażemy Ci
+				najłatwiejszy z nich.
+
+					Najpierw musimy poinformować powłokę, że zmienna $number powinna zawierać
+				liczbę całkowitą, co zmusi powłokę do przekonwertowania danych wpisywanych przez
+				użytkownika na rzeczywistą liczbę. Pokazujemy to w poniższym przykładzie, gdzie w nawiasach
+				kwadratowych bezpośrednio przed pierwszym użyciem zmiennej określamy
+				żądany typ danych jako int:
+
+				---------------------------------------------------
+				18.6. Deklarowanie typu zmiennej - screen - 1
+				---------------------------------------------------
+
+				W tym przykładzie używamy deklaracji typu [int] do wymuszenia, aby zmienna $number
+				zawierała wyłącznie liczby całkowite . Po wprowadzeniu danych wejściowych za pomocą
+				potoku przekazujemy zmienną $number do polecenia Gm, aby potwierdzić, że jest to rzeczywiście
+				liczba całkowita, a nie ciąg znaków . Na koniec sprawdzamy, czy zmienna
+				została potraktowana jako liczba i czy operacja mnożenia została wykonana prawidłowo .
+
+					Inną korzyścią wynikającą z zastosowania tej techniki jest to, że jeżeli powłoka nie
+				będzie w stanie przekształcić danych wejściowych na liczbę, wygenerowany zostanie
+				błąd, ponieważ zmienna $number może przechowywać tylko liczby całkowite:
+
+				PS C:\> [int]$number = Read-Host "Wprowadź liczbę:"
+				Enter a number: Hello
+				Cannot convert value "Hello" to type "System.Int32". Error: "Input string
+				was not in a correct format."
+				At line:1 char:13
+				+ [int]$number <<<< = Read-Host "Enter a number"
+					+ CategoryInfo : MetadataError: (:) [], ArgumentTransformationMetadataException
+					+ FullyQualifiedErrorId : RuntimeException
+
+				Jest to świetny przykład na to, jak zapobiegać potencjalnym problemom, ponieważ
+				w takiej sytuacji masz pewność, że zmienna $number będzie zawierała dokładnie taki
+				typ danych, jakiego oczekujesz.
+
+					Oczywiście w miejsce deklaracji [int] możesz użyć wielu innych typów obiektów;
+				poniżej przedstawiamy listę najczęściej używanych typów:
+					--> [int] — liczba całkowita;
+					--> [single] i [double] — liczba zmiennoprzecinkowa o pojedynczej precyzji lub
+					podwójnej precyzji (liczby z częścią dziesiętną);
+					--> [string] — ciąg znaków;
+					--> [char] — jeden znak (na przykład [char]$c = 'X');
+					--> [xml] — dokument XML; dowolny ciąg znaków przypisany do takiej zmiennej
+					zostanie przeanalizowany, tak aby upewnić się, że zawiera poprawny kod XML
+					(na przykład [xml]$doc = Get-Content MyXML.xml);
+					--> [adsi] — zapytanie ADSI (ang. Active Directory Service Interfaces); powłoka
+					wykona takie zapytanie i umieści wynikowy obiekt lub obiekty w zmiennej (na
+					przykład [adsi]$user = "WinNT:\\MYDOMAIN\Administrator,user").
+
+				Zadeklarowanie typu obiektu dla zmiennej jest świetnym sposobem na uniknięcie skomplikowanych
+				błędów logicznych w bardziej złożonych skryptach. Jak pokazuje poniższy
+				przykład, po określeniu typu obiektu powłoka PowerShell wymusza go, dopóki
+				zmienna nie zostanie jawnie zadeklarowana jako zmienna innego typu:
+
+				---------------------------------------------------
+				18.6. Deklarowanie typu zmiennej - screen - 2
+				---------------------------------------------------
+
+				W tym przykładzie rozpoczynamy od zadeklarowania zmiennej $x jako typu [int]
+				i umieszczenia w niej liczby całkowitej. Kiedy próbujemy umieścić w niej ciąg znaków ,
+				powłoka PowerShell zgłasza błąd, ponieważ nie może przekształcić tego konkretnego
+				ciągu znaków w liczbę. Następnie dokonujemy redeklaracji zmiennej $x jako typu
+				[string] i dzięki temu możemy w niej zapisać ciąg znaków . Na koniec potwierdzamy
+				nowy typ zmiennej, przekazując ją za pomocą potoku do polecenia Gm i sprawdzając
+				nazwę jej typu .
+
+-------------------------------------- tu skończyłem ---- 2.3.25r ---- str. 299 -> 305 ---
+
 			18.7. Polecenia do pracy ze zmiennymi 305
+
+
 			18.8. Dobre praktyki w pracy ze zmiennymi 306
+
+			
 			18.9. Najczęściej spotykane problemy 306
 			18.10. Ćwiczenia 307
 			18.11. Co dalej? 307
