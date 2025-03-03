@@ -9578,16 +9578,185 @@ NOTATKI DO:
 				nowy typ zmiennej, przekazując ją za pomocą potoku do polecenia Gm i sprawdzając
 				nazwę jej typu .
 
--------------------------------------- tu skończyłem ---- 2.3.25r ---- str. 299 -> 305 ---
-
 			18.7. Polecenia do pracy ze zmiennymi 305
 
+				Jak widać, zaczęliśmy używać zmiennych bez konieczności ich formalnego zadeklarowania.
+				Powłoka PowerShell nie wymaga zaawansowanej deklaracji zmiennych i nie
+				można w niej wymusić konieczności ich deklarowania (użytkownicy mający doświadczenie
+				w pracy z językiem VBScript, którzy szukają czegoś takiego jak dyrektywa
+				Option Explicit, będą zapewne nieco rozczarowani; powłoka PowerShell ma co prawda
+				polecenie o nazwie Set-StrictMode, ale to nie jest dokładnie to samo). Mimo wszystko
+				powłoka PowerShell posiada następujące polecenia przeznaczone do pracy ze zmiennymi:
+					--> New-Variable,
+					--> Set-Variable,
+					--> Remove-Variable,
+					--> Get-Variable,
+					--> Clear-Variable.
+
+				W praktyce nie musisz używać żadnego z nich, z wyjątkiem być może polecenia Remove-
+				Variable, które jest przydatne do trwałego usuwania zmiennych (aby to zrobić, możesz
+				również przejść na „dysk” VARIABLE: i użyć polecenia del). Wszystkie inne operacje,
+				takie jak tworzenie nowych zmiennych czy przypisywanie i odczytywanie ich
+				wartości, możesz wykonywać, stosując składnię, której używaliśmy do tej pory w tym
+				rozdziale; korzystanie z wymienionych wyżej poleceń w większości przypadków nie
+				daje żadnych wymiernych korzyści.
+
+					Jeśli zdecydujesz się na używanie tych poleceń, nazwę zmiennej przekazujesz do
+				wybranego polecenia za pośrednictwem parametru -name. Jest to tylko nazwa zmiennej
+				— nie dodajemy tutaj znaku dolara. W zasadzie wspomniane wyżej polecenia mogą
+				być przydatne tylko w jednej sytuacji, podczas pracy ze zmiennymi typu out-of-scope.
+				Korzystanie z takich zmiennych jest jednak kiepską praktyką i w tej książce nie będziemy
+				już poruszać tego tematu (w razie potrzeby więcej szczegółowych informacji na
+				temat takich zmiennych znajdziesz w pliku pomocy about_scope).
 
 			18.8. Dobre praktyki w pracy ze zmiennymi 306
 
-			
+				O większości dobrych praktyk w pracy ze zmiennymi już wspominaliśmy, ale jest to
+				właściwy moment, aby je szybko przypomnieć:
+
+					--> Nazwy zmiennych powinny być opisowe, ale jednocześnie zwięzłe. Przykładowo,
+					$computername jest świetną nazwą zmiennej, ponieważ jest ona jasna i zwięzła,
+					ale już $c nie będzie najlepszym wyborem, ponieważ na podstawie jej nazwy
+					nie możemy powiedzieć niczego na temat jej przeznaczenia. Z kolei zmienna
+					$computer_to_query_for_data ma nazwę najzupełniej poprawną i opisową, ale jest
+					jednak nieco przydługa. Jasne, jej przeznaczenie jest oczywiste, ale czy chciałbyś
+					co chwilę mozolnie „wklepywać” taką długą nazwę?
+
+					--> Nie używaj spacji w nazwach zmiennych. Wiemy, że jest to dozwolone i że
+					wiesz, jak to zrobić, ale w praktyce nie sprawdza się to najlepiej.
+
+					--> Jeżeli zmienna zawiera tylko jeden rodzaj obiektu, zadeklaruj jej typ podczas
+					pierwszego użycia — może Ci to później pomóc uniknąć trudnych do znalezienia
+					błędów logicznych; co więcej, jeżeli pracujesz w komercyjnym środowisku
+					programowania skryptów (na przykład takim jak PowerShell Studio), to w sytuacji,
+					gdy typ zmiennej jest z góry zadeklarowany, oprogramowanie edytora często
+					może dostarczać użytecznych wskazówek i podpowiedzi do kodu.
+					
 			18.9. Najczęściej spotykane problemy 306
+
+				Najczęstszym problemem, z jakim borykają się nasi studenci, są nazwy zmiennych.
+				Mamy nadzieję, że udało nam się to dokładnie wyjaśnić w tym rozdziale, ale zawsze
+				powinieneś pamiętać, że znak dolara nie jest częścią nazwy zmiennej. Jest to wskazówka
+				dla powłoki, że chcesz uzyskać dostęp do zawartości zmiennej; to, co następuje po
+				znaku dolara, jest traktowane przez powłokę jako nazwa zmiennej.
+
+					Powłoka PowerShell posiada dwie reguły parsowania, które pozwalają jej rozpoznawać
+				nazwy zmiennej:
+
+					--> Jeżeli znak znajdujący zaraz po znaku dolara jest literą, cyfrą lub znakiem podkreślenia,
+					nazwa zmiennej składa się ze wszystkich znaków następujących po
+					znaku dolara, aż do następnej białej spacji (która może być spacją, tabulatorem
+					lub znakiem powrotu karetki).
+
+					--> Jeżeli znak występujący zaraz po znaku dolara jest otwierającym nawiasem
+					klamrowym {, nazwa zmiennej składa się ze wszystkiego, co znajduje się po tym
+					nawiasie klamrowym, aż do zamykającego nawiasu klamrowego }.
+
 			18.10. Ćwiczenia 307
+			
+				UWAGA 
+					Do wykonania opisanych niżej ćwiczeń potrzebny Ci będzie dowolny
+					komputer z zainstalowaną powłoką PowerShell w wersji 3 lub nowszej.
+
+				Wróć do rozdziału 15. i odśwież sobie niektóre zagadnienia dotyczące pracy z zadaniami
+				działającymi w tle. Następnie z poziomu wiersza poleceń wykonaj poniższe ćwiczenia:
+
+				1. Utwórz w tle zadanie, które wysyła zapytanie WMI do klasy Win32_BIOS dwóch
+				komputerów zdalnych (jeżeli masz do dyspozycji tylko jeden komputer, dwukrotnie
+				użyj adresu localhost).
+
+				2. Kiedy zadanie zakończy działanie, zapisz jego wyniki w zmiennej.
+
+				3. Wyświetl zawartość tej zmiennej.
+
+				4. Wyeksportuj zawartość zmiennej do pliku CliXML.
+
+			18.10.1 Moje odpowedzi
+
+				Nie mam skonfigurownej maszyny wirtualnej ale wiem jak zrobić te zadanie
+			
 			18.11. Co dalej? 307
+			
+				Spróbuj poświęcić kilka chwil na przejrzenie niektórych poprzednich rozdziałów tej
+				książki. Biorąc pod uwagę, że zmienne są przede wszystkim zaprojektowane do przechowywania
+				czegoś, co możesz użyć więcej niż raz, to, czy możesz znaleźć zastosowanie
+				dla zmiennych w tematach omawianych w poprzednich rozdziałach?
+
+					Na przykład w rozdziale 13. nauczyłeś się tworzyć połączenia z komputerami zdalnymi.
+				W tym rozdziale tworzyłeś, stosowałeś i zamykałeś połączenia mniej lub bardziej
+				w jednym kroku; czy nie byłoby zatem użyteczne utworzenie połączenia, przechowanie go
+				w zmiennej i używanie dla kilku poleceń? Jest to tylko jedna z wielu sytuacji, w których
+				zmienne mogą być bardzo przydatne (w rozdziale 20. pokażemy Ci, jak to zrobić
+				w praktyce). Zastanów, czy możesz znaleźć więcej przykładów zastosowań zmiennych
+				w poprzednich rozdziałach.
+
 			18.12. Odpowiedzi 307
 
+				1. PS C:\> invoke-command {get-wmiobject win32_bios} -computername localhost,$env:computername -asjob
+				2. PS C:\>$results=Receive-Job 4 -keep
+				3. PS C:\>$results
+				4. PS C:\>$results | export-clixml bios.xml
+
+		Rozdział 19. Wejście i wyjście 309
+
+				Do tej pory w książce bazowaliśmy głównie na wbudowanych mechanizmach powłoki
+				PowerShell pozwalających na generowanie tabel i list. Kiedy jednak zaczniesz łączyć
+				polecenia w bardziej złożone skrypty, prawdopodobnie będziesz chciał również uzyskać
+				bardziej precyzyjną kontrolę nad tym, co jest wyświetlane na ekranie. Najprawdopodobniej
+				będziesz również prosić użytkownika o wprowadzanie takich czy innych danych.
+				W tym rozdziale dowiesz się, jak pobierać dane wejściowe i jak wyświetlać wyniki
+				działania.
+				
+					Chcemy jednak podkreślić, że zagadnienia omawiane w tym rozdziale będą użyteczne
+				tylko w przypadku skryptów, które wchodzą w bezpośrednią interakcję z użytkownikiem.
+				Dla skryptów działających bez nadzoru nie są to odpowiednie techniki,
+				ponieważ takie skrypty nie wymagają udziału użytkownika.
+
+			19.1. Pobieranie i wyświetlanie informacji 309
+
+				Sposób, w jaki powłoka PowerShell pobiera informacje od użytkownika oraz wyświetla
+				je na ekranie, zależy od sposobu jej uruchomienia. Dzieje się tak dlatego, że powłokę
+				PowerShell możesz traktować jako rodzaj silnika ukrytego pod maską samochodu.
+
+					To, z czym się kontaktujesz podczas pracy z powłoką, nosi nazwę aplikacji hosta.
+				Konsola wiersza polecenia widoczna podczas uruchamiania programu PowerShell.exe
+				jest często nazywana hostem konsoli lub po prostu konsolą tekstową. Graficzna wersja
+				programu PowerShell ISE jest zwykle nazywana środowiskiem ISE, hostem graficznym
+				lub konsolą graficzną. Inne aplikacje spoza firmy Microsoft również mogą korzystać
+				z silnika powłoki PowerShell. W takim przypadku pracujesz z aplikacją hosta, która
+				przekazuje Twoje polecenia do silnika PowerShell, a następnie wyświetla wyniki ich
+				działania.
+
+					Rysunek 19.1 ilustruje zależności między silnikiem powłoki PowerShell a różnymi
+				aplikacjami hosta. Każda aplikacja hosta jest odpowiedzialna za fizyczną prezentację
+				danych wyjściowych generowanych przez silnik powłoki, a także za pobieranie danych
+				wejściowych, o które prosi silnik. Oznacza to, że powłoka PowerShell może wyświetlać
+				dane wyjściowe i pobierać dane wejściowe na różne sposoby. W rzeczywistości host
+				konsoli i środowisko ISE używają różnych metod pobierania danych wejściowych: host
+				konsoli wyświetla monit w wierszu poleceń, a środowisko ISE wyświetla na ekranie
+				okno dialogowe z polem wprowadzania tekstu i przyciskiem OK.
+
+				-----------------------------------------------------------------------------------------------
+				Rysunek 19.1. Silnik powłoki PowerShell może być wykorzystywany przez wiele różnych aplikacji
+				-----------------------------------------------------------------------------------------------
+
+				Chcemy zwrócić uwagę na te różnice, ponieważ mogą one czasami sprawiać kłopoty
+				mniej doświadczonym użytkownikom. Dlaczego jedno polecenie zachowuje się w dany
+				sposób w konsoli tekstowej, a w środowisku ISE działa zupełnie inaczej? Dzieje się tak
+				dlatego, że sposób interakcji z powłoką zależy od aplikacji hosta, a nie od samej powłoki
+				PowerShell. Polecenia, które mamy zamiar Ci pokazać, wykazują nieco inne zachowanie
+				w zależności od tego, w jakim środowisku zostaną uruchomione.
+
+-------------------------------------- tu skończyłem ---- 3.3.25r ---- str. 305 -> 310 ---
+
+			19.2. Polecenie Read-Host 310
+
+
+
+
+			19.3. Polecenie Write-Host 313
+			19.4. Polecenie Write-Output 315
+			19.5. Inne sposoby wyświetlania danych 317
+			19.6. Ćwiczenia 318
+			19.7. Co dalej? 319
+			19.8. Odpowiedzi 319
