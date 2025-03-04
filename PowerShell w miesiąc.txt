@@ -9747,16 +9747,324 @@ NOTATKI DO:
 				PowerShell. Polecenia, które mamy zamiar Ci pokazać, wykazują nieco inne zachowanie
 				w zależności od tego, w jakim środowisku zostaną uruchomione.
 
--------------------------------------- tu skończyłem ---- 3.3.25r ---- str. 305 -> 310 ---
-
 			19.2. Polecenie Read-Host 310
 
+				Polecenie Read-Host powłoki PowerShell służy do wyświetlania odpowiedniego komunikatu
+				(monitu) i pobierania danych wejściowych od użytkownika. Ponieważ polecenia
+				tego po raz pierwszy użyliśmy już w poprzednim rozdziale, jego składnia może Ci się
+				wydawać znajoma:
+
+				PS C:\> read-host "Podaj nazwę komputera"
+				Podaj nazwę komputera: SERVER-R2
+				SERVER-R2
+
+				W tym przykładzie przedstawiono dwie ważne właściwości tego polecenia:
+
+					--> Na końcu komunikatu automatycznie zostaje dodany dwukropek.
+					--> Wynikiem działania tego polecenia jest ciąg znaków wpisany przez użytkownika
+					(technicznie rzecz biorąc, taki ciąg znaków jest umieszczany w potoku).
 
 
+
+				Bardzo często przechwytujemy dane wejściowe i zapisujemy je w zmiennej, tak jak to
+				zostało pokazane poniżej:
+
+				PS C:\> $computername = read-host "Podaj nazwę komputera"
+				Podaj nazwę komputera: SERVER-R2
+
+				ZRÓB TO SAM 
+					Nadszedł czas, abyś zaczął samodzielnie wykonywać polecenia
+					z omawianych tutaj przykładów. W tym momencie w zmiennej $computername
+					powinieneś mieć już zapisaną poprawną nazwę komputera. Nie używaj nazwy
+					SERVER-R2, chyba że jest to prawdziwa nazwa komputera, na którym pracujesz.
+
+				Jak już wspominaliśmy wcześniej, środowisko ISE powłoki PowerShell v2 zamiast w wierszu
+				polecenia wyświetla monit w oknie dialogowym, jak pokazano na rysunku 19.2.
+				Każda aplikacja hosta — w tym edytory skryptów, takie jak PowerGUI, PowerShell
+				Plus czy PowerShell Studio — ma własny sposób implementacji polecenia Read-Host.
+				Zauważ, że środowisko ISE powłoki PowerShell v3 (i jej nowszych wersji), które używa
+				uproszczonego układu dwóch paneli (w porównaniu z ISE v2), wyświetla wiersz polecenia
+				podobny do zwykłego okna konsoli.
+
+				-------------------------------------------------------------------------------------
+				Rysunek 19.2. Środowisko ISE v2 dla polecenia Read-Host wyświetla okno dialogowe
+				-------------------------------------------------------------------------------------
+
+				Nie ma wiele więcej do powiedzenia na temat polecenia Read-Host — jest ono bardzo
+				użyteczne, ale nie ma w nim niczego szczególnie ekscytującego. Co ciekawe, kiedy
+				wprowadziliśmy polecenie Read-Host do materiałów omawianych w większości naszych
+				klas, niemal zawsze któryś ze studentów pytał nas, czy istnieje sposób, aby zawsze używać
+				graficznego okna dialogowego do wprowadzania danych. Wielu administratorów przygo-
+				towujących skrypty dla swoich użytkowników nie chciałoby, aby wprowadzali oni niezbędne
+				informacje w wierszu poleceń konsoli tekstowej (w końcu nie jest to przecież
+				„windowsowy” sposób załatwiania takich spraw). Odpowiedź na takie pytanie brzmi oczywiście
+				„tak”, ale nie jest to całkiem proste. Ostateczny rezultat pokazano na rysunku 19.3.
+
+				-------------------------------------------------------------------------------------
+				Rysunek 19.3. Tworzenie graficznego okna wprowadzania danych
+				-------------------------------------------------------------------------------------
+
+				Aby utworzyć graficzne okno wprowadzania danych, musimy skorzystać ze środowiska
+				.NET Framework. Zaczniemy od wykonania następującego polecenia:
+
+				PS C:\> [void][System.Reflection.Assembly]::LoadWithPartialName('Microsoft.VisualBasic')
+
+				Trzeba to zrobić tylko raz w danej sesji powłoki, ale z pewnością nie zaszkodzi, jeżeli
+				przypadkowo zrobisz to po raz drugi.
+
+					Przedstawione polecenie ładuje część klas środowiska .NET Framework, Microsoft.
+				VisualBasic, którego powłoka PowerShell nie ładuje automatycznie. W tych klasach
+				znajduje się większość środowiska Visual Basic, w tym takie elementy jak okna dialogowe
+				czy pola wprowadzania danych (pola tekstowe).
+
+					Przyjrzyjmy się zatem, co robi nasze polecenie:
+
+				--> Słowo kluczowe [void] przekształca wynik działania polecenia w dane typu void.
+				W poprzednim rozdziale dowiedziałeś się, jak wykonywać tego rodzaju konwersję
+				na liczby całkowite; typ void to specjalny typ danych, który tutaj oznacza
+				mniej więcej tyle co „zignoruj wyniki”. Nie chcemy widzieć wyniku działania tego
+				polecenia, więc przekształcamy wynik na typ void. Innym sposobem na osiągnięcie
+				takiego efektu byłoby przekazanie wyniku za pomocą potoku do polecenia
+				Out-Null.
+
+				--> Następnie odwołujemy się do klasy System.Reflection.Assembly, która reprezentuje
+				naszą aplikację (w tym przypadku jest nią powłoka PowerShell). Nazwę klasy
+				wpisujemy w nawiasach kwadratowych, tak jakbyśmy rozpoczynali deklarację
+				zmiennej, z tym że zamiast nazwy zmiennej wstawiamy dwa dwukropki, za pomocą
+				których uzyskujemy dostęp do statycznej metody tej klasy (ang. static method).
+				Metody statyczne są dostępne bez konieczności tworzenia instancji danej klasy.
+
+				--> Wywoływana metoda statyczna nosi nazwę LoadWithPartialName(), a jej argumentem
+				wywołania jest nazwa komponentu, który chcemy załadować.
+
+				Jeżeli to wszystko wydaje Ci się bardzo zagmatwane, to nie przejmuj się; po prostu zastosuj
+				to polecenie i wszystko będzie dobrze. Po załadowaniu odpowiednich komponentów
+				środowiska .NET możemy ich użyć w następujący sposób:
+
+				PS C:\> $computername = [Microsoft.VisualBasic.Interaction]::InputBox('Podaj nazwę
+				komputera','Nazwa komputera','localhost')
+
+				W tym przykładzie używamy innej metody statycznej, tym razem z klasy Microsoft.
+				VisualBasic.Interaction, którą załadowaliśmy do pamięci za pomocą poprzedniego
+				polecenia. I znów, jeżeli nie bardzo rozumiesz, czym są i jak działają „metody statyczne”,
+				nie martw się — po prostu używaj tego polecenia tak, jak to pokazaliśmy w przykładzie.
+
+					Elementami, które możesz zmieniać, są trzy zmienne będące parametrami wywołania
+				metody InputBox():
+
+					--> Pierwszy parametr to tekst zachęty.
+					--> Drugi parametr to tytuł okna dialogowego.
+					--> Trzeci parametr możesz pozostawić pusty lub całkowicie go pominąć; jest to
+					domyślna wartość, która wstępnie pojawia się w polu wprowadzania danych.
+
+				Jak widać, używanie polecenia Read-Host jest znacznie mniej skomplikowane niż wykonywanie
+				procedury opisanej powyżej, ale jeżeli naprawdę chcesz wprowadzać dane
+				w oknie dialogowym, to możesz je utworzyć w taki właśnie sposób.
 
 			19.3. Polecenie Write-Host 313
+
+				Teraz, gdy możesz pobierać dane wejściowe, będziesz potrzebował jakiegoś sposobu
+				wyświetlania danych wyjściowych. Jednym z takich sposobów jest polecenie Write-
+				Host. Nie zawsze jest to najlepsza metoda, ale zawsze dostępna, dlatego tak ważne jest,
+				abyś zrozumiał działanie tego polecenia.
+
+					Jak pokazuje rysunek 19.4, polecenie Write-Host działa w potoku, tak jak każde inne
+				polecenie powłoki, z tym że samo nie przekazuje już dalej do potoku żadnych danych
+				— zamiast tego wyświetla je bezpośrednio na ekranie aplikacji hosta, dzięki czemu za
+				pomocą parametrów wywołania -foregroundColor i -backgroundColor możemy zmieniać
+				kolor czcionki i tła wyświetlanego tekstu.
+
+				PS C:\> write-host "KOLOROWO!" -fore yellow -back magenta
+				KOLOROWO!
+
+				ZRÓB TO SAM 
+					Wypróbuj przedstawione wyżej polecenie i zobacz jego wyniki
+					działania w kolorze!
+
+				-----------------------------------------------------------------------------------------------------------
+				Rysunek 19.4. Polecenie Write-Host pomija potok i wyświetla dane bezpośrednio na ekranie aplikacji hosta
+				-----------------------------------------------------------------------------------------------------------
+
+				UWAGA 
+					Nie każda aplikacja wykorzystująca powłokę PowerShell obsługuje alternatywne
+					kolory tekstu i nie każda aplikacja obsługuje pełny zestaw kolorów.
+					Kiedy próbujesz zmieniać kolory tekstu, taka aplikacja zwykle ignoruje wszystkie
+					kolory, które nie są lub nie mogą być wyświetlane. To jeden z powodów, dla
+					których staramy się unikać nadawania kolorom nadmiernego znaczenia w aplikacjach
+					powłoki.
+
+				Polecenia Write-Host powinieneś używać tylko wtedy, gdy chcesz wyświetlić konkretną
+				wiadomość, być może z użyciem koloru, który ułatwi zwrócenie na nią uwagę. Ale nie
+				jest to właściwy sposób na wyświetlanie normalnych wyników działania skryptu lub
+				polecenia. Powinieneś również pamiętać, że informacje wyświetlane na ekranie przez
+				polecenia -Host nie mogą być przechwytywane. Jeżeli uruchomisz skrypt zdalnie lub
+				bez nadzoru, polecenia -Host nie będą działały tak, jak mogłoby Ci się wydawać. Jak
+				napisaliśmy na początku tego rozdziału, polecenia -Host są przeznaczone wyłącznie do
+				interakcji bezpośrednio z użytkownikami, co powinno być bardzo ograniczonym podzbiorem
+				zadań wykonywanych w powłoce PowerShell.
+
+					Na przykład nigdy nie powinieneś używać polecenia Write-Host do ręcznego formatowania
+				tabeli; możesz znaleźć lepsze sposoby tworzenia wyników, używając innych
+				technik, które umożliwiają powłoce PowerShell wykorzystanie mechanizmów formatowania.
+				Nie będziemy ich jednak tutaj omawiać, ponieważ są bardziej przydatne dla programistów
+				tworzących złożone skrypty i narzędzia. Jeżeli jednak chcesz, możesz zajrzeć
+				do książki Learn PowerShell Toolmaking in a Month of Lunches (wyd. Manning,
+				2012), gdzie znajdziesz szczegółowy opis takich technik. Polecenie Write-Host nie jest
+				również najlepszym sposobem generowania komunikatów o błędach, ostrzeżeń, komunikatów
+				debugowania i tak dalej — podobnie jak poprzednio, można znaleźć znacznie
+				bardziej efektywne sposoby ich realizacji (wiele z nich poznasz już w tym rozdziale).
+				Jeżeli korzystasz z powłoki PowerShell w poprawny sposób, prawdopodobnie nie będziesz
+				musiał zbyt często używać polecenia Write-Host.
+
+				UWAGA 
+					Bardzo często spotykamy użytkowników, którzy używają polecenia Write-
+					Host do wyświetlania bieżących komunikatów, takich jak „Nawiązywanie połączenia
+					z SERVER2” czy „Sprawdzanie zawartości folderu”. Nie rób tego. Znacznie
+					bardziej odpowiednim sposobem wyświetlania takich komunikatów jest użycie
+					polecenia Write-Verbose.
+
+				Dla zainteresowanych
+					Więcej szczegółowych informacji na temat polecenia Write-Verbose i innych poleceń z rodziny
+					Write znajdziesz w rozdziale 22. Jeżeli jednak jesteś nieco niecierpliwy i już teraz wypróbujesz
+					działanie polecenia Write-Verbose, możesz się rozczarować, gdy odkryjesz, że
+					nie wyświetla ono żadnych wyników — a przynajmniej nie robi tego domyślnie.
+
+					Jeśli zamierzasz używać poleceń z rodziny Write, musisz najpierw je włączyć. Na przykład
+					aby włączyć polecenie Write-Verbose, powinieneś najpierw ustawić zmienną $Verbose
+					Preference na wartość "Continue"; aby wyłączyć jego działanie, powinieneś ustawić
+					zmienną $Verbose-Preference="SilentlyContinue". Podobne zmienne znajdziesz również
+					dla poleceń Write-Debug (zmienna $DebugPreference) i Write-Warning (zmienna
+					$WarningPreference).
+
+					W rozdziale 22. zaprezentujemy jeszcze lepszy sposób zastosowania polecenia Write-
+					Verbose.
+
+					Używanie polecenia Write-Host może się wydawać znacznie łatwiejsze, więc oczywiście
+					jeżeli chcesz, możesz z niego korzystać. Powinieneś jednak pamiętać, że stosowanie innych
+					poleceń, takich jak Write-Verbose, wymusza nieco bardziej „powershellowy” sposób
+					postępowania i zapewnia bardziej spójną pracę z powłoką.
+
 			19.4. Polecenie Write-Output 315
+
+				W przeciwieństwie do polecenia Write-Host polecenie Write-Output może przekazywać
+				obiekty do potoku. Ze względu jednak na fakt, że polecenie to nie wysyła danych bezpośrednio
+				na ekran, nie pozwala na określenie kolorów tekstu ani innych atrybutów.
+				W rzeczywistości polecenie Write-Output (lub jego alias Write) w ogóle nie jest zaprojektowane
+				do wyświetlania danych. Zamiast tego przekazuje dane do potoku i dopiero
+				potok ostatecznie zajmuje się ich wyświetlaniem. Rysunek 19.5 pokazuje, jak to działa.
+
+				------------------------------------------------------------------------------------------------------------------------------------
+				Rysunek 19.5. Polecenie Write-Output umieszcza obiekty w potoku, co w niektórych przypadkach powoduje ich wyświetlenie na ekranie
+				------------------------------------------------------------------------------------------------------------------------------------
+
+				W rozdziale 10. zamieściliśmy krótki opis sposobu, w jaki obiekty przechodzą z potoku
+				na ekran. Przyjrzyjmy się, jak to działa:
+					1. Polecenie Write-Output umieszcza ciąg znaków Cześć! (czyli obiekt typu String)
+					w potoku.
+
+					2. Ponieważ w potoku nie ma niczego innego, ciąg znaków Cześć! jest przekazywany
+					na koniec potoku, gdzie zawsze znajduje się polecenie Out-Default.
+
+					3. Polecenie Out-Default przekazuje otrzymany obiekt do polecenia Out-Host.
+
+					4. Polecenie Out-Host wysyła do systemu formatowania powłoki PowerShell żądanie
+					sformatowania obiektu. Ponieważ w tym przykładzie jest to prosty obiekt typu
+					String, system formatowania zwraca odpowiednio sformatowany ciąg znaków.
+
+					5. Polecenie Out-Host umieszcza otrzymany wynik na ekranie.
+
+				Wyniki są podobne do tego, co można uzyskać za pomocą polecenia Write-Host, ale
+				obiekty docierają na ekran zupełnie inną trasą. Jest to bardzo ważne, ponieważ w potoku
+				mogą znajdować się również inne elementy. Na przykład rozważ następujące polecenie
+				(oczywiście możesz, a w zasadzie nawet powinieneś je samodzielnie wypróbować):
+
+				PS C:\> write-output "Cześć!" | where-object { $_.length -gt 10 }
+
+				Na ekranie nie zobaczymy żadnych wyników działania polecenia, a rysunek 19.6 ilustruje
+				tego przyczynę. Ciąg znaków Cześć! zostaje przekazany do potoku, ale zanim
+				dojdzie do cmdletu Out-Default, musi przejść przez polecenie Where-Object, które odfiltrowuje
+				wszystko, co ma właściwość Length o wartości mniejszej lub równej 10, a w tym
+				przypadku obejmuje to również nasz obiekt. Ciąg znaków Cześć! zostaje zatem usunięty
+				z potoku, a ponieważ w takiej sytuacji w potoku nie ma już żadnych danych, polecenie
+				Out-Default nie przekazuje już nic do cmdletu Out-Host, więc nic także nie jest wyświetlane
+				na ekranie. Porównaj to polecenie z następującym:
+
+				PS C:\> write-host "Cześć!" | where-object { $_.length -gt 10 }
+				Cześć!
+
+				--------------------------------------------------------------------------------------------------------------------------------------
+				Rysunek 19.6. Umieszczenie obiektów w potoku oznacza, że można je filtrować przed wyświetleniem na ekranie
+				--------------------------------------------------------------------------------------------------------------------------------------
+
+				W tym przykładzie zastąpiliśmy tylko polecenie Write-Output poleceniem Write-Host.
+				Tym razem jednak ciąg znaków Cześć! trafia bezpośrednio na ekran, a nie do potoku.
+				Polecenie Where-Object nie otrzymuje żadnych danych wejściowych, więc nie generuje
+				żadnych wyników działania i dlatego nic nie jest wyświetlane przez polecenia Out-
+				Default i Out-Host. Zamiast tego nasz ciąg znaków zostaje bezpośrednio wysłany na
+				ekran, dzięki czemu możemy go zobaczyć.
+
+					Polecenie Write-Output może Ci się wydawać nowe, ale w rzeczywistości używasz
+				go już od dawna. Dzieje się tak dlatego, że jest to domyślny cmdlet powłoki. Kiedy
+				pracując z powłoką, próbujesz wykonać coś, co nie jest poleceniem, powłoka przekazuje
+				wszystko, co wpisałeś, do polecenia Write-Output.
+
 			19.5. Inne sposoby wyświetlania danych 317
+
+				Powłoka PowerShell ma jeszcze kilka innych poleceń pozwalających na wyświetlanie
+				danych. Żadne z tych poleceń nie przekazuje jednak danych do potoku, tak jak to robi
+				polecenie Write-Output; zamiast tego polecenia te działają trochę bardziej jak polecenie
+				Write-Host. Warto jednak zauważyć, że każde z nich wyświetla dane w sposób, który
+				można wyłączyć.
+
+					Powłoka posiada wbudowane zmienne konfiguracyjne dla każdej z tych alternatywnych
+				metod wyświetlania. Gdy odpowiednia zmienna konfiguracyjna jest ustawiona na
+				wartość Continue, polecenia, które będziemy za chwilę omawiać, faktycznie wyświetlają
+				dane na ekranie. Gdy jednak zmienna konfiguracyjna jest ustawiona na wartość SilentlyContinue,
+				skojarzone z nią polecenie nie wyświetla żadnych danych. W tabeli 19.1
+				zamieszczamy listę tych poleceń.
+
+				--------------------------------------------------------------------------
+				Tabela 19.1. Alternatywne polecenia pozwalające na wyświetlanie danych
+				--------------------------------------------------------------------------
+
+				UWAGA 
+					W powłoce PowerShell v5 wprowadzone zostało nowe polecenie Write-
+					Information, które zapisuje dane w unikatowym, uporządkowanym strumieniu informacji,
+					umożliwiając w ten sposób wyświetlanie zarówno danych strukturalnych, jak
+					i komunikatów informacyjnych. W powłoce PowerShell w wersji 5 i nowszych polecenie
+					Write-Host do wyświetlania danych tak naprawdę „po cichu” wykorzystuje
+					polecenie Write-Information. Więcej szczegółowych informacji na temat tego polecenia
+					znajdziesz na stronie https://technet.microsoft.com/en-us/library/dn998020.aspx.
+
+				Polecenie Write-Error działa nieco inaczej, ponieważ przekazuje komunikaty o błędach
+				bezpośrednio do strumienia błędów powłoki PowerShell.
+
+					Powłoka PowerShell posiada również polecenie Write-Progress, przy użyciu którego
+				można wyświetlać paski postępu, ale działa ono zupełnie inaczej. W tej książce nie
+				będziemy się nim zajmować; więcej szczegółowych informacji na temat tego polecenia
+				znajdziesz w jego pliku pomocy.
+
+					Aby użyć dowolnego z wymienionych wyżej poleceń, powinieneś najpierw upewnić
+				się, że skojarzona z nim zmienna konfiguracyjna jest ustawiona na wartość Continue.
+				Jeżeli dana zmienna jest ustawiona na wartość SilentlyContinue (która jest domyślną
+				wartością dla kilku z nich), na ekranie nie zobaczysz żadnych wyników działania. Po
+				sprawdzeniu i ewentualnym ustawieniu odpowiedniej zmiennej możesz używać wybranych
+				poleceń do wyświetlania komunikatów.
+
+				UWAGA 
+					Niektóre aplikacje hosta wykorzystujące powłoką PowerShell mogą wyświetlać
+					dane wyjściowe z tych poleceń w innym miejscu. W PowerShell Studio
+					firmy SAPIEN na przykład komunikaty debugowania są zapisywane w innym
+					panelu niż główne wyjście skryptu, co pozwala na ich łatwiejszą analizę. W tej
+					książce nie będziemy zajmować się zagadnieniami związanymi z debugowaniem,
+					ale w razie potrzeby więcej szczegółowych informacji na ten temat znajdziesz
+					w plikach pomocy powłoki PowerShell.
+
+-------------------------------------- tu skończyłem ---- 4.3.25r ---- str. 310 -> 318 ---
+
 			19.6. Ćwiczenia 318
+
+
+
 			19.7. Co dalej? 319
 			19.8. Odpowiedzi 319
