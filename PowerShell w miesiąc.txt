@@ -321,78 +321,91 @@ NOTATKI DO:
 			20.9. Odpowiedzi 332
 
 		Rozdział 21. Nazywasz to pisaniem skryptów? 333
-		21.1. Nie tworzymy programów, ale raczej pliki wsadowe 333
-		21.2. Tworzenie poleceń wielokrotnego użytku 334
-		21.3. Parametryzowanie poleceń 336
-		21.4. Tworzenie sparametryzowanego skryptu 337
-		21.5. Dokumentowanie skryptu 339
-		21.6. Jeden skrypt, jeden potok 340
-		21.7. Szybkie spojrzenie na zasięg 344
-		21.8. Ćwiczenia 346
-		21.9. Odpowiedzi 346
+
+			21.1. Nie tworzymy programów, ale raczej pliki wsadowe 333
+			21.2. Tworzenie poleceń wielokrotnego użytku 334
+			21.3. Parametryzowanie poleceń 336
+			21.4. Tworzenie sparametryzowanego skryptu 337
+			21.5. Dokumentowanie skryptu 339
+			21.6. Jeden skrypt, jeden potok 340
+			21.7. Szybkie spojrzenie na zasięg 344
+			21.8. Ćwiczenia 346
+			21.9. Odpowiedzi 346
+
 		Rozdział 22. Ulepszanie sparametryzowanego skryptu 349
-		22.1. Skrypt bazowy 349
-		22.2. Zmuszamy powłokę PowerShell do ciężkiej pracy 350
-		22.3. Definiowanie parametrów obligatoryjnych 351
-		22.4. Dodawanie aliasów parametrów 354
-		22.5. Sprawdzanie poprawności wartości parametru 355
-		22.6. Wyświetlanie szczegółowych wyników działania 356
-		22.7. Ćwiczenia 358
-		22.8. Odpowiedzi 358
+
+			22.1. Skrypt bazowy 349
+			22.2. Zmuszamy powłokę PowerShell do ciężkiej pracy 350
+			22.3. Definiowanie parametrów obligatoryjnych 351
+			22.4. Dodawanie aliasów parametrów 354
+			22.5. Sprawdzanie poprawności wartości parametru 355
+			22.6. Wyświetlanie szczegółowych wyników działania 356
+			22.7. Ćwiczenia 358
+			22.8. Odpowiedzi 358
+
 		Rozdział 23. Zaawansowana konfiguracja komunikacji zdalnej 361
-		23.1. Korzystanie z innych punktów końcowych 361
-		23.2. Tworzenie niestandardowych punktów końcowych 362
-		23.2.1. Tworzenie konfiguracji sesji 363
-		23.2.2. Rejestrowanie sesji 364
-		23.3. Włączanie mechanizmu komunikacji zdalnej za pośrednictwem
-		hostów pośrednich 367
-		23.4. Zaawansowane uwierzytelnianie na komputerach zdalnych 368
-		23.4.1. Ustawienia domyślne wzajemnego uwierzytelniania 368
-		23.4.2. Wzajemne uwierzytelnianie przez SSL 369
-		23.4.3. Wzajemne uwierzytelnianie za pośrednictwem TrustedHosts 369
-		23.5. Ćwiczenia 370
-		23.6. Odpowiedzi 371
-		Rozdział 24. Zastosowanie wyrażeń regularnych do parsowania
-		plików tekstowych 373
-		24.1. Przeznaczenie wyrażeń regularnych 374
-		24.2. Podstawy składni wyrażeń regularnych 374
-		24.3. Używanie wyrażeń regularnych z operatorem -Match 376
-		24.4. Używanie wyrażeń regularnych z poleceniem Select-String 377
-		24.5. Ćwiczenia 379
-		24.6. Co dalej? 380
-		24.7. Odpowiedzi 381
+
+			23.1. Korzystanie z innych punktów końcowych 361
+			23.2. Tworzenie niestandardowych punktów końcowych 362
+			23.2.1. Tworzenie konfiguracji sesji 363
+			23.2.2. Rejestrowanie sesji 364
+			23.3. Włączanie mechanizmu komunikacji zdalnej za pośrednictwem
+			hostów pośrednich 367
+			23.4. Zaawansowane uwierzytelnianie na komputerach zdalnych 368
+			23.4.1. Ustawienia domyślne wzajemnego uwierzytelniania 368
+			23.4.2. Wzajemne uwierzytelnianie przez SSL 369
+			23.4.3. Wzajemne uwierzytelnianie za pośrednictwem TrustedHosts 369
+			23.5. Ćwiczenia 370
+			23.6. Odpowiedzi 371
+
+		Rozdział 24. Zastosowanie wyrażeń regularnych do parsowania plików tekstowych 373
+
+			24.1. Przeznaczenie wyrażeń regularnych 374
+			24.2. Podstawy składni wyrażeń regularnych 374
+			24.3. Używanie wyrażeń regularnych z operatorem -Match 376
+			24.4. Używanie wyrażeń regularnych z poleceniem Select-String 377
+			24.5. Ćwiczenia 379
+			24.6. Co dalej? 380
+			24.7. Odpowiedzi 381
+
 		Rozdział 25. Różne wskazówki, techniki, sztuczki i chwyty 383
-		25.1. Profile, podpowiedzi i kolory — dostosowywanie powłoki 383
-		25.1.1. Profile powłoki PowerShell 383
-		25.1.2. Dostosowywanie znaku zachęty powłoki 386
-		25.1.3. Modyfikowanie ustawień kolorów 386
-		25.2. Operatory: -as, -is, -replace, -join, -split, -in, -contains 388
-		25.2.1. Operatory -as i -is 388
-		25.2.2. Operator -replace 389
-		25.2.3. Operatory -join i -split 389
-		25.2.4. Operatory -contains i -in 390
-		25.3. Operowanie na ciągach znaków 391
-		25.4. Operowanie na datach 392
-		25.5. Operowanie na datach WMI 394
-		25.6. Ustawianie domyślnych wartości parametrów 395
-		25.7. Zastosowanie bloków skryptu 396
-		25.8. Więcej wskazówek, trików i technik 397
+
+			25.1. Profile, podpowiedzi i kolory — dostosowywanie powłoki 383
+			25.1.1. Profile powłoki PowerShell 383
+			25.1.2. Dostosowywanie znaku zachęty powłoki 386
+			25.1.3. Modyfikowanie ustawień kolorów 386
+			25.2. Operatory: -as, -is, -replace, -join, -split, -in, -contains 388
+			25.2.1. Operatory -as i -is 388
+			25.2.2. Operator -replace 389
+			25.2.3. Operatory -join i -split 389
+			25.2.4. Operatory -contains i -in 390
+			25.3. Operowanie na ciągach znaków 391
+			25.4. Operowanie na datach 392
+			25.5. Operowanie na datach WMI 394
+			25.6. Ustawianie domyślnych wartości parametrów 395
+			25.7. Zastosowanie bloków skryptu 396
+			25.8. Więcej wskazówek, trików i technik 397
+
 		Rozdział 26. Korzystanie ze skryptów innych użytkowników 399
-		26.1. Skrypt 400
-		26.2. Analiza wiersz po wierszu 404
-		26.3. Ćwiczenia 405
-		26.4. Odpowiedzi 407
-		Rozdział 27. To jeszcze nie koniec 409
-		27.1. Pomysły na dalszą eksplorację powłoki PowerShell 409
-		27.2. „Od czego mam zacząć, kiedy przeczytałem już tę książkę?" 410
-		27.3. Inne zasoby, o których warto pamiętać 411
+		
+			26.1. Skrypt 400
+			26.2. Analiza wiersz po wierszu 404
+			26.3. Ćwiczenia 405
+			26.4. Odpowiedzi 407
+			Rozdział 27. To jeszcze nie koniec 409
+			27.1. Pomysły na dalszą eksplorację powłoki PowerShell 409
+			27.2. „Od czego mam zacząć, kiedy przeczytałem już tę książkę?" 410
+			27.3. Inne zasoby, o których warto pamiętać 411
+
 		Rozdział 28. PowerShell — podręczna ściągawka 413
-		28.1. Interpunkcja 413
-		28.2. Pliki pomocy 417
-		28.3. Operatory 417
-		28.4. Niestandardowe właściwości i kolumny 418
-		28.5. Pobieranie parametrów z potoku 419
-		28.6. Kiedy używać symbolu zastępczego $_ 420
+
+			28.1. Interpunkcja 413
+			28.2. Pliki pomocy 417
+			28.3. Operatory 417
+			28.4. Niestandardowe właściwości i kolumny 418
+			28.5. Pobieranie parametrów z potoku 419
+			28.6. Kiedy używać symbolu zastępczego $_ 420
+
 		Dodatek A. Ćwiczenia podsumowujące 423
 		Skorowidz 435
 		oprac. BPK
@@ -10060,11 +10073,122 @@ NOTATKI DO:
 					ale w razie potrzeby więcej szczegółowych informacji na ten temat znajdziesz
 					w plikach pomocy powłoki PowerShell.
 
--------------------------------------- tu skończyłem ---- 4.3.25r ---- str. 310 -> 318 ---
-
 			19.6. Ćwiczenia 318
 
+				UWAGA 
+					Do wykonania opisanych niżej ćwiczeń potrzebny Ci będzie dowolny
+					komputer z zainstalowaną powłoką PowerShell w wersji 3 lub nowszej.
 
+				Polecenia Write-Host i Write-Output mogą być nieco trudne w obsłudze. Zobacz, ile
+				z tych zadań możesz wykonać samodzielnie. Jeżeli gdzieś utkniesz, zawsze możesz zajrzeć
+				do przykładowych odpowiedzi dostępnych na końcu tego rozdziału.
+
+				1. Użyj polecenia Write-Output, aby wyświetlić wynik mnożenia liczby 100 przez 10.
+
+				2. Użyj polecenia Write-Host, aby wyświetlić wynik mnożenia liczby 100 przez 10.
+
+				3. Poproś użytkownika o podanie imienia, a następnie wyświetl to imię przy użyciu
+				żółtej czcionki.
+
+				4. Poproś użytkownika o podanie imienia, a następnie wyświetl to imię, ale tylko
+				jeżeli składa się z co najmniej sześciu znaków. Zrób to wszystko za pomocą pojedynczego
+				polecenia powłoki PowerShell i nie używaj zmiennych.
+
+				To wszystko w tym zestawie ćwiczeń. Ponieważ używane tutaj polecenia są relatywnie
+				proste, chcielibyśmy, abyś spędzał więcej czasu na samodzielnym eksperymentowaniu.
+				Pamiętaj, aby to zrobić — w następnym podrozdziale przedstawimy Ci kilka pomysłów.
+
+				ZRÓB TO SAM 
+					Po ukończeniu ćwiczeń w tym rozdziale spróbuj wykonać trzeci
+					zestaw ćwiczeń sprawdzających, który znajdziesz w dodatku do tej książki.
+
+			19.6.2 Moje odpowiedzi
+
+				1 write-output (100 * 10)
+				2 write-host (100 * 10)
+				3 read-host "Input your name"
+					- brak żółtego koloru w mojej odpowiedzi
+
+				4 bez zaglądania do internetu czy książki nie wiem
 
 			19.7. Co dalej? 319
+
+				Spróbuj poświęcić trochę czasu na zapoznanie się ze wszystkimi poleceniami omawianymi
+				w tym rozdziale. Upewnij się, że potrafisz wyświetlać dane wyjściowe, pobierać dane
+				wejściowe czy używać graficznych okien dialogowych do pobierania danych. Z poleceń
+				omawianych w tym rozdziale będziesz korzystał bardzo często, powinieneś więc uważnie
+				przeczytać ich pliki pomocy, a nawet zanotować sobie krótkie przypomnienia ich
+				składni, aby móc później efektywnie ich używać.
+
 			19.8. Odpowiedzi 319
+
+				1. write-output (100*10)
+				lub po prostu w wierszu poleceń wpisz następującą formułę: 100*10
+				
+				2. Dowolne z tych poleceń będzie działać:
+				$a=100*10
+				Write-Host $a
+				Write-Host "Wynikiem mnożenia 100*10 jest liczba $a"
+				Write-Host (100*10)
+				
+				3. $name=Read-Host "Podaj imię" Write-host $name -ForegroundColor Yellow
+				
+				4. Read-Host "Podaj imię" | where {$_.length -gt 5}
+
+		Rozdział 20. Sesje — ułatwienie komunikacji zdalnej 321
+
+				W rozdziale 13. omawialiśmy szereg zagadnień związanych z mechanizmami komunikacji
+				zdalnej powłoki PowerShell. W tamtym rozdziale używaliśmy dwóch podstawowych
+				poleceń — Invoke-Command i Enter-PSSession — do uzyskania zdalnego dostępu
+				typu jeden-do-wielu i jeden-do-jednego. Oba polecenia działają w podobny sposób:
+				tworzą nowe połączenie zdalne, wykonują określone zadanie i następnie zamykają to
+				połączenie.
+
+					Oczywiście nie ma w tym nic złego, ale w praktyce to ciągłe wklepywanie nazw komputerów,
+				odwołań, alternatywnych numerów portów i tak dalej może być po prostu
+				męczące. W tym rozdziale przyjrzymy się łatwiejszemu sposobowi rozwiązania problemu
+				dostępu zdalnego. Dowiesz się również o trzecim sposobie nawiązywania połączeń
+				zdalnych, który również może być bardzo przydatny.
+
+			20.1. Ułatwienie komunikacji zdalnej z użyciem powłoki PowerShell 321
+
+				Za każdym razem, gdy musisz połączyć się z komputerem zdalnym za pomocą polecenia
+				Invoke-Command lub Enter-PSSession, musisz podać nazwę takiego komputera (lub
+				ich nazwy, jeżeli wywołujesz polecenie na wielu komputerach). W zależności od środowiska,
+				w jakim pracujesz, niezbędne może się okazać również podanie alternatywnych
+				danych uwierzytelniających, co oznacza, że powłoka poprosi Cię o podanie hasła.
+				W zależności od tego, w jaki sposób Twoja firma czy organizacja skonfigurowała mechanizmy
+				zdalnego dostępu, konieczne może być także określenie alternatywnych numerów
+				portów lub wybranie odpowiedniego mechanizmu uwierzytelniania.
+
+					Oczywiście nie ma w tym nic trudnego, aczkolwiek częste powtarzanie takiego procesu
+				może być na dłuższą metę nieco uciążliwe. Na szczęście znamy lepszy sposób —
+				zdalne sesje wielokrotnego użytku.
+
+-------------------------------------- tu skończyłem ---- 6.3.25r ---- str. 318 -> 322 ---
+
+			20.2. Tworzenie sesji wielokrotnego użytku i praca z nimi 322
+
+
+
+			20.3. Używanie sesji z poleceniem Enter-PSSession 323
+
+
+
+			20.4. Używanie sesji z poleceniem Invoke-Command 325
+
+
+			
+			20.5. Niejawna komunikacja zdalna — importowanie sesji 327
+			20.6. Korzystanie z rozłączonych sesji 328
+			20.7. Ćwiczenia 330
+			20.8. Co dalej? 331
+			20.9. Odpowiedzi 332
+
+
+
+
+
+
+
+
