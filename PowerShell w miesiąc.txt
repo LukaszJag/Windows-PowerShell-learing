@@ -10165,14 +10165,201 @@ NOTATKI DO:
 				może być na dłuższą metę nieco uciążliwe. Na szczęście znamy lepszy sposób —
 				zdalne sesje wielokrotnego użytku.
 
--------------------------------------- tu skończyłem ---- 6.3.25r ---- str. 318 -> 322 ---
-
 			20.2. Tworzenie sesji wielokrotnego użytku i praca z nimi 322
 
+				Sesja to trwałe połączenie między Twoją lokalną powłoką PowerShell a jej odpowiednikiem
+				działającym na komputerze zdalnym. Kiedy taka sesja jest aktywna, zarówno Twój
+				komputer lokalny, jak i komputer zdalny poświęcają niewielką ilość zasobów systemowych
+				na ciągłe utrzymywanie połączenia, które pozostaje otwarte nawet w sytuacji,
+				kiedy ruch sieciowy na tym połączeniu jest minimalny lub nie ma go wcale. Powłoka
+				PowerShell utrzymuje listę wszystkich sesji, które otworzyłeś, dzięki czemu możesz
+				w dowolnym momencie ich użyć do wywołania polecenia lub rozpoczęcia pracy z powłoką
+				zdalną.
 
+					Aby utworzyć nową sesję, powinieneś użyć polecenia New-PSSession. Podaj nazwę
+				komputera zdalnego (lub ich nazwy, jeżeli tworzysz sesję dla wielu zdalnych maszyn)
+				i jeżeli to konieczne, podaj alternatywną nazwę konta użytkownika, numer portu, mechanizm
+				uwierzytelniania i tak dalej. Rezultatem wykonania takiego polecenia będzie
+				obiekt sesji, który będzie przechowywany w pamięci powłoki PowerShell:
+
+				PS C:\> new-pssession -computername server-r2,server17,dc5
+
+				Aby pobrać utworzone sesje, powinieneś użyć polecenia Get-PSSession:
+
+				PS C:\> get-pssession
+
+				Chociaż to działa, naszym preferowanym rozwiązaniem jest utworzenie sesji i natychmiastowe
+				przypisanie jej do odpowiedniej zmiennej. Na przykład Don posiada trzy
+				serwery IIS, które bardzo często rekonfiguruje za pomocą polecenia Invoke-Command.
+				Aby ułatwić sobie ten proces, przechowuje utworzone sesje w arbitralnie wybranej
+				zmiennej, tak jak to zostało pokazane poniżej:
+
+				PS C:\> $iis_servers = new-pssession -comp web1,web2,web3 -credential WebAdmin
+
+				Nigdy nie zapominaj, że każda sesja pochłania pewien odsetek zasobów Twojego komputera.
+				Jeżeli zamkniesz powłokę, utworzone w niej sesje również zostaną automatycznie
+				zamknięte, ale jeżeli przez dłuższy czas z nich nie korzystasz, dobrze jest ręcznie
+				je zamknąć, zwłaszcza jeżeli zamierzasz nadal używać powłoki do innych zadań.
+
+					Aby zamknąć sesję, użyj polecenia Remove-PSSession. Przykładowo, aby zamknąć
+				utworzone w poprzednim poleceniu sesje serwerów IIS, powinieneś użyć następującego
+				polecenia:
+
+				PS C:\> $iis_servers | remove-pssession
+
+				Jeżeli zamiast tego chcesz zamknąć wszystkie otwarte w danej chwili sesje, możesz zastosować
+				takie oto polecenie:
+
+				PS C:\> get-pssession | remove-pssession
+
+				Jak widać, jest to dość łatwe.
+
+					Ale kiedy już uruchomisz kilka sesji ze zdalnymi maszynami, to co możesz z nimi
+				zrobić i jak z nich korzystać? Na potrzeby kilku następnych podrozdziałów przyjmujemy
+				założenie, że utworzyłeś zmienną o nazwie $sessions, która zawiera co najmniej dwie
+				zdalne sesje. W naszym przypadku użyjemy komputerów localhost i SERVER-R2 (tutaj powinieneś
+				podać odpowiednie nazwy swoich komputerów). Używanie adresu localhost
+				nie jest oszukiwaniem: powłoka PowerShell uruchamia prawdziwą sesję zdalną z kolejną
+				instancją samej siebie. Pamiętaj, że będzie to działać tylko wtedy, gdy na wszystkich
+				komputerach docelowych będziesz miał włączoną opcję komunikacji zdalnej. Jeżeli
+				nie pamiętasz, jak to zrobić, sięgnij po odpowiednie informacje do rozdziału 13.
+
+				ZRÓB TO SAM 
+					Jak zwykle powinieneś samodzielnie próbować uruchamiać polecenia
+					opisywane w naszych przykładach. Upewnij się, że używasz prawidłowych
+					nazw komputerów. Jeżeli masz do dyspozycji tylko jeden komputer, użyj
+					jego nazwy oraz adresu localhost.
+
+				Dla zainteresowanych
+					Istnieje fajne rozwiązanie, które pozwala na tworzenie wielu sesji za pomocą jednego
+					polecenia i jednocześnie przypisanie każdej sesji do unikatowej zmiennej (zamiast pakowania
+					wszystkich sesji do jednej zmiennej, tak jak to robiliśmy poprzednio):
+					
+					$s_server1,$s_server2 = new-pssession -computer server-r2,dc01
+					
+					Dzięki takiej składni polecenia sesję dla komputera SERVER-R2 umieszczamy w zmiennej
+					
+					$s_server1, a sesję dla komputera DC01 — w zmiennej $s_server2, co może znakomicie
+					
+					ułatwić później niezależne korzystanie z tych sesji.
+					Ale jak zawsze powinieneś zachować pewną ostrożność — spotykaliśmy się z przypadkami,
+					w których poszczególne sesje nie były tworzone dokładnie w określonej kolejności;
+					w takiej sytuacji zmienna $s_server1 mogłaby zawierać sesję z komputerem DC01 zamiast
+					SERVER-R2. Aby się upewnić, jak zostały przypisane kolejne sesje, możesz wyświetlić
+					zawartości odpowiednich zmiennych.
+
+				Nasze sesje używane w kolejnych przykładach zostały utworzone w następujący sposób:
+
+				PS C:\> $sessions = New-PSSession -comp SERVER-R2,localhost
+
+				Pamiętaj, że mamy już włączoną komunikację zdalną na tych komputerach i że znajdują
+				się one w tej samej domenie. Jeżeli chcesz sobie nieco odświeżyć wiadomości na
+				temat komunikacji zdalnej z użyciem powłoki PowerShell, powinieneś zajrzeć do rozdziału
+				13.
 
 			20.3. Używanie sesji z poleceniem Enter-PSSession 323
 
+				Jak zapewne pamiętasz z rozdziału 13., do interaktywnej pracy z powłoką zdalną na
+				jednym komputerze używaliśmy polecenia Enter-PSSession. Zamiast jednak podawać
+				nazwę komputera zdalnego, można określić pojedynczy obiekt sesji. Ponieważ nasza
+				zmienna $sessions zawiera dwa obiekty sesji, musimy wybrać jeden z nich za pomocą
+				indeksu (o indeksach wspominaliśmy w rozdziale 18.):
+
+				PS C:\> enter-pssession -session $sessions [0]
+				[server-r2]: PS C:\Users\Administrator\Documents>
+
+				Po wykonaniu tego polecenia zmiana wyglądu znaku zachęty wskazuje, że obecnie
+				kontrolujemy komputer zdalny. Polecenie Exit-PSSession powoduje powrót do lokalnego
+				monitu, ale sama sesja zdalna pozostaje otwarta do dalszych działań:
+
+				[server-r2]: PS C:\Users\Administrator\Documents> exit-pssession
+				PS C:\>
+
+				Pewne trudności może powodować konieczność zapamiętania numerów indeksów przypisanych
+				do poszczególnych komputerów zdalnych. W takim przypadku możesz skorzystać
+				z właściwości obiektu sesji. Na przykład kiedy przekażemy zmienną $sessions za
+				pomocą potoku do polecenia Gm, otrzymamy następujące rezultaty:
+
+				PS C:\> $sessions | gm
+					TypeName: System.Management.Automation.Runspaces.PSSession
+				Name 					MemberType 		Definition
+				---- 					---------- 		----------
+				Equals 					Method 			bool Equals(System.Object obj)
+				GetHashCode 			Method 			int GetHashCode()
+				GetType 				Method 			type GetType()
+				ToString 				Method 			string ToString()
+				ApplicationPrivateData 	Property 		System.Management.Automation.PSPr...
+				Availability 			Property 		System.Management.Automation.Runs...
+				ComputerName 			Property 		System.String ComputerName {get;}
+				ConfigurationName 		Property 		System.String ConfigurationName {...
+				Id 						Property 		System.Int32 Id {get;}
+				InstanceId 				Property 		System.Guid InstanceId {get;}
+				Name 					Property 		System.String Name {get;set;}
+				Runspace 				Property 		System.Management.Automation.Runs...
+				State 					ScriptProperty 	System.Object State {get=$this.Ru...
+
+				W wynikach działania możemy zobaczyć, że obiekt sesji posiada właściwość Computer-
+				Name, co oznacza, że możemy dla wybranej sesji zastosować odpowiedni filtr:
+
+				PS C:\> enter-pssession -session ($sessions | where { $_.computername -eq 'server-r2' })
+				[server-r2]: PS C:\Users\Administrator\Documents>
+
+				Nie da się jednak ukryć, że składnia takiego polecenia jest nieco dziwaczna. Jeżeli
+				chcesz użyć tylko jednej, wybranej sesji spośród sesji zapisanych w zmiennej i nie możesz
+				sobie przypomnieć jej numeru indeksu, łatwiej będzie w ogóle zrezygnować z używania
+				zmiennej.
+
+					Pamiętaj, że nawet jeżeli obiekty sesji zostały zapisane w wybranej zmiennej, to
+				nadal są one przechowywane na głównej liście otwartych sesji powłoki PowerShell.
+				Możesz uzyskać do nich dostęp za pomocą polecenia Get-PSSession:
+
+				PS C:\> enter-pssession -session (get-pssession -computer server-r2)
+
+				Polecenie Get-PSSession pobiera sesję powiązaną z komputerem zdalnym o nazwie SERVER-
+				R2 i przekazuje ją do parametru -session polecenia Enter-PSSession.
+
+					Kiedy po raz pierwszy odkryliśmy tę technikę, byliśmy pod jej wielkim wrażeniem,
+				co skłoniło nas do bardziej dogłębnego zapoznania się z jej szczegółami. Przede
+				wszystkim uważnie zapoznaliśmy się z treścią pliku pomocy polecenia Enter-PSSession,
+				a zwłaszcza jego parametru -session. Oto co tam znaleźliśmy:
+
+				-Session <PSSession>
+					Specifies a Windows PowerShell session (PSSession) to use for the interactive session.
+					This parameter takes a session object. You can also use the Name, InstanceID, or ID
+					parameters to specify a PSSession.
+					Enter a variable that contains a session object or a command that creates or gets a
+					session object, such as a New-PSSession or Get-PSSession command. You can also pipe
+					a session object to Enter-PSSession. You can submit only one PSSession with this
+					parameter. If you enter a variable that contains more than one PSSession, the command fails.
+					When you use Exit-PSSession or the EXIT keyword, the interactive session ends, but the
+					PSSession that you created remains open and available for use.
+						Required? false
+						Position? 1
+						Default value
+						Accept pipeline input? true (ByValue, ByPropertyName)
+						Accept wildcard characters? True
+
+				Jeżeli przypomnisz sobie, o czym mówiliśmy w rozdziale 9., to z pewnością zauważysz, że
+				bardzo obiecująco wygląda informacja o tym, że -session może pobierać obiekty PSSession
+				bezpośrednio z potoku (właściwość Accept pipeline input? ma wartość true). Wiemy,
+				że polecenie Get-PSSession tworzy obiekty typu PSSession, więc polecenie o składni przedstawionej
+				poniżej również powinno działać poprawnie:
+
+				PS C:\> Get-PSSession -ComputerName SERVER-R2 | Enter-PSSession
+				[server-r2]: PS C:\Users\Administrator\Documents>
+
+				Jak widać, takie polecenie działa. Naszym skromnym zdaniem jest to znacznie bardziej
+				elegancki sposób na pozyskanie pojedynczej sesji, nawet jeżeli wszystkie sesje zostały
+				zapisane w zmiennej.
+
+				WSKAZÓWKA 
+					Przechowywanie sesji w zmiennej może być bardzo wygodne.
+					Powinieneś jednak pamiętać, że powłoka PowerShell i tak przechowuje listę
+					wszystkich otwartych sesji; zapisywanie ich w zmiennej jest przydatne tylko wtedy,
+					gdy chcesz odnieść się do kilku sesji naraz, tak jak to będziemy robić w kolejnym
+					podrozdziale.	
+
+-------------------------------------- tu skończyłem ---- 11.3.25r ---- str. 322 -> 325 ---
 
 
 			20.4. Używanie sesji z poleceniem Invoke-Command 325
