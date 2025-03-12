@@ -10359,17 +10359,168 @@ NOTATKI DO:
 					gdy chcesz odnieść się do kilku sesji naraz, tak jak to będziemy robić w kolejnym
 					podrozdziale.	
 
--------------------------------------- tu skończyłem ---- 11.3.25r ---- str. 322 -> 325 ---
-
-
 			20.4. Używanie sesji z poleceniem Invoke-Command 325
 
+				Sesje pokazują swoją przydatność zwłaszcza podczas korzystania z polecenia Invoke-
+				Command, które stosowaliśmy do wykonywania wybranego polecenia (lub nawet całych
+				skryptów) na wielu komputerach zdalnych równolegle. Dzięki zapisaniu naszych sesji
+				w zmiennej $sessions możemy z łatwością uruchomić wybraną komendę lub skrypt na
+				wielu maszynach za pomocą następującego polecenia:
 
+				PS C:\> invoke-command -command { get-wmiobject -class win32_process } -session $sessions
+
+				Jak zauważyłeś, w tym przykładzie do komputerów zdalnych wysyłamy polecenie Get-
+				WmiObject. W zasadzie mogliśmy tutaj użyć własnego parametru -computername polecenia
+				Get-WmiObject, ale nie zrobiliśmy tego z czterech powodów:
+
+					--> Komunikacja zdalna powłoki PowerShell działa na jednym, predefiniowanym
+					porcie; zapytania WMI już nie. Z tego względu komunikacja zdalna jest łatwiejszym
+					rozwiązaniem w środowisku z zaporami sieciowymi, ponieważ łatwiej jest
+					utworzyć dla niej odpowiednie reguły. Wbudowana zapora sieciowa systemu
+					Windows posiada co prawda odpowiedni wyjątek dla usługi WMI, który obejmuje
+					inspekcję stanu niezbędną do poprawnego działania mechanizmu wybierającego
+					losowy port dla usługi WMI (ang. endpoint mapping; mapowanie
+					punktu końcowego), ale właściwa konfiguracja niektórych zapór sieciowych innych
+					firm może być trudna. Z drugiej strony, jeżeli używamy mechanizmu komunikacji
+					zdalnej powłoki PowerShell, w zaporze sieciowej musimy utworzyć
+					wyjątek tylko dla jednego, z góry znanego portu.
+
+					--> Pobieranie informacji o wszystkich procesach ze wszystkich komputerów zdalnych
+					może wymagać dużego nakładu pracy i zasobów systemowych. Dzięki zastosowaniu
+					polecenia Invoke-Command zmuszamy każdy z komputerów zdalnych do
+					samodzielnego wykonania własnej części zadania i odesłania do naszego komputera
+					gotowych wyników działania.
+
+					--> Mechanizm komunikacji zdalnej działa równolegle, domyślnie kontaktując się
+					z maksymalnie 32 komputerami jednocześnie. Usługa WMI działa sekwencyjnie,
+					łącząc się kolejno tylko z jednym komputerem w tym samym czasie.
+
+					--> Polecenie Get-WmiObject nie potrafi korzystać z naszych predefiniowanych sesji,
+					ale możemy ich używać, pracując z poleceniem Invoke-Command.
+
+				UWAGA 
+					Nowe polecenia z rodziny CIM (takie jak Get-CimInstance), dostępne
+					w powłoce PowerShell v3, nie posiadają parametru -computerName (jaki ma polecenie
+					Get-WmiObject). Te nowe polecenia zostały zaprojektowane do pracy z komputerami
+					zdalnymi z wykorzystaniem polecenia Invoke-Command.
+
+				Parametr -session polecenia Invoke-Command może być również „nakarmiony” sekwencją
+				poleceń umieszczonych w nawiasach, podobnie jak to robiliśmy w poprzednich
+				rozdziałach z nazwami komputerów. Na przykład komenda przedstawiona poniżej wysyła
+				polecenie Get-WmiObject do każdej sesji połączonej z komputerem, którego nazwa
+				znajduje się na liście:
+
+				PS C:\> invoke-command -command { get-wmiobject -class win32_process }
+				-session (get-pssession –comp server1,server2,server3)
+
+				W zasadzie mógłbyś oczekiwać, że polecenie Invoke-Command będzie mogło odbierać
+				obiekty sesji z potoku, tak jak to może zrobić polecenie Enter-PSSession. Ale szybki
+				rzut oka na zawartość pliku pomocy polecenia Invoke-Command pokazuje, że w tym
+				przypadku nie możemy skorzystać z tej sztuczki. Szkoda, ale na szczęście przedstawiony
+				wyżej przykład użycia wyrażenia w nawiasie zapewnia tę samą funkcjonalność bez
+				zbytniego komplikowania składni polecenia.
 			
 			20.5. Niejawna komunikacja zdalna — importowanie sesji 327
+
+				Niejawna komunikacja zdalna jest dla nas jedną z najciekawszych i najbardziej użytecznych
+				funkcji, jakie kiedykolwiek miała konsola wiersza poleceń dowolnego systemu
+				operacyjnego. Niestety z jakiegoś zupełnie dla nas niezrozumiałego powodu mechanizm
+				ten praktycznie wcale nie jest opisany w dokumentacji powłoki PowerShell.
+				Oczywiście nie da się ukryć, że poszczególne niezbędne polecenia są dobrze udokumentowane,
+				ale praktycznie nie zostało nigdzie wspomniane, w jaki sposób można je
+				ze sobą połączyć w celu skorzystania z tych niesamowitych możliwości. Na szczęście
+				odpowiednie informacje znajdziesz właśnie w tym podrozdziale.
+
+					Przyjrzyjmy się zatem następującemu scenariuszowi — wiesz już, że firma Microsoft
+				udostępnia coraz więcej modułów i przystawek obejmujących zarówno system
+				Windows, jak i różne inne produkty, ale czasami z tego czy innego powodu nie możesz
+				ich zainstalować na komputerze lokalnym. Doskonałym przykładem może być tutaj
+				moduł ActiveDirectory, który po raz pierwszy został dostarczony wraz z systemem
+				Windows Server 2008 R2 — jest on dostępny tylko dla systemu Windows Server 2008
+				R2 oraz na komputerach z systemem Windows 7, na których zainstalowany jest pakiet
+				narzędzi Remote Server Administration Tools (RSAT). Co powinieneś jednak zrobić,
+				jeżeli używasz komputera z systemem Windows XP lub Windows Vista? Pech? Nie.
+				W takiej sytuacji możesz użyć mechanizmu niejawnej komunikacji zdalnej.
+
+					Spójrzmy na cały proces w jednym przykładzie:
+
+
+				----------------------------------------------------------------------------------
+				20.5. Niejawna komunikacja zdalna — importowanie sesji 327 - picture - 1.png
+				----------------------------------------------------------------------------------
+
+
+				A oto co dzieje się w tym przykładzie:
+
+					1. Rozpoczynamy od ustanowienia sesji z komputerem zdalnym, na którym zainstalowany
+					jest moduł ActiveDirectory . Na komputerze tym musi być zainstalowana
+					powłoka PowerShell v2 lub nowsza (co jest oczywiście spełnione w przypadku
+					systemów Windows Server 2008 R2 i nowszych) i musi być włączony
+					mechanizm komunikacji zdalnej.
+
+					2. Nakazujemy komputerowi zdalnemu, aby zaimportował swój lokalny moduł ActiveDirectory
+					. To tylko przykład; w praktyce moglibyśmy oczywiście załadować
+					dowolny moduł, a nawet dodać przystawkę PSSnapin, jeżeli to właśnie byłoby
+					nam potrzebne. Ponieważ sesja jest nadal otwarta, moduł pozostaje załadowany
+					na komputerze zdalnym.
+
+					3. Następnie nakazujemy naszemu komputerowi, aby zaimportował polecenia z tej
+					zdalnej sesji . Interesują nas tylko polecenia z modułu ActiveDirectory i chcemy,
+					aby po załadowaniu do każdego rzeczownika w nazwie polecenia dodany został
+					prefiks rem, co pozwoli nam na znacznie łatwiejsze rozpoznawanie poleceń zdalnych.
+					Oznacza to również, że nowe polecenia nie będą kolidować z poleceniami
+					o tej samej nazwie, istniejącymi już wcześniej w naszej powłoce.
+
+					4. Powłoka PowerShell tworzy na naszym komputerze lokalnym tymczasowy moduł,
+					który będzie zawierał zaimportowane polecenia zdalne . Same polecenia
+					nie są kopiowane; zamiast tego powłoka PowerShell tworzy dla nich skróty, które
+					wskazują na komputer zdalny.
+
+				Od tej chwili możemy uruchamiać polecenia modułu ActiveDirectory, a nawet wyświetlać
+				zawartość ich plików pomocy. Zamiast uruchamiać polecenia New-ADUser, uruchamiamy
+				polecenie New-remADUser, ponieważ do rzeczowników w nazwach poleceń
+				zdalnych dodaliśmy prefiks rem. Polecenia pozostają dostępne, dopóki nie zamkniemy
+				powłoki lub nie zamkniemy danej sesji z komputerem zdalnym. Aby odzyskać dostęp
+				do poleceń zdalnych po uruchomieniu nowej powłoki, musimy powtórzyć cały proces.
+
+					Kiedy uruchamiamy zaimportowane polecenia, tak naprawdę nie działają one na naszym
+				komputerze lokalnym. Zamiast tego są niejawnie powiązane z komputerem zdalnym,
+				który je dla nas wykonuje i posłusznie wysyła wyniki działania do naszego komputera.
+
+					Możemy wyobrazić sobie świat, w którym nie będziemy musieli już więcej instalować
+				narzędzi administracyjnych na naszych komputerach — to niepotrzebny kłopot,
+				którego moglibyśmy uniknąć. Dziś potrzebujesz narzędzi, które można uruchomić
+				w systemie operacyjnym komputera, aby komunikować się z dowolnym serwerem
+				zdalnym, którym musisz zarządzać — a zgromadzenie i odpowiednie skonfigurowanie
+				wszystkich niezbędnych narzędzi może zająć trochę czasu. W przyszłości być może nie
+				będziesz musiał tego robić. Zamiast tego użyjesz niejawnej komunikacji zdalnej do
+				pracy z serwerami, które same będą oferowały funkcje zarządzania jako kolejną usługę
+				dostępną za pośrednictwem powłoki Windows PowerShell.
+
+					A teraz zła wiadomość: wyniki przekazywane do Twojego komputera lokalnego
+				przez niejawne usługi dostępu zdalnego są deserializowane, co oznacza, że przed przesłaniem
+				właściwości obiektów są konwertowane do postaci plików XML. Obiekty otrzymywane
+				w ten sposób nie posiadają żadnych metod. W większości przypadków nie
+				stanowi to problemu, ale niektóre moduły i przystawki generują obiekty, które mają
+				być używane w sposób bardziej programowy, więc obiekty te nie nadają się do przekazywania
+				z użyciem niejawnej komunikacji zdalnej. Mamy jednak nadzieję, że w praktyce
+				nie będziesz się często spotykał z obiektami posiadającymi takie ograniczenia, ponieważ
+				poleganie na metodach obiektów narusza niektóre praktyki i założenia projektowe
+				powłoki PowerShell. Jeżeli jednak napotkasz takie obiekty, nie będziesz mógł ich używać
+				za pośrednictwem niejawnej komunikacji zdalnej.
+
+-------------------------------------- tu skończyłem ---- 12.3.25r ---- str. 325 -> 328 ---
+
 			20.6. Korzystanie z rozłączonych sesji 328
+
+
+
 			20.7. Ćwiczenia 330
+
+
+
 			20.8. Co dalej? 331
+
 			20.9. Odpowiedzi 332
 
 
