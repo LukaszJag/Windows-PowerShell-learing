@@ -10609,20 +10609,129 @@ NOTATKI DO:
 				limitów czasowych sesji mogą zapewnić, że poszczególne sesje powłoki nie będą niepotrzebnie
 				pozostawać w stanie bezczynności przez dłuższy czas.
 
--------------------------------------- tu skończyłem ---- 13.3.25r ---- str. 328 -> 330 ---
-
 			20.7. Ćwiczenia 330
 
+				UWAGA 
+					Do wykonania ćwiczeń w tym zestawie potrzebny Ci będzie komputer
+					pracujący pod kontrolą systemu Windows Server 2008 R2 lub nowszego z zainstalowaną
+					powłoką PowerShell v3 lub nowszą. Jeśli masz dostęp tylko do komputera
+					z systemem Windows 7 lub nowszym, nie będziesz w stanie wykonać
+					ćwiczeń od 6. do 9. z tego zestawu.
 
+				Aby wykonać przedstawiony niżej zestaw zadań, powinieneś mieć dwa komputery —
+				jeden, z którego będziesz nawiązywał połączenia, a drugi, z którym będziesz się zdalnie
+				łączył. Jeżeli masz do dyspozycji tylko jeden komputer, użyj jego nazwy, aby się
+				z nim „zdalnie” połączyć. W ten sposób przynajmniej część zadań powinno się dać wykonać
+				w podobny sposób.
+
+				WSKAZÓWKA 
+					W rozdziale 1. wspominaliśmy o środowisku wirtualnym CloudShare
+					(https://www.cloudshare.com), w którym za niewielką opłatą możesz uruchamiać
+					w chmurze kilka maszyn wirtualnych. W sieci Internet znajdziesz również
+					wiele innych, podobnych usług opartych na wirtualnych środowiskach działających
+					w chmurze. Korzystając z CloudShare, nie musieliśmy konfigurować systemu
+					operacyjnego Windows, ponieważ usługa miała gotowe do użycia szablony
+					maszyn wirtualnych. Niestety cała usługa jest płatna i nie jest dostępna we wszystkich
+					krajach, ale jeżeli możesz z niej korzystać, to jest to świetny sposób na
+					szybkie utworzenie i uruchomienie środowiska testowego (jeżeli nie możesz takiego
+					środowiska uruchomić lokalnie).
+
+				1. Zamknij wszystkie otwarte sesje w Twojej powłoce.
+
+				2. Utwórz nową sesję z komputerem zdalnym. Zapisz sesję w zmiennej o nazwie
+				$session.
+
+				3. Użyj zmiennej $session do nawiązania sesji powłoki typu jeden-do-jednego
+				z komputerem zdalnym. Wyświetl listę procesów działających na komputerze
+				zdalnym, a następnie zakończ sesję powłoki.
+
+				4. Użyj zmiennej $session oraz polecenia Invoke-Command do uzyskania listy usług
+				działających na komputerze zdalnym.
+
+				5. Użyj poleceń Get-PSSession oraz Invoke-Command, aby uzyskać listę 20 ostatnich
+				rekordów z dziennika zdarzeń Security komputera zdalnego.
+
+				6. Użyj polecenia Invoke-Command oraz zmiennej $session, aby załadować moduł Server
+				Manager na komputerze zdalnym.
+
+				7. Zaimportuj polecenia modułu ServerManager z komputera zdalnego do komputera
+				lokalnego. Dodaj prefiks rem do nazw zaimportowanych poleceń.
+
+				8. Uruchom zaimportowane polecenie Get-WindowsFeature.
+
+				9. Zamknij sesję, która znajduje się w zmiennej $session.
+
+				UWAGA 
+					Dzięki nowej funkcji powłoki PowerShell v3 zadania 6. i 7. można
+					również wykonać w jednym kroku za pomocą polecenia Import-Module. Zapoznaj
+					się z zawartością pliku pomocy tego polecenia i sprawdź, czy możesz go użyć do
+					zaimportowania modułu z komputera zdalnego.
+
+			20.7.1 Moje odpowiedzi
+
+				1-9 zadania w większości wymagając zdalnej maszyny. Z podpowiedziami z internetu i książki jestem w stanie zrobić to samemu
 
 			20.8. Co dalej? 331
 
+				Przeprowadź szybki przegląd swojego środowiska. Jakie produkty obsługują powłokę
+				PowerShell? Exchange Server? SharePoint Server? VMware vSphere? System Center
+				Virtual Machine Manager? Te i inne produkty posiadają swoje moduły dla powłoki
+				PowerShell lub przystawki, a wiele z nich jest dostępnych za pośrednictwem mechanizmu
+				komunikacji zdalnej powłoki PowerShell.
+
 			20.9. Odpowiedzi 332
 
+				1. get-pssession | Remove-PSSession
+				2. $session=new-pssession -computername localhost
+				3. enter-pssession $session
+				Get-Process
+				Exit
+				4. invoke-command -ScriptBlock { get-service } -Session $session
+				5. Invoke-Command -ScriptBlock {get-eventlog -LogName System -Newest 20}
+				-Session (Get-PSSession)
+				6. Invoke-Command -ScriptBlock {Import-Module ServerManager} -Session $session
+				7. Import-PSSession -Session $session -Prefix rem -Module ServerManager
+				8. Get-RemWindowsFeature
+				9. Remove-PSSession -Session $session
+
+		Rozdział 21. Nazywasz to pisaniem skryptów? 333
+
+				Do tej pory wszystko, o czym pisaliśmy w tej książce, można było zrobić z poziomu wiersza
+				poleceń konsoli powłoki PowerShell. Nie musiałeś tworzyć żadnego skryptu. To dla
+				nas bardzo ważne, ponieważ często spotykamy administratorów, którzy początkowo unikają
+				tworzenia skryptów, poniekąd słusznie postrzegając to jako rodzaj programowania
+				i podświadomie odczuwając, że nauka nowego języka skryptowego może czasami zająć
+				więcej czasu, niż jest to warte. Mam nadzieję, że samodzielnie przekonałeś się już, ile
+				możesz osiągnąć, pracując z wierszem poleceń powłoki PowerShell bez konieczności
+				zostania programistą.
+
+					Ale w tym momencie możesz również zacząć już odczuwać, że powtarzanie w kółko
+				tych samych poleceń staje się dość nudne. Masz najzupełniej rację, więc w tym rozdziale
+				zajmiemy się skryptami powłoki PowerShell — ale obiecujemy, że nadal nie będziemy
+				programować. Zamiast tego skupimy się na tworzeniu skryptów jako na sposobie na
+				oszczędzanie palcom niepotrzebnego „wklepywania” często powtarzających się sekwencji
+				poleceń.
+
+-------------------------------------- tu skończyłem ---- 13.3.25r ---- str. 330 -> 333 ---
+
+			21.1. Nie tworzymy programów, ale raczej pliki wsadowe 333
 
 
 
+			21.2. Tworzenie poleceń wielokrotnego użytku 334
 
+
+
+			21.3. Parametryzowanie poleceń 336
+
+
+
+			21.4. Tworzenie sparametryzowanego skryptu 337
+			21.5. Dokumentowanie skryptu 339
+			21.6. Jeden skrypt, jeden potok 340
+			21.7. Szybkie spojrzenie na zasięg 344
+			21.8. Ćwiczenia 346
+			21.9. Odpowiedzi 346
 
 
 
