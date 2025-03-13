@@ -10509,11 +10509,107 @@ NOTATKI DO:
 				powłoki PowerShell. Jeżeli jednak napotkasz takie obiekty, nie będziesz mógł ich używać
 				za pośrednictwem niejawnej komunikacji zdalnej.
 
--------------------------------------- tu skończyłem ---- 12.3.25r ---- str. 325 -> 328 ---
-
 			20.6. Korzystanie z rozłączonych sesji 328
 
+				W powłoce PowerShell v3 do mechanizmów komunikacji zdalnej zostały wprowadzone
+				dwa istotne ulepszenia.
 
+					Po pierwsze, sesje są znacznie mniej wrażliwe, co oznacza, że mogą nawet przetrwać
+				krótkie przerwy w funkcjonowaniu połączeń sieciowych i inne przejściowe zakłócenia.
+				Jest to bardzo korzystne dla użytkownika, nawet jeżeli nie korzystasz z sesji
+				w sposób jawny. Przykładowo, jeżeli użyłeś polecenia Enter-PSSession i jego parametru
+				-ComputerName, „pod maską” tego polecenia technicznie nadal używasz sesji, co przekłada
+				się na bardziej niezawodne połączenie.
+
+					Inną nową cechą wprowadzoną w wersji 3 powłoki jest możliwość użycia rozłączonych
+				sesji. Załóżmy, że pracujesz na maszynie o nazwie COMPUTER1, zalogowałeś się jako
+				użytkownik Admin1, który jest członkiem grupy administratorów domeny (Domain Admins)
+				i tworzysz nowe połączenie z maszyną o nazwie COMPUTER2:
+
+				PS C:\> New-PSSession -ComputerName COMPUTER2
+				Id 		Name 				ComputerName 	State
+				-- 		----------------- 	------------- 	-----
+				4 		Session4 			COMPUTER2 		Opened
+
+				Teraz możesz już odłączyć tę sesję. Robisz to z poziomu komputera COMPUTER1, na którym
+				pracujesz. Wykonanie takiej operacji rozłącza połączenie między dwoma komputerami,
+				ale pozostawia jednak kopię powłoki PowerShell działającą na maszynie COMPUTER2.
+				Aby to zrobić, powinieneś podczas rozłączania podać numer identyfikacyjny sesji,
+				który był wyświetlany w czasie jej tworzenia:
+
+				PS C:\> Disconnect-PSSession -Id 4
+				Id 	Name 				ComputerName 	State
+				-- 	----------------- 	------------- 	-----
+				4 	Session4 			COMPUTER2 		Disconnected
+
+				Jest to coś, o czym oczywiście musisz pamiętać — rozłączając sesję, pozostawiasz kopię
+				powłoki PowerShell działającą na maszynie COMPUTER2. W takiej sytuacji bardzo
+				ważne staje się zdefiniowanie dodatkowych właściwości sesji, takich jak okres bezczynności.
+				We wcześniejszych wersjach powłoki PowerShell sesja, którą rozłączałeś,
+				była bezpowrotnie zamykana, więc nie było potrzeby żadnego dodatkowego czyszczenia
+				jej pozostałości. Począwszy od powłoki w wersji 3 możliwe stało się zaśmiecanie
+				środowiska poprzez pozostawianie uruchomionych sesji, co oznacza, że ponosisz większą
+				odpowiedzialność.
+
+					Ale takie nowe możliwości mają też swoje niewątpliwe zalety: możemy zalogować
+				się na kolejny komputer, na przykład COMPUTER3, jako ten sam administrator domeny
+				o nazwie Admin1 i pobierać listę sesji uruchomionych na komputerze COMPUTER2:
+
+				PS C:\> Get-PSSession -computerName COMPUTER2
+				Id 		Name 				ComputerName 	State
+				-- 		----------------- 	------------- 	-----
+				4 		Session4 			COMPUTER2 		Disconnected
+
+				Fajne, prawda? Jeżeli zalogujesz się jako inny użytkownik, nawet jako inny administrator,
+				nie będziesz mógł zobaczyć tych sesji, zamiast tego wyświetlane będą tylko sesje utworzone
+				na COMPUTER2. Logując się jednak jako Admin1, widzisz listę swoich otwartych
+				wcześniej sesji i możesz ponownie się do nich podłączyć:
+
+				PS C:\> Get-PSSession -computerName COMPUTER2 | Connect-PSSession
+				Id 	Name 				ComputerName 	State
+				-- 	----------------- 	------------- 	-----
+				4 	Session4 			COMPUTER2 		Open
+
+				Teraz musimy poświęcić chwilę czasu na rozmowę o zarządzaniu sesjami. W napędzie
+				WSMan: powłoki PowerShell znajdziesz ustawienia, które pomogą Ci kontrolować rozłączone
+				sesje. Większość z tych ustawień możesz konfigurować globalnie za pomocą zasad
+				grupy (GPO — ang. Group Policy Object). Poniżej zamieszczamy krótkie zestawienie
+				najważniejszych ustawień:
+
+					- > Ścieżka WSMan:\localhost\Shell:
+
+						- -> IdleTimeout — określa czas, w którym sesja może być bezczynna, zanim zostanie
+						automatycznie wyłączona. Wartość domyślna to około 2000 godzin
+						(wyrażonych w sekundach) lub inaczej mówiąc, około 84 dni.
+
+						- -> MaxConcurrentUsers — określa maksymalną liczbę użytkowników, którzy mogą
+						mieć jednocześnie otwarte sesje.
+
+						- -> MaxShellRunTime — określa maksymalny czas otwarcia aktywnej sesji. Domyślnie
+						dla wszystkich praktycznych zastosowań jest to nieskończoność. Powinieneś
+						jednak pamiętać, że w przypadku bezczynności powłoki czas życia
+						sesji może być determinowany ustawieniami parametru IdleTimeout.
+
+						- -> MaxShellsPerUser — określa maksymalną liczbę sesji, które pojedynczy użytkownik
+						może otworzyć jednocześnie. Aby obliczyć maksymalną możliwą
+						liczbę sesji dla wszystkich użytkowników na danym komputerze, należy pomnożyć
+						tę wartość przez MaxConcurrentUsers.
+
+					-> Ścieżka WSMan:\localhost\Service:
+
+						- -> MaxConnections — ustawia górny limit połączeń przychodzących do mechanizmu
+						dostępu zdalnego. Nawet jeżeli zezwolisz na większą liczbę sesji na
+						użytkownika lub zwiększenie maksymalnej liczby użytkowników z otwartymi
+						sesjami, parametr MaxConnections determinuje bezwzględną, maksymalną
+						liczbę jednoczesnych połączeń przychodzących.
+
+				Jako administrator systemu ponosisz oczywiście znacznie większą odpowiedzialność
+				niż zwykły, szary użytkownik. Do Twoich zadań należy śledzenie swoich sesji, szczególnie
+				jeżeli będziesz je odłączać i ponownie się z nimi łączyć. Rozsądne ustawienia
+				limitów czasowych sesji mogą zapewnić, że poszczególne sesje powłoki nie będą niepotrzebnie
+				pozostawać w stanie bezczynności przez dłuższy czas.
+
+-------------------------------------- tu skończyłem ---- 13.3.25r ---- str. 328 -> 330 ---
 
 			20.7. Ćwiczenia 330
 
