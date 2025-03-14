@@ -10712,23 +10712,178 @@ NOTATKI DO:
 				oszczędzanie palcom niepotrzebnego „wklepywania” często powtarzających się sekwencji
 				poleceń.
 
--------------------------------------- tu skończyłem ---- 13.3.25r ---- str. 330 -> 333 ---
-
 			21.1. Nie tworzymy programów, ale raczej pliki wsadowe 333
 
+				Większość administratorów systemu Windows w pewnym momencie utworzyła przynajmniej
+				jeden plik wsadowy wiersza polecenia (który zwykle ma rozszerzenie nazwy
+				.BAT lub .CMD). Pliki wsadowe to nic innego jak proste pliki tekstowe, które można
+				edytować za pomocą Notatnika, zawierające listy poleceń do wykonania w określonej
+				kolejności. Technicznie takie zestawienie poleceń nazywamy skryptem, ponieważ tak
+				jak w filmowym scenariuszu, informuje aktora (czyli w tym przypadku Twój komputer), co
+				dokładnie należy zrobić i w jakiej kolejności wykonać poszczególne zadania. Jednak pliki
+				wsadowe rzadko wyglądają jak programy, po części dlatego, że powłoka Cmd.exe ma dosyć
+				ograniczony język poleceń, który nie pozwala na tworzenie skomplikowanych
+				skryptów.
+					
+					Skrypty powłoki PowerShell — lub pliki wsadowe, jeżeli wolisz — działają podobnie.
+				Zapisujesz w nich listę poleceń, które chcesz uruchomić, a powłoka wykona je w podanej
+				kolejności. Prosty skrypt możesz utworzyć, kopiując polecenia z okna hosta i wklejając
+				je do Notatnika. Oczywiście Notatnik jest, nazwijmy to, dosyć prostym edytorem tekstu.
+				Zakładamy, że będziesz znacznie bardziej zadowolony ze środowiska PowerShell ISE
+				lub z innego edytora wspomagającego tworzenie skryptów, takiego jak dostępny w pakietach
+				PowerGUI, PrimalScript czy PowerShell Plus.
 
+					W praktyce używanie środowiska ISE sprawia, że „wykonywanie skryptów” w zasadzie
+				nie różni się niczym od interaktywnego korzystania z powłoki. Korzystając z panelu
+				edytora skryptów środowiska ISE, powinieneś wpisać polecenie lub sekwencję
+				poleceń, które mają zostać uruchomione, a następnie kliknąć przycisk Run script (uruchom
+				skrypt) znajdujący się na pasku narzędzi. Naciśnij przycisk Save (zapisz), a utworzysz
+				skrypt bez konieczności kopiowania i przeklejania jakichkolwiek poleceń.
 
 			21.2. Tworzenie poleceń wielokrotnego użytku 334
 
+				Ideą skryptów powłoki PowerShell jest przede wszystkim ułatwienie uruchamiania wielokrotnie
+				powtarzanych poleceń, bez konieczności ponownego, ręcznego wpisywania ich
+				za każdym razem. Aby się o tym przekonać, musimy wybrać polecenie, które będziemy
+				chcieli często uruchamiać i którego będziemy używać jako przykładu w całym tym rozdziale.
+				Chcielibyśmy, aby było to niezmiernie złożone polecenie, zaczniemy więc od czegoś
+				z WMI i dodamy trochę filtrowania, sortowania i innych rzeczy.
 
+					W tym momencie przejdziemy do korzystania ze środowiska PowerShell ISE zamiast
+				z normalnego okna konsoli, ponieważ ISE ułatwi nam migrację naszego polecenia do
+				postaci skryptu. Szczerze mówiąc, środowisko ISE znakomicie ułatwia tworzenie złożonych
+				poleceń, ponieważ zamiast pracować liniowo w jednym wierszu polecenia konsoli,
+				dostajesz do dyspozycji całkiem rozbudowany, pełnoekranowy edytor tekstu.
+
+					A oto nasze polecenie:
+
+				Get-WmiObject -class Win32_LogicalDisk -computername localhost -filter "drivetype=3" |
+				Sort-Object -property DeviceID |
+				Format-Table -property DeviceID,
+				@{label='FreeSpace(MB)';expression={$_.FreeSpace / 1MB -as [int]}},
+				@{label='Size(GB)';expression={$_.Size / 1GB -as [int]}},
+				@{label='%Free';expression={$_.FreeSpace / $_.Size * 100 -as [int]}}
+
+				WSKAZÓWKA 
+					Pamiętaj, że zamiast label możesz używać name, a każda z tych właściwości
+					może być skrócona do pojedynczego znaku, n lub l. Ale małe litery L
+					mogą wyglądać jak cyfry 1, więc bądź ostrożny!
+
+				Rysunek 21.1 pokazuje wpisywanie naszego polecenia w edytorze środowiska ISE. Zwróć
+				uwagę, że wybieramy układ dwóch paneli (możemy to zrobić za pomocą pierwszego
+				od lewej przycisku na pasku narzędzi w grupie opcji układu). Zauważ również, że formatujemy
+				nasze polecenie tak, aby każdy fizyczny wiersz kończył się znakiem potoku
+				lub przecinkiem. W ten sposób zmuszamy powłokę do rozpoznawania tych wielu wierszy
+				jako pojedynczego polecenia. Możesz zrobić to samo w oknie konsoli, ale takie modelowanie
+				polecenia jest szczególnie skuteczne w edytorze ISE, ponieważ sprawia, że polecenie
+				jest dużo bardziej czytelne. Zauważ również, że używamy pełnych nazw poleceń
+				i nazw parametrów oraz że wpisujemy pełne nazwy parametrów, zamiast używać parametrów
+				pozycyjnych. Wszystko to sprawia, że nasz skrypt będzie łatwiejszy do odczytania
+				i analizowania zarówno teraz, jak i w przyszłości, kiedy sami już zapomnimy,
+				„co autor miał na myśli”.
+
+
+				-----------------------------------------------------------------
+				Rysunek 21.1. Wpisywanie i uruchamianie poleceń w środowisku ISE
+				-----------------------------------------------------------------
+
+
+				Gotowe polecenie uruchamiamy, klikając zieloną ikonę przycisku Run Script (uruchom
+				skrypt), znajdującego się na pasku narzędzi środowiska ISE (zamiast tego możesz po
+				prostu nacisnąć klawisz F5). Polecenie zostanie uruchomione, a jego wyniki działania
+				pokażą, że działa ono idealnie. Oto świetna sztuczka, której możesz używać w środowisku
+				ISE — w razie potrzeby możesz podświetlić wybraną część polecenia i nacisnąć
+				klawisz F8, aby uruchomić tylko tę podświetloną część. Ponieważ nasz „skrypt” sformatowaliśmy
+				w taki sposób, że w każdym fizycznym wierszu znajdowało się jedno polecenie
+				składowe, znakomicie ułatwi nam to testowanie działania naszego polecenia wiersz
+				po wierszu. Pierwszy wiersz możemy zaznaczyć i uruchomić niezależnie od reszty
+				„skryptu”. Jeżeli będziemy zadowoleni z wyników, możemy zaznaczyć pierwszy i drugi
+				wiersz i uruchomić je razem. Jeżeli zadziałają zgodnie z oczekiwaniami, możemy uruchomić
+				całe polecenie.
+
+					W tym momencie możemy zapisać całe polecenie i od tej chwili formalnie zacząć
+				nazywać je skryptem. Nasz skrypt zapiszemy pod nazwą Get-DiskInventory.ps1. Lubimy
+				nadawać skryptom nazwy w stylu nazw poleceń, składające się z odpowiedniego czasownika
+				i rzeczownika, odpowiadających funkcji realizowanej przez skrypt. Szybko przekonasz
+				się, że nasz skrypt zaczyna wyglądać i działać jak normalne polecenie powłoki,
+				warto więc nadać mu nazwę w tym samym stylu.
+
+				ZRÓB TO SAM 
+					Zakładamy, że już przeczytałeś rozdział 14. i włączyłeś obsługę
+					skryptów, ustawiając odpowiednią politykę ich wykonywania. Jeżeli jeszcze tego
+					nie zrobiłeś, wróć do rozdziału 17. i wykonaj zamieszczone tam ćwiczenia, tak
+					aby mieć możliwość uruchamiania skryptów w swojej powłoce PowerShell.
 
 			21.3. Parametryzowanie poleceń 336
 
+				Jeżeli zastanowisz się nad wielokrotnym wykonywaniem tych samych poleceń, możesz
+				zdać sobie sprawę, że jakiś fragment polecenia od czasu do czasu będzie musiał być zmodyfikowany.
+				Załóżmy na przykład, że chcesz udostępnić skrypt Get-DiskInventory.ps1
+				niektórym ze swoich współpracowników, którzy mogą mieć nieco mniejsze doświadczenie
+				w pracy z powłoką PowerShell. Nasze polecenie jest złożone, trudne do samodzielnego
+				napisania i uruchomienia, więc Twoi współpracownicy mogą docenić umieszczenie
+				go w znacznie łatwiejszym do uruchomienia skrypcie. Niestety nasz skrypt
+				działa tylko na komputerze lokalnym. Z pewnością można sobie wyobrazić, że niektórzy
+				z Twoich kolegów mogą zamiast tego chcieć uzyskać informację o dyskach z jednego
+				lub większej liczby komputerów zdalnych.
 
+					Jednym z rozwiązań jest poproszenie ich o otwarcie skryptu w edytorze tekstu i zmianę
+				wartości parametru -computername. Ale jest całkiem możliwe, że takie rozwiązanie nie
+				będzie dla nich komfortowe, nie będą się z tym dobrze czuli, no i jest spore prawdopodobieństwo,
+				że zmienią coś zupełnie innego i po prostu zepsują nasz skrypt. Lepiej zatem
+				byłoby zapewnić jakiś bardziej formalny sposób przekazania nazwy innego komputera
+				(lub zestawu takich nazw). Na tym etapie musisz zidentyfikować elementy, które mogą
+				wymagać zmiany po uruchomieniu skryptu, i zastąpić je odpowiednimi zmiennymi.
+
+					Na razie zmienną $computername ustawimy na wartość statyczną, żeby móc przetestować
+				działanie polecenia. Oto nasz poprawiony skrypt (zobacz listing 21.1):
+
+
+				---------------------------------------------------------------------
+				Listing 21.1. Get-DiskInventory.ps1 ze sparametryzowanym poleceniem
+				---------------------------------------------------------------------
+
+
+				Robimy tu trzy rzeczy, z których dwie są funkcjonalne, a jedna czysto kosmetyczna:
+
+					-> Dodajemy zmienną $computername i ustawiamy jej wartość na localhost . Zauważyliśmy,
+					że większość poleceń powłoki PowerShell, które pobierają nazwę komputera,
+					używa parametru o nazwie -computername, i chcemy powielić tę konwencję,
+					dlatego wybraliśmy tę, a nie inną nazwę zmiennej.
+
+					-> Zastępujemy wartość parametru -computername naszą zmienną . W tym momencie
+					skrypt powinien działać dokładnie tak samo jak wcześniej (uruchom skrypt
+					i upewnij się, że tak jest!), ponieważ zmiennej $computername nadajemy wartość
+					localhost, wskazującą na komputer lokalny.
+
+					-> Po nazwie parametru -computername i jego wartości umieszczamy znak kontynuacji
+					wiersza polecenia (odwrotny apostrof) , który unieważnia specjalne znaczenie
+					znaku powrotu karetki na końcu wiersza i informuje powłokę, że kolejny
+					wiersz jest dalszą częścią tego samego polecenia. Nie musisz tego robić, kiedy
+					wiersz kończy się znakiem potoku lub przecinkiem, ale aby dopasować listing do
+					wymogów tej książki, musieliśmy przełamać wiersz przed znakiem potoku, a to
+					zadziała tylko wtedy, gdy ostatnim znakiem w wierszu będzie odwrócony apostrof
+					(ang. backtick)!
+
+				Po wprowadzeniu wszystkich zmian po raz kolejny uruchamiamy skrypt i sprawdzamy,
+				czy nadal działa. Postępujemy tak zawsze po wprowadzeniu jakiejkolwiek zmiany, aby
+				upewnić się, że nie zrobiliśmy przypadkowej literówki lub nie popełniliśmy jakiegoś
+				innego głupiego błędu.
+
+-------------------------------------- tu skończyłem ---- 14.3.25r ---- str. 333 -> 337 ---
 
 			21.4. Tworzenie sparametryzowanego skryptu 337
+
+
+
 			21.5. Dokumentowanie skryptu 339
+
+
+
 			21.6. Jeden skrypt, jeden potok 340
+
+
+
 			21.7. Szybkie spojrzenie na zasięg 344
 			21.8. Ćwiczenia 346
 			21.9. Odpowiedzi 346
