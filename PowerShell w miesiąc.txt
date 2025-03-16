@@ -10936,11 +10936,53 @@ NOTATKI DO:
 				wartości 3. W ostatnim przypadku pomijamy parametr -computername, używając jego
 				domyślnej wartości localhost.
 
--------------------------------------- tu skończyłem ---- 16.3.25r ---- str. 337 -> 339 ---
-
 			21.5. Dokumentowanie skryptu 339
 
+				Tylko prawdziwie złośliwa osoba stworzy przydatny skrypt i nie powie nikomu, jak go
+				używać. Na szczęście powłoka PowerShell ułatwia dodawanie do skryptu komentarzy
+				objaśniających znaczenie poszczególnych elementów. W skryptach możesz umieszczać
+				typowe komentarze spotykane w kodach źródłowych wielu języków programowania,
+				ale jeżeli używasz pełnych nazw poleceń i parametrów, działanie poszczególnych elementów
+				skryptu będzie często oczywiste. Korzystając ze specjalnej składni komentarzy,
+				możesz jednak utworzyć tekst pomocy, która będzie naśladowała własne pliki pomocy
+				powłoki PowerShell.
 
+					Listing 21.4 pokazuje wygląd naszego skryptu po wprowadzeniu modyfikacji.
+
+
+				---------------------------------------------------------------------------
+				Listing 21.4. Dodawanie pomocy do skryptu Get-DiskInventory.ps1
+				---------------------------------------------------------------------------
+
+
+				Zwykle powłoka PowerShell ignoruje wszystko, co znajduje się w wierszu po znaku #,
+				z czego wynika, że znak # oznacza dalszą zawartość wiersza jako komentarz. Zamiast niego
+				używamy tutaj jednak znaczników bloku komentarza <# #>, ponieważ nasz komentarz
+				składa się z kilku wierszy i nie chcemy zaczynać każdego z nich od oddzielnego znaku #.
+
+					Teraz możemy przejść na chwilę do normalnej konsoli tekstowej powłoki PowerShell
+				i spróbować wyświetlić zawartość pomocy dla naszego skryptu. Aby to zrobić, wykonujemy
+				polecenie help .\Get-DiskInventory (i znów, jak pamiętasz, musimy podać
+				ścieżkę, ponieważ jest to skrypt, a nie wbudowane polecenie powłoki). Rysunek 21.2
+				pokazuje wyniki działania tego polecenia, które dowodzą, że powłoka PowerShell potrafi
+				przeanalizować takie komentarze i na ich podstawie utworzyć standardowy ekran pomocy.
+				Możemy nawet uruchomić polecenie help .\Get-DiskInventory -full, aby wyświetlić
+				pełną zawartość pomocy, w tym informacje o parametrach i przykład wywołania.
+				Rysunek 21.3 pokazuje wyniki działania takiego polecenia.
+
+
+				---------------------------------------------------------------------------
+				Rysunek 21.2. Wyświetlanie pomocy przy użyciu normalnego polecenia help
+				---------------------------------------------------------------------------
+
+
+				Takie specjalne komentarze, nazywane systemem pomocy opartej na komentarzach (ang.
+				comment-based help), muszą pojawić się na początku pliku skryptu. Oprócz znaczników
+				takich jak .DESCRIPTION, .SYNOPSIS i innych, z których korzystaliśmy, istnieje jeszcze
+				kilka dodatkowych słów kluczowych. Aby uzyskać ich pełną listę, uruchom polecenie
+				help about_comment_based_help.
+
+-------------------------------------- tu skończyłem ---- 16.3.25r ---- str. 339 -> 340 ---
 
 			21.6. Jeden skrypt, jeden potok 340
 
