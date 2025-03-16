@@ -10870,11 +10870,73 @@ NOTATKI DO:
 				upewnić się, że nie zrobiliśmy przypadkowej literówki lub nie popełniliśmy jakiegoś
 				innego głupiego błędu.
 
--------------------------------------- tu skończyłem ---- 14.3.25r ---- str. 333 -> 337 ---
-
 			21.4. Tworzenie sparametryzowanego skryptu 337
 
+				Teraz, gdy zidentyfikowaliśmy już elementy skryptu, które od czasu do czasu mogą się
+				zmieniać, musimy zapewnić innej osobie możliwość podawania nowych wartości dla
+				tych elementów. Musimy zatem zamienić naszą zmienną statyczną $computername na
+				pełnoprawny parametr wejściowy naszego skryptu.
+				Na szczęście powłoka PowerShell bardzo ułatwia takie zadanie (zobacz listing 21.2).
 
+
+				---------------------------------------------------------------------------
+				Listing 21.2. Get-DiskInventory.ps1 z parametrem wejściowym
+				---------------------------------------------------------------------------
+
+
+				Wszystko, co musimy zrobić, to dodanie bloku Param(), w którym umieszczamy deklarację
+				naszej zmiennej , co spowoduje, że zmienna $computername zostanie zdefiniowana jako
+				parametr wejściowy skryptu o wartości domyślnej localhost, która zostanie użyta w sytuacji,
+				kiedy skrypt będzie uruchamiany bez podania nazwy komputera. W praktyce nie
+				musisz podawać wartości domyślnej, ale dobrze to zrobić, gdy jest taka możliwość.
+
+					Wszystkie parametry zadeklarowane w taki sposób są zarówno nazwane, jak i pozycyjne,
+				co oznacza, że możemy teraz uruchomić skrypt z wiersza poleceń w dowolny z poniższych
+				sposobów:
+
+				PS C:\> .\Get-DiskInventory.ps1 server-r2
+				PS C:\> .\Get-DiskInventory.ps1 -computername server-r2
+				PS C:\> .\Get-DiskInventory.ps1 -comp server-r2
+
+				W pierwszym przypadku parametr ten jest używany jako pozycyjny — podajemy jego
+				wartość, a nie nazwę parametru. W drugim i trzecim wystąpieniu określamy nazwę parametru
+				i jego wartość, ale w trzeciej instancji skracamy tę nazwę zgodnie z normalnymi
+				regułami skracania nazw parametrów poleceń powłoki PowerShell. Zauważ, że
+				we wszystkich trzech przypadkach musimy określić ścieżkę do skryptu (.\, czyli bieżący
+				folder), ponieważ powłoka automatycznie nie sprawdza bieżącego katalogu w poszukiwaniu
+				skryptu.
+
+					W skrypcie możemy zdefiniować tyle parametrów, ile jest nam potrzebnych, oddzielając
+				je od siebie za pomocą przecinków. Załóżmy na przykład, że chcemy sparametryzować
+				kryteria filtrowania. Obecnie nasz skrypt wyświetla tylko dyski logiczne typu 3,
+				które reprezentują dyski stałe. Możemy to kryterium zmienić na parametr wejściowy,
+				jak pokazano na listingu 21.3.
+
+
+				---------------------------------------------------------------------------
+				Listing 21.3. Get-DiskInventory.ps1 z dodatkowym parametrem wejściowym
+				---------------------------------------------------------------------------
+
+
+				Zwróć uwagę, że wykorzystujemy zdolność powłoki PowerShell do zastępowania zmiennych
+				ich wartościami w znakach cudzysłowu (poznałeś tę sztuczkę w rozdziale 18.).
+
+					Możemy uruchomić ten skrypt w dowolny z trzech podanych wcześniej sposobów,
+				chociaż możemy też pominąć dowolny z parametrów, jeśli chcemy użyć jego wartości
+				domyślnej. Oto kilka przykładów wywołania:
+
+				PS C:\> .\Get-DiskInventory.ps1 server-r2 3
+				PS C:\> .\Get-DiskInventory.ps1 -comp server-r2 -drive 3
+				PS C:\> .\Get-DiskInventory.ps1 server-r2
+				PS C:\> .\Get-DiskInventory.ps1 -drive 3
+
+				W pierwszym przypadku określamy oba parametry w kolejności, w jakiej są zadeklarowane
+				w bloku Param(). W drugim wywołaniu podajemy skrócone nazwy obu parametrów.
+				Za trzecim razem całkowicie pomijamy parametr -drivetype, używając jego domyślnej
+				wartości 3. W ostatnim przypadku pomijamy parametr -computername, używając jego
+				domyślnej wartości localhost.
+
+-------------------------------------- tu skończyłem ---- 16.3.25r ---- str. 337 -> 339 ---
 
 			21.5. Dokumentowanie skryptu 339
 
