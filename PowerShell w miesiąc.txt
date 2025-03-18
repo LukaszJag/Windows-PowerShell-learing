@@ -10982,14 +10982,134 @@ NOTATKI DO:
 				kilka dodatkowych słów kluczowych. Aby uzyskać ich pełną listę, uruchom polecenie
 				help about_comment_based_help.
 
--------------------------------------- tu skończyłem ---- 16.3.25r ---- str. 339 -> 340 ---
-
 			21.6. Jeden skrypt, jeden potok 340
 
+				Zazwyczaj mówimy użytkownikom, że wszystko w skrypcie będzie działało dokładnie
+				tak, jakby poszczególne polecenia zostały ręcznie wpisane do powłoki lub jakby sekwencja
+				poleceń skryptu została skopiowana do schowka i wklejona do powłoki. To
+				jednak nie do końca jest prawda.
 
+
+				-----------------------------------------------------------------------------------------------------------------------------------------------------
+				Rysunek 21.3. Opcje polecenia help, takie jak -example, -detailed i -full, są w pełni obsługiwane również w przypadku pomocy opartej na komentarzach
+				-----------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+				Przyjrzyj się następującemu bardzo prostemu skryptowi:
+
+				Get-Process
+				Get-Service
+
+				Nasz skrypt składa się tylko z dwóch poleceń. Co się stanie, gdy będziesz w wierszu
+				powłoki wpisywał te polecenia ręcznie, naciskając po każdym z nich klawisz Enter?
+
+				ZRÓB TO SAM 
+					Spróbuj samodzielnie wykonywać opisane polecenia i sprawdź
+					wyniki ich działania (jest to bardzo długa lista, która zupełnie nie będzie pasować do
+					tej książki, a już na pewno nie zmieści się nawet na największym zrzucie ekranu).
+
+				Po uruchomieniu komend pojedynczo dla każdego z poleceń tworzony jest nowy potok.
+				Na końcu każdego potoku powłoka PowerShell sprawdza, jak należy sformatować
+				wyniki działania, i tworzy tabele, które niewątpliwie widziałeś na ekranie. Kluczowym
+				elementem jest to, że każde polecenie działa w oddzielnym potoku. Rysunek 21.4 ilustruje
+				taką sytuację: dwa całkowicie oddzielne polecenia, dwa osobne potoki, dwa procesy
+				formatowania i dwa różne zestawy wyników.
+
+					Być może myślisz, że mamy jakieś „zwarcie”, skoro poświęcamy tyle czasu, aby wyjaśnić
+				coś, co wydaje się najzupełniej oczywiste. Ale to naprawdę bardzo ważne. Oto co
+				się dzieje, gdy uruchamiasz te dwa polecenia osobno:
+
+					1. Uruchamiasz polecenie Get-Process.
+					2. Polecenie umieszcza obiekty procesu w potoku.
+					3. Potok kończy się w cmdletem Out-Default, który pobiera te obiekty.
+
+
+				-----------------------------------------------------------------------------------------------------------------------------------------------------
+				Rysunek 21.4. Dwa polecenia, dwa potoki i dwa zestawy wyników w jednym oknie konsoli
+				-----------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+					4. Out-Default przekazuje obiekty do cmdletu Out-Host, który wywołuje system formatowania
+					w celu utworzenia odpowiednio sformatowanego tekstu reprezentującego
+					wyniki działania (dowiedziałeś się o tym w rozdziale 10.).
+
+					5. Tekst jest wyświetlany na ekranie.
+
+					6. Uruchamiasz polecenie Get-Service.
+
+					7. Polecenie umieszcza obiekty usługi w potoku.
+
+					8. Potok kończy się w cmdletem Out-Default, który pobiera te obiekty.
+
+					9. Out-Default przekazuje obiekty do cmdletu Out-Host, który wywołuje system
+					formatowania w celu utworzenia odpowiednio sformatowanego tekstu reprezentującego
+					wyniki działania.
+
+					10. Wyniki są wyświetlane na ekranie.
+
+				Teraz patrzysz na ekran zawierający wyniki działania dwóch poleceń. Chcielibyśmy,
+				abyś umieścił te dwa polecenia w pliku skryptu. Nazwij go Test.ps1 lub podobnie. Zanim
+				jednak uruchomisz ten skrypt, skopiuj oba polecenia do schowka systemowego.
+				W edytorze środowiska ISE można to zrobić, podświetlając oba wiersze tekstu jednocześnie
+				i naciskając kombinację klawiszy Ctrl+C.
+
+					Mając oba polecenia w schowku, przejdź do hosta konsoli powłoki PowerShell i wklej
+				je w wierszu poleceń powłoki. Teoretycznie w obu przypadkach polecenia powinny
+				wykonywać dokładnie to samo, ponieważ znaki powrotu karetki również zostaną przeklejone,
+				czyli ponownie uruchamiasz dwa różne polecenia w dwóch oddzielnych potokach.
+
+					Teraz wróć do środowiska ISE i uruchom nasz prosty skrypt. Otrzymałeś inne wyniki,
+				prawda? Dlaczego tak się stało?
+
+					W powłoce PowerShell każde polecenie wykonuje się w ramach jednego potoku, a to
+				obejmuje również skrypty. W skrypcie każde polecenie, które generuje na wyjściu dane,
+				będzie zapisywać je do jednego i tego samego potoku, tego, w którym działa sam skrypt.
+				Spójrz na rysunek 21.5. Spróbujemy wyjaśnić, co się tam dzieje:
+
+
+				-----------------------------------------------------------------------------------------------------------------------------------------------------
+				Rysunek 21.5. Wszystkie polecenia w skrypcie wykorzystują jeden potok danych
+				-----------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+					1. Skrypt uruchamia polecenie Get-Process.
+
+					2. Polecenie umieszcza obiekty procesu w potoku.
+
+					3. Skrypt uruchamia polecenie Get-Service.
+
+					4. Polecenie umieszcza obiekty usługi w potoku.
+
+					5. Potok kończy się cmdletem Out-Default, który zbiera oba rodzaje obiektów.
+
+					6. Out-Default przekazuje obiekty do cmdletu Out-Host, który wywołuje system
+					formatowania w celu utworzenia odpowiednio sformatowanego tekstu reprezentującego
+					wyniki działania.
+
+					7. Ponieważ obiekty Process były pierwsze, system formatowania powłoki wybiera
+					format odpowiedni dla procesów, dlatego obiekty procesów wyglądają najzupełniej
+					normalnie. Ale wtedy powłoka przechodzi do wyświetlania obiektów usługi
+					i nie może utworzyć zupełnie nowej tabeli, więc dla obiektów usług formatowanie
+					kończy się utworzeniem listy.
+
+					8. Wyniki działania pojawiają się na ekranie.
+
+				Różnica w wyglądzie wyników działania występuje, ponieważ nasz skrypt zapisuje dwa
+				rodzaje obiektów do pojedynczego potoku. Jest to bardzo ważna różnica między uruchamianiem
+				poleceń ze skryptu a uruchamianiem ich ręcznie: w skrypcie masz do dyspozycji
+				tylko jeden potok. W normalnych warunkach Twoje skrypty powinny wyprowadzać
+				tylko jeden rodzaj obiektów, aby powłoka PowerShell mogła tworzyć rozsądnie
+				wyglądające wyniki działania.
+
+-------------------------------------- tu skończyłem ---- 18.3.25r ---- str. 340 -> 343 ---
 
 			21.7. Szybkie spojrzenie na zasięg 344
+
+
+
 			21.8. Ćwiczenia 346
+
+
 			21.9. Odpowiedzi 346
 
 
