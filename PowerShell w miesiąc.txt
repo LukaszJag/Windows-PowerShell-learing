@@ -11101,13 +11101,131 @@ NOTATKI DO:
 				tylko jeden rodzaj obiektów, aby powłoka PowerShell mogła tworzyć rozsądnie
 				wyglądające wyniki działania.
 
--------------------------------------- tu skończyłem ---- 18.3.25r ---- str. 340 -> 343 ---
-
 			21.7. Szybkie spojrzenie na zasięg 344
 
+				Ostatnim tematem, który musimy omówić, są zasięgi (ang. scope). Zasięgi są pewną
+				formą kontenera określającego dostępność niektórych typów elementów powłoki PowerShell,
+				głównie aliasów, zmiennych i funkcji.
+
+					Sama powłoka ma zasięg najwyższego poziomu, co nazywamy zasięgiem globalnym
+				(ang. global scope). Po uruchomieniu skryptu tworzony jest dla niego nowy zasięg, nazywany
+				zasięgiem skryptu (ang. script scope). Zasięg skryptu jest zależny od zasięgu
+				globalnego i mówimy, że jest elementem podrzędnym (ang. child) zasięgu globalnego,
+				który jest elementem nadrzędnym (ang. parent) zasięgu skryptu. Funkcje również
+				mają swój prywatny zasięg (ang. private scope).
+
+					Rysunek 21.6 ilustruje relacje zasięgów, z globalnym zasięgiem zawierającym elementy
+				podrzędne, które posiadają swoje elementy podrzędne i tak dalej.
 
 
+				--------------------------------------------------------------
+				Rysunek 21.6. Zasięg globalny, skrypty i funkcje (prywatne)
+				--------------------------------------------------------------
+
+
+				Zasięg istnieje tylko tak długo, jak długo jest potrzebny do wykonania tego, co się w nim
+				znajduje. Globalny zasięg istnieje tylko podczas działania powłoki PowerShell, zasięg
+				skryptu istnieje tylko podczas działania tego skryptu i tak dalej. Gdy cokolwiek to jest,
+				przestaje działać, powiązany z tym elementem zasięg znika, zabierając ze sobą wszystko.
+				Powłoka PowerShell ma specyficzne — i czasami mylące — reguły dla elementów
+				o ustalonym zasięgu, takich jak aliasy, zmienne i funkcje, ale główna zasada jest taka: jeżeli
+				próbujesz uzyskać dostęp do elementu o określonym zasięgu, powłoka PowerShell sprawdza,
+				czy element ten istnieje w bieżącym zasięgu. Jeżeli nie, powłoka PowerShell sprawdza,
+				czy taki element istnieje w zasięgu elementu nadrzędnego bieżącego zasięgu, i kontynuuje
+				przechodzenie w górę drzewa hierarchii aż do osiągnięcia zasięgu globalnego.
+
+				ZRÓB TO SAM 
+					Aby uzyskać poprawne wyniki, powinieneś bardzo dokładnie
+					i uważnie wykonać czynności opisane poniżej.
+
+				Zobaczmy to w działaniu. Wykonaj następujące kroki:
+
+					1. Zamknij wszystkie otwarte okna powłoki PowerShell lub środowiska PowerShell
+					ISE, tak aby można było rozpocząć od zera.
+
+					2. Otwórz nowe okno powłoki PowerShell i nowe okno środowiska PowerShell
+					ISE.
+
+					3. W ISE utwórz skrypt zawierający jeden wiersz: Write $x.
+
+					4. Zapisz skrypt jako C:\Scope.ps1.
+
+					5. W zwykłym oknie powłoki PowerShell uruchom skrypt za pomocą polecenia
+					C:\Scope. Nie powinieneś zobaczyć żadnych wyników. Po uruchomieniu skryptu
+					tworzony jest dla niego nowy zasięg. Zmienna $x nie istnieje w tym zasięgu,
+					więc powłoka PowerShell przechodzi do zasięgu nadrzędnego — czyli zasięgu
+					globalnego — aby sprawdzić, czy istnieje tam zmienna $x. Tam też nie ma takiej
+					zmiennej, więc powłoka PowerShell decyduje, że zmienna $x jest pusta, i wyświetla
+					to (czyli nic) jako wynik.
+
+					6. W normalnym oknie powłoki PowerShell uruchom polecenie $x = 4. Następnie
+					uruchom ponownie skrypt C:\Scope. Tym razem jako wynik działania skryptu
+					powinieneś zobaczyć 4. Zmienna $x nadal nie jest zdefiniowana w zasięgu skryptu,
+					ale powłoka PowerShell może ją znaleźć w zasięgu globalnym, więc skrypt używa
+					tej wartości.
+
+					7. W środowisku ISE wstaw wiersz $x = 10 na początek skryptu (przed istniejącym
+					poleceniem Write) i zapisz skrypt.
+
+					8. W normalnym oknie powłoki PowerShell uruchom ponownie skrypt C:\Scope.
+					Tym razem jako wynik działania zobaczysz liczbę 10. Dzieje się tak dlatego, że
+					zmienna $x jest zdefiniowana w zasięgu skryptu i powłoka nie musi jej szukać
+					w zasięgu globalnym. Teraz wpisz $x w wierszu poleceń powłoki. Zobaczysz
+					liczbę 4, co udowadnia, że wartość zmiennej $x w zasięgu skryptu nie ma wpływu
+					na wartość $x w zasięgu globalnym.
+
+				Jedną z ważnych koncepcji jest to, że gdy w danym zasięgu definiujemy zmienną, alias
+				lub funkcję, zasięg ten traci dostęp do zmiennych, aliasów lub funkcji o tej samej nazwie
+				w zasięgu nadrzędnym. Powłoka PowerShell będzie zawsze starała się używać
+				elementów zdefiniowanych lokalnie. Na przykład jeżeli umieścisz polecenie New-Alias
+				Dir Get-Service w skrypcie, to wywołanie w takim skrypcie aliasu Dir uruchomi polecenie
+				Get-Service zamiast zwykłego Get-ChildItem (w rzeczywistości powłoka prawdopodobnie
+				nie pozwoli Ci tego zrobić, ponieważ chroni wbudowane aliasy przed ponownym
+				zdefiniowaniem). Przez zdefiniowanie aliasu w zasięgu skryptu uniemożliwisz
+				powłoce przejście do zasięgu nadrzędnego i znalezienie normalnego, domyślnego polecenia
+				Dir. Oczywiście redefinicja polecenia Dir dla skryptu będzie aktywna tylko w czasie
+				działania tego skryptu, a domyślne polecenie Dir zdefiniowane w zasięgu globalnym
+				pozostanie nienaruszone.
+
+					Zagadnienia związane z zasięgami mogą łatwo wprowadzać Cię w błąd. Najprościej
+				możesz uniknąć nieporozumień, nie polegając nigdy na elementach znajdujących się
+				w innym zasięgu niż bieżący. Zanim więc spróbujesz uzyskać dostęp do zmiennej w skrypcie,
+				upewnij się, że jej wartość została już przypisana w ramach tego samego zasięgu.
+				Jednym ze sposobów jest użycie parametrów w bloku Param(), a ponadto istnieje wiele
+				innych sposobów na przypisanie wartości i obiektów do zmiennej.
+
+-------------------------------------- tu skończyłem ---- 19.3.25r ---- str. 343 -> 346 ---
+Potrzebne do ćwiczeń(How to Wait for a Command to Finish in PowerShell? )
+https://www.sharepointdiary.com/2022/03/powershell-wait-for-command-to-finish.html
+-------------------------------------------------------------------------------------------
 			21.8. Ćwiczenia 346
+
+UWAGA 
+	Do wykonania opisanych niżej ćwiczeń potrzebny Ci będzie dowolny
+	komputer z zainstalowaną powłoką PowerShell w wersji 3 lub nowszej.
+
+Poniżej zamieszczamy polecenie, które powinieneś umieścić w skrypcie. Następnie
+powinieneś zidentyfikować wszelkie sparametryzowane elementy, takie jak nazwa komputera.
+Twój końcowy skrypt powinien zawierać definicję odpowiedniego parametru
+oraz pomoc opartą na komentarzach. Uruchom skrypt, aby go przetestować, i użyj polecenia
+help, aby upewnić się, że treść pomocy opartej na komentarzach działa poprawnie.
+Aby uzyskać więcej informacji, nie zapomnij przeczytać plików pomocy wymienionych
+w tym rozdziale.
+
+	A oto nasze polecenie:
+
+Get-WmiObject Win32_LogicalDisk -comp $env:computername -filter "drivetype=3" | Where { ($_.FreeSpace / $_.Size) -lt .1 } | Select -Property DeviceID,FreeSpace,Size
+
+Podpowiedź: powinieneś sparametryzować co najmniej dwa elementy. Nasze polecenie
+ma na celu wyświetlenie wszystkich dysków, które mają mniejszą niż podana ilość
+wolnego miejsca. Oczywiście nie zawsze będziesz chciał sprawdzać tylko komputer lokalny
+localhost (w naszym przykładzie używamy „powershellowego” odpowiednika
+zmiennej systemowej %computername%) i powinieneś mieć również możliwość zmiany
+wielkości progowej ilości miejsca na dysku (domyślnie 10%). Możesz również sparametryzować
+typ napędu (tutaj 3), ale na potrzeby tego ćwiczenia pozostaw ten element na
+stałe z wartością 3.
+
+
 
 
 			21.9. Odpowiedzi 346
