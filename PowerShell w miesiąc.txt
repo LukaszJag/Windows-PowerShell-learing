@@ -11194,41 +11194,133 @@ NOTATKI DO:
 				Jednym ze sposobów jest użycie parametrów w bloku Param(), a ponadto istnieje wiele
 				innych sposobów na przypisanie wartości i obiektów do zmiennej.
 
--------------------------------------- tu skończyłem ---- 19.3.25r ---- str. 343 -> 346 ---
-Potrzebne do ćwiczeń(How to Wait for a Command to Finish in PowerShell? )
-https://www.sharepointdiary.com/2022/03/powershell-wait-for-command-to-finish.html
--------------------------------------------------------------------------------------------
+
 			21.8. Ćwiczenia 346
 
-UWAGA 
-	Do wykonania opisanych niżej ćwiczeń potrzebny Ci będzie dowolny
-	komputer z zainstalowaną powłoką PowerShell w wersji 3 lub nowszej.
+				UWAGA 
+					Do wykonania opisanych niżej ćwiczeń potrzebny Ci będzie dowolny
+					komputer z zainstalowaną powłoką PowerShell w wersji 3 lub nowszej.
 
-Poniżej zamieszczamy polecenie, które powinieneś umieścić w skrypcie. Następnie
-powinieneś zidentyfikować wszelkie sparametryzowane elementy, takie jak nazwa komputera.
-Twój końcowy skrypt powinien zawierać definicję odpowiedniego parametru
-oraz pomoc opartą na komentarzach. Uruchom skrypt, aby go przetestować, i użyj polecenia
-help, aby upewnić się, że treść pomocy opartej na komentarzach działa poprawnie.
-Aby uzyskać więcej informacji, nie zapomnij przeczytać plików pomocy wymienionych
-w tym rozdziale.
+				Poniżej zamieszczamy polecenie, które powinieneś umieścić w skrypcie. Następnie
+				powinieneś zidentyfikować wszelkie sparametryzowane elementy, takie jak nazwa komputera.
+				Twój końcowy skrypt powinien zawierać definicję odpowiedniego parametru
+				oraz pomoc opartą na komentarzach. Uruchom skrypt, aby go przetestować, i użyj polecenia
+				help, aby upewnić się, że treść pomocy opartej na komentarzach działa poprawnie.
+				Aby uzyskać więcej informacji, nie zapomnij przeczytać plików pomocy wymienionych
+				w tym rozdziale.
 
-	A oto nasze polecenie:
+					A oto nasze polecenie:
 
-Get-WmiObject Win32_LogicalDisk -comp $env:computername -filter "drivetype=3" | Where { ($_.FreeSpace / $_.Size) -lt .1 } | Select -Property DeviceID,FreeSpace,Size
+				Get-WmiObject Win32_LogicalDisk -comp $env:computername -filter "drivetype=3" | Where { ($_.FreeSpace / $_.Size) -lt .1 } | Select -Property DeviceID,FreeSpace,Size
 
-Podpowiedź: powinieneś sparametryzować co najmniej dwa elementy. Nasze polecenie
-ma na celu wyświetlenie wszystkich dysków, które mają mniejszą niż podana ilość
-wolnego miejsca. Oczywiście nie zawsze będziesz chciał sprawdzać tylko komputer lokalny
-localhost (w naszym przykładzie używamy „powershellowego” odpowiednika
-zmiennej systemowej %computername%) i powinieneś mieć również możliwość zmiany
-wielkości progowej ilości miejsca na dysku (domyślnie 10%). Możesz również sparametryzować
-typ napędu (tutaj 3), ale na potrzeby tego ćwiczenia pozostaw ten element na
-stałe z wartością 3.
+				Podpowiedź: powinieneś sparametryzować co najmniej dwa elementy. Nasze polecenie
+				ma na celu wyświetlenie wszystkich dysków, które mają mniejszą niż podana ilość
+				wolnego miejsca. Oczywiście nie zawsze będziesz chciał sprawdzać tylko komputer lokalny
+				localhost (w naszym przykładzie używamy „powershellowego” odpowiednika
+				zmiennej systemowej %computername%) i powinieneś mieć również możliwość zmiany
+				wielkości progowej ilości miejsca na dysku (domyślnie 10%). Możesz również sparametryzować
+				typ napędu (tutaj 3), ale na potrzeby tego ćwiczenia pozostaw ten element na
+				stałe z wartością 3.
 
+			21.8.1 Moja odpowiedź
 
+				Moja odpowiedz znajduje się w Test\Chapter-21\exercise-1.1.ps1
 
+				<#
+					.SYNOPSIS
+					exercise1.1 get disks on chosen computer filter by procent of free space
+					.DESCRIPTION
+
+					exercise1.1 get disks uses WMI to retrieve the Win32_LogicalDisk instances from computer.
+					It displays filter by procent of free space each disk's drive letter, free space, total size, and percentage of free space.
+
+					.PARAMETER computername
+					The computer name to query. Default: Localhost.
+
+					.PARAMETER preferdrivetype
+					The drive type to query. See Win32_LogicalDisk documentation for values. 3 is a fixed disk, and is the default.
+
+					.PARAMETER percentoffreespace
+					The percentoffreespace define maximal percent of free space on logical disk. Deafault: 10.
+					.EXAMPLE
+					Get-WmiObject Win32_LogicalDisk -comp $env:COMPUTERNAME -filter "drivetype=3" | Where { ($_.FreeSpace / $_.Size) -lt .1 } | Select -Property DeviceID,FreeSpace,Size
+					#>
+
+					param (
+					$computername = 'localhost',
+					$preferdrivetype = 3,
+					$percentoffreespace = 10
+					)
+
+					# Convert minimum percent free
+					$minpercent = $MinimumPercentFree/100
+
+					Get-WmiObject Win32_LogicalDisk -comp $computername -filter "drivetype=$preferdrivetype" |
+					 Where { ($_.FreeSpace / $_.Size -lt $percentoffreespace) } |
+					  Select -Property DeviceID,FreeSpace,Size
 
 			21.9. Odpowiedzi 346
+
+				<#
+				.Synopsis
+				Get drives based on percentage free space
+				.Description
+				This command will get all local drives that have less than the specified percentage of free space available.
+				.Parameter Computername
+				The name of the computer to check. The default is localhost.
+				.Parameter MinimumPercentFree
+				The minimum percent free diskspace. This is the threshhold. The default value is 10. Enter a number between 1 and
+				100.
+				.Example
+				PS C:\> Get-Disk -minimum 20
+
+				Find all disks on the local computer with less than 20% free space.
+				.Example
+				PS C:\> Get-Disk -comp SERVER02 -minimum 25
+
+				Find all local disks on SERVER02 with less than 25% free space.
+				#>
+
+
+				Param (
+				$Computername='localhost',
+				$MinimumPercentFree=10
+				)
+
+				# Convert minimum percent free
+				$minpercent = $MinimumPercentFree/100
+
+				Get-WmiObject –class Win32_LogicalDisk –computername $computername -filter "drivetype=3" |
+				Where { $_.FreeSpace / $_.Size –lt $minpercent } |
+				Select –Property DeviceID,FreeSpace,Size
+
+		Rozdział 22. Ulepszanie sparametryzowanego skryptu 349
+
+				W poprzednim rozdziale utworzyliśmy całkiem fajny skrypt, który następne został sparametryzowany.
+				Idea takiego skryptu polega na tym, że inny użytkownik może go uruchomić
+				bez konieczności modyfikowania jego zawartości. Użytkownicy skryptów dostarczają
+				dane wejściowe za pośrednictwem odpowiednio przygotowanego interfejsu — czyli
+				parametrów wywołania skryptu — i to wszystko, co mogą w nim „zmienić”. W tym
+				rozdziale zamierzamy pójść nieco dalej.
+
+-------------------------------------- tu skończyłem ---- 21.3.25r ---- str. 346 -> 349 ---
+
+			22.1. Skrypt bazowy 349
+
+
+
+			22.2. Zmuszamy powłokę PowerShell do ciężkiej pracy 350
+			
+
+
+			22.3. Definiowanie parametrów obligatoryjnych 351
+			22.4. Dodawanie aliasów parametrów 354
+			22.5. Sprawdzanie poprawności wartości parametru 355
+			22.6. Wyświetlanie szczegółowych wyników działania 356
+			22.7. Ćwiczenia 358
+			22.8. Odpowiedzi 358
+
+
 
 
 
