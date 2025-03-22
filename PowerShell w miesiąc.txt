@@ -11303,11 +11303,65 @@ NOTATKI DO:
 				parametrów wywołania skryptu — i to wszystko, co mogą w nim „zmienić”. W tym
 				rozdziale zamierzamy pójść nieco dalej.
 
--------------------------------------- tu skończyłem ---- 21.3.25r ---- str. 346 -> 349 ---
-
 			22.1. Skrypt bazowy 349
 
+				Aby upewnić się, że rozpoczynamy dyskusję w tym samym miejscu, przyjmujemy założenie,
+				że punktem wyjścia do naszych rozważań będzie skrypt przedstawiony na listingu
+				22.1. Skrypt zawiera sekcję pomocy opartej na komentarzach, dwa parametry
+				wejściowe i polecenie, które je wykorzystuje. W porównaniu z poprzednim rozdziałem
+				wprowadziliśmy do skryptu jedną niewielką zmianę — wynikiem jego działania są teraz
+				wybrane obiekty, a nie sformatowana tabela.
 
+				Listing 22.1. Skrypt bazowy: Get-DiskInventory.ps1
+
+				<#
+				.SYNOPSIS
+				Get-DiskInventory retrieves logical disk information from one or
+				more computers.
+				.DESCRIPTION
+				Get-DiskInventory uses WMI to retrieve the Win32_LogicalDisk
+				instances from one or more computers. It displays each disk's
+				drive letter, free space, total size, and percentage of free
+				space
+				.PARAMETER computername
+				The computer name, or names, to query. Default: Localhost.
+				.PARAMETER drivetype
+				The drive type to query. See Win32_LogicalDisk documentation
+				for values. 3 is a fixed disk, and is the default.
+				.EXAMPLE
+				Get-DiskInventory -computername SERVER-R2 -drivetype 3
+				#>
+				param (
+				$computername = 'localhost',
+				$drivetype = 3
+				)
+				Get-WmiObject -class Win32_LogicalDisk -computername $computername `
+				-filter "drivetype=$drivetype" |
+				Sort-Object -property DeviceID |
+				Select-Object -property DeviceID,
+				@{name='FreeSpace(MB)';expression={$_.FreeSpace / 1MB -as [int]}},
+				@{name='Size(GB';expression={$_.Size / 1GB -as [int]}},
+				@{name='%Free';expression={$_.FreeSpace / $_.Size * 100 -as [int]}}
+
+				Dlaczego zamiast polecenia Format-Table użyliśmy Select-Object? Po prostu wychodzimy
+				z założenia, że tworzenie skryptu, który generuje wstępnie sformatowane dane
+				wyjściowe, jest złym pomysłem. Przykładowo, użytkownik, który potrzebuje danych
+				wyjściowych w formacie CSV, z pewnością nie będzie zadowolony ze skryptu, który
+				generuje wyniki w postaci ładnie sformatowanych tabelek. Dzięki wprowadzeniu takiej
+				zmiany możemy uruchomić nasz skrypt i uzyskać wyniki w formacie odpowiednim do
+				potrzeb. Aby uzyskać wyniki w postaci tabeli, możesz użyć następującego polecenia:
+
+				PS C:\> .\Get-DiskInventory | Format-Table
+
+				Jeżeli potrzebne Ci są wyniki w formacie CSV, możesz zastosować takie oto polecenie:
+
+				PS C:\> .\Get-DiskInventory | Export-CSV disks.csv
+
+				Cała zaleta takiego rozwiązania polega na tym, że dzięki wyprowadzaniu na wyjście
+				obiektów (za pomocą polecenia Select-Object) zamiast sformatowanego tekstu, na dłuższą
+				metę nasz skrypt staje się znacznie bardziej elastyczny.
+
+-------------------------------------- tu skończyłem ---- 22.3.25r ---- str. 349 -> 350 ---
 
 			22.2. Zmuszamy powłokę PowerShell do ciężkiej pracy 350
 			
