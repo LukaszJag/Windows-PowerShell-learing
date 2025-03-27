@@ -11361,15 +11361,241 @@ NOTATKI DO:
 				obiektów (za pomocą polecenia Select-Object) zamiast sformatowanego tekstu, na dłuższą
 				metę nasz skrypt staje się znacznie bardziej elastyczny.
 
--------------------------------------- tu skończyłem ---- 22.3.25r ---- str. 349 -> 350 ---
-
 			22.2. Zmuszamy powłokę PowerShell do ciężkiej pracy 350
 			
+				Teraz zamierzamy użyć trochę magii powłoki PowerShell, dodając do naszego skryptu
+				jeden wiersz. Ta pozornie błaha zmiana z technicznego punktu widzenia zmienia nasz
+				prosty skrypt w skrypt zaawansowany, który pozwala na korzystanie z całego szeregu
+				przydatnych możliwości powłoki PowerShell. Na poniższym listingu zamieszczamy
+				zaktualizowaną wersję skryptu (zobacz listing 22.2).
 
+				Listing 22.2. Zamiana Get-DiskInventory.ps1 na skrypt zaawansowany
+
+				<#
+				.SYNOPSIS
+				Get-DiskInventory retrieves logical disk information from one or
+				more computers.
+				.DESCRIPTION
+				Get-DiskInventory uses WMI to retrieve the Win32_LogicalDisk
+				instances from one or more computers. It displays each disk's
+				drive letter, free space, total size, and percentage of free
+				space.
+				.PARAMETER computername
+				The computer name, or names, to query. Default: Localhost.
+				.PARAMETER drivetype
+				The drive type to query. See Win32_LogicalDisk documentation
+				for values. 3 is a fixed disk, and is the default.
+				.EXAMPLE
+				Get-DiskInventory -computername SERVER-R2 -drivetype 3
+				#>[BP1]
+				[CmdletBinding()]
+				param (
+				$computername = 'localhost',
+				$drivetype = 3
+				)
+				Get-WmiObject -class Win32_LogicalDisk -computername $computername `
+				-filter "drivetype=$drivetype" |
+				Sort-Object -property DeviceID |
+				Select-Object -property DeviceID,
+				@{name='FreeSpace(MB)';expression={$_.FreeSpace / 1MB -as [int]}},
+				@{name='Size(GB';expression={$_.Size / 1GB -as [int]}},
+				@{name='%Free';expression={$_.FreeSpace / $_.Size * 100 -as [int]}}
+
+				Ważne jest, aby dyrektywa [CmdletBinding()] była pierwszym wierszem skryptu po sekcji
+				pomocy opartej na komentarzach, ponieważ powłoka PowerShell będzie go szukać tylko
+				w tym miejscu. Po wprowadzeniu tej zmiany skrypt dalej będzie działał normalnie, ale
+				dodając ten wiersz kodu, włączamy kilka fajnych funkcji, które omówimy już za chwilę.
 
 			22.3. Definiowanie parametrów obligatoryjnych 351
+
+				Jesteśmy trochę niezadowoleni z naszego skryptu w jego obecnej formie, ponieważ zapewnia
+				on domyślną wartość parametru -ComputerName — a nie jesteśmy pewni, czy jest
+				ona naprawdę potrzebna. Zamiast polegać na ustawieniu domyślnym, lepiej będzie, jeżeli
+				poprosimy użytkownika o podanie tej wartości. Na szczęście powłoka PowerShell
+				ułatwia wykonanie takiej zmiany — wystarczy dodać tylko jeden wiersz kodu, tak jak
+				pokazano na następnym listingu (zobacz listing 22.3).
+
+				Listing 22.3. Definiowanie obligatoryjnego parametru wywołania skryptu
+				Get-DiskInventory.ps1
+					
+					<#
+					.SYNOPSIS
+					Get-DiskInventory retrieves logical disk information from one or
+					more computers.
+					.DESCRIPTION
+					Get-DiskInventory uses WMI to retrieve the Win32_LogicalDisk
+					instances from one or more computers. It displays each disk's
+					drive letter, free space, total size, and percentage of free
+					space.
+					.PARAMETER computername
+					The computer name, or names, to query. Default: Localhost.
+					.PARAMETER drivetype
+					The drive type to query. See Win32_LogicalDisk documentation
+					for values. 3 is a fixed disk, and is the default.
+					.EXAMPLE
+					Get-DiskInventory -computername SERVER-R2 -drivetype 3
+					#>[BP2]
+					[CmdletBinding()]
+					param (
+					[Parameter(Mandatory=$True)]
+					[string]$computername,
+					[int]$drivetype = 3
+					)
+					Get-WmiObject -class Win32_LogicalDisk -computername $computername `
+					-filter "drivetype=$drivetype" |
+					Sort-Object -property DeviceID |
+					Select-Object -property DeviceID,
+					@{name='FreeSpace(MB)';expression={$_.FreeSpace / 1MB -as [int]}},
+					@{name='Size(GB';expression={$_.Size / 1GB -as [int]}},
+					@{name='%Free';expression={$_.FreeSpace / $_.Size * 100 -as [int]}}
+
+
+				Dla zainteresowanych
+
+					Kiedy inny użytkownik uruchomi Twój skrypt, ale nie wpisze obligatoryjnego parametru
+					wywołania, powłoka PowerShell poprosi go o to. Istnieją dwa sposoby, aby znaki zachęty
+					powłoki PowerShell były bardziej zrozumiałe dla użytkownika.
+					Przede wszystkim powinieneś użyć odpowiedniej nazwy parametru. Monitowanie użytkownika
+					o podanie wartości parametru comp nie jest tak pomocne, jak prośba o podanie nazwy komputera
+					dla parametru computername; z tego względu powinieneś stosować nazwy parametrów,
+					które są opisowe i spójne z innymi parametrami poleceń powłoki PowerShell.
+					W razie potrzeby możesz również dodać pomocniczy komunikat:
+					[Parametr (Mandatory = $ True, HelpMessage = "Wprowadź nazwę komputera")
+					Niektóre hosty powłoki PowerShell wyświetlają taki komunikat jako część monitu, dzięki
+					czemu całość staje się jeszcze bardziej czytelna dla użytkownika. Niestety nie każda aplikacja
+					hosta będzie używać tego atrybutu, więc nie powinieneś przejmować się, jeżeli podczas
+					testowania skryptu ten komunikat nie zawsze będzie widoczny. Tak czy inaczej, w naszych
+					skryptach zawsze staramy się dołączać takie komunikaty, zwłaszcza jeżeli z danego
+					skryptu ma z założenia korzystać wielu użytkowników — to nigdy nie zaszkodzi. Aby jednak
+					zachować zwięzłość omawianego przykładu, w kodzie źródłowym naszego skryptu
+					tym razem pominiemy komunikat HelpMessage.
+
+				Dodanie do naszego parametru tylko tego jednego dekoratora (ang. decorator), [Parametr
+				(Mandatory = $ True)], sprawi, że powłoka PowerShell automatycznie poprosi o podanie
+				nazwy komputera, jeżeli użytkownik uruchamiający skrypt zapomni jej podać. Aby
+				jeszcze bardziej ułatwić powłoce zadanie, zdefiniowaliśmy dla obu parametrów wywołania
+				oczekiwany typ danych: [string] dla parametru -computername oraz [int] (liczba
+				całkowita) dla parametru -drivetype.
+
+					Dodawanie tego rodzaju atrybutów do parametrów wywołania skryptu może być
+				nieco mylące, więc przyjrzyjmy się bliżej składni bloku Param(), która została przedstawiona
+				na rysunku 22.1.
+
+
+				----------------------------------------
+				Rysunek 22.1. Składnia bloku Param()
+				----------------------------------------
+
+
+				Poniżej zamieszczamy zestawienie kilku najważniejszych spraw, o których powinieneś
+				pamiętać:
+
+					--> Wszystkie parametry wywołania skryptu znajdują się wewnątrz nawiasów bloku
+					Param().
+
+					--> Pojedynczy parametr może składać się z wielu dekoratorów, które można umieścić
+					w jednym wierszu kodu lub rozłożyć na wiele wierszy, jak to pokazano na
+					rysunku 22.1. Naszym zdaniem użycie wielu wierszy powoduje, że definicja parametru
+					jest bardziej czytelna, ale w sumie najważniejsze jest to, że wszystkie dekoratory
+					mamy w jednym miejscu. W tym przykładzie atrybut Mandatory modyfikuje
+					tylko parametr -computerName i nie ma żadnego wpływu na parametr -drivetype.
+
+					--> Po każdej nazwie parametru (oprócz ostatniego) wstawiamy przecinek.
+
+					--> Aby zwiększyć czytelność bloku parametrów, pomiędzy definicjami parametrów
+					możemy wstawiać pusty wiersz. Ułatwia to wizualne odseparowanie od siebie
+					poszczególnych definicji parametrów i powoduje, że blok Param() jest łatwiejszy
+					do przeanalizowania.
+
+					--> Wszystkie parametry definiujemy tak, jakby były zmiennymi — w tym przypadku
+					$computername i $drivetype — ale użytkownik uruchamiający ten skrypt będzie
+					je traktował jak normalne parametry wywołania polecenia powłoki PowerShell,
+					takie jak -computername i -drivetype.
+
+				ZRÓB TO SAM 
+				Zapisz w pliku skrypt przedstawiony na listingu 22.3 i następnie
+				spróbuj uruchomić go w powłoce. Nie podawaj parametru -computername i zobacz,
+				jak powłoka PowerShell zareaguje, wyświetlając prośbę o podanie wartości
+				tego parametru.
+
 			22.4. Dodawanie aliasów parametrów 354
+
+				Czy parametr computername jest pierwszą rzeczą, która przychodzi Ci do głowy, kiedy myślisz
+				o nazwach komputerów? Prawdopodobnie nie. Użyliśmy -computerName jako naszej
+				nazwy parametru, ponieważ jest ona spójna z nazwą podobnych parametrów innych
+				poleceń powłoki PowerShell. Jeżeli przyjrzysz się poleceniom takim jak Get-Service,
+				Get-WmiObject czy Get-Process, wszędzie tam znajdziesz parametr -computerName i dlatego
+				tworząc nasz skrypt, poszliśmy tą samą drogą.
+
+					Jeżeli jednak uważasz, że znacznie bardziej odpowiednią nazwą dla tego parametru
+				będzie -hostname czy coś podobnego, możesz to dodać jako alternatywną nazwę lub
+				alias tego parametru. Aby to zrobić, wystarczy po prostu w definicji parametru umieścić
+				kolejny dekorator, tak jak pokazano na listingu 22.4 poniżej.
+
+				Listing 22.4. Dodawanie aliasu parametru w skrypcie Get-DiskInventory.ps1
+
+					<#
+					.SYNOPSIS
+					Get-DiskInventory retrieves logical disk information from one or
+					more computers.
+					.DESCRIPTION
+					Get-DiskInventory uses WMI to retrieve the Win32_LogicalDisk
+					instances from one or more computers. It displays each disk's
+					drive letter, free space, total size, and percentage of free
+					space.
+					.PARAMETER computername
+					The computer name, or names, to query. Default: Localhost.
+					.PARAMETER drivetype
+					The drive type to query. See Win32_LogicalDisk documentation
+					for values. 3 is a fixed disk, and is the default.
+					.EXAMPLE
+					Get-DiskInventory -computername SERVER-R2 -drivetype 3
+					#>
+					[CmdletBinding()]
+					param (
+					[Parameter(Mandatory=$True)]
+					[Alias('hostname')]
+					[string]$computername,
+					[int]$drivetype = 3
+					)
+					Get-WmiObject -class Win32_LogicalDisk -computername $computername `
+					-filter "drivetype=$drivetype" |
+					Sort-Object -property DeviceID |
+					Select-Object -property DeviceID,
+					@{name='FreeSpace(MB)';expression={$_.FreeSpace / 1MB -as [int]}},
+					@{name='Size(GB';expression={$_.Size / 1GB -as [int]}},
+					@{name='%Free';expression={$_.FreeSpace / $_.Size * 100 -as [int]}}
+
+				Dzięki wprowadzeniu tej niewielkiej zmiany możemy teraz uruchomić następujące
+				polecenie:
+
+				PS C:\>.\ Get-DiskInventory -host SERVER2
+
+
+
+				UWAGA 
+					Jak pamiętasz, aby powłoka PowerShell była w stanie rozpoznać parametr,
+					który masz na myśli, powinieneś wpisać przynajmniej taki fragment jego
+					nazwy, który będzie w jednoznaczny sposób pozwalał na identyfikację tego parametru.
+					W tym przypadku ciąg znaków -host jest wystarczający dla powłoki PowerShell
+					do zidentyfikowania parametru -hostname. Oczywiście nic nie stoi na
+					przeszkodzie, abyś używał pełnych nazw parametrów.
+
+				Podobnie jak w poprzednim przypadku, nowy dekorator jest częścią definicji parametru
+				-computername i nie ma żadnego wpływu na parametr -drivetype. Definicja parametru
+				-computername składa się teraz z trzech wierszy kodu, choć oczywiście moglibyśmy połączyć
+				to wszystko w jeden wiersz.
+
+				[Parameter(Mandatory=$True)][Alias('hostname')][string]$computername,
+
+				Naszym skromnym zdaniem taka forma zapisu powoduje, że definicja parametrów
+				skryptu jest znacznie mniej czytelna.
+
+-------------------------------------- tu skończyłem ---- 27.3.25r ---- str. 350 -> 355 ---
+
 			22.5. Sprawdzanie poprawności wartości parametru 355
+
+
 			22.6. Wyświetlanie szczegółowych wyników działania 356
 			22.7. Ćwiczenia 358
 			22.8. Odpowiedzi 358
