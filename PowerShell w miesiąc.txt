@@ -11591,12 +11591,156 @@ NOTATKI DO:
 				Naszym skromnym zdaniem taka forma zapisu powoduje, że definicja parametrów
 				skryptu jest znacznie mniej czytelna.
 
--------------------------------------- tu skończyłem ---- 27.3.25r ---- str. 350 -> 355 ---
 
 			22.5. Sprawdzanie poprawności wartości parametru 355
 
+				Popracujemy teraz trochę z parametrem -drivetype. Zgodnie z dokumentacją MSDN
+				dla klasy WMI Win32_LogicalDisk (wpisz nazwę tej klasy w wyszukiwarce sieciowej, a jednym
+				z pierwszych wyników będzie zapewne jej dokumentacja), dyski typu 3 odpowiadają
+				lokalnym dyskom twardym. Typ 2 to dysk wymienny, który również posiada takie
+				właściwości jak rozmiar czy ilość wolnego miejsca. Dyski typów 1, 4, 5 i 6 są mniej interesujące
+				(czy ktoś jeszcze używa popularnych niegdyś RAM-dysków, typ 6?); niektóre
+				typy dysków nie mają właściwości reprezentujących ilość wolnego miejsca (na przykład
+				typ 5, dyski optyczne) — z tych i innych powodów nie chcemy, aby takie typy
+				dysków były używane podczas wywoływania naszego skryptu.
+
+					Listing 22.5 pokazuje zmiany, jakie musieliśmy wprowadzić w kodzie.
+
+				Listing 22.5. Dodawanie sprawdzania poprawności parametrów w skrypcie
+				Get-DiskInventory.ps1
+
+				<#
+				.SYNOPSIS
+				Get-DiskInventory retrieves logical disk information from one or
+				more computers.
+				.DESCRIPTION
+				Get-DiskInventory uses WMI to retrieve the Win32_LogicalDisk
+				instances from one or more computers. It displays each disk's
+				drive letter, free space, total size, and percentage of free
+				space.
+				.PARAMETER computername
+				The computer name, or names, to query. Default: Localhost.
+				.PARAMETER drivetype
+				The drive type to query. See Win32_LogicalDisk documentation
+				for values. 3 is a fixed disk, and is the default.
+				.EXAMPLE
+				Get-DiskInventory -computername SERVER-R2 -drivetype 3
+				#>
+				[CmdletBinding()]
+				param (
+					[Parameter(Mandatory=$True)]
+					[Alias('hostname')]
+					[string]$computername,
+					[ValidateSet(2,3)]
+					[int]$drivetype = 3
+				)
+				Get-WmiObject -class Win32_LogicalDisk -computername $computername `
+					-filter "drivetype=$drivetype" |
+					Sort-Object -property DeviceID |
+					Select-Object -property DeviceID,
+						@{name='FreeSpace(MB)';expression={$_.FreeSpace / 1MB -as [int]}},
+						@{name='Size(GB';expression={$_.Size / 1GB -as [int]}},
+						@{name='%Free';expression={$_.FreeSpace / $_.Size * 100 -as [int]}}
+
+				Nowy dekorator w definicji parametru -drivetype informuje powłokę PowerShell, że parametr
+				ten powinien przyjmować tylko dwie wartości, 2 lub 3, gdzie 3 to wartość domyślna.
+					
+					Istnieje kilka innych technik sprawdzania poprawności wartości parametrów, a kiedy
+				sytuacja tego wymaga, można nawet zastosować więcej niż jeden sposób sprawdzania
+				tego samego parametru. Aby uzyskać więcej szczegółowych informacji na ten temat,
+				powinieneś uruchomić polecenie help about_functions_advanced_parameters. Póki
+				co dla naszych potrzeb pozostaniemy przy użyciu dekoratora ValidateSet(). Jeffery
+				Hicks jest autorem świetnego zestawu artykułów na temat niektórych atrybutów rodziny
+				Validate. Możesz je znaleźć na jego blogu https://jdhitsolutions.com/ (poszukaj
+				słowa kluczowego validate).
+
+				ZRÓB TO SAM 
+					Zapisz skrypt na dysku i spróbuj go ponownie uruchomić. Przy
+					kolejnym wywołaniu skryptu spróbuj użyć parametru -drivetype 5 i zobacz, co
+					zrobi powłoka PowerShell.
 
 			22.6. Wyświetlanie szczegółowych wyników działania 356
+
+				W rozdziale 19. wspominaliśmy, że wolimy używać polecenia Write-Verbose niż Write-Host
+				do wyświetlania szczegółowych informacji o postępach działania skryptu, które niektórzy
+				użytkownicy lubią umieszczać w swoich skryptach. Nadszedł czas na przedstawienie
+				konkretnego przykładu.
+
+					W naszym kodzie (listing 22.6) umieściliśmy kilka dodatkowych wierszy, które mają
+				na celu informowanie użytkowników o działaniu skryptu.
+
+				Listing 22.6. Dodawanie dodatkowych komunikatów do skryptu Get-DiskInventory.ps1
+
+				<#
+				.SYNOPSIS
+				Get-DiskInventory retrieves logical disk information from one or
+				more computers.
+				.DESCRIPTION
+				Get-DiskInventory uses WMI to retrieve the Win32_LogicalDisk
+				instances from one or more computers. It displays each disk's
+				drive letter, free space, total size, and percentage of free
+				space.
+				.PARAMETER computername
+				The computer name, or names, to query. Default: Localhost.
+				.PARAMETER drivetype
+				The drive type to query. See Win32_LogicalDisk documentation
+				for values. 3 is a fixed disk, and is the default.
+				.EXAMPLE
+				Get-DiskInventory -computername SERVER-R2 -drivetype 3
+				#>
+				[CmdletBinding()]
+				param (
+					[Parameter(Mandatory=$True)]
+					[Alias('hostname')]
+					[string]$computername,
+					[ValidateSet(2,3)]
+					[int]$drivetype = 3
+				)
+				Write-Verbose "Łączenie z $computername"
+				Write-Verbose "Wyszukiwanie dysków typu $drivetype"
+				Get-WmiObject -class Win32_LogicalDisk -computername $computername `
+					-filter "drivetype=$drivetype" |
+					Sort-Object -property DeviceID |
+					Select-Object -property DeviceID,
+						@{name='FreeSpace(MB)';expression={$_.FreeSpace / 1MB -as [int]}},
+						@{name='Size(GB';expression={$_.Size / 1GB -as [int]}},
+						@{name='%Free';expression={$_.FreeSpace / $_.Size * 100 -as [int]}}
+						Write-Verbose "Polecenie zakonczyło dzialanie."
+
+
+				Teraz spróbuj uruchomić ten skrypt na dwa sposoby. W pierwszej próbie na ekranie
+				nie powinny się pojawić żadne dodatkowe informacje:
+
+				PS C:\> .\Get-DiskInventory -computername localhost
+
+				W drugim przypadku chcemy wyświetlić szczegółowe informacje o działaniu skryptu:
+
+				PS C:\> .\Get-DiskInventory -computername localhost -verbose
+
+				ZRÓB TO SAM 
+					To wszystko będzie znacznie fajniejsze, jeżeli na własne oczy przekonasz
+					się, jak to działa. Uruchom skrypt tak, jak to pokazaliśmy powyżej, i zobacz
+					różnice w jego działaniu.
+
+				Dlaczego to takie fajne? Kiedy chcesz, aby skrypt wyświetlał szczegółowe informacje
+				o swoim działaniu, możesz to łatwo zrobić i nie musisz w ogóle kodować parametru
+				-Verbose! Jest on dostępny od razu po dodaniu wiersza [Cmdlet-Binding()]. A naprawdę
+				fajne jest to, że dodanie tego parametru aktywuje również wyświetlanie szczegółowych
+				danych wyjściowych dla każdego polecenia znajdującego się w Twoim skrypcie, stąd
+				w takiej sytuacji wszystkie polecenia, które są używane do generowania szczegółowych
+				wyników, będą robić to „automagicznie”. Taka technika znacznie ułatwia włączanie i wyłączanie
+				wyświetlania szczegółowych danych, dzięki czemu jest bardziej elastyczna niż
+				zastosowanie polecenia Write-Host, a dodatkowo nie musisz się martwić sprawami
+				związanymi z odpowiednim ustawianiem zmiennej $VerbosePreference do wyświetlania
+				danych na ekranie.
+
+					W szczegółowych wynikach działania skryptu możesz również zauważyć, jak wykorzystaliśmy
+				sztuczkę z interpretacją zmiennych ujętych w cudzysłów: dzięki umieszczeniu
+				zmiennej $computername w cudzysłowie dane wyjściowe zawierają zawartość tej zmiennej,
+				co pozwala nam zobaczyć, z jakim komputerem łączy się powłoka PowerShell.
+
+-------------------------------------- tu skończyłem ---- 30.3.25r ---- str. 355 -> 358 ---
+
 			22.7. Ćwiczenia 358
 			22.8. Odpowiedzi 358
 
