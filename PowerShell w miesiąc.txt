@@ -11739,12 +11739,133 @@ NOTATKI DO:
 				zmiennej $computername w cudzysłowie dane wyjściowe zawierają zawartość tej zmiennej,
 				co pozwala nam zobaczyć, z jakim komputerem łączy się powłoka PowerShell.
 
--------------------------------------- tu skończyłem ---- 30.3.25r ---- str. 355 -> 358 ---
-
 			22.7. Ćwiczenia 358
+
+				UWAGA 
+					Do wykonania opisanych niżej ćwiczeń potrzebny Ci będzie dowolny
+					komputer z zainstalowaną powłoką PowerShell w wersji 3 lub nowszej.
+
+				Zadania zamieszczone w tym zestawie wymagają przypomnienia sobie części tego,
+				czego nauczyłeś się w rozdziale 21., ponieważ będziesz musiał wziąć przedstawione
+				niżej polecenie, sparametryzować je i zamienić w skrypt — tak jak to robiliśmy w ćwiczeniach
+				w rozdziale 21. Tym razem jednak chcielibyśmy, aby parametr -computerName
+				był obligatoryjny i posiadał alias o nazwie hostname. Skrypt powinien również wyświetlać
+				pełne wyniki przed uruchomieniem tego polecenia i po wykonaniu tej czynności.
+				Pamiętaj, musisz sparametryzować nazwę komputera — ale tym razem to jedyny element,
+				który musisz sparametryzować.
+
+					Zanim rozpoczniesz modyfikowanie, powinieneś uruchomić polecenie przedstawione
+				poniżej, tak aby upewnić się, że działa ono w Twoim systemie:
+
+				get-wmiobject win32_networkadapter -computername localhost |
+				where { $_.PhysicalAdapter } |
+				select MACAddress,AdapterType,DeviceID,Name,Speed
+
+				Podsumowując, oto Twoja pełna lista zadań:
+
+					--> Przed rozpoczęciem modyfikacji upewnij się, że przedstawione polecenie działa
+					poprawnie w Twoim systemie.
+
+					--> Dokonaj parametryzacji nazwy komputera.
+
+					--> Ustaw parametr reprezentujący nazwę komputera jako obligatoryjny.
+
+					--> Do parametru reprezentującego nazwę komputera dodaj alias hostname.
+
+					--> Utwórz system pomocy opartej na komentarzach, zawierający co najmniej jeden
+					przykład korzystania ze skryptu.
+
+					--> Dodaj możliwość wyświetlania szczegółowych danych wyjściowych przed uruchomieniem
+					zmodyfikowanego zapytania WMI i po wykonaniu tej czynności.
+
+					--> Zapisz skrypt w pliku o nazwie Get-PhysicalAdapters.ps1.
+
+			22.7.2 Moja odpowiedź
+
+				Moja odpowiedź zmajduje się w folderze Chapter-22-exercise
+
+				<#
+				.SYNOPSIS
+				Get-PhysicalAdapters display physical network adapters and few information about them.
+
+				.DESCRIPTION
+				Get-PhysicalAdapters display physical network adapters and them MACAddress, AdapterType, DeviceID, Name, Speed
+
+				.PARAMETER computername
+				The computer name, or names, to query. q: Localhost.
+
+				.EXAMPLE
+				get-wmiobject win32_networkadapter -computername localhost | where { $_.PhysicalAdapter } | 
+				select MACAddress,AdapterType,DeviceID,Name,Speed
+				#>
+
+
+				param (
+					[Parameter(Mandatory=$True)]
+					[Alias('hostname')]
+					[string]$computername
+				)
+
+				get-wmiobject win32_networkadapter -computername $computername | where { $_.PhysicalAdapter } | 
+				select MACAddress,AdapterType,DeviceID,Name,Speed
+
 			22.8. Odpowiedzi 358
 
+				#Get-PhysicalAdapters.ps1
+				<#
+				.Synopsis
+				Get physical network adapters
+				.Description
+				Display all physical adapters from the Win32_NetworkAdapter class.
+				.Parameter Computername
+				The name of the computer to check.
+				.Example
+				PS C:\> c:\scripts\Get-PhysicalAdapters -computer SERVER01
+				#>
+				[cmdletbinding()]
+				Param (
+					[Parameter(Mandatory=$True,HelpMessage="Enter a computername to query")]
+					[alias('hostname')]
+					[string]$Computername
+				)
+				Write-Verbose "Pobieranie informacji o kartach sieciowych z komputera $computername"
+				Get-Wmiobject -class win32_networkadapter –computername $computername |
+					where { $_.PhysicalAdapter } |
+					select MACAddress,AdapterType,DeviceID,Name,Speed
+				Write-Verbose "Koniec działania skryptu."
+
+		Rozdział 23. Zaawansowana konfiguracja komunikacji zdalnej 361
+
+				W rozdziale 13. staraliśmy się wprowadzić Cię w świat komunikacji zdalnej z użyciem
+				powłoki PowerShell. Celowo jednak nie poruszyliśmy kilku ważnych tematów, abyś
+				mógł się skupić na podstawowych technologiach i technikach związanych z działaniem
+				tego mechanizmu w powłoce PowerShell. W tym rozdziale chcielibyśmy jednak do nich
+				powrócić i omówić niektóre bardziej zaawansowane funkcje i scenariusze. Z góry zastrzegamy,
+				że nie wszystko w tym rozdziale będzie użyteczne dla wszystkich — ale
+				wychodzimy z założenia, że każdy powinien wiedzieć coś niecoś o tych opcjach, na
+				wypadek gdyby w przyszłości stanął przed koniecznością ich zastosowania.
+
+					Ponadto przypominamy, że w tej książce koncentrujemy się na powłoce PowerShell
+				v3 i jej nowszych wersjach, które zasadniczo korzystają z tego samego mechanizmu
+				zdalnego dostępu. Jeżeli nie jesteś pewien, z jakiej wersji powłoki korzystasz, odpowiednie
+				informacje znajdziesz w rozdziale 1. — pamiętaj, że wiele z tego, co tutaj prezentujemy,
+				nie będzie działać w starszych wersjach powłoki.
+
+-------------------------------------- tu skończyłem ---- 31.3.25r ---- str. 358 -> 361 ---
+
+			23.1. Korzystanie z innych punktów końcowych 361
 
 
+			23.2. Tworzenie niestandardowych punktów końcowych 362
 
 
+			23.2.1. Tworzenie konfiguracji sesji 363
+			23.2.2. Rejestrowanie sesji 364
+			23.3. Włączanie mechanizmu komunikacji zdalnej za pośrednictwem
+			hostów pośrednich 367
+			23.4. Zaawansowane uwierzytelnianie na komputerach zdalnych 368
+			23.4.1. Ustawienia domyślne wzajemnego uwierzytelniania 368
+			23.4.2. Wzajemne uwierzytelnianie przez SSL 369
+			23.4.3. Wzajemne uwierzytelnianie za pośrednictwem TrustedHosts 369
+			23.5. Ćwiczenia 370
+			23.6. Odpowiedzi 371
