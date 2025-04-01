@@ -11851,18 +11851,158 @@ NOTATKI DO:
 				informacje znajdziesz w rozdziale 1. — pamiętaj, że wiele z tego, co tutaj prezentujemy,
 				nie będzie działać w starszych wersjach powłoki.
 
--------------------------------------- tu skończyłem ---- 31.3.25r ---- str. 358 -> 361 ---
-
 			23.1. Korzystanie z innych punktów końcowych 361
 
+				Jak dowiedziałeś się z rozdziału 13., jeden komputer może posiadać wiele punktów
+				końcowych (ang. endpoints), które powłoka PowerShell określa jako konfiguracje sesji
+				(ang. session configurations). Na przykład włączenie komunikacji zdalnej na komputerze
+				działającym pod kontrolą 64-bitowego systemu operacyjnego powoduje włączenie
+				punktu końcowego dla 32-bitowej powłoki PowerShell oraz 64-bitowej powłoki PowerShell,
+				przy czym 64-bitowy punkt końcowy jest traktowany jako domyślny.
+
+					Listę dostępnych konfiguracji sesji możesz sprawdzić na dowolnym komputerze, do
+				którego masz dostęp na poziomie administratora:
+
+
+				PS C:\WINDOWS\system32> Get-PSSessionConfiguration
+
+
+				Name          : microsoft.powershell
+				PSVersion     : 3.0
+				StartupScript :
+				RunAsUser     :
+				Permission    : NT AUTHORITY\NETWORK AccessDenied, BUILTIN\Administrators
+								AccessAllowed
+
+				Name          : microsoft.powershell.workflow
+				PSVersion     : 3.0
+				StartupScript :
+				RunAsUser     :
+				Permission    : NT AUTHORITY\NETWORK AccessDenied, BUILTIN\Administrators
+								AccessAllowed
+
+				Name          : microsoft.powershell32
+				PSVersion     : 3.0
+				StartupScript :
+				RunAsUser     :
+				Permission    : NT AUTHORITY\NETWORK AccessDenied, BUILTIN\Administrators
+								AccessAllowed
+
+				Każdy punkt końcowy ma swoją nazwę; ten o nazwie Microsoft.PowerShell to taki, który
+				jest domyślnie używany przez polecenia takie jak New-PSSession, Enter-PSSession czy
+				Invoke-Command. W systemach 64-bitowych ten punkt końcowy to 64-bitowa powłoka
+				PowerShell; w systemach 32-bitowych Microsoft.PowerShell to oczywiście powłoka
+				PowerShell w wersji 32-bitowej.
+
+					Z pewnością zauważyłeś, że nasz 64-bitowy system ma alternatywny punkt końcowy
+				Microsoft.PowerShell32 z 32-bitową powłoką zapewniającą kompatybilność wsteczną.
+				Aby połączyć się z alternatywnym punktem końcowym, należy podać jego nazwę w parametrze
+				-ConfigurationName polecenia, za pomocą którego łączymy się z takim systemem:
+
+				PS C:\> Enter-PSSession -ComputerName DONJONES1D96 -ConfigurationName
+				'Microsoft.PowerShell32'
+				[DONJONES1D96]: PS C:\Users\donjones\Documents>
+
+				Kiedy powinieneś używać alternatywnego punktu końcowego? Przykładowo, jeżeli
+				musisz uruchomić polecenie wykorzystujące 32-bitową przystawkę PSSnapin, to może
+				to być jeden z powodów konieczności jawnego połączenia się z 32-bitowym punktem
+				końcowym na maszynie 64-bitowej. W razie potrzeby możesz także skonfigurować niestandardowe
+				punkty końcowe i łączyć się z nimi w celu wykonania określonego zadania.
 
 			23.2. Tworzenie niestandardowych punktów końcowych 362
 
+				Tworzenie niestandardowego punktu końcowego jest procesem dwuetapowym:
+
+					1. Używamy polecenia New-PSSessionConfigurationFile do utworzenia nowego pliku
+					konfiguracyjnego sesji, który powinien mieć rozszerzenie .PSSC. W tym pliku
+					zdefiniowanych jest wiele charakterystyk punktu końcowego, takich jak polecenia
+					i możliwości.
+
+					2. Używamy polecenia Register-PSSessionConfiguration, aby załadować plik .PSSC
+					i utworzyć nowy punkt końcowy w usłudze WinRM. Podczas rejestrowania
+					można ustawić wiele parametrów operacyjnych, takich jak zdefiniowanie, kto
+					może łączyć się z tym punktem końcowym. W razie potrzeby można zmienić te
+					ustawienia później, za pomocą polecenia Set-PSSession-Configuration.
+
+				W tym podrozdziale omówimy przykład, który wykorzystuje niestandardowe punkty
+				końcowe do delegowanego zarządzania, co jest prawdopodobnie jednym z ich najfajniejszych
+				zastosowań. Utworzymy punkt końcowy, z którym będą mogli łączyć się
+				członkowie grupy HelpDesk naszej domeny. W tym punkcie końcowym udostępnimy
+				tylko polecenia pozwalające na zarządzanie kartami sieciowymi. Nie planujemy udzielania
+				naszemu działowi pomocy technicznej uprawnień niezbędnych do uruchamiania
+				tych poleceń, chcemy tylko, aby te polecenia były dla niego widoczne. Skonfigurujemy
+				również nasz punkt końcowy, tak aby można było uruchamiać polecenia na podstawie
+				dostarczonych przez nas alternatywnych poświadczeń logowania, dzięki czemu będziemy
+				mogli korzystać z tych poleceń bez konieczności nadawania uprawnień naszemu zespołowi
+				pomocy technicznej.
 
 			23.2.1. Tworzenie konfiguracji sesji 363
+
+				Poniżej przedstawiamy polecenie, które musimy uruchomić (na potrzeby tej książki
+				polecenie zostało ładnie sformatowane, ale w rzeczywistości zostało napisane jako jeden
+				długi wiersz):
+
+					PS C:\> New-PSSessionConfigurationFile
+					  -Path C:\HelpDeskEndpoint.pssc
+					  -ModulesToImport NetAdapter
+					  -SessionType RestrictedRemoteServer
+					  -CompanyName "Our Company"
+					  -Author "Don Jones"
+					  -Description "Net adapter commands for use by help desk"
+					  -PowerShellVersion '3.0'
+
+				Mamy tutaj kilka kluczowych parametrów, które zostały wyróżnione pogrubioną
+				czcionką. Poniżej objaśniamy znaczenie wyróżnionych parametrów. Pozostawiamy Ci
+				samodzielne odszukanie w pliku pomocy znaczenia innych opcji:
+
+					--> Parametr -Path jest obligatoryjny, a nazwa pliku, którą podajesz, powinna kończyć
+					się na .PSSC.
+
+					--> Parametr -ModulesToImport określa listę modułów (w tym przypadku tylko jeden,
+					o nazwie NetAdapter), które mają być dostępne za pośrednictwem tego punktu
+					końcowego.
+
+					--> Parametr -SessionType RestrictedRemoteServer usuwa wszystkie podstawowe
+					polecenia powłoki PowerShell z wyjątkiem krótkiej listy najbardziej niezbędnych,
+					takich jak Select-Object, Measure-Object, Get-Command, Get-Help, Exit-PSSession
+					i kilku innych.
+
+					--> Parametr -PowerShellVersion domyślnie przyjmuje wartość 3.0, ale uwzględniliśmy
+					go dla zachowania kompletności składni polecenia.
+
+				Istnieje jeszcze kilka innych dostępnych parametrów, których nazwy zaczynają się od -
+				Visible, takich jak -VisibleCmdlets. Zazwyczaj, gdy importujesz moduł za pomocą parametru
+				-ModulesToImport, każde polecenie w module jest widoczne dla użytkowników
+				korzystających z tego punktu końcowego; w razie potrzeby jednak można to zmienić za
+				pomocą odpowiedniego parametru -Visible. Wymieniając tylko cmdlety, aliasy, funkcje
+				i dostawców, których użytkownicy powinni widzieć, ukrywasz całą resztę. To dobry
+				sposób na ograniczenie tego, co użytkownik może zrobić z Twoim punktem końcowym.
+				Korzystając z parametrów rodziny -Visible, powinieneś jednak zachować
+				ostrożność, ponieważ mogą one być nieco mylące. Na przykład jeżeli importujesz moduł
+				złożony zarówno z poleceń cmdlet, jak i funkcji, użycie opcji -VisibleCmdlets ogranicza
+				tylko widoczność cmdletów, ale nie ma żadnego wpływu na funkcje, co oznacza,
+				że domyślnie wszystkie funkcje pozostają widoczne.
+
+					Zauważ, że nie ma możliwości ograniczenia parametrów, z których mogą korzystać
+				poszczególne polecenia: powłoka PowerShell obsługuje co prawda ograniczenia na poziomie
+				parametrów, ale aby skorzystać z takich możliwości, musisz użyć Visual Studio
+				do wykonania kilku naprawdę zaawansowanych trików programistycznych, co wykracza
+				daleko poza ramy tej książki. Oprócz tego możesz użyć również innych, mocno zaawansowanych
+				sztuczek, takich jak tworzenie specjalnych funkcji, które ukrywają
+				określone parametry, ale takie zagadnienia są również poza zakresem naszej książki,
+				przeznaczonej dla początkujących użytkowników powłoki PowerShell.
+
+-------------------------------------- tu skończyłem ---- 1.4.25r ---- str. 361 -> 364 ---
+
 			23.2.2. Rejestrowanie sesji 364
+
+
+
 			23.3. Włączanie mechanizmu komunikacji zdalnej za pośrednictwem
 			hostów pośrednich 367
+
+
+
 			23.4. Zaawansowane uwierzytelnianie na komputerach zdalnych 368
 			23.4.1. Ustawienia domyślne wzajemnego uwierzytelniania 368
 			23.4.2. Wzajemne uwierzytelnianie przez SSL 369
