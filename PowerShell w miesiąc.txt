@@ -11992,18 +11992,169 @@ NOTATKI DO:
 				określone parametry, ale takie zagadnienia są również poza zakresem naszej książki,
 				przeznaczonej dla początkujących użytkowników powłoki PowerShell.
 
--------------------------------------- tu skończyłem ---- 1.4.25r ---- str. 361 -> 364 ---
-
 			23.2.2. Rejestrowanie sesji 364
 
+				Po utworzeniu pliku konfiguracji sesji musimy ją zarejestrować za pomocą polecenia,
+				które przedstawiamy poniżej. Podobnie jak poprzednio, sformatujemy je na potrzeby
+				książki, ale w rzeczywistości wpisujemy w jednym długim wierszu poleceń:
 
+				PS C:\> Register-PSSessionConfiguration
+				-Path .\HelpDeskEndpoint.pssc
+				-RunAsCredential COMPANY\HelpDeskProxyAdmin
+				-ShowSecurityDescriptorUI
+				-Name HelpDesk
+
+				Wykonanie tego polecenia spowoduje utworzenie nowego punktu końcowego o nazwie
+				po prostu HelpDesk (w przeciwieństwie do Microsoft.PowerShell lub innych tego typu).
+				Jak pokazano na rysunku 23.1, powłoka poprosi o podanie hasła do konta COMPANY\
+				HelpDeskProxyAdmin; jest to konto, które będzie używane do uruchamiania wszystkich
+				poleceń po połączeniu z punktem końcowym. Oczywiście musimy się upewnić, że to
+				konto ma odpowiednie uprawnienia wymagane do uruchamiania poleceń karty sieciowej.
+
+					Po uruchomieniu tego polecenia trzeba odpowiedzieć na kilka pytań typu „czy jesteś
+				pewien”, które zdecydowanie powinieneś bardzo uważnie przeczytać przed
+				udzieleniem odpowiedzi. Na przykład polecenie to spowoduje zatrzymanie i ponowne
+				uruchomienie usługi WinRM, co może skutkować przerwaniem pracy innych administratorów,
+				dlatego powinieneś zachować ostrożność.
+
+
+				----------------------------------------------------------------------------------------------------
+				Rysunek 23.1. Prośba o podanie hasła dostępu do konta zdefiniowanego w parametrze RunAsCredential
+				----------------------------------------------------------------------------------------------------
+
+
+				Jak pokazano na rysunku 23.2, na ekranie pojawi się również okno dialogowe pozwalające
+				na wybranie, którzy użytkownicy mogą łączyć się z punktem końcowym. Okno
+				dialogowe pojawia się, ponieważ w wierszu wywołania, zamiast definiować uprawnienia
+				punktu końcowego za pomocą złożonego języka SDDL (ang. Security Descriptor
+				Definition Language), w którym, szczerze mówiąc, nie czujemy się zbyt pewnie, użyliśmy
+				po prostu parametru -ShowSecurityDescriptorUI. Jest to jedna z tych sytuacji, w których
+				graficzny interfejs użytkownika naprawdę się przydaje — dodajemy naszą grupę użytkowników
+				HelpDesk i zapewniamy im uprawnienia Execute oraz Read. Uprawnienia do
+				wykonania (Execute) to minimalne wymagane uprawnienia, biorąc pod uwagę to, co
+				planujemy zrobić z punktem końcowym, a Read to jedyna rzecz, której nasi użytkownicy
+				powinni potrzebować.
+
+					Po ustawieniu uprawnień zadanie zostało wykonane. Jak widać na podstawie poniższego
+				fragmentu wyników działania, użytkownicy naszego nowego punktu końcowego
+				mają dostęp tylko do ograniczonego zestawu poleceń:
+
+				PS C:\> Enter-PSSession -ComputerName DONJONES1D96 -ConfigurationName HelpDesk
+				[DONJONES1D96]: PS>Get-Command
+				Capability 	Name 												ModuleName
+				---------- 	---- 												-------
+				CIM 		Disable-NetAdapter 									NetA...
+				CIM 		Disable-NetAdapterBinding 							NetA...
+				CIM 		Disable-NetAdapterChecksumOffload 					NetA...
+				CIM 		Disable-NetAdapterEncapsulatedPacketTaskOffload 	NetA...
+
+
+				----------------------------------------------------------------------------------------------------
+				Rysunek 23.2. Ustawianie uprawnień punktu końcowego
+				----------------------------------------------------------------------------------------------------
+
+
+				CIM 		Disable-NetAdapterIPsecOffload 						NetA...
+				CIM 		Disable-NetAdapterLso 								NetA...
+				CIM 		Disable-NetAdapterPowerManagement 					NetA...
+				CIM 		Disable-NetAdapterQos 								NetA...
+				CIM 		Disable-NetAdapterRdma 								NetA...
+				CIM 		Disable-NetAdapterRsc 								NetA...
+				CIM 		Disable-NetAdapterRss 								NetA...
+				CIM 		Disable-NetAdapterSriov 							NetA...
+				CIM 		Disable-NetAdapterVmq 								NetA...
+				CIM 		Enable-NetAdapter 									NetA...
+				CIM 		Enable-NetAdapterBinding 							NetA...
+				CIM 		Enable-NetAdapterChecksumOffload 					NetA...
+				CIM 		Enable-NetAdapterEncapsulatedPacketTaskOffload 		NetA...
+				CIM 		Enable-NetAdapterIPsecOffload 						NetA...
+				CIM 		Enable-NetAdapterLso 								NetA...
+				CIM 		Enable-NetAdapterPowerManagement 					NetA...
+				CIM 		Enable-NetAdapterQos 								NetA...
+
+				To świetny sposób na stworzenie określonego zestawu możliwości dla wybranej grupy
+				użytkowników. Nie muszą oni koniecznie łączyć się z powłoką PowerShell z sesji konsoli,
+				tak jak to zrobiliśmy na potrzeby tego testu; zamiast tego mogą używać narzędzi
+				wyposażonych w graficzny interfejs użytkownika, które „pod maską” wykorzystują mechanizmy
+				komunikacji zdalnej powłoki PowerShell. Przy założeniu, że używane narzędzie
+				potrzebuje tylko tych wybranych poleceń, opisana technika jest świetnym sposobem
+				na przekazanie innym użytkownikom wyłącznie takich delegowanych możliwości.
 
 			23.3. Włączanie mechanizmu komunikacji zdalnej za pośrednictwem
 			hostów pośrednich 367
 
+				Włączanie mechanizmu komunikacji zdalnej za pośrednictwem wielu hostów pośrednich
+				jest tematem, o którym krótko wspomnieliśmy w rozdziale 13., ale z pewnością
+				zasługuje on na nieco więcej. Rysunek 23.3 ilustruje tzw. problem drugiego skoku
+				(ang. second hop problem) lub inaczej mówiąc, problem wielu skoków (ang. multihop
+				problem): zaczynasz pracę na komputerze A i tworzysz połączenie PSSession z komputerem
+				B. To pierwszy skok i prawdopodobnie wszystko będzie dobrze. Ale wtedy
+				próbujesz zmusić komputer B, aby utworzył drugi skok lub inaczej mówiąc, drugie
+				połączenie, do komputera C i wtedy cała operacja bierze w łeb.
 
+
+				---------------------------------------------------------------------
+				Rysunek 23.3. Komunikacja zdalna z wykorzystaniem hosta pośredniego
+				---------------------------------------------------------------------
+
+
+				Opisany problem jest związany ze sposobem, w jaki powłoka PowerShell deleguje
+				Twoje poświadczenia logowania z komputera A na komputer B. Delegowanie to proces
+				umożliwiający komputerowi B wykonywanie zadań tak, jakby był Tobą, zapewniając
+				w ten sposób, że możesz zrobić wszystko, do czego normalnie masz uprawnienia,
+				ale nic więcej. Domyślnie delegowanie może przechodzić tylko jeden taki skok, ponieważ
+				komputer B nie ma uprawnień do delegowania Twoich poświadczeń na trzeci
+				komputer, komputer C.
+
+					W systemie Windows Vista i wszystkich nowszych wersjach systemu Windows
+				można włączyć wieloskokową delegację uprawnień (ang. multihop delegation) w wielu
+				aplikacjach. Potrzebne są do tego dwa kroki:
+
+					1. Na Twoim komputerze (w naszym przykładzie jest to komputer A) uruchom
+					polecenie Enable-WSManCredSSP-Role Client -DelegateComputer x, gdzie zamiast x
+					wpisz nazwę komputera, do którego chcesz przekazywać swoje poświadczenia.
+					Możesz tutaj podać nazwę komputera, ale równie dobrze użyć symboli wieloznacznych.
+					Nie zalecamy jednak stosowania znaku gwiazdki (*), może to spowodować
+					bardzo poważne problemy związane z bezpieczeństwem; zamiast tego
+					możesz na przykład autoryzować całą domenę: *.company.com.
+
+					2. Na pierwszym komputerze, z którym się łączysz (w tym przykładzie jest to komputer
+					B), uruchom polecenie Enable-WSManCredSSP -Role Server.
+
+				Zmiany wprowadzone przez polecenie są stosowane do ustawień lokalnej polityki bezpieczeństwa;
+				można również wprowadzić je ręcznie za pośrednictwem zasad grupy
+				(GPO), co może mieć więcej sensu w dużym środowisku domenowym. Zarządzanie
+				delegowaniem poświadczeń za pomocą zasad grupy wykracza daleko poza zakres tego
+				rozdziału, ale więcej szczegółowych informacji na ten temat możesz znaleźć w pliku
+				pomocy dla polecenia Enable-WSManCredSSP. Warto zauważyć, że Don jest autorem przewodnika
+				Secrets of PowerShell Remoting, dostępnego na stronie https://powershell.org/,
+				który zawiera szczegółowy opis tego zagadnienia.
 
 			23.4. Zaawansowane uwierzytelnianie na komputerach zdalnych 368
+
+				Niejednokrotnie przekonywaliśmy się, że wielu użytkowników ma tendencję do myślenia
+				o uwierzytelnianiu jako procesie jednokierunkowym: jeżeli chcesz uzyskać dostęp
+				do komputera zdalnego, musisz dostarczyć mu swoje dane uwierzytelniające. Ale mechanizm
+				komunikacji zdalnej powłoki PowerShell wykorzystuje wzajemne uwierzytelnianie,
+				co oznacza, że maszyna zdalna również musi udowodnić swoją tożsamość. Jeżeli uruchomisz
+				polecenie Enter-PSSession -computerName DC01, to zanim ono zostanie nawiązane,
+				komputer o nazwie DC01 musi udowodnić, że naprawdę jest tym, za kogo się podaje.
+
+					Dlaczego? Zazwyczaj Twój komputer zamienia nazwę komputera (na przykład
+				DC01) na odpowiadający mu adres IP przy użyciu usługi DNS (ang. Domain Name
+				System). Niestety DNS nie jest odporny na ataki, więc nie jest nie do pomyślenia, aby
+				atakujący mógł się dostać do serwera DNS i zmodyfikować wpis dla komputera DC01
+				tak, aby wskazywał na inny adres IP, który kontroluje napastnik. W takiej sytuacji możesz
+				zupełnie nieświadomie połączyć się z „fałszywym” DC01, a następnie zacząć przekazywać
+				swoje poświadczenia logowania — a to oznacza kłopoty! Wzajemne uwierzytelnianie
+				uniemożliwia takie działanie — jeżeli komputer, z którym się łączysz, nie może
+				udowodnić, że jest tym, z którym chcesz się połączyć, próba nawiązania takiego połączenia
+				zakończy się niepowodzeniem. To bardzo dobry mechanizm i nie powinieneś
+				wyłączać takiej ochrony bez dokładnego zaplanowania działania i rozważenia konsekwencji,
+				jakie taki krok ze sobą niesie.
+
+-------------------------------------- tu skończyłem ---- 2.4.25r ---- str. 364 -> 368 ---
+
 			23.4.1. Ustawienia domyślne wzajemnego uwierzytelniania 368
 			23.4.2. Wzajemne uwierzytelnianie przez SSL 369
 			23.4.3. Wzajemne uwierzytelnianie za pośrednictwem TrustedHosts 369
