@@ -12153,10 +12153,183 @@ NOTATKI DO:
 				wyłączać takiej ochrony bez dokładnego zaplanowania działania i rozważenia konsekwencji,
 				jakie taki krok ze sobą niesie.
 
--------------------------------------- tu skończyłem ---- 2.4.25r ---- str. 364 -> 368 ---
-
 			23.4.1. Ustawienia domyślne wzajemnego uwierzytelniania 368
+
+				Firma Microsoft przyjęła założenie, że w większości przypadków powłoka PowerShell
+				będzie używana w środowiskach domenowych Active Directory. W takiej sytuacji, jeżeli
+				do tworzenia połączeń będziesz używał nazw komputerów posiadających konta w usłudze
+				Active Directory, wzajemne uwierzytelnianie będzie obsługiwane przez domenę.
+
+					Dzieje się tak nawet wtedy, kiedy uzyskujesz dostęp do komputerów w innych zaufanych
+				domenach. Cała sztuczka polega na tym, że musisz podać powłoce PowerShell
+				nazwę komputera, która spełnia następujące wymagania:
+
+					--> Usługa DNS musi być w stanie zamienić taką nazwę komputera na adres IP.
+					--> Podana nazwa musi być zgodna z nazwą komputera zarejestrowaną w katalogu
+					usługi Active Directory.
+
+				Podanie nazwy komputera z tej samej domeny lub pełnej, kwalifikowanej nazwy komputera
+				z domeny ufającej (pełna nazwa kwalifikowana obejmuje nazwę komputera oraz
+				nazwę domeny, takiej jak DC01.COMPANY.LOC) zwykle spełnia oba warunki. Ale jeżeli musisz
+				podać adres IP komputera zdalnego lub zamiana nazwy na adres IP przez usługę
+				DNS wymaga podania innej nazwy (na przykład aliasu CNAME), domyślne uwierzytelnianie
+				wzajemne nie będzie działać. W takiej sytuacji do wyboru pozostają Ci dwie
+				możliwości: SSL lub TrustedHosts.
+
 			23.4.2. Wzajemne uwierzytelnianie przez SSL 369
+
+				Aby dokonać wzajemnego uwierzytelnienia przy użyciu protokołu SSL, musisz uzyskać
+				odpowiedni certyfikat cyfrowy SSL dla urządzenia docelowego. Certyfikat musi
+				zostać wydany dla tej samej nazwy komputera, którą wpisujesz, aby uzyskać dostęp do
+				komputera. Oznacza to, że jeżeli używasz polecenia Enter-PSSession -computerName DC01.
+				COMPANY.LOC -UseSSL -credential COMPANY\Administrator, to certyfikat zainstalowany
+				na komputerze DC01 musi być wydany dla dc01.company.loc lub cały proces zakończy się
+				niepowodzeniem. Zauważ, że w tym scenariuszu parametr -credential jest obowiązkowy.
+
+					Po uzyskaniu certyfikatu należy go zainstalować w osobistym magazynie certyfikatów
+				danego komputera — co najłatwiej możesz uzyskać za pomocą przystawki Certyfikaty
+				konsoli MMC (ang. Microsoft Management Console). Proste dwukrotne kliknięcie pliku
+				certyfikatu zwykle umieszcza go w osobistym magazynie certyfikatów konta użytkownika,
+				a to nie zadziała.
+					
+					Po zainstalowaniu certyfikatu powinieneś utworzyć odpowiedniego listenera
+				HTTPS na komputerze, informując go o użyciu nowo zainstalowanego certyfikatu.
+				Szczegółowa instrukcja postępowania składa się z wielu kroków, a ponieważ nie jest to
+				coś, co prawdopodobnie zrobi wielu użytkowników, nie będziemy tego tutaj opisywać.
+				Zapoznaj się z napisanym przez Dona przewodnikiem Secrets of PowerShell Remoting
+				(jest całkowicie darmowy), gdzie znajdziesz instrukcje, jak to zrobić krok po kroku,
+				łącznie ze zrzutami ekranu.
+
 			23.4.3. Wzajemne uwierzytelnianie za pośrednictwem TrustedHosts 369
+
+				Używanie TrustedHosts jest nieco prostszą techniką niż używanie certyfikatu SSL i wymaga
+				znacznie mniej przygotowań. Z drugiej strony jest to trochę bardziej niebezpieczne,
+				ponieważ zasadniczo wyłącza wzajemne uwierzytelnianie dla wybranych hostów. Zanim
+				takiego rozwiązania spróbujesz, musisz być w stanie jednoznacznie stwierdzić:
+				„Nie jest możliwe, aby ktoś mógł podszyć się pod jeden z tych hostów lub zmodyfikować
+				odpowiednie rekordy DNS”. Takie jednak dosyć odważne stwierdzenie może być
+				prawdziwe na przykład dla wewnętrznych komputerów działających w sieci intranet
+				Twojej firmy czy organizacji.
+
+					Następnie potrzebujesz jakiegoś sposobu na zidentyfikowanie komputerów, którym
+				będziesz ufał bez konieczności wzajemnego uwierzytelniania. Na przykład w środowisku
+				domenowym może to być coś w rodzaju *.COMPANY.COM dla wszystkich hostów znajdujących
+				się w domenie Company.com.
+
+					W takim przypadku prawdopodobnie będziesz chciał skonfigurować ustawienie dla
+				całej domeny, więc aby Ci to ułatwić, podajemy instrukcje dotyczące ustawienia zasad
+				grupy. Możesz użyć tych samych instrukcji dla ustawienia zasad zabezpieczeń lokalnych
+				jednego komputera.
+
+					W edytorze obiektów zasad grupy lub zasad zabezpieczeń lokalnych wykonaj następujące
+				kroki:
+
+					1. Rozwiń opcję Konfiguracja komputera.
+					2. Rozwiń opcję Szablony administracyjne.
+					3. Rozwiń opcję Składniki systemu Windows.
+					4. Rozwiń opcję Zdalne zarządzanie systemem Windows (WinRM).
+					5. Rozwiń opcję Klient usługi WinRM.
+					6. Przejdź do prawego panelu i dwukrotnie kliknij opcję Hosty zaufane.
+					7. Zaznacz opcje Włączone i w polu TrustedHostList wpisz listę zaufanych hostów.
+					Nazwy poszczególnych hostów zaufanych można oddzielić przecinkami, na przykład
+					*.company.com, *. Sales.company.com.
+
+				UWAGA 
+					Starsze wersje systemu Windows mogą nie mieć szablonu koniecznego
+					do wyświetlenia tych ustawień w zasadach komputera lokalnego, a starsze kontrolery
+					domeny mogą nie mieć takich ustawień w swoich obiektach zasad grupy.
+					W takich sytuacjach możesz zmienić listę zaufanych hostów z poziomu powłoki
+					PowerShell. Więcej szczegółowych informacji na ten temat znajdziesz po uruchomieniu
+					polecenia help about remote troubleshooting.
+
+				Od tej chwili będziesz mógł łączyć się z wymienionymi komputerami bez konieczności
+				wzajemnego uwierzytelniania. Aby połączyć się z takimi komputerami, we wszystkich
+				poleceniach komunikacji zdalnej używanych do łączenia się z tymi komputerami będziesz
+				musiał także podawać parametr -Credential, w przeciwnym razie próba nawiązania
+				takiego połączenia zakończy się niepowodzeniem.
+
 			23.5. Ćwiczenia 370
+
+				UWAGA 
+					Do wykonania ćwiczeń w tym zestawie potrzebny Ci będzie komputer
+					pracujący pod kontrolą systemu Windows 8, Windows Server 2008 R2 lub nowszego
+					z zainstalowaną powłoką PowerShell v3 lub nowszą.
+
+				Na swoim komputerze lokalnym utwórz punkt końcowy o nazwie TestPoint. Skonfiguruj
+				go tak, aby moduł SmbShare był ładowany automatycznie, ale z całego modułu widoczne
+				powinno być tylko polecenie Get-SmbShare. Upewnij się także, że dostępne są
+				również polecenia kluczowe, takie jak Exit-PSSession, ale nie można używać innych
+				cmdletów powłoki PowerShell. Nie zajmuj się określaniem specjalnych uprawnień
+				punktów końcowych ani wyznaczaniem poświadczeń alternatywnych (ang. Run As).
+
+					Przetestuj swój nowo utworzony punkt końcowy, łącząc się z nim za pomocą polecenia
+				Enter-PSSession (jako nazwę komputera podaj localhost, a jako nazwę konfiguracji
+				podaj TestPoint). Po nawiązaniu połączenia uruchom polecenie Get-Command, aby
+				upewnić się, że masz dostęp tylko do określonej grupy poleceń.
+
+					Pamiętaj, że to zadanie możesz wykonać tylko w systemie Windows 8, Windows
+				Server 2012 i nowszych wersjach systemu Windows; moduł SmbShare nie był dostarczany
+				z wcześniejszymi wersjami systemu Windows.
+
+			23.5.1. Moja odpowiedź
+					
+				Brak skonfigurowanego WinRM na komputerze, jednak zadanie wyukonalne dla mnie.
+
 			23.6. Odpowiedzi 371
+
+				#tworzenie konfiguracji sesji w bieżącej lokalizacji
+				#to dosyć długie polecenie
+				New-PSSessionConfigurationFile -Path .\SMBShareEndpoint.pssc
+					-ModulesToImport SMBShare -SessionType RestrictedRemoteServer
+					-CompanyName "My Company" -Author "Jane Admin"
+					-Description "restricted SMBShare endpoint" -PowerShellVersion '4.0'
+
+				#rejestrowanie konfiguracji
+				Register-PSSessionConfiguration -Path .\SMBShareEndpoint.pssc -Name TestPoint
+
+				#łączenie z punktem końcowym
+				Enter-PSSession -ComputerName localhost -ConfigurationName TestPoint
+				get-command
+				exit-pssession
+
+		Rozdział 24. Zastosowanie wyrażeń regularnych do parsowania plików tekstowych 373
+
+				Wyrażenia regularne (regex — ang. regular expressions) to jeden z tych niezręcznych,
+				mocno kłopotliwych tematów. Często nasi studenci proszą nas, aby je wytłumaczyć, a potem
+				w połowie rozmowy dochodzą do wniosku, że jednak wcale ich nie potrzebują. Często
+				zdarza się, że wyrażenia regularne są używane do parsowania tekstu, co jest bardzo
+				ważne w systemach operacyjnych takich jak UNIX czy Linux. W powłoce PowerShell
+				zazwyczaj wykonujemy znacznie mniej operacji wymagających parsowania tekstu, stąd
+				mniejsze zapotrzebowanie na stosowanie wyrażeń regularnych. Nie zmienia to jednak
+				w niczym faktu, że od czasu do czasu zdarzają się sytuacje, w których, pracując z powłoką
+				PowerShell, musisz przeanalizować zawartość jakiegoś pliku tekstowego, na
+				przykład pliku dziennika serwera IIS. W tym rozdziale będziemy opisywać wyrażenia
+				regularne właśnie pod kątem takich zastosowań: jako narzędzi do parsowania plików
+				tekstowych.
+
+					Nie zrozum nas źle: za pomocą wyrażeń regularnych można zrobić naprawdę o wiele
+				więcej. Kilka innych ich zastosowań omówimy na końcu tego rozdziału. Ale aby zachęcić
+				Cię do samodzielnej pracy, z góry zastrzegamy, że w tej książce pod żadnym względem
+				nie wyczerpujemy zagadnień związanych z wyrażeniami regularnymi. Wyrażenia regularne
+				mogą być niezwykle skomplikowane i mogą być wręcz traktowane jako technologia
+				sama dla siebie. Z naszej strony postaramy Ci się je przybliżyć tak, abyś mógł
+				niemal od razu rozpocząć z nimi pracę, a jednocześnie pokażemy Ci kierunki dalszych,
+				samodzielnych poszukiwań, jeżeli będziesz chciał się dowiedzieć czegoś więcej o wyrażeniach
+				regularnych.
+
+					Naszym zadaniem w tym rozdziale będzie omówienie uproszczonej składni wyrażeń
+				regularnych i pokazanie, w jaki sposób powłoka PowerShell może ich używać. Jeżeli
+				później będziesz chciał samodzielnie korzystać z bardziej skomplikowanych wyrażeń,
+				będziesz już wiedział, jak się do tego zabrać i jak ich używać w powłoce PowerShell.
+
+-------------------------------------- tu skończyłem ---- 3.4.25r ---- str. 368 -> 374 ---
+
+			24.1. Przeznaczenie wyrażeń regularnych 374
+
+			24.2. Podstawy składni wyrażeń regularnych 374
+			24.3. Używanie wyrażeń regularnych z operatorem -Match 376
+			24.4. Używanie wyrażeń regularnych z poleceniem Select-String 377
+			24.5. Ćwiczenia 379
+			24.6. Co dalej? 380
+			24.7. Odpowiedzi 381
+
