@@ -12322,12 +12322,177 @@ NOTATKI DO:
 				później będziesz chciał samodzielnie korzystać z bardziej skomplikowanych wyrażeń,
 				będziesz już wiedział, jak się do tego zabrać i jak ich używać w powłoce PowerShell.
 
--------------------------------------- tu skończyłem ---- 3.4.25r ---- str. 368 -> 374 ---
-
 			24.1. Przeznaczenie wyrażeń regularnych 374
 
+				Wyrażenia regularne są pisane w specjalnym języku, a ich zadaniem jest zdefiniowanie
+				wzorca tekstowego. Przykładowo, adres IPv4 składa się z jednej do trzech cyfr, kropki,
+				jednej do trzech kolejnych cyfr, kropki i tak dalej. Wyrażenie regularne może być definiowane
+				przez taki wzorzec, chociaż w naszej uproszczonej definicji spowoduje to również
+				zaakceptowanie niepoprawnych adresów, takich jak 211.193.299.299. Na tym polega różnica
+				między rozpoznawaniem wzorca tekstowego a sprawdzaniem poprawności danych.
+
+					Jednym z najczęstszych zastosowań wyrażeń regularnych — i o tym właśnie będziemy
+				mówić w tym rozdziale — jest wykrywanie określonych wzorców tekstowych
+				w plikach tekstowych, takich jak pliki dzienników zdarzeń. Na przykład możesz napisać
+				wyrażenie regularne, które będzie wyszukiwało konkretny tekst reprezentujący błąd
+				HTTP 500 w pliku dziennika serwera WWW lub wyszukiwało adresy e-mail w pliku
+				dziennika serwera SMTP. Wyrażeń regularnych oprócz stosowania do wykrywania
+				wzorców tekstowych można używać do przechwytywania fragmentów tekstu pasujących
+				do wzorca, co umożliwia na przykład wyodrębnienie adresów e-mail z pliku dziennika
+				i zapisanie ich w osobnym pliku.
+
 			24.2. Podstawy składni wyrażeń regularnych 374
+
+				Najprostszym wyrażeniem regularnym jest ciąg tekstu, który chcesz odnaleźć. Na przykład
+				ciąg tekstu Don jest, technicznie rzecz biorąc, wyrażeniem regularnym, a powłoka PowerShell
+				dopasuje do niego takie ciągi tekstu jak DON, don, Don czy DoN. Dzieje się
+				tak, ponieważ domyślnie powłoka PowerShell nie uwzględnia wielkości liter.
+
+					Niektóre znaki w wyrażeniach regularnych mają specjalne znaczenie i pozwalają na
+				tworzenie wzorców wyszukiwania umożliwiających wykrywanie zmieniających się ciągów
+				znaków. Oto kilka przykładów takich znaków:
+
+					--> \w — zastępuje znaki występujące w słowach, takie jak litery, cyfry i znaki podkreślenia,
+					ale bez znaków interpunkcyjnych i bez białych znaków. Wyrażenie
+					regularne \won wyszuka takie ciągi znaków jak Don, Ron i ton, ponieważ znak \w
+					zastępuje pojedynczą literę, cyfrę lub znak podkreślenia.
+
+					--> \W — zastępuje dowolny znak niebędący znakiem występującym w słowach,
+					czyli jest przeciwieństwem znaku \w (jak widać, w wyrażeniach regularnych w powłoce
+					PowerShell wielkość liter ma znaczenie), z czego wynika, że pozwala na
+					wyszukiwanie białych znaków i znaków interpunkcyjnych.
+
+					--> \d — zastępuje dowolną cyfrę od 0 do 9 włącznie.
+
+					--> \D — zastępuje dowolny znak, który nie jest cyfrą.
+
+					--> \s — zastępuje dowolny biały znak włącznie z tabulatorami, spacjami lub znakiem
+					powrotu karetki.
+
+					--> \S — zastępuje dowolny znak, który nie jest białym znakiem.
+
+					--> . (kropka) — zastępuje dowolny pojedynczy znak.
+
+					--> [abcde] — zastępuje dowolny znak z podanego zestawu. Wyrażenie regularne
+					d[aeiou]n wyszuka takie ciągi znaków jak don i dan, ale już nie doun ani deen.
+
+					--> [a-z] — zastępuje dowolny znak z podanego zakresu. Możesz podać wiele zakresów
+					znaków, oddzielając je od siebie przecinkami, na przykład [a-f, m-z].
+
+					--> [^abcde] — zastępuje dowolny znak spośród tych, których nie ma w podanym
+					zbiorze, co oznacza, że wyrażenie d[^aeiou] pasuje do ciągu znaków dns, ale nie
+					pasuje do ciągu znaków don.
+
+					--> ? — umieszczony za innym literałem lub znakiem reprezentuje brak wzorca lub
+					jedno jego wystąpienie. Przykładowo, wyrażenie regularne do?n pasuje do ciągów
+					znaków don i dn, ale nie pasuje do ciągu znaków doon.
+
+					--> * — reprezentuje dowolną liczbę wystąpień poprzedzającego go znaku lub wzorca.
+					Wyrażenie do*n będzie pasowało zarówno do ciągu znaków doon, jak i don, ale
+					pasuje również do ciągu znaków dn, ponieważ znak * reprezentuje także brak
+					wystąpień poprzedzającego wzorca.
+
+					--> + — reprezentuje jedno lub więcej wystąpień poprzedzającego znaku lub wzorca.
+					Przekonasz się, że ten kwantyfikator jest często używany w połączeniu ze wzorcem
+					w nawiasach, tworzącym rodzaj podwyrażenia. Na przykład wyrażenie (dn)+o
+					pasuje do ciągu znaków dndndndno, ponieważ taki zapis reprezentuje powtarzające
+					się instancje podwyrażenia dn.
+
+					--> \ (lewy ukośnik) — odgrywa w wyrażeniach regularnych rolę znaku ucieczki.
+					Użyty przed znakiem specjalnym usuwa jego znaczenie i powoduje, że taki znak
+					jest traktowany jak literał. Na przykład wyrażenie \. powoduje, że znak kropki
+					jest traktowany jak zwykła kropka, a nie jak znak specjalny zastępujący dowolny
+					inny znak. Aby w wyrażeniu użyć znaku lewego ukośnika, również należy poprzedzić
+					go znakiem ucieczki: \\.
+
+					--> {n} — reprezentuje dokładnie n wystąpień poprzedzającego znaku lub wzorca.
+					Na przykład wyrażenie \d{1} zastępuje dowolną jedną cyfrę, wyrażenie {2,} reprezentuje
+					dwa lub więcej wystąpienia wzorca, a wyrażenie {1,3} zastępuje co
+					najmniej jedno, ale nie więcej niż trzy wystąpienia wzorca.
+
+					--> ^ — reprezentuje dopasowanie na początku ciągu znaków. Na przykład wyrażenie
+					d.n będzie pasowało zarówno do ciągu znaków don, jak i pteranodon. Ale wyrażenie
+					^d.n będzie pasowało do ciągu znaków don, ale nie będzie pasowało do
+					ciągu pteranodon, ponieważ znak ^ wskazuje, że dopasowanie musi występować
+					na początku ciągu znaków. Jest to inne zastosowanie tego znaku niż w nawiasach
+					kwadratowych, gdzie ^ wskazywał wyłączenie klasy znaków z dopasowania.
+
+					--> $ — reprezentuje dopasowanie na końcu ciągu znaków. Na przykład wyrażenie
+					.icks będzie pasowało do ciągów znaków hicks i sticks (w tym drugim przykładzie
+					nasze wyrażenie zostało dopasowane do ciągu znaków ticks), a także będzie pasowało
+					do ciągu znaków Dickson. Z kolei wyrażenie .icks$ nie będzie pasowało
+					do ciągu znaków Dickson, ponieważ znak $ wskazuje, że dopasowanie powinno
+					następować na końcu ciągu znaków.
+
+				I to by było na tyle, jeżeli chodzi o podstawową składnię wyrażeń regularnych. Jak już
+				wspominaliśmy wcześniej, takich znaków jest o wiele więcej, ale to, co pokazaliśmy,
+				powinno Ci już w zupełności wystarczyć do wykonywania całkiem złożonych zadań.
+				Spójrzmy na przykładowe wyrażenia regularne:
+
+					--> \d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3} — reprezentuje wzorzec adresu IPv4, chociaż
+					taki wzorzec akceptuje zarówno niepoprawne adresy, takie jak 432.567.875.000,
+					jak i całkowicie prawidłowe adresy IP, takie jak 192.169.15.12.
+
+					--> \\\\\w+(\\\w+)+ — reprezentuje wzorzec ścieżki UNC (ang. Universal Naming
+					Convention). Użycie znaków lewego ukośnika zarówno w roli znaków ucieczki,
+					jak i znaków ukośnika powoduje, że takie wyrażenie regularne jest dosyć trudne
+					do przeanalizowania. Jest to jeden z powodów, dla których niezmiernie ważną
+					sprawą jest odpowiednie przetestowanie i modyfikowanie wyrażeń regularnych
+					przed użyciem ich w zadaniu produkcyjnym.
+
+					--> \w{1}\.\w+@company\.com — reprezentuje wzorzec adresu e-mail składającego się
+					z pierwszej litery imienia, kropki i nazwiska pracownika oraz ciągu znaków
+					@company.com. Przedstawiony wzorzec pozwala na przykład na znalezienie następującego
+					adresu e-mail: d.jones@company.com. Korzystając z takich wzorców,
+					musisz zachować pewną ostrożność, ponieważ nasz wzorzec zostanie odnaleziony
+					również w następującym adresie e-mail: donald.jones@company.com.org.
+					Nasze przykładowe wyrażenie regularne, reprezentujące wzorzec adresu, nie
+					ma problemów z dodatkowym tekstem występującym przed dopasowaną częścią
+					i (lub) po niej. W takich sytuacjach z pomocą mogą nam przyjść omawiane nieco
+					wcześniej znaki specjalne ^ i $.
+
+				UWAGA 
+					Więcej szczegółowych informacji na temat podstawowej składni wyrażeń
+					regularnych możesz znaleźć w systemie pomocy po uruchomieniu z poziomu
+					powłoki PowerShell polecenia help about_regular_expressions. Pod koniec tego
+					rozdziału powiemy kilka słów na temat dodatkowych źródeł informacji o wyrażeniach
+					regularnych, które to źródła będziesz mógł eksplorować samodzielnie.
+
 			24.3. Używanie wyrażeń regularnych z operatorem -Match 376
+
+				W powłoce PowerShell dostępny jest operator porównania -Match i jego kuzyn wrażliwy
+				na wielkość liter, -CMatch, działające z wyrażeniami regularnymi. Oto kilka przykładów
+				zastosowania tego pierwszego operatora:
+
+				PS C:\> "don" -match "d[aeiou]n"
+				True
+
+				PS C:\> "dooon" -match "d[aeiou]n"
+				False
+
+				PS C:\> "dooon" -match "d[aeiou]+n"
+				True
+
+				PS C:\> "djinn" -match "d[aeiou]+n"
+				False
+
+				PS C:\> "dean" -match "d[aeiou]n"
+				False
+
+				Choć operator -Match posiada wiele zastosowań, przede wszystkim będziemy używać
+				go do testowania wyrażeń regularnych i sprawdzania, czy działają poprawnie. Jak widać,
+				jego lewy operand jest dowolnym testowanym ciągiem znaków, a prawy operand
+				jest wyrażeniem regularnym. Jeżeli dopasowanie zostanie znalezione, wynikiem działania
+				takiego polecenia jest wartość True; jeżeli nie, wynikiem działania jest False.
+
+-------------------------------------- tu skończyłem ---- 4.4.25r ---- str. 374 -> 377 ---
+
+				ZRÓB TO SAM
+					To dobry moment na to, abyś zrobił sobie małą przerwę w czytaniu
+					i spróbował samodzielnie użyć operatora -Match. Spróbuj wykonać omawiane
+					wcześniej przykłady, tak aby nabrać wprawy w używaniu operatora -Match
+					w powłoce PowerShell.
+
 			24.4. Używanie wyrażeń regularnych z poleceniem Select-String 377
 			24.5. Ćwiczenia 379
 			24.6. Co dalej? 380
