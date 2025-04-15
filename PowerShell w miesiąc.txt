@@ -12485,7 +12485,7 @@ NOTATKI DO:
 				jest wyrażeniem regularnym. Jeżeli dopasowanie zostanie znalezione, wynikiem działania
 				takiego polecenia jest wartość True; jeżeli nie, wynikiem działania jest False.
 
--------------------------------------- tu skończyłem ---- 4.4.25r ---- str. 374 -> 377 ---
+
 
 				ZRÓB TO SAM
 					To dobry moment na to, abyś zrobił sobie małą przerwę w czytaniu
@@ -12494,6 +12494,125 @@ NOTATKI DO:
 					w powłoce PowerShell.
 
 			24.4. Używanie wyrażeń regularnych z poleceniem Select-String 377
+
+				Teraz docieramy do prawdziwego celu tego rozdziału. W omawianych dalej przykładach
+				będziemy używać wybranych plików dzienników serwera IIS, ponieważ są one
+				dokładnie takim typem plików tekstowych, do których przetwarzania przeznaczone są
+				wyrażenia regularne. Oczywiście byłoby miło, gdybyśmy mogli odczytać takie pliki
+				dzienników w powłoce PowerShell w sposób bardziej obiektowy, ale... no cóż, nie możemy,
+				więc pozostają nam wyrażenia regularne.
+
+					Zaczniemy od skanowania plików dziennika pod kątem występowania w nich komunikatów
+				o błędach 40x, które często zawierają informacje o nieodnalezionych plikach
+				i innych podobnych błędach. Na podstawie tych informacji chcemy dla naszych
+				deweloperów witryny internetowej wygenerować raport o brakujących plikach. W plikach
+				dziennika każde żądanie HTTP jest zapisywane w osobnym wierszu, a każdy
+				wiersz jest podzielony na pola rozdzielane spacjami. Niektóre pliki mają w nazwach
+				ciąg znaków 401 (na przykład error401.html) i takich plików nie chcemy uwzględniać
+				w naszych wynikach. Do wykonania zadania użyjemy następującego wyrażenia regularnego:
+				\s40[0-9]\s, ponieważ definiuje ono biały znak po obu stronach kodu błędu 40x.
+				Użyte wyrażenie powinno być w stanie znaleźć wszystkie błędy o kodach od 400 do
+				409 włącznie. Oto nasze polecenie:
+
+				PS C:\logfiles> get-childitem -filter *.log -recurse |
+				select-string -pattern "\s40[0-9]\s" |
+				format-table Filename,LineNumber,Line -wrap
+
+				Zauważ, że aby wykonać to polecenie, zmieniliśmy bieżący katalog roboczy na C:\ LogFiles.
+				Zaczynamy od nakazania powłoce PowerShell, aby pobrała wszystkie pliki pasujące
+				do wzorca *.log znajdujące się w bieżącym katalogu i wszystkich jego podkatalogach
+				(parametr -recurse). Gwarantuje to, że wszystkie pliki dziennika zostaną uwzględnione
+				w danych wyjściowych. Następnie używamy polecenia Select-String i jako wzorzec
+				wyszukiwania stosujemy nasze wyrażenie regularne. Wynikiem działania polecenia
+				jest obiekt MatchInfo, zatem używamy polecenia Format-Table do wyświetlenia wyników
+				zawierających nazwę pliku oraz numer i zawartość wiersza tekstu, w którym znaleziony
+				został ciąg znaków pasujący do wzorca. Tak sformatowane wyniki można łatwo
+				przekierować do pliku i przekazać naszym deweloperom.
+
+					Następnie chcielibyśmy przeskanować pliki dzienników pod kątem plików, które
+				były przeglądane za pośrednictwem przeglądarek internetowych opartych na silniku
+				Gecko. Nasi deweloperzy wspominali nam, że niektórzy użytkownicy mają problemy
+				z dostępem do witryny za pomocą tych przeglądarek, i chcieli zobaczyć, które pliki są
+				najczęściej pobierane i przeglądane. Deweloperzy twierdzą, że zawęzili problem do
+				przeglądarek działających pod kontrolą systemu Windows NT 6.2, co oznacza, że szukamy
+				ciągów User-Agent, które wyglądają tak:
+
+				(Windows+NT+6.2;+WOW64;+rv:11.0)+Gecko
+
+				Nasi deweloperzy podkreślali, że problem nie jest specyficzny dla systemów 64-bitowych,
+				więc nie chcą, aby nasze wyniki analizy dzienników zdarzeń były ograniczane tylko do
+				ciągów User-Agent zawierających frazę WOW64. Po krótkim zastanowieniu utworzyliśmy
+				zatem następujące wyrażenie regularne: 6\.2;[\w\W]+\+Gecko. Przyjrzyjmy mu się
+				nieco bliżej:
+
+					-> 6\.2; — to wyrażenie reprezentuje ciąg znaków 6.2;. Zauważ, że znak kropki został
+					poprzedzony znakiem ucieczki, tak aby był traktowany jako literał, a nie
+					jednoznakowy symbol wieloznaczny (którym zwykle jest kropka).
+
+					-> [\w\W]+ — takie wyrażenie reprezentuje jeden lub więcej znaków występujących
+					lub niewystępujących w słowach. Inaczej mówiąc, taki zapis reprezentuje
+					dowolny ciąg znaków.
+
+					-> \+Gecko — to wyrażenie składa się z literału + oraz ciągu znaków Gecko.
+
+				A tak wygląda pełne polecenie, którego zadaniem jest znalezienie w dziennikach zdarzeń
+				wierszy pasujących do podanego wzorca, oraz pierwszych kilka wierszy będących
+				wynikami działania tego polecenia:
+
+				PS C:\logfiles> get-childitem -filter *.log -recurse |
+				select-string -pattern "6\.2;[\w\W]+\+Gecko"
+
+				W3SVC1\u_ex120420.log:14:2012-04-20 21:45:04 10.211.55.30 GET
+					/MyApp1/Testpage.asp - 80 - 10.211.55.29
+					Mozilla/5.0+(Windows+NT+6.2;+WOW64;+rv:11.0)+Gecko/20100101+Firefox/11.0
+					200 0 0 1125
+				W3SVC1\u_ex120420.log:15:2012-04-20 21:45:04 10.211.55.30 GET /TestPage.asp -
+					80 - 10.211.55.29
+					Mozilla/5.0+(Windows+NT+6.2;+WOW64;+rv:11.0)+Gecko/20100101+Firefox/11.0
+					200 0 0 1 109
+
+				Tym razem zamiast przesyłać wyniki działania do polecenia formatującego, pozostawiliśmy
+				je w domyślnym formacie.
+
+					W naszym finalnym przykładzie przejdziemy od plików dziennika serwera IIS do
+				dziennika zdarzeń Windows Security. Wpisy dziennika zdarzeń posiadają właściwość
+				Message, która zawiera szczegółowe informacje o zdarzeniu. Informacje te są niestety
+				sformatowane w taki sposób, aby można było je łatwo przeczytać, co nie idzie w parze
+				z łatwością zautomatyzowanej analizy przez komputer. Chcielibyśmy wyszukać wszystkie
+				zdarzenia z identyfikatorem ID 4624, które wskazują logowanie na konto (numer zdarzenia
+				może się różnić w innych wersjach systemu Windows; nasz przykład pochodzi
+				z systemu Windows Server 2008 R2). Chcemy zobaczyć tylko zdarzenia związane z logowaniem
+				się kont o nazwach zaczynających się od ciągu znaków WIN, dotyczących
+				kont komputerów w naszej domenie i takich, których nazwy kończą się ciągami znaków
+				od TM20$ do TM40$. Odpowiednie wyrażenie regularne może wyglądać na przykład
+				tak: WIN[\W\w]+TM[234][0-9]\$. Zwróć uwagę, że przed ostatnim znakiem $ musimy
+				użyć znaku ucieczki, żeby znak dolara został potraktowany jako literał, a nie znak specjalny
+				wskazujący dopasowanie na końcu ciągu znaków. W wyrażeniu musimy uwzględnić
+				wzorzec reprezentujący dowolne znaki [\W\w], ponieważ w nazwach kont może znajdować
+				się myślnik, który nie pasuje do klasy reprezentowanej tylko przez znak specjalny
+				\w. Oto nasze polecenie:
+
+				PS C:\> get-eventlog -LogName security | where { $_.eventid -eq 4624 } |
+				select -ExpandProperty message | select-string -pattern
+				"WIN[\W\w]+TM[234][0-9]\$"
+
+				Analizę plików dziennika zaczynamy od użycia polecenia Where-Object, które przepuszcza
+				tylko zdarzenia o identyfikatorze ID 4624. Następnie pobieramy zawartość właściwości
+				Message w postaci zwykłego ciągu znaków i przekazujemy do polecenia Select-String.
+				Zwróć uwagę, że takie rozwiązanie spowoduje wyświetlenie tylko zawartości właściwości
+				Message zdarzeń pasujących do podanego wzorca; gdyby naszym celem było wyświetlenie
+				całych pasujących rekordów zdarzeń, postępowalibyśmy nieco inaczej:
+
+				PS C:\> get-eventlog -LogName security | where { $_.eventid -eq 4624 -and
+				$_.message -match "WIN[\W\w]+TM[234][0-9]\$" }
+
+				W tym przypadku zamiast wyświetlać zawartość właściwości Message, po prostu szukamy
+				rekordów, w których właściwość Message zawiera tekst pasujący do naszego wyrażenia
+				regularnego, a następnie wysyłamy na wyjście całe obiekty zdarzeń. Sposób
+				postępowania zależy jak zawsze od tego, jaki rezultat chcemy osiągnąć.
+
+-------------------------------------- tu skończyłem ---- 15.4.25r ---- str. 377 -> 379 ---
+
 			24.5. Ćwiczenia 379
 			24.6. Co dalej? 380
 			24.7. Odpowiedzi 381
