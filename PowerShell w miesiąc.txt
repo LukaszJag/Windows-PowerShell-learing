@@ -12611,9 +12611,51 @@ NOTATKI DO:
 				regularnego, a następnie wysyłamy na wyjście całe obiekty zdarzeń. Sposób
 				postępowania zależy jak zawsze od tego, jaki rezultat chcemy osiągnąć.
 
--------------------------------------- tu skończyłem ---- 15.4.25r ---- str. 377 -> 379 ---
-
 			24.5. Ćwiczenia 379
+
+				UWAGA 
+					Do wykonania opisanych niżej ćwiczeń potrzebny Ci będzie dowolny
+					komputer z zainstalowaną powłoką PowerShell w wersji 3 lub nowszej.
+
+				Nie ulega wątpliwości, że wyrażenia regularne to bardzo trudne zagadnienia, które mogą
+				być naprawdę kłopotliwe, zatem nie próbuj na siłę od razu tworzyć rozbudowanych,
+				skomplikowanych wzorców — zacznij od czegoś prostszego. Poniżej zamieszczamy kilka
+				propozycji ćwiczeń, które powinny Ci to ułatwić. Użyj wyrażeń regularnych i operatorów,
+				aby wykonać następujące zadania:
+
+					1. Pobierz i wyświetl listę wszystkich plików znajdujących się w katalogu Windows,
+					w których nazwach występują dwucyfrowe numery.
+
+					2. Znajdź wszystkie procesy działające na Twoim komputerze, których autorem
+					jest firma Microsoft, i wyświetl identyfikatory tych procesów, ich nazwy oraz nazwę
+					firmy. Wskazówka: aby odszukać nazwy odpowiednich właściwości, powinieneś
+					przekazać za pomocą potoku wyniki działania polecenia Get-Process do
+					polecenia Get-Member.
+
+					3. Z dziennika usługi Windows Update, zwykle znajdującego się w katalogu
+					C:\Windows, wyświetl tylko wiersze zawierające informację o tym, że agent zaczął
+					instalować pliki. Być może będziesz musiał wcześniej otworzyć plik dziennika
+					w Notatniku, aby dowiedzieć się, jakie ciągi znaków powinieneś wybrać.
+
+					4. Za pomocą polecenia Get-DNSClientCache wyświetl wszystkie rekordy, w których
+					wartością właściwości Data jest adres IPv4.
+
+			24.5.1 Moje odpowiedzi
+
+				1
+					Get-ChildItem | select {$_.Name} | select-string -pattern "\d\d"
+
+				2
+					Get-Process | where {$_.Company -like "*Microsoft*"} | format-table id,name,company
+
+-------------------------------------- tu skończyłem ---- 16.4.25r ---- str. 379 -> 380 ---
+
+				3
+
+				4
+
+
+
 			24.6. Co dalej? 380
 			24.7. Odpowiedzi 381
 
