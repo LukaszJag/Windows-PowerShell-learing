@@ -1,0 +1,40 @@
+https://stackoverflow.com/questions/37700372/regex-for-number-between-numbers
+
+	ones: ^[0-9]$  // just set the numbers -- matches 0 to 9
+	tens: ^[1-3]?[0-9]$ //set max tens and max ones -- matches 0 to 39
+	tens where max does not end in 9 ^[1-2]?[0-9]$|^[3][0-4]$ // 0 to 34
+	only tens: ^[1][5-9]$|^[2-3][0-9]$|^[4][0-5]$ // 15 to 45
+
+
+
+	so for 100 - 1999 it's quite simple actually because you have lots of 9's and 0's
+
+
+	/^[1-9][0-9][0-9]$|^[1][0-9][0-9][0-9]$/
+
+
+	"/^[0]$|^[2][0-5][0-5]$/\\./^[0]$|^[2][0-5][0-5]$/\\./^[0]$|^[2][0-5][0-5]$/\\./^[0]$|^[2][0-5][0-5]$/"
+
+
+
+my tries:
+
+	  10 Get-DNSClientCache | where {$_.data} | select-string -pattern "/^[0]$|^[2][0-5][0-5]$/\\./^[0]$|^[2][0-5][0-5]$/\\./^[0]$|^[2][0-5][0-5]$/\\./^[0]$|^[2][0-5][0-5]$/"
+	  11 Get-DNSClientCache | where {$_.data} | select-string -pattern ""
+	  12 Get-DNSClientCache | where {$_.data} | select-string -pattern "/^[0]$|^[2][0-5][0-5]$/"
+	  13 Get-DNSClientCache | where {$_.data} | select-string -pattern "/^[0]$|^[2][0-5][0-5]$/*"
+	  14 Get-DNSClientCache | where {$_.data} | select-string -pattern "127.0.0.1"
+	  15 Get-DNSClientCache | where {$_.data} | select-string -pattern "127.0.0.1" | format-table entry,recordname, status,data
+	  16 Get-DNSClientCache | where {$_.data} | select-string -pattern "127.0.0.1*" | format-table entry,recordname, status,data
+	  17 Get-DNSClientCache | where {$_.Data} | select-string -pattern "127.0.0.1*" | format-table entry,recordname, status,data
+	  18 Get-DNSClientCache | where {$_.Data} | select-string -pattern "*127.0.0.1*" | format-table entry,recordname, status,data
+	  19 Get-DNSClientCache | where {$_.Data} | select-string -pattern "*"
+	  20 Get-DNSClientCache | where {$_.Data} | select-string -pattern "1*"
+	  21 Get-DNSClientCache | where {$_.Data} | select-string -pattern "1*" | format-table entry,recordname, status,data
+	  22 Get-DNSClientCache | where {$_.Data} | select-string -pattern "1*" | format-table entry,recordname,status,data
+	  23 Get-DNSClientCache | where {$_.Data} | select-string -pattern "1*"
+	  24 Get-DNSClientCache | where {$_.Data} | select-string -pattern "1*" | format-table entry,status,data
+	  25 Get-DNSClientCache | where {$_.Data} | select-string -pattern "1*" | format-table Entry,Status,Data
+
+
+

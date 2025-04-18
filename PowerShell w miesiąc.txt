@@ -12648,9 +12648,12 @@ NOTATKI DO:
 				2
 					Get-Process | where {$_.Company -like "*Microsoft*"} | format-table id,name,company
 
--------------------------------------- tu skończyłem ---- 16.4.25r ---- str. 379 -> 380 ---
+
 
 				3
+					Logi z Windows Update na moim komputerze nie pozwalają na wykonanie tego zadania(dostę do logów tylko za pomocą specjalnego programu od Microsoftu) 
+
+-------------------------------------- tu skończyłem ---- 18.4.25r ---- str. 380 -> 380 ---
 
 				4
 
