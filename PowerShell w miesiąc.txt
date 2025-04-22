@@ -10609,90 +10609,90 @@ NOTATKI DO:
 				limitów czasowych sesji mogą zapewnić, że poszczególne sesje powłoki nie będą niepotrzebnie
 				pozostawać w stanie bezczynności przez dłuższy czas.
 
-			20.7. Ćwiczenia 330
+				20.7. Ćwiczenia 330
 
-				UWAGA 
-					Do wykonania ćwiczeń w tym zestawie potrzebny Ci będzie komputer
-					pracujący pod kontrolą systemu Windows Server 2008 R2 lub nowszego z zainstalowaną
-					powłoką PowerShell v3 lub nowszą. Jeśli masz dostęp tylko do komputera
-					z systemem Windows 7 lub nowszym, nie będziesz w stanie wykonać
-					ćwiczeń od 6. do 9. z tego zestawu.
+					UWAGA 
+						Do wykonania ćwiczeń w tym zestawie potrzebny Ci będzie komputer
+						pracujący pod kontrolą systemu Windows Server 2008 R2 lub nowszego z zainstalowaną
+						powłoką PowerShell v3 lub nowszą. Jeśli masz dostęp tylko do komputera
+						z systemem Windows 7 lub nowszym, nie będziesz w stanie wykonać
+						ćwiczeń od 6. do 9. z tego zestawu.
 
-				Aby wykonać przedstawiony niżej zestaw zadań, powinieneś mieć dwa komputery —
-				jeden, z którego będziesz nawiązywał połączenia, a drugi, z którym będziesz się zdalnie
-				łączył. Jeżeli masz do dyspozycji tylko jeden komputer, użyj jego nazwy, aby się
-				z nim „zdalnie” połączyć. W ten sposób przynajmniej część zadań powinno się dać wykonać
-				w podobny sposób.
+					Aby wykonać przedstawiony niżej zestaw zadań, powinieneś mieć dwa komputery —
+					jeden, z którego będziesz nawiązywał połączenia, a drugi, z którym będziesz się zdalnie
+					łączył. Jeżeli masz do dyspozycji tylko jeden komputer, użyj jego nazwy, aby się
+					z nim „zdalnie” połączyć. W ten sposób przynajmniej część zadań powinno się dać wykonać
+					w podobny sposób.
 
-				WSKAZÓWKA 
-					W rozdziale 1. wspominaliśmy o środowisku wirtualnym CloudShare
-					(https://www.cloudshare.com), w którym za niewielką opłatą możesz uruchamiać
-					w chmurze kilka maszyn wirtualnych. W sieci Internet znajdziesz również
-					wiele innych, podobnych usług opartych na wirtualnych środowiskach działających
-					w chmurze. Korzystając z CloudShare, nie musieliśmy konfigurować systemu
-					operacyjnego Windows, ponieważ usługa miała gotowe do użycia szablony
-					maszyn wirtualnych. Niestety cała usługa jest płatna i nie jest dostępna we wszystkich
-					krajach, ale jeżeli możesz z niej korzystać, to jest to świetny sposób na
-					szybkie utworzenie i uruchomienie środowiska testowego (jeżeli nie możesz takiego
-					środowiska uruchomić lokalnie).
+					WSKAZÓWKA 
+						W rozdziale 1. wspominaliśmy o środowisku wirtualnym CloudShare
+						(https://www.cloudshare.com), w którym za niewielką opłatą możesz uruchamiać
+						w chmurze kilka maszyn wirtualnych. W sieci Internet znajdziesz również
+						wiele innych, podobnych usług opartych na wirtualnych środowiskach działających
+						w chmurze. Korzystając z CloudShare, nie musieliśmy konfigurować systemu
+						operacyjnego Windows, ponieważ usługa miała gotowe do użycia szablony
+						maszyn wirtualnych. Niestety cała usługa jest płatna i nie jest dostępna we wszystkich
+						krajach, ale jeżeli możesz z niej korzystać, to jest to świetny sposób na
+						szybkie utworzenie i uruchomienie środowiska testowego (jeżeli nie możesz takiego
+						środowiska uruchomić lokalnie).
 
-				1. Zamknij wszystkie otwarte sesje w Twojej powłoce.
+					1. Zamknij wszystkie otwarte sesje w Twojej powłoce.
 
-				2. Utwórz nową sesję z komputerem zdalnym. Zapisz sesję w zmiennej o nazwie
-				$session.
+					2. Utwórz nową sesję z komputerem zdalnym. Zapisz sesję w zmiennej o nazwie
+					$session.
 
-				3. Użyj zmiennej $session do nawiązania sesji powłoki typu jeden-do-jednego
-				z komputerem zdalnym. Wyświetl listę procesów działających na komputerze
-				zdalnym, a następnie zakończ sesję powłoki.
+					3. Użyj zmiennej $session do nawiązania sesji powłoki typu jeden-do-jednego
+					z komputerem zdalnym. Wyświetl listę procesów działających na komputerze
+					zdalnym, a następnie zakończ sesję powłoki.
 
-				4. Użyj zmiennej $session oraz polecenia Invoke-Command do uzyskania listy usług
-				działających na komputerze zdalnym.
+					4. Użyj zmiennej $session oraz polecenia Invoke-Command do uzyskania listy usług
+					działających na komputerze zdalnym.
 
-				5. Użyj poleceń Get-PSSession oraz Invoke-Command, aby uzyskać listę 20 ostatnich
-				rekordów z dziennika zdarzeń Security komputera zdalnego.
+					5. Użyj poleceń Get-PSSession oraz Invoke-Command, aby uzyskać listę 20 ostatnich
+					rekordów z dziennika zdarzeń Security komputera zdalnego.
 
-				6. Użyj polecenia Invoke-Command oraz zmiennej $session, aby załadować moduł Server
-				Manager na komputerze zdalnym.
+					6. Użyj polecenia Invoke-Command oraz zmiennej $session, aby załadować moduł Server
+					Manager na komputerze zdalnym.
 
-				7. Zaimportuj polecenia modułu ServerManager z komputera zdalnego do komputera
-				lokalnego. Dodaj prefiks rem do nazw zaimportowanych poleceń.
+					7. Zaimportuj polecenia modułu ServerManager z komputera zdalnego do komputera
+					lokalnego. Dodaj prefiks rem do nazw zaimportowanych poleceń.
 
-				8. Uruchom zaimportowane polecenie Get-WindowsFeature.
+					8. Uruchom zaimportowane polecenie Get-WindowsFeature.
 
-				9. Zamknij sesję, która znajduje się w zmiennej $session.
+					9. Zamknij sesję, która znajduje się w zmiennej $session.
 
-				UWAGA 
-					Dzięki nowej funkcji powłoki PowerShell v3 zadania 6. i 7. można
-					również wykonać w jednym kroku za pomocą polecenia Import-Module. Zapoznaj
-					się z zawartością pliku pomocy tego polecenia i sprawdź, czy możesz go użyć do
-					zaimportowania modułu z komputera zdalnego.
+					UWAGA 
+						Dzięki nowej funkcji powłoki PowerShell v3 zadania 6. i 7. można
+						również wykonać w jednym kroku za pomocą polecenia Import-Module. Zapoznaj
+						się z zawartością pliku pomocy tego polecenia i sprawdź, czy możesz go użyć do
+						zaimportowania modułu z komputera zdalnego.
 
-			20.7.1 Moje odpowiedzi
+				20.7.1 Moje odpowiedzi
 
-				1-9 zadania w większości wymagając zdalnej maszyny. Z podpowiedziami z internetu i książki jestem w stanie zrobić to samemu
+					1-9 zadania w większości wymagając zdalnej maszyny. Z podpowiedziami z internetu i książki jestem w stanie zrobić to samemu
 
-			20.8. Co dalej? 331
+				20.8. Co dalej? 331
 
-				Przeprowadź szybki przegląd swojego środowiska. Jakie produkty obsługują powłokę
-				PowerShell? Exchange Server? SharePoint Server? VMware vSphere? System Center
-				Virtual Machine Manager? Te i inne produkty posiadają swoje moduły dla powłoki
-				PowerShell lub przystawki, a wiele z nich jest dostępnych za pośrednictwem mechanizmu
-				komunikacji zdalnej powłoki PowerShell.
+					Przeprowadź szybki przegląd swojego środowiska. Jakie produkty obsługują powłokę
+					PowerShell? Exchange Server? SharePoint Server? VMware vSphere? System Center
+					Virtual Machine Manager? Te i inne produkty posiadają swoje moduły dla powłoki
+					PowerShell lub przystawki, a wiele z nich jest dostępnych za pośrednictwem mechanizmu
+					komunikacji zdalnej powłoki PowerShell.
 
-			20.9. Odpowiedzi 332
+				20.9. Odpowiedzi 332
 
-				1. get-pssession | Remove-PSSession
-				2. $session=new-pssession -computername localhost
-				3. enter-pssession $session
-				Get-Process
-				Exit
-				4. invoke-command -ScriptBlock { get-service } -Session $session
-				5. Invoke-Command -ScriptBlock {get-eventlog -LogName System -Newest 20}
-				-Session (Get-PSSession)
-				6. Invoke-Command -ScriptBlock {Import-Module ServerManager} -Session $session
-				7. Import-PSSession -Session $session -Prefix rem -Module ServerManager
-				8. Get-RemWindowsFeature
-				9. Remove-PSSession -Session $session
+					1. get-pssession | Remove-PSSession
+					2. $session=new-pssession -computername localhost
+					3. enter-pssession $session
+					Get-Process
+					Exit
+					4. invoke-command -ScriptBlock { get-service } -Session $session
+					5. Invoke-Command -ScriptBlock {get-eventlog -LogName System -Newest 20}
+					-Session (Get-PSSession)
+					6. Invoke-Command -ScriptBlock {Import-Module ServerManager} -Session $session
+					7. Import-PSSession -Session $session -Prefix rem -Module ServerManager
+					8. Get-RemWindowsFeature
+					9. Remove-PSSession -Session $session
 
 		Rozdział 21. Nazywasz to pisaniem skryptów? 333
 
@@ -12648,17 +12648,103 @@ NOTATKI DO:
 				2
 					Get-Process | where {$_.Company -like "*Microsoft*"} | format-table id,name,company
 
-
-
 				3
 					Logi z Windows Update na moim komputerze nie pozwalają na wykonanie tego zadania(dostę do logów tylko za pomocą specjalnego programu od Microsoftu) 
 
--------------------------------------- tu skończyłem ---- 18.4.25r ---- str. 380 -> 380 ---
 
 				4
 
-
+					brak
 
 			24.6. Co dalej? 380
+
+				Wyrażenia regularne są używane w wielu innych miejscach powłoki PowerShell, a w licznych
+				zastosowaniach wykorzystuje się funkcje i mechanizmy powłoki, których nie omawiamy
+				w tej książce. Oto kilka przykładów:
+
+					-> Instrukcja Switch używana w skryptach powłoki posiada parametr, który pozwala
+					porównać daną wartość z jednym lub kilkoma wyrażeniami regularnymi.
+
+					-> Zaawansowane skrypty i funkcje powłoki PowerShell mogą wykorzystywać mechanizmy
+					używające wyrażeń regularnych do sprawdzania poprawności danych
+					wprowadzanych przez użytkownika, co pozwala na zminimalizowanie ryzyka
+					pobierania nieprawidłowych wartości parametrów wejściowych.
+
+					-> Operator -Match (omówiony pokrótce w tym rozdziale) pozwala na sprawdzanie
+					dopasowania ciągów znaków do wyrażenia regularnego oraz automatycznie pobiera
+					pasujące ciągi znaków i umieszcza je w kolekcji $matches (nie wspominaliśmy
+					o tym wcześniej).
+
+				Powłoka PowerShell wykorzystuje standardową składnię wyrażeń regularnych, a jeżeli
+				chcesz dowiedzieć się czegoś więcej na ten temat, zalecamy lekturę znakomitej książki
+				Jeffreya E. F. Friedla, zatytułowanej Mastering Regular Expressions (wyd. O’Reilly,
+				2006). Oczywiście istnieją tysiące innych książek poświęconych zagadnieniom zastosowania
+				wyrażeń regularnych. Wiele z nich jest przeznaczonych dla systemu Windows
+				i środowiska .NET (a więc i powłoki PowerShell), inne koncentrują się na zastosowaniu
+				wyrażeń regularnych w konkretnych sytuacjach i tak dalej. Zajrzyj do swojej ulubionej
+				księgarni internetowej i sprawdź, czy znajdziesz tam odpowiednie książki omawiające
+				zagadnienia dostosowane do Twoich potrzeb.
+
+					Bardzo często korzystamy również z bezpłatnego internetowego repozytorium wyrażeń
+				regularnych, http://RegExLib.com, w którym można znaleźć wiele przykładów
+				wyrażeń regularnych przeznaczonych do realizacji różnych zadań (wyszukiwania numerów
+				telefonów, adresów e-mail, adresów IP i wielu innych). Często zaglądamy również
+				na stronę http://RegExTester.com, która pozwala interaktywnie testować wyrażenia
+				regularne i sprawdzać, czy działają dokładnie w taki sposób, jakiego potrzebujesz.
+
+
 			24.7. Odpowiedzi 381
+
+				1. dir c:\windows | where {$_.name -match "\d{2}"}
+
+				2. get-process | where {$_.company -match "^Microsoft"} |
+				Select Name,ID,Company
+
+				3. get-content C:\Windows\WindowsUpdate.log |
+				Select-string "Start[\w+\W+]+Agent: Installing Updates"
+
+				4.	Możesz rozpocząć od zastosowania wzorca, w którym na początku znajduje się
+					od jednej do trzech cyfr, po których następuje znak kropki (literał), na przykład:
+					get-dnsclientcache | where { $_.data -match "^\d{1,3}\."}
+					Zamiast tego możesz oczywiście użyć wyrażenia wyszukującego pełny adres IPv4:
+					get-dnsclientcache | where { $_.data -match
+					"^\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}"}
+
+
+			24.7.1 Moje odpowiedzi vs. książka
+
+			1 dobrze
+			2 dobrze
+
+			3 Logi z Windows Update na moim komputerze nie pozwalają na wykonanie tego zadania(dostę do logów tylko za pomocą specjalnego programu od Microsoftu). Przez co odpowiedź w książce jest nie aktualna
+			
+			4 nie udzieliłem odpowiedzi na to zadanie ale wiedziałbym jak znaleźć odpowiedź w internecie
+
+
+		Rozdział 25. Różne wskazówki, techniki, sztuczki i chwyty 383
+
+			Nasze lunchowe spotkania z powłoką PowerShell powoli dobiegają końca, więc chcielibyśmy
+			podzielić się z Tobą jeszcze kilkoma dodatkowymi poradami i technikami, które
+			pozwolą Ci poszerzyć zdobytą do tej pory wiedzę.
+
+-------------------------------------- tu skończyłem ---- 22.4.25r ---- str. 380 -> 383 ---
+
+			25.1. Profile, podpowiedzi i kolory — dostosowywanie powłoki 383
+
+			25.1.1. Profile powłoki PowerShell 383
+			
+
+			25.1.2. Dostosowywanie znaku zachęty powłoki 386
+			25.1.3. Modyfikowanie ustawień kolorów 386
+			25.2. Operatory: -as, -is, -replace, -join, -split, -in, -contains 388
+			25.2.1. Operatory -as i -is 388
+			25.2.2. Operator -replace 389
+			25.2.3. Operatory -join i -split 389
+			25.2.4. Operatory -contains i -in 390
+			25.3. Operowanie na ciągach znaków 391
+			25.4. Operowanie na datach 392
+			25.5. Operowanie na datach WMI 394
+			25.6. Ustawianie domyślnych wartości parametrów 395
+			25.7. Zastosowanie bloków skryptu 396
+			25.8. Więcej wskazówek, trików i technik 397
 
