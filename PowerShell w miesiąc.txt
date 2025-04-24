@@ -12727,12 +12727,133 @@ NOTATKI DO:
 			podzielić się z Tobą jeszcze kilkoma dodatkowymi poradami i technikami, które
 			pozwolą Ci poszerzyć zdobytą do tej pory wiedzę.
 
--------------------------------------- tu skończyłem ---- 22.4.25r ---- str. 380 -> 383 ---
-
 			25.1. Profile, podpowiedzi i kolory — dostosowywanie powłoki 383
+
+				Każda sesja powłoki PowerShell rozpoczyna się tak samo — otrzymujesz do dyspozycji
+				ciągle te same aliasy, dyski PSD, kolory i tak dalej. Dlaczego jednak nie miałbyś nieco
+				bardziej dostosować powłoki PowerShell do własnych potrzeb?
 
 			25.1.1. Profile powłoki PowerShell 383
 			
+				Wspominaliśmy wcześniej, że istnieje różnica między aplikacją hosta powłoki PowerShell
+				a samym silnikiem powłoki PowerShell. Aplikacja hosta, taka jak konsola tekstowa lub
+				środowisko PowerShell ISE, jest mechanizmem pozwalającym na wysyłanie poleceń
+				do silnika PowerShell. Silnik wykonuje polecenia, a aplikacja hosta odpowiada za wyświetlanie
+				wyników ich działania. Inną rzeczą, za którą odpowiedzialna jest aplikacja
+				hosta, jest ładowanie i uruchamianie skryptów profilu (ang. profile scripts) za każdym
+				razem, gdy powłoka rozpoczyna działanie.
+
+					Skrypty profilu można wykorzystać do dostosowania środowiska powłoki PowerShell
+				poprzez ładowanie wybranych wcześniej przystawek lub modułów, zmianę domyślnego
+				katalogu roboczego na inny, zdefiniowanie funkcji, których chcesz używać, i tak dalej. Poniżej
+				przedstawiamy przykładowy skrypt profilu, którego Don używa na swoim komputerze:
+
+				Import-Module ActiveDirectory
+				Add-PSSnapin SqlServerCmdletSnapin100
+				cd c:\
+
+				Skrypt profilu ładuje dwa rozszerzenia powłoki, których Don używa najczęściej, i zmienia
+				domyślny katalog roboczy na katalog główny dysku C:, gdzie Don po prostu lubi pracować.
+				Oczywiście w swoim skrypcie profilu możesz umieścić dowolne polecenia.
+
+				UWAGA:
+
+					Możesz pomyśleć, że nie ma potrzeby jawnego ładowania modułu ActiveDirectory,
+					ponieważ powłoka PowerShell załaduje go automatycznie, gdy
+					tylko użytkownik spróbuje użyć jakiegoś polecenia z tego modułu. Ale dzięki wcześniejszemu
+					załadowaniu go poprzez skrypt profilu moduł ten mapuje dysk PSDrive
+					o nazwie AD:, a Don lubi go mieć pod ręką od razu po uruchomieniu powłoki.
+
+				Na dzień dobry użytkownik nie posiada żadnego profilu domyślnego, a ewentualna zawartość
+				utworzonego skryptu profilu zależy wyłącznie od indywidualnych potrzeb użytkownika.
+				Więcej szczegółów znajdziesz w pliku pomocy po uruchomieniu polecenia
+				help about_profiles, ale musisz przede wszystkim zastanowić się, czy będziesz pracować
+				w wielu różnych aplikacjach hosta. Na przykład w naszym przypadku mamy tendencję
+				do przełączania się pomiędzy standardową konsolą tekstową a środowiskiem PowerShell
+				ISE i lubimy mieć ten sam profil dla obu aplikacji, więc musimy uważać, aby utworzyć
+				właściwy plik skryptu profilu we właściwej lokalizacji. Musimy także uważać na to, co
+				się dzieje w tym profilu, ponieważ używamy go zarówno dla konsoli tekstowej, jak i dla
+				środowiska ISE, a niektóre polecenia modyfikujące ustawienia specyficzne dla konsoli,
+				takie jak kolory, mogą powodować problemy lub błędy podczas uruchamiania w ISE.
+
+					Oto lista plików oraz kolejność, w jakiej host konsoli próbuje je załadować:
+
+					1. $pshome\profile.ps1 — ten skrypt będzie wykonywany dla wszystkich użytkowników
+					komputera bez względu na hosta, którego używają (pamiętaj, że $pshome
+					jest predefiniowaną zmienną powłoki PowerShell i zawiera ścieżkę do folderu
+					instalacyjnego PowerShell).
+
+					2. $pshome\Microsoft.PowerShell_profile.ps1 — ten skrypt będzie wykonywany dla
+					wszystkich użytkowników komputera korzystających z hosta konsoli tekstowej.
+					Jeżeli używają środowiska PowerShell ISE, zamiast tego zostanie uruchomiony
+					skrypt $pshome/Microsoft.PowerShellISE_profile.ps1.
+
+					3. $home\Documents\WindowsPowerShell\profile.ps1 — skrypt będzie wykonywany
+					tylko dla bieżącego użytkownika (ponieważ znajduje się w jego katalogu domowym)
+					bez względu na hosta, z którego korzysta ten użytkownik.
+
+					4. $home\Documents\WindowsPowerShell\Microsoft.PowerShell_profile.ps1 — ten
+					skrypt będzie wykonywany dla bieżącego użytkownika używającego hosta konsoli.
+					Jeżeli korzysta ze środowiska PowerShell ISE, zamiast tego zostanie uruchomiony
+					skrypt $home\Documents\WindowsPowerShell\Microsoft.PowerShellISE_profile.ps1.
+
+				Jeżeli jeden lub więcej z tych skryptów nie istnieje, nie ma żadnego problemu. Aplikacja
+				hosta po prostu pominie nieistniejący skrypt i przejdzie do następnego.
+
+					W systemach 64-bitowych istnieją 32- i 64-bitowe odmiany tych skryptów, ponieważ
+				są oddzielne 32- i 64-bitowe wersje samej powłoki PowerShell. Nie zawsze będziesz
+				potrzebować tych samych poleceń w powłoce 64-bitowej co w powłoce 32-bitowej.
+				Rozumiemy przez to, że niektóre moduły i inne rozszerzenia są dostępne tylko dla
+				jednej lub drugiej architektury, więc z pewnością nie będziemy chcieli, aby 32-bitowy
+				profil powłoki próbował załadować 64-bitowy moduł do 32-bitowej wersji powłoki,
+				ponieważ z pewnością nie będzie to działać.
+
+					Zauważ, że dokumentacja zawarta w pliku about_profiles różni się od tego, co tutaj
+				wymieniliśmy, ale nasze doświadczenie pokazuje, że powyższa lista jest poprawna. Oto
+				kilka dodatkowych punktów dotyczących tej listy:
+
+					-> Zmienna $pshome jest wbudowaną zmienną powłoki PowerShell, która zawiera
+					ścieżkę do folderu instalacyjnego tej powłoki; w większości systemów będzie to
+					katalog C:\Windows\System32\Windows-PowerShell\v1.0 (dla 64-bitowej wersji
+					powłoki w 64-bitowym systemie operacyjnym).
+
+					-> Zmienna $home to kolejna wbudowana zmienna powłoki, wskazująca folder profilu
+					bieżącego użytkownika (na przykład C:\Users\Administrator).
+
+					-> Aby odwołać się do folderu dokumentów, używamy katalogu o nazwie Documents
+					(Dokumenty), ale pamiętaj, że w niektórych wersjach systemu Windows
+					będzie to folder My Documents (Moje Dokumenty).
+
+					-> Napisaliśmy „bez względu na hosta, którego używają”, ale to — technicznie
+					rzecz biorąc — nie jest do końca prawda. Dotyczy to tylko aplikacji hosta (konsoli
+					tekstowej i środowiska ISE) napisanych przez firmę Microsoft, ale nie ma
+					żadnego sposobu, aby zmusić autorów aplikacji hosta spoza firmy Microsoft do
+					przestrzegania tych zasad.
+
+				Ponieważ w naszym przypadku chcemy załadować te same rozszerzenia powłoki niezależnie
+				od tego, czy używamy hosta konsoli, czy środowiska ISE, zdecydowaliśmy się na dostosowanie
+				skryptu $home\Documents\WindowsPowerShell\profile.ps1, ponieważ ten
+				profil jest uruchamiany dla obu aplikacji hosta dostarczonych przez firmę Microsoft.
+
+				ZRÓB TO SAM:
+
+					Dlaczego nie miałbyś samodzielnie spróbować utworzyć na własne
+					potrzeby jednego lub więcej skryptów profilu? Nawet jeżeli wszystko, co w nich
+					umieścisz, będzie prostym komunikatem wyświetlanym na ekranie, takim jak
+					Write "To działa!", jest to znakomity sposób na zobaczenie różnych plików w akcji.
+					Pamiętaj, że aby zobaczyć uruchamianie skryptów profilu, musisz zamknąć powłokę
+					(lub środowisko ISE) i ponownie ją otworzyć.
+
+				Pamiętaj, że skrypty profilu są skryptami i podlegają aktualnym ustawieniom polityki
+				uruchamiania skryptów na Twoim komputerze. Jeżeli Twoja polityka uruchamiania
+				skryptów jest ustawiona na poziom Restricted, skrypt profilu nie będzie działał; jeżeli
+				Twoja polityka jest ustawiona na poziom AllSigned, Twój skrypt profilu będzie musiał
+				być podpisany i tak dalej. Więcej szczegółowych informacji na temat ustawień polityki
+				wykonywania skryptów i sposobów ich podpisywania znajdziesz w rozdziale 17.
+
+
+-------------------------------------- tu skończyłem ---- 24.4.25r ---- str. 383 -> 386 ----
+
 
 			25.1.2. Dostosowywanie znaku zachęty powłoki 386
 			25.1.3. Modyfikowanie ustawień kolorów 386
