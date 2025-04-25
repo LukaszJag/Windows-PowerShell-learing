@@ -12851,16 +12851,220 @@ NOTATKI DO:
 				być podpisany i tak dalej. Więcej szczegółowych informacji na temat ustawień polityki
 				wykonywania skryptów i sposobów ich podpisywania znajdziesz w rozdziale 17.
 
-
--------------------------------------- tu skończyłem ---- 24.4.25r ---- str. 383 -> 386 ----
-
-
 			25.1.2. Dostosowywanie znaku zachęty powłoki 386
+
+				Domyślny znak zachęty powłoki PowerShell (PS C:\>), który widziałeś przez większą
+				część tej książki, jest generowany przez wbudowaną funkcję o nazwie Prompt. Jeżeli
+				chcesz dostosować wygląd tego znaku zachęty, możesz zastąpić tę funkcję. Definiowanie
+				nowej funkcji Prompt jest czymś, co można zrobić w skrypcie profilu, dzięki czemu
+				zmiana będzie obowiązywać za każdym razem, gdy uruchamiasz powłokę.
+
+					Oto kod domyślnej funkcji Prompt:
+
+				function prompt
+				{
+					$(if (test-path variable:/PSDebugContext) { '[DBG]: ' }
+					else { '' }) + 'PS ' + $(Get-Location) `
+					+ $(if ($nestedpromptlevel -ge 1) { '>>' }) + '> '
+				}
+
+				Funkcja najpierw sprawdza, czy na dysku VARIABLE: powłoki jest zdefiniowana zmienna
+				$DebugContext. Jeżeli tak, na początku znaku zachęty funkcja dodaje ciąg znaków [DBG]:.
+				Jeżeli nie, domyślny znak zachęty przyjmuje postać ciągu znaków PS wraz z bieżącą
+				lokalizacją, która jest zwracana przez polecenie Get-Location. Jeżeli powłoka znajduje się
+				w połączeniu zagnieżdżonym, zgodnie z definicją wbudowanej zmiennej $nestedpromptlevel, 
+				do znaku zachęty zostaje dodany ciąg znaków >>.
+
+					A oto alternatywny kod funkcji Prompt. Możesz umieścić go bezpośrednio w dowolnym
+				skrypcie profilu, tak aby nowy znak zachęty był wyświetlany we wszystkich sesjach
+				powłoki:
+
+				function prompt {
+					$time = (Get-Date).ToShortTimeString()
+					"$time [$env:COMPUTERNAME]:> "
+				}
+
+				Ten alternatywny znak zachęty wyświetla bieżący czas, a następnie bieżącą nazwę komputera
+				(umieszczoną w nawiasach kwadratowych).
+
+				6:07 [CLIENT01]:>
+
+				Zauważ, że nowa funkcja używa znanej Ci już sztuczki z umieszczaniem zmiennych
+				w cudzysłowie, dzięki czemu powłoka zastępuje nazwy zmiennych (takie jak $time) ich
+				wartościami.
+
 			25.1.3. Modyfikowanie ustawień kolorów 386
+
+				W poprzednich rozdziałach wspominaliśmy o tym, jak można się łatwo zestresować,
+				kiedy na ekranie powłoki przewija się długa seria komunikatów o błędach. Don zawsze
+				miał problemy na lekcjach języka angielskiego, kiedy był dzieckiem, i do tej pory, kiedy
+				widzi taki czerwony tekst, przed oczyma pojawiają mu się jego eseje, które otrzymywał
+				od pani Hannes gęsto oznakowane czerwonym flamastrem. Brrr. Na szczęście
+				powłoka PowerShell pozwala modyfikować większość domyślnych ustawień kolorów,
+				których używa.
+
+					Domyślny kolor tekstu na pierwszym planie i kolory tła można modyfikować. Należy
+				kliknąć ikonę w lewym górnym rogu okna programu PowerShell i wybrać z menu podręcznego
+				polecenie Właściwości, a następnie, po pojawieniu się na ekranie okna dialogowego
+				Właściwości: "Windows PowerShell", przejść na kartę Kolory, która została pokazana
+				na rysunku 25.1.
+
+
+				-----------------------------------------------------------------
+				Rysunek 25.1. Konfigurowanie domyślnych kolorów ekranu powłoki
+				-----------------------------------------------------------------
+
+
+				Modyfikowanie kolorów tekstu błędów, ostrzeżeń i innych wiadomości jest nieco trudniejsze
+				i wymaga uruchomienia odpowiedniego polecenia. Ale możesz umieścić to polecenie
+				w swoim profilu, żeby było uruchamiane za każdym razem, gdy uruchamiasz
+				powłokę. Oto jak zmienić kolor tekstu komunikatu o błędzie na zielony, co według nas
+				jest dużo bardziej kojące:
+
+				(Get-Host).PrivateData.ErrorForegroundColor = "green"
+
+				Możesz zmienić kolory dla następujących ustawień:
+
+					-> ErrorForegroundColor,
+					-> ErrorBackgroundColor,
+					-> WarningForegroundColor,
+					-> WarningBackgroundColor,
+					-> DebugForegroundColor,
+					-> DebugBackgroundColor,
+					-> VerboseForegroundColor,
+					-> VerboseBackgroundColor,
+					-> ProgressForegroundColor,
+					-> ProgressBackgroundColor.
+
+				Możesz wybierać spośród między innymi takich kolorów:
+					
+					-> Red,
+					-> Yellow,
+					-> Black,
+					-> White,
+					-> Green,
+					-> Cyan,
+					-> Magenta,
+					-> Blue.
+
+				Istnieją również ciemne wersje większości z tych kolorów: DarkRed, DarkYellow, DarkGreen,
+				DarkCyan, DarkBlue i tak dalej.
+
 			25.2. Operatory: -as, -is, -replace, -join, -split, -in, -contains 388
+
+				Takie dodatkowe operatory są przydatne w wielu różnych sytuacjach i pozwalają pracować
+				z typami danych, kolekcjami i ciągami.
+
 			25.2.1. Operatory -as i -is 388
+
+				Operator -as tworzy nowy obiekt, dokonując próby przekonwertowania istniejącego
+				obiekt na inny typ. Przykładowo, jeżeli masz liczbę zawierającą część dziesiętną (będącą
+				na przykład wynikiem operacji dzielenia), możesz odrzucić część dziesiętną, dokonując
+				konwersji, czy inaczej mówiąc, rzutowania (ang. casting) tej liczby na typ integer,
+				reprezentujący liczby całkowite:
+
+				1000 / 3 -as [int]
+
+				W wierszu polecenia najpierw podajemy obiekt, który chcemy przekonwertować, następnie
+				operator -as i na końcu w nawiasach kwadratowych typ, na który chcemy dokonać
+				konwersji. Możemy używać następujących typów: [string], [xml], [int], [single],
+				[double], [datetime] i innych, choć najczęściej będziemy zapewne korzystać z wymienionych
+				tutaj typów. Warto zauważyć, że z technicznego punktu widzenia konwersja
+				na liczbę całkowitą przedstawiona w naszym przykładzie spowoduje zaokrąglenie liczby
+				ułamkowej do odpowiedniej liczby całkowitej, a nie tylko obcięcie ułamkowej części
+				liczby wymiernej.
+
+					Operator -is działa podobnie — został zaprojektowany tak, aby zwracać wartość,
+				odpowiednio, True lub False, jeżeli obiekt jest danego typu lub nie jest. Oto kilka przykładów
+				zastosowania tego operatora:
+
+				123.45 -is [int]
+				"SERVER-R2" -is [string]
+				$True -is [bool]
+				(Get-Date) -is [datetime]
+
+				ZRÓB TO SAM:
+
+					Spróbuj samodzielnie wykonać przedstawione wyżej polecenia
+					i sprawdź wyniki ich działania.
+
 			25.2.2. Operator -replace 389
+
+				Operator -replace jest przeznaczony do lokalizowania wszystkich wystąpień jednego
+				ciągu znaków w drugim i zastępowania tych wystąpień innym ciągiem znaków:
+
+				PS C:\> "192.168.34.12" -replace "34","15"
+				192.168.15.12
+
+				W wierszu polecenia najpierw podajemy źródłowy łańcuch tekstu i operator -replace. Następnie
+				podajemy poszukiwany ciąg znaków, a potem przecinek i ciąg znaków, na który
+				poszukiwany ciąg znaków powinien zostać zamieniony. W przykładzie pokazanym powyżej
+				34 zastępujemy 15.
+
 			25.2.3. Operatory -join i -split 389
+
+				Operatory -join i -split są przeznaczone do konwertowania tablic na listy elementów
+				oddzielonych od siebie separatorami i odwrotnie.
+
+					Załóżmy na przykład, że tworzymy tablicę składającą się z pięciu elementów:
+
+				PS C:\> $array = "jeden","dwa","trzy","cztery","pięć"
+				PS C:\> $array
+				jeden
+				dwa
+				trzy
+				cztery
+				pięć
+
+				Takie rozwiązanie działa, ponieważ powłoka PowerShell automatycznie traktuje listę
+				elementów oddzielonych od siebie przecinkami jako tablicę. Teraz załóżmy, że chcesz
+				połączyć poszczególne elementy tej tablicy w jeden ciąg znaków, w którym poszczególne
+				elementy są od siebie oddzielone znakiem potoku. Możesz to zrobić za pomocą
+				operatora -join:
+
+				PS C:\> $array -join "|"
+				jeden|dwa|trzy|cztery|pięć
+
+				Zapisanie wyniku działania tego polecenia w zmiennej pozwoli Ci ponownie go użyć
+				lub nawet zapisać w pliku:
+
+				PS C:\> $string = $array -join "|"
+				PS C:\> $string
+				jeden|dwa|trzy|cztery|pięć
+				PS C:\> $string | out-file data.dat
+
+				Operator -split działa w odwrotny sposób — pobiera ciąg znaków zawierający listę elementów
+				oddzielonych od siebie znakiem separatora i tworzy z niej tablicę. Załóżmy na
+				przykład, że mamy plik rozdzielany tabulatorami, zawierający jeden wiersz z czterema
+				elementami. Wyświetlanie zawartości pliku może wyglądać tak:
+
+				PS C:\> gc computers.tdf
+				Server1 Windows East Managed
+
+				Pamiętaj, że gc to alias polecenia Get-Content.
+
+					Teraz możemy użyć operatora -split, aby podzielić ten wiersz na cztery pojedyncze
+				elementy tablicy:
+
+				PS C:\> $array = (gc computers.tdf) -split "`t"
+				PS C:\> $array
+				Server1
+				Windows
+				East
+				Managed
+
+				Zwróć uwagę na użycie znaku ucieczki (lewy apostrof) i litery t (`t) do zdefiniowania
+				znaku tabulacji. Aby znak ucieczki został poprawnie rozpoznany, całe wyrażenie musi
+				być umieszczone w cudzysłowie.
+
+					Tablica będąca wynikiem działania tego polecenia ma cztery elementy, do których
+				możemy uzyskać dostęp indywidualnie, używając ich numerów indeksu:
+
+				PS C:\> $array[0]
+				Server1
+
+-------------------------------------- tu skończyłem ---- 25.4.25r ---- str. 386 -> 390 ----
+
 			25.2.4. Operatory -contains i -in 390
 			25.3. Operowanie na ciągach znaków 391
 			25.4. Operowanie na datach 392
