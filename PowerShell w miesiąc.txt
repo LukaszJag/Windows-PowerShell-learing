@@ -13346,9 +13346,176 @@ NOTATKI DO:
 				polecenia automatycznie tłumaczą większość znaczników daty i czasu na format znacznie
 				bardziej przyjazny dla użytkownika.
 
--------------------------------------- tu skończyłem ---- 29.4.25r ---- str. 392 -> 395 ----
-
 			25.6. Ustawianie domyślnych wartości parametrów 395
+
+				Większość poleceń powłoki PowerShell ma co najmniej kilka parametrów, które posiadają
+				wartości domyślne. Na przykład jeżeli uruchomisz polecenie Dir bez żadnych parametrów,
+				domyślnie wyświetlona zostanie zawartość bieżącego katalogu roboczego,
+				bez konieczności jawnego określania wartości parametru -Path. W powłoce PowerShell
+				v3 można również zdefiniować własne wartości domyślne dla dowolnego parametru
+				dowolnego polecenia — lub nawet dla wielu poleceń. Twoje ustawienia domyślne mają
+				zastosowanie tylko wtedy, gdy polecenie zostanie uruchomione bez określonych parametrów;
+				oczywiście w razie potrzeby zawsze możesz przesłonić swoje ustawienia domyślne,
+				podając nazwy parametrów i ich odpowiednie wartości podczas wywoływania
+				polecenia.
+
+					Wartości domyślne są przechowywane w specjalnej wbudowanej zmiennej o nazwie
+				$PSDefaultParameterValues. Po każdym uruchomieniu nowego okna powłoki zawartość
+				tej zmiennej jest zerowana i może być na nowo wypełniona odpowiednią tablicą
+				asocjacyjną (którą można utworzyć w skrypcie profilu, tak aby zawsze mieć dostęp
+				do własnych domyślnych ustawień parametrów).
+
+					Na przykład załóżmy, że chcesz utworzyć nowy obiekt poświadczeń zawierający
+				nazwę użytkownika i hasło i że to nowe poświadczenie powinno być automatycznie zastosowane
+				do wszystkich poleceń, które posiadają parametr -Credential:
+
+				PS C:\> $credential = Get-Credential -UserName Administrator
+				 -Message "Podaj hasło dostępu administratora systemu: "
+				PS C:\> $PSDefaultParameterValues.Add('*:Credential',$credential)
+
+				W innym scenariuszu możesz spowodować, aby polecenie Invoke-Command przy każdym
+				wywołaniu prosiło o podanie poświadczeń administratora. W tym przypadku zamiast
+				przypisywać wartość domyślną, musimy do tego parametru przypisać blok skryptu,
+				który będzie wykonywał polecenie Get-Credential:
+
+				PS C:\> $PSDefaultParameterValues.Add('Invoke-Command:Credential',
+				{Get-Credential -Message 'Podaj hasło dostępu administratora systemu '
+				-UserName Administrator})
+
+				Łatwo zauważyć, że podstawowa składnia pierwszego argumentu metody Add() ma postać
+				<-cmdlet>:<parametr>, gdzie <cmdlet> może przyjmować symbole wieloznaczne, takie
+				jak *. Drugim argumentem metody Add() jest nowa wartość domyślna albo blok
+				skryptu, który będzie wykonywał inne polecenie lub polecenia.
+					
+					W razie potrzeby możesz zawsze sprawdzić zawartość zmiennej $PSDefaultParameterValues:
+
+				PS C:\> $PSDefaultParameterValues
+				Name 							Value
+				---- 							-----
+				*:Credential 					System.Management.Automation.PSCredenti
+				Invoke-Command:Credential 		Get-Credential -Message 'Podaj hasło do
+
+
+				Więcej szczegółowych informacji na temat definiowania nowych wartości domyślnych
+				parametrów poleceń powłoki PowerShell znajdziesz w pliku pomocy about_parameters_
+				default_values.
+
+				Dla zainteresowanych:
+
+					Zmienne powłoki PowerShell są kontrolowane przez coś, co nazywamy zasięgiem. Podstawowe
+					zagadnienia związane z zasięgiem zmiennych zostały pokrótce omówione
+					w rozdziale 21. Pamiętaj, że zasięg determinuje również dostępność nowych domyślnych
+					wartości parametrów poleceń.
+					Jeżeli ustawisz zmienną $PSDefaultParameterValues z poziomu wiersza poleceń, nowe
+					ustawienia będą miały wpływ na wszystkie skrypty i polecenia uruchamiane w tej sesji
+					powłoki. Jeżeli jednak ustawisz zmienną $PSDefaultParameterValues w skrypcie, nowe
+					ustawienia będą dotyczyły tylko operacji wykonywanych przez ten skrypt. Jest to bardzo
+					przydatne rozwiązanie, ponieważ oznacza ono, że możesz uruchomić skrypt z wieloma
+					ustawieniami domyślnymi i nie będą one miały zastosowania do innych skryptów lub
+					ogólnie do sposobu funkcjonowania powłoki.
+					Koncepcja zakładająca, że „to, co się dzieje w skrypcie, pozostaje w skrypcie”, jest kluczowym
+					elementem działania zasięgów. Jeżeli chcesz dowiedzieć się czegoś więcej na ten
+					temat zasięgów, to wiele ciekawych informacji znajdziesz w pliku pomocy about_scope.
+
 			25.7. Zastosowanie bloków skryptu 396
+
+				Bloki skryptów są kluczowym komponentem powłoki PowerShell i do tej pory używaliśmy
+				ich już całkiem sporo:
+
+					-> Parametr -FilterScript polecenia Where-Object pobiera blok skryptu.
+
+					-> Parametr -Process polecenia ForEach-Object pobiera blok skryptu.
+
+					-> Tablica asocjacyjna używana do tworzenia niestandardowych właściwości za pomocą
+					polecenia Select-Object albo niestandardowe kolumny tworzone za pomocą
+					polecenia Format-Table pobierają bloki skryptu jako wartość klucza Expression.
+
+					-> Domyślne wartości parametrów, jak opisano w poprzedniej sekcji, mogą być
+					definiowane przy użyciu bloków skryptu.
+
+					-> Niektóre polecenia wykorzystywane do komunikacji zdalnej i tworzenia zadań,
+					takie jak Invoke-Command czy Start-Job, mogą pobierać bloki skryptów w parametrze
+					-ScriptBlock.
+
+				Czym więc jest blok skryptu? Ogólnie rzecz biorąc, jest to wszystko, co zostało ujęte
+				w nawiasy klamrowe {}, z wyjątkiem tabel haszujących, które używają nawiasów klamrowych,
+				ale poprzedzone są znakiem @. W razie potrzeby blok skryptu możesz nawet
+				wpisać bezpośrednio z poziomu wiersza i przypisać go do zmiennej, a następnie użyć
+				operatora wywołania, &, do uruchomienia takiego bloku:
+				PS C:\> $block = { get-process | sort -Property vm -Descending | select -first 10 }
+				PS C:\> &$block
+				Handles NPM(K) 	PM(K) 	WS(K) 	VM(M) 	CPU(s) 	Id 		ProcessName
+				------- ------ 	----- 	----- 	----- 	------ 	-- 		-----------
+				680 	42 		14772 	13576 	1387 	3.84 	404 s	vchost
+				454 	26 		68368 	75116 	626 	1.28 	1912 	powershell
+				396 	37 		179136 	99252 	623 	8.45 	2700 	powershell
+				497 	29 		15104 	6048 	615 	0.41 	2500 	SearchIndexer
+				260 	20 		4088 	8328 	356 	0.08 	3044 	taskhost
+				550 	47 		16716 	13180 	344 	1.25 	1128 	svchost
+				1091 	55 		19712 	35036 	311 	1.81 	3056 	explorer
+				454 	31 		56660 	15216 	182 	45.94 	1596 	MsMpEng
+				163 	17 		62808 	27132 	162 	0.94 	2692 	dwm
+				584 	29 		7752 	8832 	159 	1.27 	892 	svchost
+
+				Dzięki blokom skryptu możesz zrobić znacznie więcej. Jeżeli chcesz samodzielnie poznać
+				ich możliwości, powinieneś uważnie zapoznać się z zawartością pliku pomocy
+				about_script_blocks.
+
 			25.8. Więcej wskazówek, trików i technik 397
 
+				Jak powiedzieliśmy na wstępie tego rozdziału, jest to nieco przypadkowy przegląd niektórych
+				małych zagadnień, które chcieliśmy Ci pokazać, a które nie pasowały do żadnego
+				z poprzednich rozdziałów. Oczywiście w miarę jak będziesz nabierał doświadczenia
+				w pracy z powłoką, będziesz poznawał coraz więcej takich przydatnych technik, trików
+				i sztuczek.
+
+					Jeżeli Cię to zainteresowało, możesz również zajrzeć na nasze kanały na Twitterze,
+				@JeffHicks i @concentratedDon, gdzie regularnie dzielimy się wskazówkami i technikami,
+				które odkrywamy i uważamy za przydatne. Strony takie jak PowerShell.com oferują
+				również listy mailingowe zawierające wiele ciekawych materiałów i wskazówek. Nie
+				zapomnij o forach na stronie PowerShell.org. Bardzo często samodzielne uczenie się
+				krok po kroku jest łatwym sposobem na zdobywanie nowych umiejętności i nabieranie
+				doświadczenia, dlatego powinieneś potraktować te i inne źródła informacji, z którymi
+				się spotykasz, jako doskonały sposób na stopniowe i ciągłe doskonalenie swojej wiedzy
+				na temat powłoki PowerShell.
+
+		Rozdział 26. Korzystanie ze skryptów innych użytkowników 399
+
+			Chociaż mamy nadzieję, że będziesz w stanie konstruować od zera własne polecenia
+			i skrypty powłoki PowerShell, zdajemy sobie sprawę z tego, że będziesz również polegać
+			na wielu źródłach znalezionych w sieci Internet. Niezależnie od tego, czy będziesz
+			kopiował przykłady z czyjegoś bloga, czy modyfikował na własne potrzeby skrypt znaleziony
+			w internetowym repozytorium skryptów, takim jak PowerShell Code Repository
+			(http://PoshCode.org), możliwość wykorzystania skryptu PowerShell napisanego i udostępnionego
+			przez kogoś innego jest bardzo ważną umiejętnością. W tym rozdziale zaprezentujemy
+			Ci proces, którego używamy, aby zrozumieć czyjś skrypt i zaadaptować
+			go do własnych potrzeb.
+
+			PODZIĘKOWANIA
+
+				Specjalne podziękowania należą się Christophowi Tohermesowi
+				i Kai Taylor, którzy udostępnili nam scenariusze do wykorzystania w tym
+				rozdziale. Z rozmysłem poprosiliśmy ich o napisanie skryptów nie-całkiemdoskonałych,
+				niekoniecznie odzwierciedlających najlepsze praktyki programowania,
+				które tak lubimy promować. W niektórych przypadkach nieco „pogorszyliśmy”
+				ich skrypty, żeby ten rozdział lepiej odzwierciedlał rzeczywisty świat internetowych
+				skryptów. Naprawdę doceniamy ich wkład w to ćwiczenie edukacyjne!
+
+			Zauważ, że wybraliśmy właśnie te skrypty, ponieważ wykorzystują zaawansowane mechanizmy
+			powłoki PowerShell, których nie omawialiśmy w tej książce. Podobnie jak poprzednio,
+			było to działanie celowe, ponieważ wychodzimy z założenia, że to jest bardzo realistyczny
+			scenariusz — w codziennym życiu będziesz często spotykał się ze skryptami,
+			których przeznaczenie i sposób działania będą dla Ciebie dosyć enigmatyczne, stąd
+			duża część tego ćwiczenia jest poświęcona temu, jak szybko możesz się dowiedzieć, co
+			robi dany skrypt, nawet jeżeli nie do końca znasz i rozumiesz techniki, z których korzysta.
+
+-------------------------------------- tu skończyłem ---- 30.4.25r ---- str. 395 -> 400 ----
+
+			26.1. Skrypt 400
+			26.2. Analiza wiersz po wierszu 404
+			26.3. Ćwiczenia 405
+			26.4. Odpowiedzi 407
+			Rozdział 27. To jeszcze nie koniec 409
+			27.1. Pomysły na dalszą eksplorację powłoki PowerShell 409
+			27.2. „Od czego mam zacząć, kiedy przeczytałem już tę książkę?" 410
+			27.3. Inne zasoby, o których warto pamiętać 411
