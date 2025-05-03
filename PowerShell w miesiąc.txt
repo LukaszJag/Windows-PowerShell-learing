@@ -13509,9 +13509,247 @@ NOTATKI DO:
 			duża część tego ćwiczenia jest poświęcona temu, jak szybko możesz się dowiedzieć, co
 			robi dany skrypt, nawet jeżeli nie do końca znasz i rozumiesz techniki, z których korzysta.
 
--------------------------------------- tu skończyłem ---- 30.4.25r ---- str. 395 -> 400 ----
-
 			26.1. Skrypt 400
+
+				Listing 26.1 przedstawia kompletny skrypt o nazwie New-WebProject.ps1. Ten skrypt
+				został zaprojektowany do pracy z cmdletami serwera IIS firmy Microsoft, dostępnymi
+				w systemie Windows Server 2008 R2 i nowszych wersjach po zainstalowaniu usługi
+				serwera WWW.
+
+				Listing 26.1. New-WebProject.ps1
+
+					param(
+						[parameter(Mandatory = $true)]
+						[string] $Path,
+						[parameter(Mandatory = $true)]
+						[string] $Name
+					)
+					$System = [Environment]::GetFolderPath ("System")
+					$script:hostsPath = ([System.IO.Path]::Combine($System, "drivers\etc\"))+"hosts"
+					function New-localWebsite([string] $sitePath, [string] $siteName)
+					{
+						try
+						{
+							Import-Module WebAdministration
+						}
+						catch
+						{
+							Write-Host "IIS Powershell module is not installed. Please install it first, by adding
+							the feature"
+						}
+						Write-Host "AppPool is created with name: " $siteName
+						New-WebAppPool -Name $siteName
+						Set-ItemProperty IIS:\AppPools\$Name managedRuntimeVersion v4.0
+						Write-Host
+						if(-not (Test-Path $sitePath))
+						{
+							New-Item -ItemType Directory $sitePath
+						}
+						$header = "www."+$siteName+".local"
+						$value = "127.0.0.1 " + $header
+						New-Website -ApplicationPool $siteName -Name $siteName -Port 80 -PhysicalPath $sitePath
+						-HostHeader ($header)
+						Start-Website -Name $siteName
+						if(-not (HostsFileContainsEntry ($header)))
+						{
+							AddEntryToHosts -hostEntry $value
+						}
+					}
+					function AddEntryToHosts ([string] $hostEntry)
+					{
+						try
+						{
+							$writer = New-Object System.IO.StreamWriter($hostsPath, $true)
+							$writer.Write([Environment]::NewLine)
+							$writer.Write($hostEntry)
+							$writer.Dispose()
+						}
+						catch [System.Exception]
+						{
+							Write-Error "An Error occured while writing the hosts file"
+						}
+					}
+					function HostsFileContainsEntry ([string] $entry)
+					{
+						try
+						{
+							$reader = New-Object System.IO.StreamReader($hostsPath + "hosts")
+							while(-not($reader.EndOfStream))
+							{
+								$line = $reader.Readline()
+								if($line.Contains($entry))
+								{
+									return $true
+								}
+							}
+							return $false
+						}
+						catch [System.Exception]
+						{
+							Write-Error "An Error occured while reading the host file"
+						}
+					}
+
+
+				Pierwszą częścią skryptu jest blok parametrów, którego sposób tworzenia omawialiśmy
+				w rozdziale 21.:
+
+				param(
+					[parameter(Mandatory = $true)]
+					[string] $Path,
+					[parameter(Mandatory = $true)]
+					[string] $Name
+				)
+
+				Ten blok parametrów wygląda nieco inaczej, ale wydaje się, że definiuje parametry -
+				Path i -Name, z których każdy jest obligatoryjny. Jak dotąd, idzie dobrze. Po uruchomieniu
+				tego skryptu musisz podać wartości obu parametrów.
+
+					Następne kilka wierszy jest bardziej tajemnicze:
+
+				$System = [Environment]::GetFolderPath ("System")
+				$script:hostsPath = ([System.IO.Path]::Combine($System, "drivers\etc\"))+"hosts"
+
+				Nie wydaje się, żeby oba polecenia miały robić coś potencjalnie niebezpiecznego —
+				polecenia takie jak GetFolderPath nie wzbudzają żadnych podejrzeń. Aby zobaczyć, co
+				robią, uruchamiamy je bezpośrednio z poziomu wiersza poleceń powłoki:
+
+				PS C:\> $system = [Environment]::GetFolderPath ('System')
+				PS C:\> $system
+				C:\Windows\system32
+				PS C:\> $script:hostsPath = ([System.IO.Path]::Combine($system,"drivers\etc \"))+"hosts"
+				PS C:\> $hostsPath
+				C:\Windows\system32\drivers\etc\hosts
+				PS C:\>
+
+				Polecenie $script:hostsPath tworzy nową zmienną, więc będziemy mieć dodatkową
+				zmienną oprócz nowej zmiennej $system. Te dwa wiersze kodu ustawiają ścieżkę do
+				folderu i ścieżkę do pliku. Zapamiętaj zawartość tych zmiennych, aby móc odnieść się
+				do nich podczas dalszej analizy skryptu.
+
+					Pozostała część skryptu składa się z trzech funkcji: New-LocalWebsite, AddEntryToHosts
+				i HostsFileContainsEntry. Funkcja jest jak skrypt w skrypcie: każda z nich wykonuje
+				określone zadania, które możesz w odpowiednim momencie wywołać. Widać, że każda
+				z funkcji definiuje jeden lub więcej parametrów wejściowych, chociaż nie robią tego
+				w bloku Param(). Zamiast tego używają alternatywnej techniki deklaracji parametrów,
+				która jest dozwolona tylko dla funkcji: lista parametrów jest wymieniana w nawiasach
+				zaraz po nazwie funkcji (tak samo jak robiliśmy to w bloku Param). To taki rodzaj skrótu.
+
+					Jeżeli przeanalizujemy zawartość skryptu, okaże się, że żadna z tych funkcji nie jest
+				wywoływana z poziomu samego skryptu, więc jeżeli miałbyś uruchomić ten skrypt w takiej
+				postaci, jak jest teraz, nic by się nie wydarzyło. Ale wewnątrz kodu funkcji New-Local
+				Website można zobaczyć, gdzie wywoływana jest funkcja HostsFileContainsEntry:
+
+				if(-not (HostsFileContainsEntry ($header)))
+					{
+						AddEntryToHosts -hostEntry $value
+					}
+
+				Możesz również zobaczyć, gdzie wywoływana jest funkcja AddEntryToHosts. To wszystko
+				odbywa się wewnątrz instrukcji warunkowej If. Aby dowiedzieć się czegoś więcej
+				na ten temat, możesz uruchomić polecenie help *if*:
+
+				PS C:\> help *if*
+				Name 									Category 	Module
+				---- 									-------- 	------
+				diff Alias
+				New-ModuleManifest 						Cmdlet 		Microsoft.PowerShell.Core
+				Test-ModuleManifest 					Cmdlet 		Microsoft.PowerShell.Core
+				Get-AppxPackageManifest 				Function 	Appx
+				Get-PfxCertificate 						Cmdlet 		Microsoft.PowerShell.S...
+				Export-Certificate 						Cmdlet 		PKI
+				Export-PfxCertificate 					Cmdlet 		PKI
+				Get-Certificate 						Cmdlet 		PKI
+				Get-CertificateNotificationTask 		Cmdlet 		PKI
+				Import-Certificate 						Cmdlet 		PKI
+				Import-PfxCertificate 					Cmdlet 		PKI
+				New-CertificateNotificationTask 		Cmdlet 		PKI
+				New-SelfSignedCertificate 				Cmdlet 		PKI
+				Remove-CertificateNotification... 		Cmdlet 		PKI
+				Switch-Certificate 						Cmdlet 		PKI
+				Test-Certificate 						Cmdlet 		PKI
+				about_If 								HelpFile
+
+
+				Pliki pomocy są zwykle wyświetlane jako ostatnie i jak widać, istnieje również plik about_
+				If. Czytając go, możesz się dowiedzieć, jak działa taka konstrukcja warunkowa.
+				W kontekście naszego przykładowego skryptu polecenie If sprawdza, czy funkcja Hosts
+				FileContainsEntry zwraca wartość True, czy False; jeżeli jest to False, wywoływana
+				jest funkcja AddEntryToHosts. Taka struktura sugeruje, że funkcja New-LocalWebsite to
+				„główna” funkcja w tym skrypcie lub funkcja, którą trzeba uruchomić, aby coś się stało.
+				Funkcje HostsFileContainsEntry i AddEntryToHosts wydają się funkcjami usługowymi,
+				które są wywoływane w razie potrzeby przez funkcję New-LocalWebsite. Skupmy się
+				zatem na funkcji New-LocalWebsite:
+
+				function New-localWebsite([string] $sitePath, [string] $siteName)
+				{
+					try
+					{
+						Import-Module WebAdministration
+					}
+					catch
+					{
+						Write-Host "IIS Powershell module is not installed. Please install it first, by adding
+						the feature"
+					}
+					Write-Host "AppPool is created with name: " $siteName
+					New-WebAppPool -Name $siteName
+					Set-ItemProperty IIS:\AppPools\$Name managedRuntimeVersion v4.0
+					Write-Host
+					if(-not (Test-Path $sitePath))
+					{
+						New-Item -ItemType Directory $sitePath
+					}
+					$header = "www."+$siteName+".local"
+					$value = "127.0.0.1 " + $header
+					New-Website -ApplicationPool $siteName -Name $siteName -Port 80 -PhysicalPath $sitePath
+					-HostHeader ($header)
+					Start-Website -Name $siteName
+					if(-not (HostsFileContainsEntry ($header)))
+					{
+						AddEntryToHosts -hostEntry $value
+					}
+				}
+
+
+				Możesz mieć problemy ze zrozumieniem konstrukcji Try. Szybkie wyszukiwanie pomocy
+				(help *try*) pozwala uzyskać plik pomocy about_try_catch_finally . Wyjaśnia on, że
+				w części Try umieszczone są komponenty, których wykonanie może spowodować błąd.
+				Jeżeli tak się stanie, wykonany zostanie kod umieszczony w części catch. No dobrze,
+				w takim razie oznacza to, że funkcja spróbuje załadować moduł WebAdministration, a jeżeli
+				to nie zadziała, wyświetli komunikat o błędzie. Szczerze mówiąc, uważamy, że po
+				wystąpieniu błędu prawdopodobnie funkcja powinna po prostu całkowicie zakończyć
+				działanie, ale nie robi tego, więc jeżeli moduł ten nie zostanie załadowany, możesz
+				spodziewać się wystąpienia kolejnych błędów. Przed uruchomieniem tej funkcji powinieneś
+				zatem upewnić się, że moduł WebAdministration jest dostępny!
+
+
+					Funkcja Write-Host pomaga w śledzeniu postępu działania skryptu. Kolejne polecenie
+				to New-WebAppPool. Wyszukiwanie w systemie pomocy pokazuje, że jest ono częścią
+				modułu WebAdministration, a jego przeznaczenie i opis sposobu działania można
+				znaleźć w odpowiednim pliku pomocy. Kolejne polecenie, Set-ItemProperty, wydaje
+				się ustawiać coś w właśnie utworzonym obiekcie AppPool.
+
+					Proste polecenie Write-Host jest tam chyba po to, aby wyświetlić na ekranie pusty
+				wiersz. W porządku. Jeżeli spojrzysz na polecenie Test-Path, zobaczysz, że sprawdza
+				ono, czy dana ścieżka (w tym przypadku prowadząca do folderu) istnieje. Jeżeli nie,
+				skrypt wykorzystuje polecenie New-Item do utworzenia takiego folderu.
+
+					Zmienna $head wykorzystuje parametr $siteName do utworzenia adresu w stylu
+				www.sitename.local, a zmienna $value zapamiętuje adres IP. Następnie uruchamiane jest
+				polecenie New-WebSite z różnymi parametrami; więcej szczegółowych informacji na temat
+				znaczenia poszczególnych parametrów znajdziesz w pliku pomocy tego polecenia.
+
+					Na koniec uruchamiane jest polecenie Start-WebSite. Plik pomocy „mówi”, że polecenie
+				to uruchamia witrynę internetową. W tym miejscu kodu dochodzimy do wywołań
+				funkcji HostsFileContainsEntry i AddEntryToHosts. Wygląda na to, że nowa strona
+				internetowa, wymieniona w zmiennej $value, jest umieszczana w lokalnym pliku HOSTS,
+				umożliwiającym lokalnie zamianę adresu IP na nazwę hosta.
+
+-------------------------------------- tu skończyłem ---- 3.5.25r ---- str. 400 -> 404 ----
+
+
+
 			26.2. Analiza wiersz po wierszu 404
 			26.3. Ćwiczenia 405
 			26.4. Odpowiedzi 407
