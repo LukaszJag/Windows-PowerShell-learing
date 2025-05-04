@@ -13746,14 +13746,228 @@ NOTATKI DO:
 				internetowa, wymieniona w zmiennej $value, jest umieszczana w lokalnym pliku HOSTS,
 				umożliwiającym lokalnie zamianę adresu IP na nazwę hosta.
 
--------------------------------------- tu skończyłem ---- 3.5.25r ---- str. 400 -> 404 ----
-
-
-
 			26.2. Analiza wiersz po wierszu 404
+
+				Proces przedstawiony w poprzednim podrozdziale jest analizą skryptu wiersz po wierszu
+				i jest to sugerowany i zalecany przez nas sposób postępowania z nowymi, nieznanymi
+				skryptami. Analizując taki skrypt, w każdym wierszu powinieneś wykonać następujące
+				czynności:
+
+					-> Zidentyfikuj zmienne, spróbuj ustalić, co zawierają, i zapisz je na kartce papieru.
+					Ponieważ zmienne są często przekazywane do parametrów poleceń, posiadanie
+					zaktualizowanego zestawienia zmiennych wraz z opisem ich potencjalnego przeznaczenia
+					i zawartości pomoże Ci przewidzieć rolę danego wiersza kodu.
+
+					-> Gdy natkniesz się na nowe, nieznane Ci polecenia, uważnie zapoznaj się z ich
+					plikami pomocy i spróbuj zrozumieć, co robią. Polecenia z rodziny Get- spróbuj
+					uruchamiać, podając wartości, które skrypt przekazuje w zmiennych do parametrów,
+					i sprawdź, jakie dane wyjściowe są generowane.
+
+					-> Gdy natkniesz się na nieznane konstrukcje programowe, takie jak if czy [environ
+					ment], rozważ możliwość uruchamiania krótkich fragmentów kodu w maszynie
+					wirtualnej, aby zobaczyć, co one robią (dzięki zastosowaniu maszyny wirtualnej
+					pomagasz chronić środowisko produkcyjne). Wyszukaj odpowiednie słowa kluczowe
+					w systemie pomocy (za pomocą symboli wieloznacznych) i zapoznaj się
+					z ich plikami pomocy.
+
+				A przede wszystkim pamiętaj, że nie powinieneś pomijać żadnego wiersza kodu. Diabeł
+				tkwi w szczegółach, więc nie postępuj według zasady „Cóż, skoro nie wiem, co to
+				oznacza, to po prostu przejdę dalej”. Zawsze powinieneś poświęcić trochę czasu na
+				wyjaśnienie, co robi każdy wiersz skryptu, lub przynajmniej, co wydaje Ci się, że robi.
+				Przeprowadzenie takiej dokładnej analizy pomoże Ci potem ustalić, gdzie i jak powinieneś
+				zmodyfikować skrypt, aby dostosować go do własnych potrzeb.
+
 			26.3. Ćwiczenia 405
+
+				UWAGA:
+
+					Do wykonania opisanych niżej ćwiczeń potrzebny Ci będzie dowolny
+					komputer z zainstalowaną powłoką PowerShell w wersji 3 lub nowszej.
+
+				Na listingu 26.2 przedstawiono kompletny kod skryptu. Sprawdź, czy będziesz w stanie
+				rozpoznać, co robi i jak z niego korzystać. Czy potrafisz przewidzieć jakieś błędy,
+				które może spowodować jego uruchomienie? Co możesz zrobić, aby użyć tego skryptu
+				w swoim środowisku?
+
+				Listing 26.2. Get-LastOn.ps1
+
+					function get-LastOn {
+					<#
+					.DESCRIPTION
+					Tell me the most recent event log entries for logon or logoff.
+					.BUGS
+					Blank 'computer' column
+					.EXAMPLE
+					get-LastOn -computername server1 | Sort-Object time -Descending |
+					Sort-Object id -unique | format-table -AutoSize -Wrap
+					ID Domain Computer Time
+					-- ------ -------- ----
+					LOCAL SERVICE NT AUTHORITY 4/3/2012 11:16:39 AM
+					NETWORK SERVICE NT AUTHORITY 4/3/2012 11:16:39 AM
+					SYSTEM NT AUTHORITY 4/3/2012 11:16:02 AM
+					Sorting -unique will ensure only one line per user ID, the most recent.
+					Needs more testing
+					.EXAMPLE
+					PS C:\Users\administrator> get-LastOn -computername server1 -newest 10000
+					-maxIDs 10000 | Sort-Object time -Descending |
+					Sort-Object id -unique | format-table -AutoSize -Wrap
+					ID Domain Computer Time
+					-- ------ -------- ----
+					Administrator USS 4/11/2012 10:44:57 PM
+					ANONYMOUS LOGON NT AUTHORITY 4/3/2012 8:19:07 AM
+					LOCAL SERVICE NT AUTHORITY 10/19/2011 10:17:22 AM
+					NETWORK SERVICE NT AUTHORITY 4/4/2012 8:24:09 AM
+					student WIN7 4/11/2012 4:16:55 PM
+					SYSTEM NT AUTHORITY 10/18/2011 7:53:56 PM
+					USSDC$ USS 4/11/2012 9:38:05 AM
+					WIN7$ USS 10/19/2011 3:25:30 AM
+					PS C:\Users\administrator>
+					.EXAMPLE
+					get-LastOn -newest 1000 -maxIDs 20
+					Only examines the last 1000 lines of the event log
+					.EXAMPLE
+					get-LastOn -computername server1| Sort-Object time -Descending |
+					Sort-Object id -unique | format-table -AutoSize -Wrap
+					#>
+					param (
+						[string]$ComputerName = 'localhost',
+						[int]$Newest = 5000,
+						[int]$maxIDs = 5,
+						[int]$logonEventNum = 4624,
+						[int]$logoffEventNum = 4647
+					)
+					$eventsAndIDs = Get-EventLog -LogName security -Newest $Newest |
+					Where-Object {$_.instanceid -eq $logonEventNum -or $_.instanceid -eq $logoffEventNum} |
+					Select-Object -Last $maxIDs -Property TimeGenerated,Message,ComputerName
+					foreach ($event in $eventsAndIDs) {
+						$id = ($event |
+							parseEventLogMessage |
+							where-Object {$_.fieldName -eq "Account Name"} |
+							Select-Object -last 1).fieldValue
+						$domain = ($event |
+							parseEventLogMessage |
+							where-Object {$_.fieldName -eq "Account Domain"} |
+							Select-Object -last 1).fieldValue
+						$props = @{'Time'=$event.TimeGenerated;
+							'Computer'=$ComputerName;
+							'ID'=$id
+							'Domain'=$domain}
+						$output_obj = New-Object -TypeName PSObject -Property $props
+						write-output $output_obj
+						}
+					}
+						function parseEventLogMessage()
+						{
+							[CmdletBinding()]
+							param (
+								[parameter(ValueFromPipeline=$True,Mandatory=$True)]
+								[string]$Message
+							)
+							$eachLineArray = $Message -split "`n"
+							foreach ($oneLine in $eachLineArray) {
+								write-verbose "line:_$oneLine_"
+								$fieldName,$fieldValue = $oneLine -split ":", 2
+								try {
+									$fieldName = $fieldName.trim()
+									$fieldValue = $fieldValue.trim()
+							}
+							catch {
+								$fieldName = ""
+							}
+							if ($fieldName -ne "" -and $fieldValue -ne "" )
+						{
+						$props = @{'fieldName'="$fieldName";
+							'fieldValue'=$fieldValue}
+						$output_obj = New-Object -TypeName PSObject -Property $props
+						Write-Output $output_obj
+						}
+						}
+					}
+					Get-LastOn
+
+				Pamiętaj, że ten skrypt powinien działać w takiej postaci, w jakiej jest. Nie daje się go
+				jednak uruchomić w Twoim systemie. Czy potrafisz zdiagnozować przyczynę problemu?
+				Pamiętaj, że większość z tych poleceń była omawiana w książce, a dla pozostałych
+				odpowiednie informacje znajdziesz w systemie pomocy powłoki PowerShell. Wszystkie
+				techniki zastosowane w tym skrypcie mają swoje odzwierciedlenie w przykładach
+				zamieszczonych w plikach pomocy poszczególnych poleceń.
+
+			26.3.1 Moje odpowiedzi
+			
+				Pierwszy problem jest linijkach
+				where-Object {$_.fieldName -eq "Account Name"} | 
+				i
+				where-Object {$_.fieldName -eq "Account Domain"} |
+				"Account Name" i "Account Domain" nie są odpowiednimi wartościami w tym poleceniu autor prawdopodobnie zapomniał przekazać poprawne wartości.
+				Samo to wystarczy by skrypt nie działał poprawnie.
+
 			26.4. Odpowiedzi 407
-			Rozdział 27. To jeszcze nie koniec 409
+
+				W skrypcie zdefiniowane są dwie funkcje, które nic nie zrobią, dopóki nie zostaną wywołane.
+				Na końcu skryptu znajduje się polecenie Get-LastOn, które ma taką samą nazwę jak
+				jedna z funkcji, więc możemy założyć, że to ona jest wykonywana. Patrząc na tę funkcję,
+				widać, że ma wiele parametrów domyślnych, co wyjaśnia, dlaczego w jej wywołaniu
+				nie musi być innych parametrów. Pomoc oparta na komentarzach wyjaśnia również,
+				co robi ta funkcja. Pierwsza jej część wykorzystuje polecenie Get-Eventlog:
+
+				$eventsAndIDs = Get-EventLog -LogName security -Newest $Newest |
+				Where-Object {$_.instanceid -eq $logonEventNum -or $_.instanceid -eq
+				$logoffEventNum} | Select-Object -Last $maxIDs -Property
+				TimeGenerated,Message,ComputerName
+
+				Jeżeli byłby to nowy cmdlet, przyjrzelibyśmy się plikom pomocy i przykładom. Wydaje
+				się, że użyte tutaj wyrażenie pobiera najnowsze zdarzenia z dziennika zabezpieczeń.
+				Zmienna $Newest to parametr wywołania skryptu, który ma wartość domyślną 5000. Pobrane
+				zdarzenia są następnie filtrowane przez polecenie Where-Object, które wybiera
+				zdarzenia o konkretnych dwóch wartościach identyfikatorów, również zdefiniowanych
+				w parametrach wywołania skryptu.
+
+					Następnie wygląda na to, że w pętli foreach przetwarzane są poszczególne pobrane
+				zdarzenia. Oto potencjalna pułapka: jeżeli dziennik nie zawiera żadnych pasujących
+				zdarzeń, kod w tej pętli najprawdopodobniej nie zostanie wykonany poprawnie, chyba
+				że zaimplementowana będzie dobra obsługa błędów.
+
+					W pętli foreach ustawiane są inne zmienne. Pierwsza definicja zmiennej pobiera
+				obiekt zdarzenia i przekazuje go za pomocą potoku do czegoś o nazwie parseEvent
+				message. To nie wygląda jak nazwa cmdletu, ale widzieliśmy w skrypcie funkcję o takiej
+				nazwie. Przechodząc do niej, zauważamy, że pobiera ona komunikat jako parametr,
+				dzieli go i zapisuje poszczególne elementy w tablicy. Być może będziemy musieli szczegółowo
+				zapoznać się z działaniem operatora -Split.
+
+					Każda wiersz w tablicy jest przetwarzany przez inną pętlę foreach. Wygląda na to,
+				że poszczególne wiersze są ponownie dzielone i że mamy tutaj blok try/catch do obsługi
+				błędów. I znów być może będziemy musieli zapoznać się z jego plikiem pomocy,
+				aby dowiedzieć się, jak to działa. Wreszcie na koniec mamy instrukcję if, która sprawdza,
+				czy poszczególne podzielone elementy nie są puste i jeżeli nie są, tworzona jest
+				zmienna o nazwie $props będąca tablicą haszującą lub inaczej mówiąc, tablicą asocjacyjną.
+				Cała funkcja byłaby niewątpliwie znacznie łatwiejsza do przeanalizowania, gdyby
+				autor zamieścił w kodzie choć kilka komentarzy. W każdym razie funkcja parsowania
+				kończy się po wywołaniu polecenia New-Object (to kolejne polecenie, o którym musimy
+				trochę poczytać).
+
+					Wyniki działania tej funkcji są przekazywane do funkcji wywołującej. Zdaje się, że
+				podobny proces jest powtarzany dla zmiennej $domain.
+
+					Na koniec mamy kolejną tabelę mieszającą i polecenie New-Object, ale teraz powinniśmy
+				już wiedzieć, co robi ta funkcja. Wyświetlenie wyników kończy działanie funkcji
+				i zarazem całego skryptu.
+
+			26.4.1 Moje odpowiedzi vs odpowiedzi z książki
+
+				Szukałem i znalazłem jakikolwiek błąd co uniemożliwi wykonanie skryptu i taki też znlazłem.
+				W książce w odpowiedziach są opisane wszystkie błędy. Uważam moją odowiedz za porawną.
+
+		Rozdział 27. To jeszcze nie koniec 409
+
+			Dotarliśmy już prawie do końca książki, ale to nie oznacza bynajmniej, że o powłoce
+			PowerShell dowiedziałeś się już wszystkiego. W rzeczywistości pozostało jeszcze całe
+			mnóstwo zagadnień, o których nie mieliśmy tutaj okazji nawet wspomnieć, ale to, czego
+			się do tej pory nauczyłeś, z pewnością będzie dla Ciebie dobrym punktem wyjścia
+			do dalszego, samodzielnego pogłębiania swojej wiedzy na temat powłoki PowerShell.
+			Ten krótki rozdział pomoże Ci podążać we właściwym kierunku.
+
+-------------------------------------- tu skończyłem ---- 4.5.25r ---- str. 404 -> 409 ----
+
 			27.1. Pomysły na dalszą eksplorację powłoki PowerShell 409
 			27.2. „Od czego mam zacząć, kiedy przeczytałem już tę książkę?" 410
 			27.3. Inne zasoby, o których warto pamiętać 411
