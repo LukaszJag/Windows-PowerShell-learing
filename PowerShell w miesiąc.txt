@@ -13966,8 +13966,152 @@ NOTATKI DO:
 			do dalszego, samodzielnego pogłębiania swojej wiedzy na temat powłoki PowerShell.
 			Ten krótki rozdział pomoże Ci podążać we właściwym kierunku.
 
--------------------------------------- tu skończyłem ---- 4.5.25r ---- str. 404 -> 409 ----
-
 			27.1. Pomysły na dalszą eksplorację powłoki PowerShell 409
+
+				W tej książce skupiliśmy się na umiejętnościach i technikach, które powinieneś znać,
+				aby efektywnie pracować z powłoką PowerShell. Innymi słowy, korzystając z nabytej
+				tutaj wiedzy, powinieneś być już w stanie rozpocząć wykonywanie zadań przy użyciu
+				tysięcy poleceń dostępnych dla powłoki PowerShell, niezależnie od tego, czy takie zadania
+				są związane z systemem Windows, serwerami Exchange, SharePoint, czy czymś
+				zupełnie innym.
+
+					Twoim następnym krokiem powinno być rozpoczęcie łączenia poleceń w skrypty,
+				pozwalające na zautomatyzowanie złożonych wieloetapowych procesów i utworzenie
+				gotowych do użycia narzędzi, które można udostępnić innym użytkownikom. Cały
+				proces tworzenia nowych narzędzi to znakomity temat na kolejną książkę, taką jak na
+				przykład Learn PowerShell Toolmaking in a Month of Lunches (wyd. Manning, 2012).
+				Ale nawet korzystając tylko z tego, czego nauczyłeś się w tej książce, możesz tworzyć
+				rozbudowane, sparametryzowane skrypty, zawierające tyle poleceń, ile potrzebujesz
+				do wykonania zadania — a to już początek tworzenia prawdziwych narzędzi.
+
+					Jakie jeszcze zagadnienia są związane z tworzeniem narzędzi powłoki PowerShell?
+				Poniżej przedstawiamy krótkie zestawienie:
+
+					-> uproszczony język skryptowy powłoki PowerShell,
+					-> zasięgi,
+					-> funkcje i możliwość tworzenia wielu narzędzi w jednym pliku skryptu,
+					-> obsługa błędów,
+					-> tworzenie plików pomocy,
+					-> debugowanie,
+					-> tworzenie niestandardowego formatowania,
+					-> niestandardowe rozszerzenia typów,
+					-> moduły skryptów i manifestów,
+					-> korzystanie z baz danych,
+					-> przepływy,
+					-> rozwiązywanie problemów z potokami,
+					-> złożone hierarchie obiektów,
+					-> globalizacja i lokalizacja,
+					-> funkcje proxy,
+					-> ograniczone przekazywanie i delegowanie zarządzania,
+					-> korzystanie ze środowiska .NET.
+
+				Jest jeszcze dużo więcej. Jeżeli jesteś wystarczająco zainteresowany i masz odpowiednie
+				umiejętności oraz doświadczenie, możesz nawet zostać członkiem trzeciej grupy użytkowników
+				powłoki PowerShell: deweloperem oprogramowania. Istnieje przecież cały
+				zestaw technik i technologii związanych z rozbudową samej powłoki PowerShell, wykorzystywaniem
+				jej podczas tworzenia nowych programów i nie tylko. To naprawdę produkt
+				o ogromnych możliwościach!
+
 			27.2. „Od czego mam zacząć, kiedy przeczytałem już tę książkę?" 410
+
+				Najlepszym rozwiązaniem będzie znalezienie sobie konkretnego zadania do wykonania.
+				Wybierz zadanie ze swojego środowiska produkcyjnego, takie, które uważasz za
+				powtarzalne, i spróbuj zautomatyzować je za pomocą powłoki. Niemal na pewno znajdziesz
+				się w sytuacji, w której nie będziesz wiedział, jak coś zrobić, i to właśnie jest
+				idealne miejsce na rozpoczęcie samodzielnej nauki.
+				Oto kilka zadań, które są często wykonywane przez administratorów:
+
+					-> Napisz skrypt zmieniający hasło używane przez usługę do zalogowania się i wykonujący
+					taką operację na wielu komputerach, na których działa taka usługa
+					(możesz to zrobić za pomocą jednego polecenia).
+
+					-> Napisz skrypt automatyzujący obsługę nowych użytkowników, w tym tworzenie
+					kont użytkowników, ich skrzynek pocztowych i katalogów domowych. Ustawianie
+					uprawnień NTFS przy użyciu powłoki PowerShell jest dosyć trudne, ale powinieneś
+					rozważyć użycie narzędzia takiego jak Cacls.exe lub Xcacls.exe z poziomu
+					skryptu PowerShell zamiast natywnych (i złożonych) poleceń Get-ACL i Set-ACL
+					powłoki PowerShell.
+
+					-> Napisz skrypt, który w wybrany sposób będzie zarządzał skrzynkami pocztowymi
+					Exchange — na przykład pobierając informacje o rozmiarach skrzynek pocztowych
+					i tworząc raporty o użytkownikach, których skrzynki mają największe rozmiary.
+
+					-> Zautomatyzuj obsługę nowych stron internetowych na serwerze IIS, korzystając
+					z modułu WebAdministration dostępnego w systemie Windows Server 2008 R2
+					i nowszych (moduł ten działa również z IIS 7 w systemie Windows Server 2008).
+
+				Najważniejszą rzeczą do zapamiętania jest to, aby nie przekombinować wybranego zadania.
+				Don spotkał się kiedyś z administratorem, który przez wiele tygodni walczył z napisaniem
+				w powłoce PowerShell solidnego, odpornego na błędy skryptu do kopiowania
+				plików, za pomocą którego mógłby dostarczać pliki do farmy serwerów WWW. Don
+				zadał mu wtedy proste pytanie: „A dlaczego nie chcesz po prostu użyć do tego celu
+				gotowego, sprawdzonego narzędzia, takiego jak Xcopy czy Robocopy?”. Administrator
+				przez długą chwilę patrzył na Dona bez słowa, a potem się roześmiał. Był tak pochłonięty
+				„robieniem tego w PowerShellu”, że po prostu zapomniał, że ta powłoka może z powodzeniem
+				korzystać ze wszystkich narzędzi, które są już dostępne w każdym systemie.
+
 			27.3. Inne zasoby, o których warto pamiętać 411
+
+				Spędzamy dużo czasu, pracując z powłoką PowerShell, pisząc o niej książki i artykuły
+				oraz ucząc posługiwania się nią naszych studentów. Zapytajcie nasze rodziny — czasami
+				nawet nie przestajemy o tym rozmawiać przy obiedzie. Oznacza to, że w naszej
+				podręcznej bazie adresów zgromadziliśmy wiele zasobów internetowych, z których korzystamy
+				codziennie i które polecamy wszystkim naszym studentom. Mamy zatem nadzieję,
+				że również dla Ciebie będą stanowiły dobry punkt wyjścia.
+
+					-> https://powershell.org/ — to powinien być Twój pierwszy przystanek. Znajdziesz
+					tu niemal wszystko, począwszy od forów Q&A, po bezpłatne e-booki, bezpłatne
+					webinaria, podcasty, aż do transmisji na żywo z różnych ciekawych wydarzeń
+					edukacyjnych i innych. To centralne miejsce spotkań dużej części społeczności
+					użytkowników powłoki PowerShell, które działa już od wielu lat.
+
+					-> https://www.youtube.com/powershellorg i http://youtube.com/powershelldon —
+					kanały YouTube serwisu PowerShell.org oraz kanał filmowy Dona, gdzie znajdziesz
+					całą masę darmowych filmów na temat powłoki PowerShell, w tym sesje
+					nagrane na konferencji PowerShell + DevOps Global Summit.
+
+					-> https://jdhitsolutions.com/ — to blog Jeffa na temat powłoki PowerShell i ogólnie
+					tworzenia skryptów.
+
+					-> https://donjones.com/ — to osobisty blog Dona, w którym często pisze na temat
+					powłoki PowerShell i różnych powiązanych z nią zagadnień.
+
+					-> http://devopscollective.org/ — to organizacja nadrzędna dla PowerShell.org, która
+					koncentruje się na szerszym zastosowaniu podejścia DevOps do zarządzania
+					w rozwiązaniach IT.
+
+				Nasi studenci często pytają, czy są jakieś inne książki na temat powłoki PowerShell,
+				które polecamy. Dwie z nich to Learn PowerShell Toolmaking in a Month of Lunches
+				oraz PowerShell in Depth (obie wydane przez wydawnictwo Manning). Jesteśmy autorami
+				lub współautorami tych książek, więc jeżeli spodobała Ci się książka, którą trzymasz
+				w ręku, to prawdopodobnie te dwie wymienione pozycje również będą Ci odpowiadać.
+				Polecamy także książkę PowerShell Deep Dives (wyd. Manning, 2013), która
+				jest zbiorem mocno technicznych artykułów napisanych przez różnych autorów będących
+				PowerShell MVP (dochody z książki są przeznaczone dla organizacji charytatywnej
+				Save the Children, więc nie zaszkodzi, jak od razu kupisz ze trzy egzemplarze). Wreszcie,
+				jeżeli jesteś fanem szkoleń wideo, na stronie https://www.pluralsight.com/ znajdziesz
+				zarówno sporo naszych ciekawych filmów, jak i tysiące innych filmów związanych z IT.
+
+-------------------------------------- tu skończyłem ---- 18.5.25r ---- str. 409 -> 413 ----
+
+		Rozdział 28. PowerShell — podręczna ściągawka 413
+
+			28.1. Interpunkcja 413
+
+			28.2. Pliki pomocy 417
+
+			28.3. Operatory 417
+			28.4. Niestandardowe właściwości i kolumny 418
+			28.5. Pobieranie parametrów z potoku 419
+			28.6. Kiedy używać symbolu zastępczego $_ 420
+
+
+
+
+
+
+
+
+
+
+

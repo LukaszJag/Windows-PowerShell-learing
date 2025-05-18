@@ -1,0 +1,13 @@
+Książki do dalszej nauki:
+
+
+Plecone z książki:
+	Learn PowerShell Toolmaking in a Month of Lunches (wyd. Manning, 2012)
+	Learn PowerShell Toolmaking in a Month of Lunches (wyd. Manning)
+	PowerShell in Depth (wyd. Manning)
+	PowerShell Deep Dives (wyd. Manning, 2013)
+
+
+
+
+

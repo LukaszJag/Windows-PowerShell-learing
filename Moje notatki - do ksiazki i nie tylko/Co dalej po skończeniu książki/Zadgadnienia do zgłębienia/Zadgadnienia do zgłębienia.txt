@@ -1,0 +1,29 @@
+Zadgadnienia do zgłębienia
+
+Prosto z książki str 409-410:
+
+	Jakie jeszcze zagadnienia są związane z tworzeniem narzędzi powłoki PowerShell?
+	Poniżej przedstawiamy krótkie zestawienie:
+
+		-> uproszczony język skryptowy powłoki PowerShell,
+		-> zasięgi,
+		-> funkcje i możliwość tworzenia wielu narzędzi w jednym pliku skryptu,
+		-> obsługa błędów,
+		-> tworzenie plików pomocy,
+		-> debugowanie,
+		-> tworzenie niestandardowego formatowania,
+		-> niestandardowe rozszerzenia typów,
+		-> moduły skryptów i manifestów,
+		-> korzystanie z baz danych,
+		-> przepływy,
+		-> rozwiązywanie problemów z potokami,
+		-> złożone hierarchie obiektów,
+		-> globalizacja i lokalizacja,
+		-> funkcje proxy,
+		-> ograniczone przekazywanie i delegowanie zarządzania,
+		-> korzystanie ze środowiska .NET.
+
+
+
+
+

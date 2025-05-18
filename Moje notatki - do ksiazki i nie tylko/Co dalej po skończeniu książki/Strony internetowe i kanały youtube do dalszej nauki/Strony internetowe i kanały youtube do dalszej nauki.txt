@@ -1,0 +1,27 @@
+Strony internetowe i kanały youtube do dalszej nauki
+
+Z książki:
+
+	"jeżeli jesteś fanem szkoleń wideo, na stronie https://www.pluralsight.com/ znajdziesz
+	zarówno sporo naszych ciekawych filmów, jak i tysiące innych filmów związanych z IT.:"
+
+	-> https://powershell.org/ Znajdziesz tu niemal wszystko, począwszy od forów Q&A, po bezpłatne e-booki, bezpłatne webinaria, podcasty, aż do transmisji na żywo z różnych ciekawych wydarzeń edukacyjnych i innych. To centralne miejsce spotkań dużej części społeczności
+	użytkowników powłoki PowerShell, które działa już od wielu lat.
+
+	-> https://www.youtube.com/powershellorg i http://youtube.com/powershelldon —
+	kanały YouTube serwisu PowerShell.org oraz kanał filmowy Dona, gdzie znajdziesz
+	całą masę darmowych filmów na temat powłoki PowerShell, w tym sesje
+	nagrane na konferencji PowerShell + DevOps Global Summit.
+
+	-> https://jdhitsolutions.com/ — to blog Jeffa na temat powłoki PowerShell i ogólnie
+	tworzenia skryptów.
+
+	-> https://donjones.com/ — to osobisty blog Dona, w którym często pisze na temat
+	powłoki PowerShell i różnych powiązanych z nią zagadnień.
+
+	-> http://devopscollective.org/ — to organizacja nadrzędna dla PowerShell.org, która
+	koncentruje się na szerszym zastosowaniu podejścia DevOps do zarządzania
+	w rozwiązaniach IT.
+
+
+
