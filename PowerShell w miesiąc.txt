@@ -14092,14 +14092,212 @@ NOTATKI DO:
 				jeżeli jesteś fanem szkoleń wideo, na stronie https://www.pluralsight.com/ znajdziesz
 				zarówno sporo naszych ciekawych filmów, jak i tysiące innych filmów związanych z IT.
 
--------------------------------------- tu skończyłem ---- 18.5.25r ---- str. 409 -> 413 ----
-
 		Rozdział 28. PowerShell — podręczna ściągawka 413
+
+			Ten rozdział jest dla nas świetną okazją, aby zebrać wiele małych, ale bardzo istotnych
+			zagadnień w jednym miejscu. Jeżeli kiedykolwiek będziesz miał problemy z przypomnieniem
+			sobie jakiegoś niuansu funkcjonowania powłoki, najpierw powinieneś zajrzeć
+			do tego rozdziału.
 
 			28.1. Interpunkcja 413
 
-			28.2. Pliki pomocy 417
+				Nie ma wątpliwości, że powłoka PowerShell jest pełna znaków interpunkcyjnych, a znaczna
+				ich część ma inne znaczenie w plikach pomocy niż w samej powłoce. Oto co takie
+				znaki oznaczają w powłoce:
 
+					-> ` (odwrócony apostrof albo gravis — ang. backtick) — w powłoce PowerShell
+					odgrywa rolę znaku ucieczki (ang. escape character). Usuwa specjalne znaczenie
+					dowolnego znaku, który następuje po nim. Na przykład spacja jest zwykle znakiem
+					separatora, dlatego próba wykonania polecenia cd c:\Program Files kończy
+					się wygenerowaniem błędu. Jednak poprzedzenie spacji w nazwie ścieżki znakiem
+					ucieczki, cd c:\Program` Files, usuwa to specjalne znaczenie spacji i wymusza
+					traktowanie jej jako literału, dzięki czemu całe polecenie działa poprawnie.
+
+					-> ~ — kiedy tylda jest używana jako część ścieżki, reprezentuje katalog domowy
+					bieżącego użytkownika, zdefiniowany w zmiennej środowiskowej UserProfile.
+
+					-> () — nawiasy okrągłe są używane na kilka sposobów:
+
+						--> Podobnie jak w matematyce, nawiasy określają kolejność wykonywania operacji.
+						Powłoka PowerShell wykonuje najpierw polecenia znajdujące się w nawiasach,
+						od najbardziej zagnieżdżonych nawiasów do skrajnych. Jest to dobry spoecb84badecb8c394873734f1e9bfb90f
+						sób na uruchomienie polecenia i przekazanie jego wyników działania jako parametru
+						wejściowego innego polecenia, na przykład Get-Service -computerName
+						(Get-Content c:\computernames.txt).
+
+						--> W nawiasach umieszczamy również parametry wywołania metod i musimy je
+						dodawać nawet w sytuacji, kiedy dana metoda nie wymaga podawania żadnych
+						parametrów, na przykład Change-Start-Mode('Automatic') lub Delete().
+
+					-> [] — nawiasy kwadratowe mają dwa główne zastosowania w powłoce:
+
+						--> Umieszczamy w nich numer indeksu w sytuacji, kiedy chcemy odwołać się do
+						pojedynczego obiektu w tablicy lub kolekcji, na przykład $services[2] pobiera
+						trzeci obiekt z tablicy $services (indeksy są zawsze numerowane od zera).
+
+						--> Zawierają nazwę typu podczas konwersji danych z jednego typu na inny (rzutowanie
+						danych). Na przykład polecenie $myresult / 3 -as [int] dokonuje
+						rzutowania wyniku na liczbę całkowitą (integer), a polecenie [xml]$data =
+						Get-Content data.xml odczytuje zawartość pliku Data.xml i dokonuje próby
+						parsowania zawartości jako dokumentu w formacie XML.
+
+					-> {} — nawiasy klamrowe mają w powłoce PowerShell trzy zastosowania:
+
+						--> Zawierają bloki kodu wykonywalnego lub poleceń, zwane blokami skryptu
+						(ang. script blocks). Są często przekazywane do parametrów, które oczekują
+						bloku skryptu lub bloku filtru, na przykład Get-Service | Where-Object
+						{$_.Status -eq "Running"}.
+
+						--> Zawierają pary klucz-wartość podczas tworzenia nowej tablicy mieszającej.
+						Klamra otwierająca jest zawsze poprzedzona znakiem @. W poniższym przykładzie
+						używamy nawiasów klamrowych, aby objąć pary klucz-wartość tabeli
+						mieszającej (dwie pary) i aby dołączyć blok skryptu wyrażenia, który jest
+						wartością drugiego klucza, e: $hashtable = @{l='Label';e={expression}}.
+
+						--> Gdy nazwa zmiennej zawiera spacje lub inne znaki normalnie niedozwolone
+						w nazwie zmiennej, nazwa takiej zmiennej musi zostać ujęta w nawiasy klamrowe,
+						na przykład ${Moja zmienna}.
+
+					-> ' ' — w apostrofach umieszczamy ciągi znaków. W ciągach znaków ujętych
+					w apostrofy powłoka PowerShell nie będzie szukała znaków ucieczki ani nazw
+					zmiennych.
+
+					-> " " — w znakach cudzysłowu również umieszczamy ciągi znaków. W ciągach
+					znaków ujętych w cudzysłów powłoka PowerShell będzie szukała znaków ucieczki
+					oraz znaków $. Znaki ucieczki są przetwarzane, natomiast znaki następujące po
+					symbolu $ (do następnego białego znaku) są przyjmowane jako nazwa zmiennej,
+					która jest zastępowana przez jej zawartość. Na przykład jeżeli zmienna $one zawiera
+					słowo World, to zmienna $two = "Hello $one`n " będzie zawierać ciąg
+					znaków Hello World i znak powrotu karetki (znak specjalny `n reprezentuje powrót
+					karetki).
+
+					-> $ — znak dolara informuje powłokę, że ciąg znaków, który po nim następuje (aż
+					do następnego białego znaku), reprezentuje nazwę zmiennej. Może to być nieco
+					mylące podczas pracy z cmdletami zarządzającymi zmiennymi. Przy założeniu, że
+					zmienna $one przechowuje ciąg znaków two, wykonanie polecenia New-Variable
+					-name $one -value 'Hello' spowoduje utworzenie nowej zmiennej o nazwie two,
+					której wartością będzie ciąg znaków Hello, ponieważ znak dolara użyty w tym
+					poleceniu informuje powłokę, że chcesz użyć zawartości zmiennej $one. Dla porównania
+					wykonanie polecenia New-Variable -name one -value 'Hello' spowoduje
+					utworzenie nowej zmiennej o nazwie $one.
+
+					-> % — znak procentu jest aliasem dla polecenia ForEach-Object. Jest to również
+					operator dzielenia modulo, który zwraca resztę z operacji dzielenia.
+
+					-> ? — znak zapytania jest aliasem dla polecenia Where-Object.
+
+					-> > — znak większości to rodzaj aliasu dla polecenia Out-File. Technicznie rzecz
+					biorąc, nie jest to prawdziwy alias, ale zapewnia przekierowywanie wyjścia poleceń
+					w starym stylu konsoli Cmd.exe, na przykład dir> files.txt.
+
+					-> +, -, *, /, % — to operatory matematyczne, które działają jako standardowe operatory
+					arytmetyczne. Zwróć uwagę, że operator + jest również używany do łączenia
+					ciągów znaków.
+
+					-> - — myślnik lub inaczej łącznik poprzedza zarówno nazwy parametrów, jak i wiele
+					operatorów, na przykład -computerName czy -eq. Za pomocą myślnika oddzielamy
+					również czasowniki i rzeczowniki składające się na nazwę cmdletu, jak na przykład
+					w poleceniu Get-Content; znak myślnika służy również jako arytmetyczny
+					operator odejmowania.
+
+					-> @ — znak at, czyli popularna małpa, ma cztery zastosowania w powłoce PowerShell:
+
+						--> Poprzedza nawias klamrowy otwierający tabelę mieszającą (patrz hasło nawiasy
+						klamrowe powyżej).
+
+						--> Używany przed nawiasami oznacza listę wartości rozdzielonych przecinkami,
+						które tworzą tablicę, na przykład $array = @(1,2,3,4). Zarówno znak @, jak
+						i nawiasy są opcjonalne, ponieważ powłoka normalnie traktuje każdą listę
+						elementów oddzielonych od siebie przecinkami jako tablicę.
+
+						--> Znakiem @ oznaczane są bloki tekstu, tzw. here-strings, w których wszystkie
+						znaki są traktowane jako literały. Taki blok tekstu rozpoczyna się od ciągu
+						znaków @" i kończy ciągiem znaków "@, przy czym ten zamykający ciąg znaków
+						musi znajdować się na początku nowego wiersza. Więcej szczegółowych
+						informacji i przykładów takich bloków tekstu znajdziesz w pliku pomocy about_
+						quoting_rules. Bloki here-strings mogą być również definiowane z użyciem
+						apostrofów.
+
+						--> Znak @ odgrywa również rolę tzw. operatora splattingu powłoki PowerShell.
+						Jeżeli tworzysz tabelę mieszającą, w której nazwy kluczy odpowiadają nazwom
+						parametrów, a wartości kluczy są wartościami tych parametrów, możesz za
+						pomocą tego operatora przekazać taką tablicę mieszającą do polecenia powłoki.
+						Don napisał artykuł na temat splattingu dla „TechNet Magazine” (zobacz
+						http://technet.microsoft.com/en-us/magazine/gg675931.aspx).
+
+					-> & — znak & (ampersand) odgrywa w powłoce PowerShell rolę operatora wywołania,
+					który nakazuje jej traktowanie następującego po nim elementu jako polecenia
+					i jego uruchomienie. Na przykład wykonanie polecenia $a = "Dir" spowoduje
+					umieszczenie ciągu znaków Dir w zmiennej $a, a następnie wykonanie polecenia
+					&$a spowoduje uruchomienie polecenia Dir.
+
+					-> ; — średnik służy do oddzielania od siebie dwóch niezależnych poleceń powłoki
+					PowerShell, które są zawarte w jednym wierszu. Na przykład uruchomienie
+					polecenia Dir; Get-Process spowoduje wykonanie polecenia Dir, a następnie
+					wykonanie polecenia Get-Process. Wyniki działania obu poleceń są wysyłane do
+					tego samego potoku, z tym że wyniki działania pierwszego z nich (w tym przykładzie
+					Dir) nie są przekazywane do drugiego polecenia (Get-Process).
+
+					-> # — znak hash jest używany jako znak komentarza. Wszelkie znaki następujące
+					po znaku #, aż do następnego znaku powrotu karetki, są ignorowane przez powłokę.
+					Nawiasy kątowe < i > są używane jako część znaczników definiujących blok komentarza:
+					ciąg znaków <# rozpoczyna blok komentarza, a ciąg znaków #> go kończy.
+					Wszystko, co zostanie umieszczone w obrębie bloku komentarza, zostanie
+					zignorowane przez powłokę.
+
+					-> = — znak równości jest operatorem przypisania, pozwalającym na przypisanie
+					wartości do zmiennej, na przykład $one = 1. Znak ten nie jest wykorzystywany
+					do porównywania dwóch wielkości; zamiast tego powinieneś użyć operatora -eq.
+					Zauważ, że znak równości może być użyty w połączeniu z operatorami matematycznymi,
+					na przykład wykonanie operacji $var +=5 spowoduje dodanie liczby
+					5 do bieżącej wartości zmiennej $var.
+
+					-> | — znak potoku służy do przekazywania wyników działania z wyjścia jednego
+					polecenia na wejście drugiego. Drugie polecenie (otrzymujące dane z wyjścia
+					pierwszego) wykorzystuje mechanizm wiązania parametrów do określenia, który
+					parametr lub parametry będą odbierać obiekty z potoku. Więcej szczegółowych
+					informacji na ten temat znajdziesz w rozdziale 9.
+
+					-> / lub \ — prawy ukośnik (ang. forward slash) jest używany jako operator dzielenia
+					w wyrażeniach matematycznych; oba ukośniki (lewy i prawy) mogą być używane
+					jako separatory nazw katalogów w ścieżkach; ścieżka C:\Windows jest taka
+					sama jak C:/Windows. Lewy ukośnik jest również stosowany jako znak ucieczki
+					w kryteriach filtrowania WMI i wyrażeniach regularnych.
+
+					-> . — kropka ma trzy główne zastosowania:
+
+						--> Służy do wskazania, że chcesz uzyskać dostęp do elementu takiego jak właściwość,
+						metoda lub obiekt. Przykładowo, wyrażenie $_.Status pozwala uzyskać
+						dostęp do właściwości Status obiektu, który zostanie podstawiony do
+						symbolu zastępczego $_.
+
+						--> Jest używana do uruchamiania skryptów w ramach bieżącego zasięgu, co
+						oznacza, że wszystko, co zostało zdefiniowane w takim skrypcie, pozostanie
+						dostępne po zakończeniu działania skryptu, na przykład . c:\ myscript.ps1.
+
+						--> Dwie kropki (..) tworzą operator zakresu, który zostanie omówiony w dalszej
+						części tego rozdziału. Za pomocą dwóch kropek możemy się również odwoływać
+						do folderu nadrzędnego w systemie plików, na przykład ..\ścieżka.
+
+					-> , — przecinek znajdujący się poza cudzysłowem oddziela kolejne elementy listy lub
+					tablicy, na przykład "Jeden", 2, "Trzy", 4. Można go używać do przekazywania
+					wielu wartości statycznych do parametru, który może pobierać listy wartości, na
+					przykład Get-Process -computername Server1, Server2, Server3.
+
+					 -> : — dwukropek (a technicznie rzecz biorąc, właściwie dwa dwukropki) pozwala
+					na uzyskiwanie dostępu do statycznych elementów klasy zgodnie z koncepcją
+					programowania w środowisku .NET Framework, na przykład [-datetime]::now
+					(chociaż można osiągnąć taki sam rezultat, wykonując polecenie Get-Date).
+
+					-> ! — wykrzyknik jest aliasem dla operatora logicznego -not.
+
+				Mamy nieodparte wrażenie, że jedynym elementem interpunkcyjnym znajdującym się
+				na standardowej klawiaturze, którego aktywnie nie używa powłoka PowerShell, jest
+				znak ^ (daszek), chociaż i on jest używany na przykład w wyrażeniach regularnych.
+
+-------------------------------------- tu skończyłem ---- 19.5.25r ---- str. 413 -> 417 ----
+
+			28.2. Pliki pomocy 417
 			28.3. Operatory 417
 			28.4. Niestandardowe właściwości i kolumny 418
 			28.5. Pobieranie parametrów z potoku 419
