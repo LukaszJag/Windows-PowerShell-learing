@@ -14295,12 +14295,186 @@ NOTATKI DO:
 				na standardowej klawiaturze, którego aktywnie nie używa powłoka PowerShell, jest
 				znak ^ (daszek), chociaż i on jest używany na przykład w wyrażeniach regularnych.
 
--------------------------------------- tu skończyłem ---- 19.5.25r ---- str. 413 -> 417 ----
-
 			28.2. Pliki pomocy 417
+
+				Znaki interpunkcyjne w plikach pomocy mogą mieć nieco inne znaczenie:
+
+					-> [ ] — nawiasy kwadratowe otaczające dowolny tekst wskazują, że jest on opcjonalny.
+					Może to obejmować całe polecenie ([-Name <string>]) lub może wskazywać,
+					że parametr jest pozycjonowany i że jego nazwa jest opcjonalna ([-Name]
+					<string>). Nawiasy kwadratowe mogą również wskazywać, że parametr jest
+					opcjonalny i jeżeli jest używany, może być pozycjonowany ([[-Name] <string>]).
+					Pamiętaj, że jeżeli masz jakieś wątpliwości co do pozycjonowania parametru,
+					zawsze w wierszu polecenia możesz użyć jego pełnej nazwy.
+
+					-> [] — puste nawiasy kwadratowe wskazują, że parametr może akceptować wiele
+					wartości (<string []> zamiast <string>).
+
+					-> < > — nawiasy kątowe otaczają typy danych, wskazując, jakiego rodzaju wartości
+					lub obiektu oczekuje dany parametr: <string>, <int>, <process> i tak dalej.
+
+				Zawsze powinieneś uważnie zapoznać się z pełną zawartością pliku pomocy (wywołując
+				polecenie help, za każdym razem dodawaj opcję -full), ponieważ znajdziesz tam
+				szczegółowe opisy przeznaczenia i sposobu użycia poleceń oraz w większości przypadków
+				przykłady ich zastosowania.
+
 			28.3. Operatory 417
+
+				Powłoka PowerShell nie używa tradycyjnych operatorów porównania, które występują
+				w większości języków programowania. Zamiast tego wykorzystuje następujące operatory:
+
+					-> -eq — równe (-ceq w przypadku porównywania ciągów znaków z uwzględnianiem
+					wielkości liter).
+
+					-> -ne — różne (-cne w przypadku porównywania ciągów znaków z uwzględnianiem
+					wielkości liter).
+
+					-> -ge — większe lub równe (-cge w przypadku porównywania ciągów znaków
+					z uwzględnianiem wielkości liter).
+
+					-> -le — mniejsze lub równe (-cle w przypadku porównywania ciągów znaków
+					z uwzględnianiem wielkości liter).
+
+					-> -gt — większe niż (-cgt w przypadku porównywania ciągów znaków z uwzględnianiem
+					wielkości liter).
+
+					-> -lt — mniejsze niż (-clt w przypadku porównywania ciągów znaków z uwzględnianiem
+					wielkości liter).
+
+					-> -contains — zwraca wartość True, jeżeli podana kolekcja zawiera określony
+					obiekt ($collection -contains $object); -notcontains ma działanie przeciwne
+					(nie zawiera).
+
+					-> -in — zwraca wartość True, jeżeli określony obiekt znajduje się w określonej kolekcji
+					($object -in $collection); -notin ma działanie przeciwne (nie znajduje się).
+
+				Operatory logiczne są używane do łączenia ze sobą wielu operacji porównania:
+
+					-> -not — zamienia wartości True i False (znak ! jest aliasem tego operatora).
+
+					-> -and — oba podwyrażenia muszą być prawdziwe, aby całe wyrażenie było prawdziwe.
+
+					-> -or — każde podwyrażenie może być prawdziwe, aby całe wyrażenie było
+					prawdziwe.
+
+				Ponadto istnieją operatory, które wykonują określone funkcje:
+
+					-> -join — łączy elementy tablicy w jeden ciąg znaków, w którym poszczególne
+					elementy są od siebie oddzielone znakiem separatora.
+
+					-> -split — pobiera ciąg znaków zawierający listę elementów oddzielonych od
+					siebie znakiem separatora i tworzy z niej tablicę.
+
+					-> -replace — zastępuje wystąpienia jednego ciągu drugim.
+
+					-> -is — zwraca wartość True, jeżeli element jest określonego typu ($one -is [int]).
+
+					-> -as — dokonuje rzutowania danego elementu na określony typ danych ($one -as
+					[int]).
+
+					-> .. — operator zakresu; 1..10 zwraca dziesięć obiektów, od 1 do 10.
+
+					-> -f — operator formatu; zastępuje symbole zastępcze określonymi wartościami:
+					"{0}, {1}" -f "Hello", "World".	
+
 			28.4. Niestandardowe właściwości i kolumny 418
+
+				W kilku rozdziałach pokazywaliśmy, jak definiować niestandardowe właściwości za pomocą
+				polecenia Select-Object lub niestandardowe kolumny i elementy listy za pomocą,
+				odpowiednio, poleceń Format-Table i Format-List. W przypadku tworzenia tabel mieszających
+				składnia wyrażenia dla każdej niestandardowej właściwości lub kolumny jest
+				następująca:
+
+				@{label='Column_or_Property_Name'; expression={Value_expression}}
+
+				Oba klucze, Label i Expression, mogą być skracane, odpowiednio, jako l i e (pamiętaj,
+				aby wpisywać małą literę L, a nie cyfrę 1; zamiast małej litery l można również użyć
+				małej litery n od słowa kluczowego Name).
+
+				@{n='Column_or_Property_Name'; e={Value_expression}}
+
+				Wewnątrz wyrażenia możesz użyć symbolu zastępczego $_ do odwoływania się do bieżącego
+				obiektu (takiego jak bieżący wiersz tabeli lub obiekt, do którego dodajesz niestandardową
+				właściwość):
+
+				@{n='ComputerName';e={$_.Name}}
+
+				Zarówno polecenie Select-Object, jak i polecenia z rodziny Format- szukają klucza n (lub
+				name, lub label, lub po prostu l) i klucza e; polecenia z rodziny Format- mogą również wykorzystywać
+				parametry width i align (dotyczy to polecenia Format-Table) oraz format
+				string. Więcej szczegółowych informacji i przykładów znajdziesz w pliku pomocy
+				polecenia Format-Table.
+
 			28.5. Pobieranie parametrów z potoku 419
+
+				W rozdziale 9. dowiedziałeś się, że istnieją dwa typy wiązania parametrów: ByValue
+				i ByPropertyName. Wiązanie ByValue jest realizowane jako pierwsze, a wiązanie ByProperty
+				Name występuje tylko wtedy, gdy nie zadziała wiązanie ByValue.
+
+					W przypadku wiązania ByValue powłoka analizuje typ obiektu, który jest przekazywany
+				za pomocą potoku. Jeżeli chcesz samodzielnie sprawdzić typ takiego obiektu, powinieneś
+				przekazać go za pomocą potoku do polecenia Gm. Następnie powłoka sprawdza, czy
+				którykolwiek z parametrów polecenia akceptuje taki typ danych wejściowych i czy może
+				pobierać dane wejściowe ByValue bezpośrednio z potoku. Żadne polecenie nie może
+				posiadać dwóch lub więcej parametrów pobierających dane tego samego typu bezpośrednio
+				z potoku w taki sam sposób. Innymi słowy, nie powinieneś spotkać polecenia
+				posiadającego dwa parametry, z których każdy pobiera ByValue dane typu <string>
+				bezpośrednio z potoku.
+
+					Jeśli wiązanie ByValue nie działa, powłoka sprawdza wiązanie ByPropertyName. W takim
+				scenariuszu powłoka analizuje właściwości potokowanego obiektu i próbuje dopasować
+				do nich parametry o takich samych nazwach, które mogą pobierać wartości z potoku
+				ByPropertyName. Jeżeli potokowany obiekt ma właściwości Name, Status i ID, powłoka będzie
+				sprawdzać, czy polecenie ma parametry o nazwach Name, Status i ID. Parametry te muszą
+				być również oznaczone jako akceptujące pobieranie danych z potoku ByPropertyName,
+				co można sprawdzić w pliku pomocy (wywołując polecenie help, nie zapomnij o dodaniu
+				opcji -full).
+
+					Spójrzmy, jak to robi powłoka PowerShell. Na potrzeby tego przykładu będziemy
+				mówić o pierwszym poleceniu i drugim poleceniu, zakładając, że chcesz uruchomić komendę
+				taką jak Get-Service | Stop-Service czy Get-Service | Stop-Process. Powłoka
+				PowerShell postępuje w taki sposób:
+
+					1. Jaki jest typ obiektów (TypeName) tworzonych przez pierwsze polecenie? Aby to
+					samodzielnie sprawdzić, możesz przekazać wyniki działania tego polecenia za
+					pomocą potoku do polecenia Gm. Jeżeli nazwa typu obiektu składa się z wielu
+					części, na przykład System.Diagnostics.Process, wystarczy, że zapamiętasz tylko
+					ten ostatni człon nazwy: Process.
+
+					2. Czy jakiś parametr wejściowy drugiego polecenia akceptuje typ obiektów utworzonych
+					przez pierwsze polecenie? Aby to sprawdzić, powinieneś uważnie zapoznać
+					się z treścią pliku pomocy dla drugiego polecenia: help <nazwa polecenia> -full.
+					Jeżeli tak, to czy taki parametr akceptuje pobieranie danych wejściowych bezpośrednio
+					z potoku przy użyciu wiązania ByValue? Informację o tym znajdziesz
+					w szczegółowych opisach poszczególnych parametrów w pliku pomocy.
+
+					3. Jeżeli odpowiedź na pytanie z punktu 2. brzmi tak, to cały obiekt utworzony
+					przez pierwsze polecenie cmdlet zostanie przekazany do parametru określonego
+					w punkcie 2. To koniec procesu — nie musisz przechodzić do punktu 4. Jeżeli
+					jednak odpowiedź na pytanie z punktu 2. brzmi nie, przejdź do punktu 4.
+
+					4. Przyjrzyj się dokładnie obiektom będącym wynikiem działania pierwszego polecenia.
+					Jakie właściwości mają te obiekty? Możesz to sprawdzić, ponownie przekazując
+					wyniki działania pierwszego polecenia za pomocą potoku do polecenia
+					Get-Member.
+
+					5. Przyjrzyj się parametrom drugiego polecenia (ponownie musisz zajrzeć do pliku
+					pomocy). Czy są jakieś parametry, które (a) mają taką samą nazwę jak jedna
+					z właściwości obiektu z punktu 4. i (b) akceptują dane wejściowe bezpośrednio
+					z potoku za pomocą wiązania ByPropertyName?
+
+					6. Jeżeli dowolne parametry spełniają kryteria z punktu 5., wartości właściwości
+					zostaną przekazane do parametrów o tej samej nazwie i drugie polecenie zostanie
+					uruchomione. Jeżeli żadne dopasowania między nazwami właściwości i parametrami
+					akceptującymi wiązanie ByPropertyName nie zostaną znalezione, drugie polecenie
+					zostanie uruchomione bez pobierania parametrów bezpośrednio z potoku.
+
+				Pamiętaj, że zawsze możesz ręcznie wprowadzić parametry i ich wartości dla każdego
+				polecenia. Jeżeli tak zrobisz, uniemożliwi to takiemu parametrowi pobieranie danych
+				bezpośrednio z potoku, nawet jeżeli normalnie tak by się stało.
+
+-------------------------------------- tu skończyłem ---- 21.5.25r ---- str. 417 -> 420 ----
+
 			28.6. Kiedy używać symbolu zastępczego $_ 420
 
 
