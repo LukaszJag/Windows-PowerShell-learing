@@ -14473,15 +14473,41 @@ NOTATKI DO:
 				polecenia. Jeżeli tak zrobisz, uniemożliwi to takiemu parametrowi pobieranie danych
 				bezpośrednio z potoku, nawet jeżeli normalnie tak by się stało.
 
--------------------------------------- tu skończyłem ---- 21.5.25r ---- str. 417 -> 420 ----
-
 			28.6. Kiedy używać symbolu zastępczego $_ 420
 
+				To prawdopodobnie jeden z aspektów pracy z powłoką PowerShell wprowadzających
+				największe zamieszanie: kiedy stosowanie symbolu zastępczego $_ jest dozwolone?
 
+					Ten symbol zastępczy będzie działał tylko wtedy, gdy powłoka będzie go jawnie
+				poszukiwać i będzie przygotowana do wypełnienia go obiektami. Ogólnie rzecz biorąc,
+				dzieje się tak tylko w bloku skryptu przetwarzającego dane wejściowe z potoku, gdzie
+				w miejsce symbolu $_ podstawiane jest po jednym obiekcie wejściowym naraz. Z takim
+				rozwiązaniem możesz się spotkać w kilku miejscach:
 
+					-> w bloku skryptu filtra używanym przez polecenie Where-Object:
+					Get-Service | 3 Where-Object {$_.Status -eq "Running"}
 
+					-> w blokach skryptu w pętli ForEach-Object, takich jak główny blok Process używany
+					zwykle w tym poleceniu cmdlet:
+					Get-WmiObject -class Win32_Service -filter "name = 'mssqlserver'" |
 
+					-> ForEach-Object -process {$_.ChangeStartMode ('Automatic')}
 
+					-> w bloku skryptu Process funkcji filtrującej lub innej funkcji zaawansowanej —
+					więcej szczegółowych informacji na ten temat znajdziesz w innej naszej książce,
+					Learn PowerShell Toolmaking in a Month of Lunches;
+
+					-> w wyrażeniach używanych do tworzenia niestandardowych właściwości lub kolumn
+					tabeli mieszającej — więcej szczegółowych informacji na ten temat znajdziesz
+					w podrozdziale 28.4. i rozdziałach 8., 9. i 10.
+
+				W każdym z wymienionych przypadków symbol $_ występuje tylko w nawiasach klamrowych
+				bloku skryptu. To całkiem dobra zasada wskazująca miejsce, w którym można
+				użyć tego symbolu.
+
+-------------------------------------- tu skończyłem ---- 26.5.25r ---- str. 420 -> 421 ----
+
+		Ćwiczenia podsumowujące - pominąłem
 
 
 
