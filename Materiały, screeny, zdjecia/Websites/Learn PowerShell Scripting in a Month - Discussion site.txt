@@ -1,0 +1,2 @@
+Learn PowerShell Scripting in a Month - Discussion site:
+https://livebook.manning.com/discussion

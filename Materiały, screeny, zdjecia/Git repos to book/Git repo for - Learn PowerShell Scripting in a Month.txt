@@ -1,0 +1,2 @@
+Git repo for - Learn PowerShell Scripting in a Month:
+https://github.com/psjamesp/MOL-Scripting

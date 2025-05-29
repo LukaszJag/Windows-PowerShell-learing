@@ -12,6 +12,7 @@ Notes to:
 
 		Praise for the First Edition
 		contents
+		foreword
 		preface
 		acknowledgments
 		about this book
@@ -23,331 +24,339 @@ Notes to:
 		Part 1
 		
 			1 Before you begin
-			1.1 What is toolmaking?
-			1.2 Is this book for you?
-			1.3 What you need for this book
-			1.3.1 PowerShell version
-			1.3.2 Administrative privileges
-			1.3.3 Script editor
-			1.4 How to use this book
-			1.5 Expectations
-			1.6 How to ask for help
+
+				1.1 What is toolmaking?
+				1.2 Is this book for you?
+				1.3 What you need for this book
+				1.3.1 PowerShell version
+				1.3.2 Administrative privileges
+				1.3.3 Script editor
+				1.4 How to use this book
+				1.5 Expectations
+				1.6 How to ask for help
+				Summary
+
+			2 Setting up your scripting environment
+
+				2.1 The operating system
+				2.2 PowerShell
+				2.3 Administrative privileges and execution policy
+				2.4 Script editors
+				2.5 Our lab environment
+				2.6 Example code
+				2.7 Your turn
+				Summary
+			
+			3 WWPD: What would PowerShell do?
+
+				3.1 One tool, one task
+				3.2 Naming your tools
+				3.3 Naming parameters
+				3.4 Producing output
+				3.5 Don’t assume
+				3.6 Avoid innovation
+				Summary
+			
+			4 Review: Parameter binding and the PowerShell pipeline
+				4.1 The operating system
+				4.2 It’s all in the parameters
+				4.3 Pipeline: ByValue
+				4.3.1 Introducing Trace-Command
+				4.3.2 Tracing the ByValue parameter binding
+				4.3.3 When ByValue fails
+				4.4 ByPropertyName
+				4.4.1 Let’s trace ByPropertyName
+				4.4.2 When ByPropertyName fails
+				4.4.3 Planning ahead
+				Summary
+			
+			5 Scripting language: A crash course
+			5.1 Comparisons
+			5.1.1 Wildcards
+			5.1.2 Collections
+			5.1.3 Troubleshooting comparisons
+			5.2 The If construct
+			5.3 The ForEach construct
+			5.4 The Switch construct
+			5.5 The Do/While construct
+			5.6 The For construct
+			5.7 Break
+			Summary
+			6 The many forms of scripting (and which to choose)
+			6.1 Tools vs. controllers
+			6.2 Thinking about tools
+			6.3 Thinking about controllers
+			6.4 Comparing tools and controllers
+			6.5 Some concrete examples
+			6.5.1 Emailing users whose passwords are about to expire
+			6.5.2 Provisioning new users
+			6.5.3 Setting file permissions
+			6.5.4 Helping the help desk
+			6.6 Control more
+			6.7 Lab
+			Summary
+			7 Scripts and security
+			7.1 Security is number one
+			7.2 Execution policy
+			7.2.1 Execution scope
+			7.2.2 Getting your policies
+			7.2.3 Setting an execution policy
+			7.3 PowerShell isn’t the default application
+			7.4 Running scripts
+			7.5 Recommendations
 			Summary
 
-		2 Setting up your scripting environment
-
-			2.1 The operating system
-			2.2 PowerShell
-			2.3 Administrative privileges and execution policy
-			2.4 Script editors
-			2.5 Our lab environment
-			2.6 Example code
-			2.7 Your turn
-			Summary
-		
-		3 WWPD: What would PowerShell do?
-
-			3.1 One tool, one task
-			3.2 Naming your tools
-			3.3 Naming parameters
-			3.4 Producing output
-			3.5 Don’t assume
-			3.6 Avoid innovation
-			Summary
-		
-		4 Review: Parameter binding and the PowerShell pipeline
-			4.1 The operating system
-			4.2 It’s all in the parameters
-			4.3 Pipeline: ByValue
-			4.3.1 Introducing Trace-Command
-			4.3.2 Tracing the ByValue parameter binding
-			4.3.3 When ByValue fails
-			4.4 ByPropertyName
-			4.4.1 Let’s trace ByPropertyName
-			4.4.2 When ByPropertyName fails
-			4.4.3 Planning ahead
-			Summary
-		
-		5 Scripting language: A crash course
-		5.1 Comparisons
-		5.1.1 Wildcards
-		5.1.2 Collections
-		5.1.3 Troubleshooting comparisons
-		5.2 The If construct
-		5.3 The ForEach construct
-		5.4 The Switch construct
-		5.5 The Do/While construct
-		5.6 The For construct
-		5.7 Break
-		Summary
-		6 The many forms of scripting (and which to choose)
-		6.1 Tools vs. controllers
-		6.2 Thinking about tools
-		6.3 Thinking about controllers
-		6.4 Comparing tools and controllers
-		6.5 Some concrete examples
-		6.5.1 Emailing users whose passwords are about to expire
-		6.5.2 Provisioning new users
-		6.5.3 Setting file permissions
-		6.5.4 Helping the help desk
-		6.6 Control more
-		6.7 Lab
-		Summary
-		7 Scripts and security
-		7.1 Security is number one
-		7.2 Execution policy
-		7.2.1 Execution scope
-		7.2.2 Getting your policies
-		7.2.3 Setting an execution policy
-		7.3 PowerShell isn’t the default application
-		7.4 Running scripts
-		7.5 Recommendations
-		Summary
 		Part 2
-		8 Always design first
-		8.1 Tools do one thing
-		8.2 Tools are testable
-		8.3 Tools are flexible
-		8.4 Tools look native
-		8.5 For example
-		8.6 Your turn
-		8.6.1 Start here
-		8.6.2 Your task
-		8.6.3 Our take
-		Summary
-		9 Avoiding bugs: Start with a command
-		9.1 What you need to run
-		9.2 Breaking it down, and running it right
-		9.3 Running commands and digging deeper
-		9.4 Process matters
-		9.5 Know what you need
-		9.6 Your turn
-		9.6.1 Start here
-		9.6.2 Your task
-		9.6.3 Our take
-		Summary
-		10 Building a basic function and script module
-		10.1 Starting with a basic function
-		10.1.1 Designing the input parameters
-		10.1.2 Writing the code
-		10.1.3 Designing the output
-		10.2 Creating a script module
-		10.3 Prereq check
-		10.4 Running the command
-		10.5 Your turn
-		10.5.1 Start here
-		10.5.2 Your task
-		10.5.3 Our take
-		Summary
-		11 Getting started with advanced functions
-		11.1 About CmdletBinding and common parameters
-		11.1.1 Accepting pipeline input
-		11.1.2 Mandatory-ness
-		11.1.3 Parameter validation
-		11.1.4 Parameter aliases
-		11.1.5 Supporting –Confirm and –WhatIf
-		11.2 Your turn
-		11.2.1 Start here
-		11.2.2 Your task
-		11.2.3 Our take
-		Summary
-		12 Objects: The best kind of output
-		12.1 Assembling the information
-		12.2 Constructing and emitting output
-		12.3 A quick test
-		12.4 An object alternative
-		12.5 Enriching objects
-		12.6 Your turn
-		12.6.1 Start here
-		12.6.2 Your task
-		12.6.3 Our take
-		Summary
-		13 Using all the streams
-		13.1 Knowing the seven output streams
-		13.2 Adding verbose and warning output
-		13.3 Doing more with -Verbose
-		13.4 Information output
-		13.4.1 A detailed Information stream example
-		13.5 Your turn
-		13.5.1 Start here
-		13.5.2 Your task
-		13.5.3 Our take
-		Summary
-		14 Simple help: Making a comment
-		14.1 Where to put your help
-		14.2 Getting started
-		14.3 Going further with comment-based help
-		14.4 Broken help
-		14.5 Beyond comments
-		14.6 Your turn
-		14.6.1 Start here
-		14.6.2 Your task
-		14.6.3 Our take
-		Summary
-		15 Errors and how to deal with them
-		15.1 Understanding errors and exceptions
-		15.2 Bad handling
-		15.3 Two reasons for exception handling
-		15.4 Handling exceptions in your tool
-		15.5 Capturing the exception
-		15.6 Handling exceptions for non-commands
-		15.7 Going further with exception handling
-		15.8 Your turn
-		15.8.1 Start here
-		15.8.2 Your task
-		15.8.3 Our take
-		Summary
-		16 Filling out a manifest
-		16.1 Module execution order
-		16.2 Creating a new manifest
-		16.3 Examining the manifest
-		16.3.1 Metadata
-		16.3.2 The root module
-		16.3.3 Prerequisites
-		16.3.4 Scripts, types, and formats
-		16.3.5 Exporting members
-		16.4 Your turn
-		16.4.1 Start here
-		16.4.2 Your task
-		16.4.3 Our take
-		Summary
+
+			8 Always design first
+			8.1 Tools do one thing
+			8.2 Tools are testable
+			8.3 Tools are flexible
+			8.4 Tools look native
+			8.5 For example
+			8.6 Your turn
+			8.6.1 Start here
+			8.6.2 Your task
+			8.6.3 Our take
+			Summary
+			9 Avoiding bugs: Start with a command
+			9.1 What you need to run
+			9.2 Breaking it down, and running it right
+			9.3 Running commands and digging deeper
+			9.4 Process matters
+			9.5 Know what you need
+			9.6 Your turn
+			9.6.1 Start here
+			9.6.2 Your task
+			9.6.3 Our take
+			Summary
+			10 Building a basic function and script module
+			10.1 Starting with a basic function
+			10.1.1 Designing the input parameters
+			10.1.2 Writing the code
+			10.1.3 Designing the output
+			10.2 Creating a script module
+			10.3 Prereq check
+			10.4 Running the command
+			10.5 Your turn
+			10.5.1 Start here
+			10.5.2 Your task
+			10.5.3 Our take
+			Summary
+			11 Getting started with advanced functions
+			11.1 About CmdletBinding and common parameters
+			11.1.1 Accepting pipeline input
+			11.1.2 Mandatory-ness
+			11.1.3 Parameter validation
+			11.1.4 Parameter aliases
+			11.1.5 Supporting –Confirm and –WhatIf
+			11.2 Your turn
+			11.2.1 Start here
+			11.2.2 Your task
+			11.2.3 Our take
+			Summary
+			12 Objects: The best kind of output
+			12.1 Assembling the information
+			12.2 Constructing and emitting output
+			12.3 A quick test
+			12.4 An object alternative
+			12.5 Enriching objects
+			12.6 Your turn
+			12.6.1 Start here
+			12.6.2 Your task
+			12.6.3 Our take
+			Summary
+			13 Using all the streams
+			13.1 Knowing the seven output streams
+			13.2 Adding verbose and warning output
+			13.3 Doing more with -Verbose
+			13.4 Information output
+			13.4.1 A detailed Information stream example
+			13.5 Your turn
+			13.5.1 Start here
+			13.5.2 Your task
+			13.5.3 Our take
+			Summary
+			14 Simple help: Making a comment
+			14.1 Where to put your help
+			14.2 Getting started
+			14.3 Going further with comment-based help
+			14.4 Broken help
+			14.5 Beyond comments
+			14.6 Your turn
+			14.6.1 Start here
+			14.6.2 Your task
+			14.6.3 Our take
+			Summary
+			15 Errors and how to deal with them
+			15.1 Understanding errors and exceptions
+			15.2 Bad handling
+			15.3 Two reasons for exception handling
+			15.4 Handling exceptions in your tool
+			15.5 Capturing the exception
+			15.6 Handling exceptions for non-commands
+			15.7 Going further with exception handling
+			15.8 Your turn
+			15.8.1 Start here
+			15.8.2 Your task
+			15.8.3 Our take
+			Summary
+			16 Filling out a manifest
+			16.1 Module execution order
+			16.2 Creating a new manifest
+			16.3 Examining the manifest
+			16.3.1 Metadata
+			16.3.2 The root module
+			16.3.3 Prerequisites
+			16.3.4 Scripts, types, and formats
+			16.3.5 Exporting members
+			16.4 Your turn
+			16.4.1 Start here
+			16.4.2 Your task
+			16.4.3 Our take
+			Summary
+
 		Part 3
-		17 Changing your brain when it comes to scripting
-		17.1 Example 1
-		17.1.1 The critique
-		17.1.2 Our take
-		17.1.3 Thinking beyond the literal
-		17.2 Example 2
-		17.2.1 The walkthrough
-		17.2.2 Our take
-		17.3 Your turn
-		17.3.1 Start here
-		17.3.2 Your task
-		17.3.3 Our take
-		Summary
-		18 Professional-grade scripting
-		18.1 Using source control
-		18.2 Code clarity
-		18.3 Effective comments
-		18.4 Formatting your code
-		18.5 Meaningful variable names
-		18.6 Avoiding aliases
-		18.7 Logic over complexity
-		18.8 Providing help
-		18.9 Avoiding Write-Host and Read-Host
-		18.10 Sticking with single quotes
-		18.11 Not polluting the global scope
-		18.12 Being flexible
-		18.13 Prioritizing security
-		18.14 Striving for elegance
-		Summary
-		19 An introduction to source control with Git
-		19.1 Why source control?
-		19.2 What is Git?
-		19.2.1 Installing Git
-		19.2.2 Git basics
-		19.3 Repository basics
-		19.3.1 Creating a repository
-		19.3.2 Staging a change
-		19.3.3 Committing a change
-		19.3.4 Rolling back a change
-		19.3.5 Branching and merging
-		19.4 Using Git with VS Code
-		19.5 Integrating with GitHub
-		Summary
-		20 Pestering your script
-		20.1 The vision
-		20.2 Problems with manual testing
-		20.3 Benefits of automated testing
-		20.4 Introducing Pester
-		20.5 Coding to be tested
-		20.6 What do you test?
-		20.6.1 Integration tests
-		20.6.2 Unit tests
-		20.6.3 Don’t test what isn’t yours
-		20.7 Writing a basic Pester test
-		20.7.1 Creating a fixture
-		20.7.2 Writing the first test
-		20.7.3 Creating a mock
-		20.7.4 Adding more tests
-		20.7.5 Code coverage
-		Summary
-		21 Signing your script
-		21.1 The significance of script signing
-		21.2 A word about certificates
-		21.3 Configure your script signing policy
-		21.4 Code-signing basics
-		21.4.1 Acquiring a code-signing certificate
-		21.4.2 Trusting self-signed certificates
-		21.4.3 Signing your scripts
-		21.4.4 Testing script signatures
-		Summary
-		22 Publishing your script
-		22.1 The importance of publishing
-		22.2 Exploring the PowerShell Gallery
-		22.3 Other publishing options
-		22.4 Before you publish
-		22.4.1 Are you reinventing the wheel?
-		22.4.2 Updating your manifest
-		22.4.3 Getting an API key
-		22.5 Ready, set, publish
-		22.5.1 Managing revisions
-		22.6 Publishing scripts
-		22.6.1 Using the Microsoft script repository
-		22.6.2 Creating ScriptFileInfo
-		22.6.3 Publishing the script
-		22.6.4 Managing published scripts
-		Summary
+
+			17 Changing your brain when it comes to scripting
+			17.1 Example 1
+			17.1.1 The critique
+			17.1.2 Our take
+			17.1.3 Thinking beyond the literal
+			17.2 Example 2
+			17.2.1 The walkthrough
+			17.2.2 Our take
+			17.3 Your turn
+			17.3.1 Start here
+			17.3.2 Your task
+			17.3.3 Our take
+			Summary
+			18 Professional-grade scripting
+			18.1 Using source control
+			18.2 Code clarity
+			18.3 Effective comments
+			18.4 Formatting your code
+			18.5 Meaningful variable names
+			18.6 Avoiding aliases
+			18.7 Logic over complexity
+			18.8 Providing help
+			18.9 Avoiding Write-Host and Read-Host
+			18.10 Sticking with single quotes
+			18.11 Not polluting the global scope
+			18.12 Being flexible
+			18.13 Prioritizing security
+			18.14 Striving for elegance
+			Summary
+			19 An introduction to source control with Git
+			19.1 Why source control?
+			19.2 What is Git?
+			19.2.1 Installing Git
+			19.2.2 Git basics
+			19.3 Repository basics
+			19.3.1 Creating a repository
+			19.3.2 Staging a change
+			19.3.3 Committing a change
+			19.3.4 Rolling back a change
+			19.3.5 Branching and merging
+			19.4 Using Git with VS Code
+			19.5 Integrating with GitHub
+			Summary
+			20 Pestering your script
+			20.1 The vision
+			20.2 Problems with manual testing
+			20.3 Benefits of automated testing
+			20.4 Introducing Pester
+			20.5 Coding to be tested
+			20.6 What do you test?
+			20.6.1 Integration tests
+			20.6.2 Unit tests
+			20.6.3 Don’t test what isn’t yours
+			20.7 Writing a basic Pester test
+			20.7.1 Creating a fixture
+			20.7.2 Writing the first test
+			20.7.3 Creating a mock
+			20.7.4 Adding more tests
+			20.7.5 Code coverage
+			Summary
+			21 Signing your script
+			21.1 The significance of script signing
+			21.2 A word about certificates
+			21.3 Configure your script signing policy
+			21.4 Code-signing basics
+			21.4.1 Acquiring a code-signing certificate
+			21.4.2 Trusting self-signed certificates
+			21.4.3 Signing your scripts
+			21.4.4 Testing script signatures
+			Summary
+			22 Publishing your script
+			22.1 The importance of publishing
+			22.2 Exploring the PowerShell Gallery
+			22.3 Other publishing options
+			22.4 Before you publish
+			22.4.1 Are you reinventing the wheel?
+			22.4.2 Updating your manifest
+			22.4.3 Getting an API key
+			22.5 Ready, set, publish
+			22.5.1 Managing revisions
+			22.6 Publishing scripts
+			22.6.1 Using the Microsoft script repository
+			22.6.2 Creating ScriptFileInfo
+			22.6.3 Publishing the script
+			22.6.4 Managing published scripts
+			Summary
+
 		Part 4
-		23 Squashing bugs
-		23.1 The three kinds of bugs
-		23.2 Dealing with syntax bugs
-		23.3 Dealing with results bugs
-		23.4 Dealing with logic bugs
-		23.4.1 Setting breakpoints
-		23.4.2 Setting watches
-		23.4.3 So much more
-		23.4.4 Don’t be lazy
-		23.5 Your turn
-		23.5.1 Start here
-		23.5.2 Your task
-		23.5.3 Our take
-		Summary
-		24 Enhancing script output presentation
-		24.1 Our starting point
-		24.2 Creating a default view
-		24.2.1 Exploring Microsoft’s views
-		24.2.2 Adding a custom type name to output objects
-		24.2.3 Creating a new view file
-		24.2.4 Adding the view file to a module
-		24.3 Your turn
-		24.3.1 Start here
-		24.3.2 Your task
-		24.3.3 Our take
-		Summary
-		25 Wrapping up the .NET Framework
-		25.1 Why PowerShell exists
-		25.1.1 A crash course in .Net
-		25.2 Exploring a class
-		25.3 Making a wrapper
-		25.4 A more practical example
-		25.5 Your turn
-		25.5.1 Start here
-		25.5.2 Your task
-		25.5.3 Our take
-		Summary
-		26 Storing data— not in Excel!
-		26.1 Introducing SQL Server!
-		26.2 Setting up everything
-		26.3 Using your database: Creating a table
-		26.4 Saving data to SQL Server
-		26.5 Querying data from SQL Server
-		Summary
-		27 Never the end
-		27.1 Welcome to toolmaking
-		27.2 Taking your next step
-		27.3 What’s in your future?
-		Summary
+
+			23 Squashing bugs
+			23.1 The three kinds of bugs
+			23.2 Dealing with syntax bugs
+			23.3 Dealing with results bugs
+			23.4 Dealing with logic bugs
+			23.4.1 Setting breakpoints
+			23.4.2 Setting watches
+			23.4.3 So much more
+			23.4.4 Don’t be lazy
+			23.5 Your turn
+			23.5.1 Start here
+			23.5.2 Your task
+			23.5.3 Our take
+			Summary
+			24 Enhancing script output presentation
+			24.1 Our starting point
+			24.2 Creating a default view
+			24.2.1 Exploring Microsoft’s views
+			24.2.2 Adding a custom type name to output objects
+			24.2.3 Creating a new view file
+			24.2.4 Adding the view file to a module
+			24.3 Your turn
+			24.3.1 Start here
+			24.3.2 Your task
+			24.3.3 Our take
+			Summary
+			25 Wrapping up the .NET Framework
+			25.1 Why PowerShell exists
+			25.1.1 A crash course in .Net
+			25.2 Exploring a class
+			25.3 Making a wrapper
+			25.4 A more practical example
+			25.5 Your turn
+			25.5.1 Start here
+			25.5.2 Your task
+			25.5.3 Our take
+			Summary
+			26 Storing data— not in Excel!
+			26.1 Introducing SQL Server!
+			26.2 Setting up everything
+			26.3 Using your database: Creating a table
+			26.4 Saving data to SQL Server
+			26.5 Querying data from SQL Server
+			Summary
+			27 Never the end
+			27.1 Welcome to toolmaking
+			27.2 Taking your next step
+			27.3 What’s in your future?
+			Summary
+
 		index
 		Symbols
 		A
@@ -376,5 +385,313 @@ Notes to:
 
 
 	My notes:
+
+		Praise for the First Edition
+
+			- - - 
+
+		contents
+
+			- - -
+
+		foreword
+
+			Scripting languages and toolkits come and go, but PowerShell has evolved to stand
+			the test of time. The scripting toolkit’s latest iterations are truly next-level in what they
+			can help users like you accomplish, which makes now the perfect time to sharpen this
+			tool in your toolbox.
+
+				PowerShell has come a long way since it first appeared in 2006. Initially designed
+			to address challenges for Windows administrators with the command-line interface
+			(CLI), by 2009 Microsoft publicly referred to PowerShell as “the single most important
+			skill a Windows administrator will need in the coming years” (http://mng.bz/
+			8wJZ). By using the high quantity of APIs already existing in Windows and other software,
+			PowerShell brought underlying functionality to a broader audience of users. As
+			a result, user adoption and application support evolved and grew quickly, expanding
+			to database administrators and anyone who uses automation to streamline tasks.
+
+				Today, users rely upon PowerShell’s automation to simplify common tasks, save
+			time, and reduce the chance of operator error. PowerShell is used for a multitude of
+			IT tasks, including deployment and configuration, user management and auditing,
+			and routine administrative tasks across Microsoft environments. And, because Power-
+			Shell is integrated into so many environments, it’s a valuable skill for IT administrators
+			of all types.
+
+				We’re thrilled you’re investing in your development by reading Learn PowerShell
+			Scripting in a Month of Lunches, Second Edition. With this book, you’ll learn how to write,
+			test, and organize high-quality, reusable scripts for Windows, Linux, and cloud-based
+			systems. Learn PowerShell Scripting in a Month of Lunches is an entry-level approach, but
+			even users with extensive scripting experience will benefit from learning custom, reusable
+			tools and methods to build effective pipelines and workflows.
+
+				As promised, everything can be done during your lunch hour, with exciting examples
+			and instructions covering the following important techniques:
+
+				-> Setting up a reliable scripting environment
+				-> Designing functions and scripts
+				-> Effective pipeline usage
+				-> Scripting and security
+				-> Dealing with errors and bugs
+				-> Source control with git
+				-> Sharing and publishing scripts
+				-> Professional-grade scripting practices
+
+			Pure StorageⓇ is a proud sponsor of the distribution of this book, and our experts
+			have been closely involved in the development and creation of our PowerShell SDK
+			and Toolkit. The SDK allows for full management of our flagship product, FlashArray.
+			Our toolkit provides a variety of different cmdlets ranging from the core Windows
+			Server and SQL Server to performance and inventory reporting and best practices.
+			We are constantly working to develop and improve our core SDK and open source
+			toolkit as an investment in helping Microsoft administrators simplify their experience
+			managing Pure Storage products.
+
+				We hope you enjoy Learn PowerShell Scripting in a Month of Lunches and find success
+			learning new skills that help you reduce “swivel chair management,” simplify mundane
+			tasks, and save yourself valuable time.
+
+				—Barkz, Technical Director, FlashArray Integrations & Evangelism
+
+		preface
+
+			As someone who has experienced the transformative power of PowerShell firsthand, I
+			am excited to guide you through a monthlong exploration of its scripting capabilities.
+			Whether you’re a seasoned IT professional or a newcomer to the scripting world, this
+			book is designed to make your learning journey informative and enjoyable.
+
+				In the spirit of the Month of Lunches series, each chapter is crafted to be consumed
+			during your lunch break, making it convenient for even the busiest schedules. The
+			goal is to empower you to become proficient in PowerShell scripting, one step at a
+			time and one lunch break at a time.
+
+				Throughout these pages, you’ll find practical examples, hands-on exercises, and
+			real-world scenarios that will enhance your PowerShell skills and equip you with the
+			confidence to apply them in your daily tasks. This book covers various topics, from
+			the fundamentals to advanced scripting techniques, to ensure a comprehensive
+			understanding of PowerShell.
+
+				As you delve into the world of PowerShell scripting, keep in mind the dedication
+			to my family. They have been my inspiration and motivation to create a resource that
+			is informative but also accessible and enjoyable.
+
+				Wishing you a fulfilling and rewarding journey as you Learn PowerShell Scripting in a
+			Month of Lunches.
+
+				—James Petty
+
+		acknowledgments
+
+			I extend my heartfelt gratitude to those who supported and contributed to the creation
+			of this book. Special thanks to my daughters and my wife for their unwavering
+			encouragement.
+
+				I am also grateful to Manning Publications for the opportunity to share my knowledge
+			and for all the support they have shown me during the course of writing this book.
+
+				In particular, I’d like to thank my development editor Frances Lefkowitz, technical
+			proofreader Krzysztof Kamyczek, and all members of the production team for their
+			support with Learn PowerShell Scripting in a Month of Lunches, Second Edition.
+
+				Special thanks go to technical editor Wes Stahler, CISSP, GCWN, GCIH, GSTRT,
+			MCSD, who is an associate director at The Ohio State University Wexner Medical Center.
+			He enjoys evangelizing PowerShell’s merits and has presented nationally at the
+			Microsoft Health Users Group, as well as locally for the Central Ohio PowerShell
+			Users Group and Central Ohio ISSA chapter.
+				
+				Thank you to all the reviewers: Al Pezewski, Dave Corun, Glen Thompson, Jeffrey
+			Yao, Keith Kim, Kent Spillner, Maria Ana, Oliver Korten, Peter A. Schott, Piti
+			Champeethong, Ranjit Sahai, Roman Levchenko, and Satej Kumar Sahu—your suggestions
+			helped make this a better book.
+				
+				—James Petty
+
+		about this book
+
+			Learn PowerShell Scripting in a Month of Lunches is a comprehensive guide that navigates
+			readers through a transformative journey in the intricate world of scripting. Divided
+			into four parts, the book systematically builds and enhances PowerShell scripting
+			skills. Part 1 serves as a foundational gateway, laying prerequisites and considerations
+			for script creation. Transitioning to Part 2, readers move from foundational concepts
+			to practical implementation, crafting robust PowerShell scripts focusing on design
+			principles and strategic thinking. Part 3, the sophisticated phase, explores advanced
+			techniques and professional-grade practices, challenging conventional thinking and
+			emphasizing security. The concluding Part 4 delves into advanced scripting intricacies,
+			defining mastery in the scripting domain.
+			
+				Catering to IT professionals, system administrators, developers, and enthusiasts,
+			the book’s companion website offers code examples and resources, fostering a comprehensive
+			learning experience. Engage in dynamic discussions in the liveBook forum
+			and benefit from real-world insights from James Petty. The acknowledgments express
+			gratitude to supporters and recognize reviewers’ valuable contributions. Learn Power-
+			Shell Scripting in a Month of Lunches is more than a book; it’s a transformative journey,
+			empowering readers to overcome challenges, present scripts with finesse, and embrace
+			perpetual growth in the scripting realm. Let the pursuit of mastery begin!
+
+			Who should read this book
+
+				Designed for IT professionals, system administrators, and those aiming to gain practical
+				skills in PowerShell scripting, Learn PowerShell Scripting in a Month of Lunches is also
+				accessible to beginners. However, we recommend beginners initiate their learning
+				journey with Learn PowerShell in a Month of Lunches, Fourth Edition (Manning, 2022), for
+				a comprehensive foundation. Tailored for individuals with limited scripting experience,
+				the content employs a structured, hands-on approach to mastering PowerShell.
+				Whether you’re a newcomer to scripting or pursuing practical automation and system
+				administration skills, this book provides valuable insights. Building on the foundational
+				knowledge in Learn PowerShell in a Month of Lunches enhances the learning experience,
+				facilitating a smoother transition to more advanced scripting concepts within
+				these pages.
+
+				qThis book, Learn PowerShell Scripting in a Month of Lunches, is geared toward a
+				structured and hands-on learning approach, especially for day-to-day tasks, automation,
+				and system administration. You’ll find this book is an invaluable resource. The
+				Month of Lunches format ensures a manageable and structured learning path, catering
+				to busy professionals aiming to integrate PowerShell into their workflow efficiently.
+				Whether operating in a Windows environment or managing Microsoft
+				technologies, Learn PowerShell Scripting in a Month of Lunches equips you with the
+				essential knowledge and practical skills required to harness PowerShell’s power for
+				scripting and automation tasks.
+
+			About the code
+
+				The code provided in this book follows clear conventions to enhance readability and
+				understanding. The code examples, scripts, and additional resources are found in our
+				GitHub repository. Detailed explanations accompany each piece of code, ensuring
+				that readers grasp the syntax and understand the underlying principles of practical
+				scripting.
+					
+					This book contains many examples of source code both in numbered listings and
+				in line with normal text. In both cases, source code is formatted in a fixed-width
+				font like this to separate it from ordinary text. Sometimes code is also in bold to
+				highlight code that has changed from previous steps in the chapter, such as when a
+				new feature adds to an existing line of code.
+
+					In many cases, the original source code has been reformatted; we’ve added line
+				breaks and reworked indentation to accommodate the available page space in the
+				book. In rare cases, even this was not enough, and listings include line-continuation
+				markers ("). Additionally, comments in the source code have often been removed
+				from the listings when the code is described in the text. Code annotations accompany
+				many of the listings, highlighting important concepts.
+
+					You can get executable snippets of code from the liveBook (online) version of this
+				book at https://livebook.manning.com/book/learn-powershell-scripting-in-a-monthof-
+				lunches-second-edition. The complete code for the examples in the book is available
+				for download from the Manning website at www.manning.com/books/learn-powershellscripting-
+				in-a-month-of-lunches-second-edition and from GitHub at https://github
+				.com/psjamesp/MOL-Scripting.
+
+			liveBook discussion forum
+
+				Purchase of Learn PowerShell Scripting in a Month of Lunches, Second Edition, includes
+				free access to liveBook, Manning’s online reading platform. Using liveBook’s exclusive
+				discussion features, you can attach comments to the book globally or to specific sections
+				or paragraphs. It’s a snap to make notes for yourself, ask and answer technical
+				questions, and receive help from the author and other users. To access the forum,
+				go to https://livebook.manning.com/book/learn-powershell-scripting-in-a-month-oflunches-
+				second-edition/discussion. You can also learn more about Manning’s forums
+				and the rules of conduct at https://livebook.manning.com/discussion.
+					
+					Manning’s commitment to our readers is to provide a venue where a meaningful
+				dialogue between individual readers and between readers and the author can take
+				place. It’s not a commitment to any specific amount of participation on the part of the
+				author, whose contribution to the forum remains voluntary (and unpaid). We suggest
+				you try asking the authors some challenging questions lest their interest stray! The
+				forum and the archives of previous discussions will be accessible from the publisher’s
+				website as long as the book is in print.
+
+		about the authors
+
+			JAMES PETTY is currently the Director of Information Technology
+			at TextRequest. He is a four-time awardee of the Microsoft
+			MVP award. In a dedicated capacity, he also assumes the role of
+			volunteer CEO at DevOps Collective Inc., a nonprofit organization
+			operating within technology education. The organization’s
+			primary focus revolves around PowerShell, automation, and
+			DevOps. It has garnered recognition for providing an array of
+			free online resources, notably PowerShell.org.
+
+				In the literary domain, James is the lead author of two published
+			works: Learn PowerShell in a Month of Lunches, now in its
+			fourth edition, and Learn PowerShell Scripting in a Month of Lunches, in its second edition.
+			Manning proudly publishes both of these insightful publications.
+
+				At the core of James’s passion lies automation, where he adeptly wields tools such
+			as PowerShell, Azure, and all facets of Windows Server environments. His prowess in
+			this domain has been honed over more than a decade of service as an infrastructure
+			administrator, catering to businesses spanning a diverse range of sizes.
+
+				James has woven his life in the tranquil environs outside Chattanooga, Tennessee,
+			where he resides with his cherished wife, daughters, two dogs, and two cats.
+
+			DON JONES is a 16-year recipient of Microsoft’s MVP Award, a co-founder of Power-
+			Shell.org and The DevOps Collective, and the author of more than 60 technology
+			books—including market-defining works like the In a Month of Lunches series and the
+			career-focused Own Your Tech Career (Manning). Don is also the author of over a dozen
+			fantasy and sci-fi novels and can be contacted at DonJones.com/.
+
+			JEFFERY HICKS is an IT veteran with over 30 years of experience, much of it spent as an
+			IT infrastructure consultant specializing in Microsoft server technologies with an
+			emphasis on automation and efficiency. He is a multi-year recipient of the Microsoft
+			MVP Award. Jeff is a respected and well-known author, teacher, and consultant. Jeff
+			has taught and presented PowerShell content and the benefits of automation to IT
+			Pros worldwide for the last 20 years. He has authored, co-authored, and edited several
+			books, writes for numerous online sites and print publications, is a Pluralsight author,
+			and is a frequent speaker at technology conferences and user groups. Learn more
+			about Jeff at https://github.com/jdhitsolutions/jdhitsolutions.github.io.
+
+		Part 1
+
+			Welcome to the foundational segment of our scripting journey—Introduction
+			to Scripting. This part serves as your gateway into the intricate yet fascinating
+			world of scripting, designed to empower you with the knowledge and skills
+			needed to navigate the scripting landscape confidently. As you embark on chapter
+			1, we’ll lay the groundwork for your scripting adventure, discovering essential
+			prerequisites, considerations, and the mindset required before delving into
+			the intricacies of script creation. Chapter 2 guides you through the critical steps
+			of establishing an environment conducive to effective scripting, emphasizing the
+			importance of a well-configured setup for a seamless and efficient scripting
+			experience. We’ll dig into the philosophy of PowerShell scripting in chapter 3,
+			which uncovers the principles and decision-making processes that guide Power-
+			Shell and provides valuable insights into crafting scripts aligned with this powerful
+			scripting language. As we progress, chapters 4 to 7 revisit and reinforce fundamental
+			concepts, from parameter binding and the PowerShell pipeline to a crash
+			course in scripting languages and an exploration of diverse scripting forms, all
+			while prioritizing the crucial aspect of script security. Through these chapters,
+			you’ll acquire the fundamental knowledge and skills to embark on the scripting
+			journey. Now, let’s dive in and unravel the art and science of scripting!
+
+			1 Before you begin
+
+				PowerShell has been around for more than 15 years, but it’s been a fantastic journey.
+				If you missed the memo, PowerShell is now cross-platform, meaning it’s available
+				on more than just Microsoft Windows. I’m still blown away that Microsoft has
+				open sourced PowerShell. It was initially created to solve the specific problem of
+				automating Windows administrative tasks, but a much simpler “batch file” language
+				would have sufficed. PowerShell’s inventor, Jeffrey Snover, and its entire product
+				team had a grander vision. They wanted something that could appeal to a broad,
+				diverse audience. In their vision, administrators might start very simply by running
+				commands to accomplish administrative tasks quickly—that’s what our previous
+				book, Learn PowerShell in a Month of Lunches, Fourth Edition (Manning, 2022), focused
+				on. The team also imagined more complex tasks and processes being automated
+				through varying complex scripts, which is what this book is all about.
+					
+					The PowerShell team also envisioned developers using PowerShell to create allnew
+				units of functionality, which we’ll hint at throughout this book. Just as your
+				microwave probably has buttons you’ve never pushed, PowerShell likely has functionalities
+				you may never touch because they don’t apply to you. But with this book,
+				you’re taking a step into PowerShell’s deepest functionality: scripting or—if you
+				buy into our worldview—toolmaking.
+
+-------------------------------------- finished here ---- 29.5.25r ---- str. 2 -> 3 ----
+
+				1.1 What is toolmaking?
+				1.2 Is this book for you?
+				1.3 What you need for this book
+				1.3.1 PowerShell version
+				1.3.2 Administrative privileges
+				1.3.3 Script editor
+				1.4 How to use this book
+				1.5 Expectations
+				1.6 How to ask for help
+				Summary
+
 
 
