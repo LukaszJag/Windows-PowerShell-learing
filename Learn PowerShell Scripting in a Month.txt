@@ -680,13 +680,142 @@ Notes to:
 				you’re taking a step into PowerShell’s deepest functionality: scripting or—if you
 				buy into our worldview—toolmaking.
 
--------------------------------------- finished here ---- 29.5.25r ---- str. 2 -> 3 ----
-
 				1.1 What is toolmaking?
+
+					We see many people jump into PowerShell scripting much the same way they’d
+					jump into batch files, VBScript, Python, and so on, and there’s nothing wrong with
+					that. PowerShell can accommodate a lot of different styles and approaches. But you
+					end up working harder than you need to unless you take a minute to understand
+					how PowerShell wants to work. We believe that toolmaking is the intended way to use
+					PowerShell.
+
+						PowerShell can be used to create highly reusable, context-independent tools, which
+					it refers to as commands. Commands typically do one small thing and do it very well. A
+					command might not be helpful, but PowerShell is designed to make it easy to “snap”
+					commands together. A single LEGO brick might not be much fun (if you’ve ever
+					stepped on one in bare feet, you know what we mean), but a box of those bricks, when
+					snapped together, can be amazing (hello, Death Star!). That’s the approach we take
+					to scripting in this book, and it’s why we use the word toolmaking to describe that
+					approach. Your effort is best spent making small, self-contained tools that can “snap
+					on” to other tools. This approach makes your code usable across more situations,
+					which saves you work, and it reduces debugging and maintenance overhead, which
+					saves your sanity.
+
+						Scripting with PowerShell involves creating sequences of PowerShell commands
+					and instructions in a text file, usually with the .ps1 file extension. These scripts are
+					essentially programs written in the PowerShell scripting language, which is designed
+					for task automation and configuration management in Windows systems. PowerShell
+					scripts can be used to perform a wide range of tasks, from simple administrative tasks
+					to complex automation workflows.
+
+						Here are some key aspects that differentiate scriptmaking with PowerShell from
+					working with commands in the PowerShell console:
+
+						-> Reusability—In a PowerShell script, you can define a set of instructions or functions
+						that can be reused across different tasks. This allows for modular and
+						maintainable code. In contrast, when working in the command line at the PowerShell
+						console, you often type commands interactively, and reusability is limited
+						to the history of commands or manually copying and pasting.
+
+						-> Script structure—PowerShell scripts have a structured format with elements such
+						as variables, loops, conditions, and functions, making them suitable for more
+						complex and organized tasks. Command-line usage in the PowerShell console
+						typically involves entering one-off commands, which can be less organized and
+						harder to manage for complex operations.
+
+						-> Automation—PowerShell scripts excel at automation. By scripting sequences of
+						commands, you can automate repetitive tasks, perform bulk operations, and
+						schedule scripts to run at specific times. This level of automation isn’t easily
+						achievable through the interactive use of commands in the console.
+
+						-> Interactivity versus noninteractivity—When working in the PowerShell console,
+						you can interactively enter commands and see immediate results. In contrast,
+						scripts are typically noninteractive, running a series of commands without user
+						input. However, scripts can also be designed to prompt for user input or accept
+						parameters to make them more flexible.
+
+						-> Script execution policy—PowerShell scripts may be subject to execution policies
+						that control their ability to run. These policies help prevent the inadvertent
+						execution of malicious scripts. When working with commands in the console,
+						there’s no analogous execution policy by default, as each command is executed
+						individually.
+
+						-> Error handling—PowerShell scripts can include error-handling mechanisms,
+						allowing you to gracefully manage errors and exceptions. When entering commands
+						in the console, error handling is more limited, and you often must rely
+						on manual intervention or debugging after an error occurs.
+
+					Scriptmaking with PowerShell involves creating reusable, structured sequences of
+					commands to automate tasks, whereas working with commands in the PowerShell
+					console is more interactive and typically used for immediate, one-off tasks. PowerShell
+					scripts provide a powerful tool for system administrators and IT professionals to
+					streamline and automate Windows management tasks.
+
 				1.2 Is this book for you?
+
+					Before you go any further, you should ensure this is the right place for you. This is the
+					second book in the Month of Lunches series, and it’s designed for those who are already
+					comfortable with using PowerShell at the command line and creating reusable scripts.
+					Because this book focuses as much on process and approach as on syntax, it’s okay if
+					you’ve been scripting for a while and are just looking to improve your technique or
+					validate your skill set. That said, this is not an entry-level book on PowerShell itself. To
+					continue successfully with this book, you should be able to answer the following questions
+					right off the top of your head:
+
+						-> What command would you use to query all instances of Win32_LogicalDisk
+						from a remote computer? (Hint: if you answered Get-WmiObject, you’re behind
+						the times and need to catch up for this book to be useful to you.)
+
+						-> What are the two ways PowerShell can pass data from one command to another
+						in the pipeline?
+
+						-> Well-written PowerShell commands don’t output text. What do they output?
+						What commands can you use to make that output prettier on the screen?
+
+						-> How would you figure out how to use the Get-WinEvent command if you had
+						never used it before?
+
+						-> What are the different shell execution policies, and what does each one mean?
+
+					We’re not providing answers to these questions—if you’re unsure of any of them, this
+					isn’t the right book for you. Instead, we’d recommend Learn PowerShell in a Month of
+					Lunches, Fourth Edition (Manning, 2022; http://mng.bz/ddVz). Once you’ve worked
+					through that book and its many hands-on exercises, this book will be a logical next
+					step in your PowerShell education. We also assume you’re fairly experienced with the
+					Windows operating system because our examples will pertain to that.
+
 				1.3 What you need for this book
+
+					Let’s quickly run down some of what you’ll need to follow along with this book.
+
 				1.3.1 PowerShell version
+
+					We wrote this book using PowerShell 7.2, but 99% of the book applies to earlier versions
+					of Windows PowerShell. Download PowerShell from https://docs.microsoft.com/
+					en-us/PowerShell/. Now, look—don’t install new versions of PowerShell on your
+					server computers without doing some research. Many server applications (we’re looking
+					at you, Exchange Server) are picky about which version of PowerShell they’ll work
+					with, and installing the wrong one can break things. In addition, be aware that each
+					version of PowerShell supports only specific versions of Windows—for this book, we’re
+					using Windows 11 and macOS.
+
+						We’re using PowerShell 7.2 (or higher as the newer version comes out), but most
+					of the content will work on Windows PowerShell (5.1), although we haven’t tested
+					everything against that version. The content we’re covering is so core to PowerShell,
+					so stable, and so mature that it’s essentially evergreen, meaning it doesn’t change from
+					season to season. We use free e-books on https://PowerShell.org to help teach the ofthe-
+					moment, new-and-shiny stuff related to a specific version of PowerShell; this book
+					is all about the solid core that remains stable.
+
 				1.3.2 Administrative privileges
+
+					You need to be able to run the PowerShell console and your editor As Administrator
+					(as shown on the Start menu) on your computer, mainly so that the administrative
+					examples we’re sharing with you will work. If you don’t know how to run PowerShell
+					as an administrator of your computer, this probably isn’t the right book for you.
+
+-------------------------------------- finished here ---- 30.5.25r ---- str. 3 -> 6 ----
+
 				1.3.3 Script editor
 				1.4 How to use this book
 				1.5 Expectations
