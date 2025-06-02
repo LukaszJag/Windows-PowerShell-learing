@@ -951,10 +951,123 @@ Notes to:
 					before you can follow along with this book. Pop over to the forums on PowerShell.org
 					(https://forums.PowerShell.org/) if you need help figuring this out!
 
--------------------------------------- finished here ---- 1.6.25r ---- str. 6 -> 10 ----
-
 				2.4 Script editors
+
+					You’re going to need a scripting editor to follow along with the examples and labs.
+					In 2017, Microsoft announced it would deprecate the Integrated Script Editor
+					(ISE), and PowerShell 7 doesn’t run in the ISE. We recommend (and will be using)
+					Microsoft’s free, cross-platform Visual Studio Code (VS Code). Head over to https://
+					code.visualstudio.com to download and install it. As always, we recommend you download
+					and install the latest stable release and not the preview or insider build. You can
+					use any editor you prefer, but for this book, we’ll be using VS Code, and we’ll assume
+					you are as well.
+						
+						Once you have VS Code installed, it will look similar to figure 2.1. We’ve changed
+					to the Light+ theme so you can see it when it’s printed.
+
+
+					--------------------------------------------------------------------------------
+					Figure 2.1 Opening VS Code
+					--------------------------------------------------------------------------------
+
+
+					Occasionally, you’ll find that VS Code has updated itself and wants to restart. Let it—
+					the update takes only a second, and it’s a good way to make sure you have the most stable
+					release.
+
+						Right away, you’ll want to install the extension that lets VS Code understand Power-
+					Shell. In the vertical ribbon on the left, the bottom icon provides access to VS Code’s
+					extensions. Selecting that should bring up a screen somewhat like the one in figure 2.2;
+					you’ll notice that we have several extensions already installed.
+
+
+					--------------------------------------------------------------------------------
+					Figure 2.2 The Extensions panel lets you install and manage VS Code add-ins.
+					--------------------------------------------------------------------------------
+
+
+					The PowerShell extension hasn’t been installed yet, so let’s install it. In the search bar,
+					enter PowerShell, as shown in figure 2.3. Click the PowerShell extension (make sure
+					it’s not the preview version), and then click Install.
+
+						The PowerShell extension for VS Code is updated frequently, and you’ll get a notification
+					in the bottom-right corner of the VS Code window. We always encourage you
+					to update the extension whenever a new release is available. Here are a few more useful
+					settings:
+
+						1 To easily find the settings.json file, open the Command Palate by clicking View
+						a Command Palette. For you keyboard junkies, you also can press Ctrl-Shift-P.
+
+						2 You can set the default file extension to PS1 by adding this to your settings.json
+						file: "files.defaultLanguage": "powershell" (the value powershell must be
+						in all lowercase).
+
+						3 We highly encourage you to add colors to your brackets. Add the following to
+						your settings.json file (this may already be enabled by default):
+
+						"editor.bracketPairColorization.enabled": true
+
+
+					--------------------------------------------------------------------------------
+					Figure 2.3 Installing the PowerShell extension
+					--------------------------------------------------------------------------------
+
+
+					This book isn’t intended to be a tutorial on VS Code, of course, but as we go, we’ll point
+					out useful tips and tricks for working more efficiently with PowerShell in this editor.
+
+					NOTE: 
+
+						We know a lot of you are still stuck with Windows PowerShell. Go
+						ahead if you’re bound and determined to use the PowerShell ISE and Windows
+						PowerShell (5.1). You’ll have a lot less functionality (even with stellar
+						add-ons such as ISESteroids), especially when it comes to debugging. At this
+						point, VS Code is the official editor for PowerShell, and we don’t know why
+						you wouldn’t want to use it, but it’s your computer!
+
 				2.5 Our lab environment
+
+					For this book, we have a lab setup of four machines with the following names and
+					operating systems:
+
+						-> Srv01—Windows Server 2022
+						-> Srv02—Windows Server 2022
+						-> DC01—Windows Server 2022
+						-> Client1—Windows 11
+
+					We suggest that you set up an environment similar to this if possible to make it easier
+					for you because your screen will look like the one used to run the examples and write
+					this book. There are a few options for creating your lab. Of course, if you can deploy
+					four VMs in a lab or dedicated space at work, that’s the best scenario. If you’re running
+					Windows 10 or 11 Pro or Enterprise, you can enable Hyper-V and create a virtual
+					lab on your local machine. There are other free, open source, and paid versions to
+					create VMs on your local machine; pick one that is right for you.
+
+						AutomatedLab was used to create the lab for this book. AutomatedLab is a free
+					and open source project that works great for our needs. The lab definition file is
+					included in the Resources folder of this book for your reference.
+
 				2.6 Example code
+
+					Finally, we strongly recommend that you download this book’s sample code. Manning
+					hosts it in a zip file on this book’s page: https://github.com/psjamesp/MOL-Scripting.
+					The file is organized by chapter; there’s a text file for everything formatted as a code
+					listing in the chapter. Later in the book, we’ll introduce some modules, which are also
+					organized under each chapter.
+
+						You can download the Zip file from GitHub, or you can clone the repository to
+					your local computer. We suggest the clone so that you can always make sure you have
+					the updated files if we make any changes. As you look through the code samples,
+					you’ll see that the module names are repeated. That’s because subsequent chapters
+					build on what came before. We don’t necessarily expect you to import and use the
+					modules, although we’ll provide instructions to do so.
+
+						Finally, so there are no misunderstandings, let’s be crystal clear that all the code
+					samples in the book are for educational purposes only. Nothing should be considered
+					ready for use in a production environment, even though you may be tempted.
+
+-------------------------------------- finished here ---- 2.6.25r ---- str. 10 -> 14 ----
+
+
 				2.7 Your turn
 				Summary
