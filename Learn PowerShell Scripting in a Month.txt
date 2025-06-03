@@ -1066,8 +1066,173 @@ Notes to:
 					samples in the book are for educational purposes only. Nothing should be considered
 					ready for use in a production environment, even though you may be tempted.
 
--------------------------------------- finished here ---- 2.6.25r ---- str. 10 -> 14 ----
-
-
 				2.7 Your turn
+
+					Take some time to make sure you’ve downloaded the sample code and successfully
+					installed VS Code and its PowerShell extension. If VS Code is working, you should be
+					able to save an empty file with a .ps1 filename extension and then, in the editor, type
+					something like Get-P. VS Code’s IntelliSense should kick in and offer to autocomplete
+					command names such as Get-Process for you. If that’s working, then you’re clear to
+					proceed. If not, stop here, and get it working. Again, we’ll keep an eye on the forums
+					at https://forums.PowerShell.org for questions; you’re welcome to drop by there if
+					you need help. Manning also has a great liveBook forum for this book (and many others)
+					that can also be a great resource.
+
 				Summary
+
+					As we wrap up this chapter on setting up your scripting environment, we must emphasize
+					key takeaways. Firstly, ensure an environment conducive to completing the handson
+					labs presented throughout this book. This includes having access to a Windows 10
+					or 11 computer, preferably with administrative privileges, and PowerShell 7 installed.
+					Additionally, setting up Visual Studio Code (VS Code) as your scripting editor, along
+					with installing the PowerShell extension, will greatly enhance your scripting experience.
+
+						Furthermore, we’ve provided insights into creating a lab environment similar to
+					ours, facilitating smoother navigation through the examples and exercises. Whether
+					deploying virtual machines locally or utilizing tools like AutomatedLab, having a lab
+					setup like ours will optimize your learning journey.
+
+						Lastly, we stressed the importance of downloading the sample code provided with
+					this book and familiarizing yourself with VS Code’s features, such as IntelliSense.
+					Remember, the code samples are for educational purposes only, and caution should
+					be exercised before implementing them in a production environment. By ensuring
+					you have the necessary tools and resources, you’re now well-equipped to delve into
+					the exciting world of scripting with PowerShell. If you encounter any difficulties along
+					the way, don’t hesitate to contact the supportive communities available online for
+					assistance. Happy scripting!
+
+			3 WWPD: What would PowerShell do?
+
+				Before we dive in, let’s have a quick conversation about the “right way” to do things
+				in PowerShell. One of PowerShell’s advantages—and one of its biggest disadvantages—
+				is that it’s pretty happy to let you take a variety of approaches when you
+				code. If you come from a VBScript background, PowerShell will let you write scripts
+				that look a lot like VBScript. If you’re a C# person, PowerShell will happily run
+				scripts that strongly resemble C#. But PowerShell is neither VBScript nor C#; if you
+				want to take advantage of PowerShell and let it do as much heavy lifting for you as
+				possible, you must understand the PowerShell way of doing things. We’ll harp on
+				this a lot in this book, starting here. But it’s also important to keep in mind that just
+				because we do things a certain way, that doesn’t mean it’s the only way—it’s just the
+				way we prefer to do things. We generally follow the community’s best practices
+				when it comes to scripting.
+
+					Think of it this way: a car is useful for getting from point A to point B, but
+				there are many different ways in which you could do so. You could, for example,
+				put the car in neutral, get out, and push it to point B. You could walk, ride a bike,
+				or take the bus. Or, you could hitch a horse to the car and let the horse pull it.
+				Horses have been a great approach to transportation for centuries, so why
+				change? But the most efficient way is to use the car as it was meant to be used: fill
+				it with gas, get in, and step on the accelerator. You’ll go faster than the horse
+				could, you’ll expend less effort than you would by pushing, and you’ll be a happier,
+				healthier traveler overall.
+
+					That’s what we want to do with PowerShell. Unhitch the horse, get in the car,
+				and go.
+
+				3.1 One tool, one task
+
+					Be sure to pay attention to what you see in figure 3.1 because it’s the most critical rule
+					you need to learn in the book.
+
+					------------------------------------------------------------------------
+					Figure 3.1 The single, most important rule you need to remember.png
+					------------------------------------------------------------------------
+
+
+					PowerShell is predicated on using small, single-purpose tools (you know them as
+					cmdlets and functions) that you can string together in a pipelined expression to
+					achieve amazing results with minimal effort. If you come from another programming
+					or scripting background, you know how long the code can be for some commands.
+					The Sort-Object command alone can be tens of lines long in some languages. For
+					instance, here’s how you’d write that command:
+
+					Get-ciminstance win32_logicaldisk -filter 'drivetype=3' `
+					-computername SRV1| Select PSComputername,DeviceID,`
+					Size,FreeSpace | Select-Object FreeSpace
+
+					It would be best to embrace this golden rule in your toolmaking endeavors. This is so
+					critical that you’ll see this more than once, we can promise. Please don’t try to create
+					one gigantic script that does a dozen different things. Write small, single-purpose
+					tools that do one thing and do it very well. The tools you create should act and behave
+					no differently than any other PowerShell command you get out of the box.
+
+					The single-task tool rant:
+
+						A lot of folks have a hard time with the “single-task tool” principle. We get it—it’s a
+						new concept to many people, and it’s hard to adjust to it. Chapter 17 will focus on
+						some before-and-after examples to help make the point even clearer, but we want to
+						say something specific about it now.
+
+						It’s easy to think, for example, that provisioning a new user is a single task, but, no,
+						it isn’t. It’s a process, and if you think about how you’d perform it manually, you’d
+						instantly realize that it consists of multiple tasks. You have to create the user, set
+						up a home folder, assign a Microsoft 365 (M365) license, create a mailbox, create
+						a user library in SharePoint, and so on. Were you to start coding the process, you’d
+						create a tool for each task: new user, new home folder, M365 tasks, SharePoint
+						account, and so forth (many of those tasks can be accomplished using tools Microsoft
+
+					(continued):
+
+						has already written). You’d then “connect” those tools into a process by writing a controller
+						script. We’ll cover those later in the book.
+
+						Even something as simple as writing information to a CSV file is a single task (and
+						PowerShell has a tool that does that). If you have a script that produces new information
+						and takes the time to format it as a CSV and write it to a file, you’re not only
+						doing it wrong, you’re also working too hard.
+
+						From this point on, start thinking about making things smaller. For any given process
+						that you need to automate, ask yourself these questions: What are the smallest units
+						of work you can create to accomplish each task? Can anything be made smaller or
+						broken into multiple discrete pieces? This is the essence of toolmaking. We do this
+						for two reasons. The first is to make our code reusable so that we’re not reinventing
+						the wheel repeatedly, and the second is for speed.
+
+				3.2 Naming your tools
+
+					We’ll cover quite a few hot topics in this book. If you browse the PowerShell forums
+					(https://forums.PowerShell.org) or talk to anyone in any of the PowerShell Slack or
+					Discord channels, you’ll find people who will stand their ground and argue with you
+					on the “correct” way to write code. That’s usually fine; their way isn’t wrong, and everyone
+					has a valid opinion. That’s one of the beauties of PowerShell being open source
+					and community driven. There are multiple ways to do things. Just because we show
+					one way to do something in this book doesn’t mean it’s the only way. It’s just how we
+					feel is the best way to do things.
+
+						When it comes to naming your tools, what naming convention should you use? A
+					tool named ListAllIISWebServersInTheIISWebFarm is self-explanatory but doesn’t
+					fit into the PowerShell model. As discussed in the previous book Learn PowerShell in a
+					Month of Lunches, Fourth Edition, PowerShell follows a Verb-Noun naming syntax.
+
+						TRY IT NOW Run the command Get-Verb, and look at the output.
+
+						-> For the noun, always use a singular noun, for example, User as opposed to Users.
+
+						-> Prefix the noun with something meaningful to your company (never us “PS”).
+						If your company name is Globalmantics, then your tool could be called Get-
+						GlobalUser.
+
+						-> Start with a verb—but not just any verb as PowerShell has a list of approved
+						verbs. (These “approved” verbs are more like suggestions because you can actually
+						use any verb, but let’s stick with the approved ones.) The PowerShell team
+						does occasionally add new verbs to the list.
+
+					We are so picky here because PowerShell has a lot of code built around this naming
+					convention and the specifically approved verbs. Get-Command, for example, understands
+					the difference between a verb and a noun and can help locate commands
+					based on either. As another example, Import-Module knows the approved verb list and
+					issues warnings when you attempt to load unapproved verbs. Perhaps most importantly,
+					all the cool kids in the PowerShell community will chuckle at you for using
+					improperly constructed command names.
+
+						You can easily find the full list of approved verbs by running the Get-Verb command,
+					or you can go to http://mng.bz/VRzr.
+
+-------------------------------------- finished here ---- 4.6.25r ---- str. 14 -> 19 ----
+
+				3.3 Naming parameters
+				3.4 Producing output
+				3.5 Don’t assume
+				3.6 Avoid innovation
+				Summary
+
