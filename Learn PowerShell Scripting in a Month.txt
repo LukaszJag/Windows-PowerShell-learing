@@ -1228,11 +1228,148 @@ Notes to:
 						You can easily find the full list of approved verbs by running the Get-Verb command,
 					or you can go to http://mng.bz/VRzr.
 
--------------------------------------- finished here ---- 4.6.25r ---- str. 14 -> 19 ----
-
 				3.3 Naming parameters
+
+					Believe it or not, parameter naming is just as important (some may say even more
+					important) than command naming. As you’ll learn, parameter naming is key to
+					enabling commands to connect to each other in the pipeline. Parameter naming is
+					also crucial for command discovery by using Get-Command.
+
+					Quiz Time:
+
+							1 If you write a command that can connect to remote computers, what parameter
+							name will accept those remote computer names or addresses?
+
+							2 If you write a command that can output a data file, what parameter name will
+							accept the file location and name?
+
+							3 What parameter name might accept the session object to use if you write a
+							command that can work over an existing PowerShell remoting session?
+
+						You may need to research a bit to answer these quiz questions—and that’s the point.
+
+					When deciding on a parameter name, focus on the core, native PowerShell commands
+					(rather than add-in modules such as Active Directory). What would they use in the same
+					situation? Core commands invariably use –ComputerName rather than an alternative
+					such as –Host, –MachineName, or something else. Here are a couple more examples:
+
+						1 Core commands are a bit inconsistent here, but most use either –FilePath or –Path.
+						We’d use a command like Out-File, which uses –FilePath, as our exemplar.
+
+						2 The core remoting commands, such as Invoke-Command, perform this task, and
+						they do so using a –PSSession parameter.
+
+					Wondering if a parameter name is a good choice? Use PowerShell to see if other commands
+					are using it:
+
+					get-command -CommandType Cmdlet -ParameterName ComputerName
+
+					If you don’t find a match, that doesn’t mean you shouldn’t use it, but there might be a
+					better alternative.
+
+						The idea is to be consistent. Again, you’ll see how this becomes crucial when wiring
+					up commands so that they can connect in the pipeline. A lot of under-the-hood stuff
+					relies on consistent parameter naming, so don’t think you’ve got a great reason to
+					diverge from the norm.
+
+					Quiz Time:
+
+						1 Why do you think using the parameter -Host is a bad idea?
+							a When using Invoke-Command or Enter-PSSession, we can use -Computer-
+							Name or -hostname. ComputerName uses Windows Remote Management
+							(WinRM) and Hostname uses SSH to connect to the remote machine.
+
 				3.4 Producing output
+
+					Output is an area where observing PowerShell’s native approach can be misleading
+					because a lot goes on under the hood with PowerShell output. If you’ve read our book
+					Learn PowerShell in a Month of Lunches, Fourth Edition (Manning, 2022), then you know
+					some of this; if you haven’t, we heartily recommend you do so. But in brief, here’s
+					what you need to know about PowerShell output:
+
+						1 PowerShell commands produce objects as output as you’ll learn in this book.
+						Objects are a form of structured data, not unlike an Excel spreadsheet. An
+						object represents a row in the sheet, and each column is essentially a property of
+						the object. By referring to the property names, you can access their contents.
+						Structured data output—objects—are at the deep core of what PowerShell is. If
+						you ignore this maxim, your PowerShell experience will be miserable.
+
+						2 Objects are output and placed into the PowerShell pipeline, which ferries the
+						objects to the next command in the pipeline. Therefore, commands need to,
+						in many cases, accept input from the pipeline so that they can work in this
+						execution model. You can continue this process for as long as you need. But
+						realize that objects may change in the pipeline depending on what cmdlets
+						you’re using.
+
+						3 When the last command has output its objects to the pipeline, the pipeline carries
+						the objects to the formatting system. At this point, the objects are still just
+						structured data. Their properties don’t appear in any particular order and
+						aren’t explicitly destined to be displayed in any particular way.
+
+						4 The formatting system, through a fairly complex set of rules we covered in
+						Learn PowerShell in a Month of Lunches, Fourth Edition (Manning, 2022), decides
+						how to draw an onscreen display for the objects. This involves deciding to display
+						a list or a table, coming up with column headers, and so on.
+
+						5 The result of the formatting system is a bunch of specialized formatting directives,
+						meaning the original structured data is gone. These directives are useful
+						only for drawing an onscreen display or sending an equivalent to a text file, a
+						printer, or an output device.
+
+					Your tools shouldn’t be doing any work in steps 4 or 5. That is, you should focus on
+					outputting useful, structured data in the form of objects—and explicitly not worry
+					about the onscreen results. We can’t tell you how many people we’ve seen bang their
+					heads against their desks trying to create “attractive” output. We’ll show you how to do
+					that the PowerShell way, which essentially involves educating the formatting system that
+					fires off in step 4. But for your tools, focus on getting the right data into the output,
+					and don’t worry about what that will look like on the screen.			
+
 				3.5 Don’t assume
+
+					We’ve spent years teaching, writing, and speaking about PowerShell to IT professionals
+					all over the world. If there’s one constant challenge we see people encounter, it’s
+					making assumptions about what PowerShell is and how it should behave. As the
+					ancient Greek philosopher Epictetus said, “It is impossible for a man to begin learning
+					what he thinks he knows.”
+
+						You’ll recognize many patterns as you work with PowerShell, especially if you have
+					other programming or scripting experience. That is to be expected. When PowerShell
+					was being developed, the product team looked at many languages to adopt ideas and
+					principles that fit the paradigm they were building. (Check out Don Jones’s book,
+					Shell of an Idea (2020), if you want to know more about the history of how PowerShell
+					was developed.) But just because you recognize something that looks like Python,
+					don’t assume it will behave like Python. We find that those who approach PowerShell
+					thinking they can treat it like some other language they know are the most frustrated.
+					Here are some things to keep in mind:
+
+						-> Although PowerShell has a rich and robust pipeline, it isn’t Bash. PowerShell’s
+						pipeline works completely differently.
+
+						-> Although running a command may produce a certain kind of onscreen output,
+						that doesn’t mean that’s all the command produced. PowerShell’s “visuals”
+						don’t always correspond exactly with its “internals.”
+
+						-> Although PowerShell has scripting constructs such as If and ForEach, it isn’t a
+						full programming language. If you approach it as one, you’ll likely work at
+						cross-purpose with the shell.
+
+						-> Although PowerShell uses .NET Framework for much of its functionality, PowerShell
+						isn’t C#. PowerShell has become more programming language-ish over
+						the years, but there are still times when the right answer is “Just do it in C#.” You
+						could be at that point if you find yourself writing almost entirely in .NET classes
+						and not in PowerShell commands.
+
+					Perhaps the most important tip is to try not to drag your past experiences into Power-
+					Shell too much. PowerShell isn’t VBScript, Perl, Python, KiXtart, or batch; the more
+					you try to treat it like those things, the more you’re going to struggle and be frustrated.
+					Don’t try to force PowerShell to meet some preconceptions you might have.
+					PowerShell is its own thing. Learn PowerShell in a Month of Lunches, Fourth Edition should
+					have prepared you for how PowerShell wants to be used. Similarly, this book will prepare
+					you to extend the shell the way it wants to be extended.
+
+-------------------------------------- finished here ---- 5.6.25r ---- str. 19 -> 22 ----
+	
 				3.6 Avoid innovation
+				
 				Summary
 
