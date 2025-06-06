@@ -58,6 +58,7 @@ Notes to:
 				Summary
 			
 			4 Review: Parameter binding and the PowerShell pipeline
+
 				4.1 The operating system
 				4.2 It’s all in the parameters
 				4.3 Pipeline: ByValue
@@ -71,30 +72,34 @@ Notes to:
 				Summary
 			
 			5 Scripting language: A crash course
-			5.1 Comparisons
-			5.1.1 Wildcards
-			5.1.2 Collections
-			5.1.3 Troubleshooting comparisons
-			5.2 The If construct
-			5.3 The ForEach construct
-			5.4 The Switch construct
-			5.5 The Do/While construct
-			5.6 The For construct
-			5.7 Break
-			Summary
+
+				5.1 Comparisons
+				5.1.1 Wildcards
+				5.1.2 Collections
+				5.1.3 Troubleshooting comparisons
+				5.2 The If construct
+				5.3 The ForEach construct
+				5.4 The Switch construct
+				5.5 The Do/While construct
+				5.6 The For construct
+				5.7 Break
+				Summary
+
 			6 The many forms of scripting (and which to choose)
-			6.1 Tools vs. controllers
-			6.2 Thinking about tools
-			6.3 Thinking about controllers
-			6.4 Comparing tools and controllers
-			6.5 Some concrete examples
-			6.5.1 Emailing users whose passwords are about to expire
-			6.5.2 Provisioning new users
-			6.5.3 Setting file permissions
-			6.5.4 Helping the help desk
-			6.6 Control more
-			6.7 Lab
-			Summary
+
+				6.1 Tools vs. controllers
+				6.2 Thinking about tools
+				6.3 Thinking about controllers
+				6.4 Comparing tools and controllers
+				6.5 Some concrete examples
+				6.5.1 Emailing users whose passwords are about to expire
+				6.5.2 Provisioning new users
+				6.5.3 Setting file permissions
+				6.5.4 Helping the help desk
+				6.6 Control more
+				6.7 Lab
+				Summary
+
 			7 Scripts and security
 			7.1 Security is number one
 			7.2 Execution policy
@@ -1366,10 +1371,135 @@ Notes to:
 					PowerShell is its own thing. Learn PowerShell in a Month of Lunches, Fourth Edition should
 					have prepared you for how PowerShell wants to be used. Similarly, this book will prepare
 					you to extend the shell the way it wants to be extended.
-
--------------------------------------- finished here ---- 5.6.25r ---- str. 19 -> 22 ----
 	
 				3.6 Avoid innovation
-				
+
+					We’ll end this chapter with this related piece of advice: don’t try to invent new ways of
+					doing things. I’m sure you’re thinking, “Isn’t the whole point of this book to make your
+					own scripts?” Yes, it is, but you’re not the first person in the world to ever have your
+					problem, we promise. The whole strength of PowerShell—quite literally the entire
+					reason for its existence—is to create a consistent administrative surface from a sea of
+					chaos. Don’t contribute to the chaos by coming up with a novel approach. Even if you
+					think Microsoft missed the boat on this one and you’ve got a much better way of
+					doing something, stop thinking that way. The goal of creating tools in PowerShell isn’t
+					to do it better than Microsoft—it’s to remain consistent with what has come before.
+
+
+					But contribute:
+
+						We don’t want to stifle you. Make your voice heard if you have a great idea or suggestion
+						about how Microsoft can do something better.
+						
+						PowerShell is now an open source project on GitHub (https://github.com/PowerShell/
+						PowerShell). Have an idea? Post an issue. Even better, fork the GitHub repository,
+						develop the improvement, and submit a pull request. You can have a say in what
+						future versions of PowerShell look like!
+
 				Summary
 
+					All we’re trying to stress in this chapter is that you need to take the time to observe
+					how PowerShell approaches problems and try to emulate its approaches, rather than
+					invent your own. Your results will become more comprehensible to others, require
+					less effort on your part, and form a much more consistent solution within the shell.
+
+						Unlike a car, which you’ve observed in everyday life—presumably noticing the lack
+					of an attached horse—PowerShell’s approach isn’t always obvious. Worse, it isn’t
+					always consistent because many different people, even inside Microsoft, have declined
+					to follow our advice from this chapter. It’s worth the time to research a bit, especially
+					the core commands provided by the PowerShell team, to discover PowerShell’s
+					approach and emulate it as best you can.
+
+			4 Review: Parameter binding and the PowerShell pipeline
+
+				Take traditional pipeline behavior from shells like Bash and Cmd.exe, mix in Power-
+				Shell’s unique object-oriented nature, and add a dash of Linux-style command
+				parsing. The result is PowerShell’s pipeline, a fairly complex and deeply powerful
+				tool for composing tools into administrative solutions. Our goal is to turn you from
+				a scripter into a toolmaker; to do so, you must understand the pipeline at its most
+				basic level and create tools that take full advantage of the pipeline. Although we
+				covered these concepts in Learn PowerShell in a Month of Lunches, Fourth Edition (Manning,
+				2022), we’ll go deeper in this chapter and focus on the pipeline as something
+				to write for, rather than just use.
+
+				4.1 The operating system
+
+					Let’s start with a little practice exercise. Grab a sheet of paper (or a tablet you can
+					write on), and draw something similar to what you see in figure 4.1. Now, write some
+					command names in those boxes: maybe Get-Process in the first box, ConvertTo-
+					HTML in the second box, and Out-File in the third box.
+
+
+					----------------------------------------
+					Figure 4.1 Visualizing the pipeline
+					----------------------------------------
+
+
+					TRY IT NOW:
+
+						Go on—draw the boxes. We could have just repeated the finished
+						figure here in the book, and believe us, our editor wanted us to, but
+						there’s value in you doing this physical thing for yourself.
+
+					This exercise may have seemed a bit silly, but this is an excellent visual depiction of
+					how PowerShell runs commands in the pipeline: as one command produces objects,
+					they go into the pipeline one at a time and get passed on to the next command. At the
+					end of the pipeline, when there are no further commands, any objects in the pipeline
+					are passed to PowerShell’s formatting system to be formatted for onscreen display.
+
+						The pipe symbols (|) in our diagram are concealing a great deal of under-the-hood
+					functionality, which is important to understand. It’s easy enough to say that Power-
+					Shell passes the objects from one command into the next, but how does that happen?
+
+				4.2 It’s all in the parameters
+
+					PowerShell uses two methods to figure out how to get data—objects—dynamically out
+					of the pipeline and “into” a command on the other side of the pipe. Both of these
+					methods rely on the accepting command’s parameters. In other words—and this is
+					important—the only way a command can accept data is via its parameters. This implies
+					that when you design a command and when you design its parameters, you’re deciding
+					how that command will accept information, including how it will accept information
+					from the pipeline. This process is, therefore, not magic; it’s a science that is
+					determined in advance by whoever designed the command.
+
+						It can look like magic, though. Consider this:
+					Get-Service | Where Status –eq "Running" | ConvertTo-HTML |
+					Out-File stats.html
+
+					We don’t want you to go further than this chapter until you understand why that command
+					works. Start by embracing that all commands only get their input by using
+					parameters. Period. No exceptions. Full stop. The problem is that a lot of the time,
+					you’re not typing parameter names. Instead, PowerShell lets you use positional parameters,
+					where the order of the values you provide implies the parameters those values get
+					fed to. To dispel the magic, it’s helpful to rewrite the command with every parameter
+					spelled out in full:
+
+					Get-Service | Where-Object –Property Status –eq –Value "Running" |
+					ConvertTo-HTML
+
+					That Where-Object command is particularly interesting. We’ve used three parameters:
+					-Property, the eq operator (which needs no value because it’s an operator), and
+					–Value. You’ll never see this written out this way in the real world, but writing it out is
+					a helpful way to understand that everything the command is doing is coming from
+					parameters.
+
+						The last piece of the magic is how the pipeline carries objects of data from one
+					command to another. For that, PowerShell has two techniques it can use: ByValue and
+					ByPropertyName.
+
+-------------------------------------- finished here ---- 6.6.25r ---- str. 22 -> 25 ----
+
+				4.3 Pipeline: ByValue
+
+Update-Help: Failed to update Help for the module(s) 'ConfigDefenderPerformance, PSReadline' with UI culture(s) {en-US} : One or more errors occurred. (Response status code does not indicate success: 404 (The requested content does not exist.).).
+English-US help content is available and can be installed using: Update-Help -UICulture en-US
+
+
+
+				4.3.1 Introducing Trace-Command
+				4.3.2 Tracing the ByValue parameter binding
+				4.3.3 When ByValue fails
+				4.4 ByPropertyName
+				4.4.1 Let’s trace ByPropertyName
+				4.4.2 When ByPropertyName fails
+				4.4.3 Planning ahead
+				Summary
