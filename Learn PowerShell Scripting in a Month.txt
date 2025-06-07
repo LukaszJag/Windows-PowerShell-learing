@@ -1486,16 +1486,74 @@ Notes to:
 					command to another. For that, PowerShell has two techniques it can use: ByValue and
 					ByPropertyName.
 
--------------------------------------- finished here ---- 6.6.25r ---- str. 22 -> 25 ----
-
 				4.3 Pipeline: ByValue
 
-Update-Help: Failed to update Help for the module(s) 'ConfigDefenderPerformance, PSReadline' with UI culture(s) {en-US} : One or more errors occurred. (Response status code does not indicate success: 404 (The requested content does not exist.).).
-English-US help content is available and can be installed using: Update-Help -UICulture en-US
+					PowerShell has a hardcoded preference to pass entire objects from the pipeline into a
+					command. Because of that hardcoded preference, it will always attempt to pass entire
+					objects before it tries to do anything else. To do so, the following must be true:
 
+					-> The accepting command must define a parameter that supports accepting pipeline
+					input ByValue.
 
+					-> That parameter must be capable of accepting whatever type of object happens
+					to be in the pipeline.
+
+					For example, refer to your diagram with Get-Process in the first block. What kind
+					of object does that command produce? In PowerShell, try running Get-Process |
+					Get-Member—the first line of output will contain the TypeName, which identifies the
+					kind of object that the command produced. Turns out, it’s a System.Diagnostics
+					.Process object.
+
+						Now, peruse the help for the second command we suggested. You’ll want to first
+					make sure you’ve run Update-Help to have help files, and then run Help ConvertTo-
+					HTML –ShowWindow to explore the complete help. Do you see any parameters of the
+					command that are capable of accepting a [Process] object? Don’t worry, you didn’t
+					miss one because one doesn’t exist.
+
+						You probably do see a parameter capable of accepting an [Object] (or [Object[]]),
+					right? In the Microsoft .NET Framework, System.Object is like the mother type for
+					everything else. That is, everything inherits from the Object type. PSObject (i.e., Power-
+					Shell Object) is more or less equivalent to Object in PowerShell. So, whenever you see
+					that a parameter accepts PSObject, you know that it can accept basically anything. In
+					the help for ConvertTo-HTML, you’ll find an –InputObject parameter, which fulfills
+					our two criteria:
+
+					-> It can accept pipeline input using the ByValue technique.
+
+					-> It can accept objects of the type System.Diagnostics.Process because it can
+					accept the more generic PSObject.
+
+					Therefore, PowerShell will take the output of Get-Process and attach it to the
+					–Input-Object parameter of ConvertTo-HTML. Reading the help for the second command,
+					that parameter “specifies the objects to be represented in HTML.” So, anything
+					you pipe into ConvertTo-HTML will be captured, ByValue, through the –InputObject
+					parameter, and will be presented in HTML format.
 
 				4.3.1 Introducing Trace-Command
+
+					The pipeline can still be a bit tricky and hard to understand at first as it’s a tough concept.
+					Lucky for us, PowerShell has a built-in way for you to see this passing-of-the-objects
+					process happening called Trace-Command. It’s a really useful way to debug pipeline
+					parameter binding and will show you, in detail, the decisions PowerShell is making and
+					the actions it’s attempting to take. To run the command, you’ll run something like
+					Trace-Command –Name Parameterbinding –Expression { Your command goes here }
+					–PSHost. Keep in mind that your command will actually run, so you need to be careful
+					not to run anything that could be damaging, such as deleting a bunch of user accounts
+					or deleting everyone’s home folder, just to see what happens! This isn’t a replacement
+					of -Whatif.
+
+					TRY IT NOW :
+
+						Open up PowerShell, run the following command, and look at
+						the output:
+
+							Trace-Command -Name ParameterBinding -Expression {get-process |
+							select -first 1} -PSHost
+
+
+-------------------------------------- finished here ---- 7.6.25r ---- str. 25 -> 26 ----
+
+
 				4.3.2 Tracing the ByValue parameter binding
 				4.3.3 When ByValue fails
 				4.4 ByPropertyName

@@ -1,0 +1,13 @@
+PowerShell UPDATE-HELP error:
+
+	Windows PowerShell error “Failed to update Help for the module(s)”
+
+
+		Solution?:
+
+			https://techcommunity.microsoft.com/discussions/windowspowershell/powershell-update-help-error/3080165
+
+
+
+
+
