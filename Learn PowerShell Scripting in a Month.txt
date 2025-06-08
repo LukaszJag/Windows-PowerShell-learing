@@ -1550,12 +1550,170 @@ Notes to:
 							Trace-Command -Name ParameterBinding -Expression {get-process |
 							select -first 1} -PSHost
 
-
--------------------------------------- finished here ---- 7.6.25r ---- str. 25 -> 26 ----
-
-
 				4.3.2 Tracing the ByValue parameter binding
+
+					Let’s apply Trace-Command to the current example. Here’s the command we ran, which
+					you should run too:
+
+					PS C:\> trace-command -Expression { get-process | convertto-html |
+					out-null } -Name ParameterBinding -PSHost
+
+					You’ll notice that we ended our command with Out-Null; we did that to suppress the
+					normal output of ConvertTo-HTML to keep the output a little cleaner. You will, however,
+					see PowerShell dealing with getting objects from ConvertTo-HTML into Out-Null,
+					so it’s a useful illustration.
+
+						You’ll first see PowerShell attempt to bind—that is, attach—any NAMED arguments
+					for Get-Process. There weren’t any—that is, we didn’t specify any—parameters manually
+					in our command:
+
+					DEBUG: ParameterBinding Information: 0 : BIND NAMED cmd line args!
+					[Get-Process]
+
+					PowerShell next looks for POSITIONAL parameters, which we also didn’t have. Power-
+					Shell then checks to make sure that all the command’s MANDATORY parameters have
+					been provided, and we pass that check. Here’s what you’ll see:
+
+					DEBUG: ParameterBinding Information: 0 : BIND POSITIONAL cmd line args
+					[Get-Process]
+					DEBUG: ParameterBinding Information: 0 : MANDATORY PARAMETER CHECK on
+					cmdlet [Get-Process]
+
+					This entire process—named, positional, and then a mandatory check—repeats for the
+					ConvertTo-HTML and Out-Null commands. This is an essential lesson: regardless of
+					how a command is wired up to accept pipeline input, specifying named or positional
+					parameters always takes precedence because PowerShell binds those first. If we’d manually
+					specified –InputObject, for example, then we’d have prevented the ByValue
+					parameter binding from working because we’d have “bound up” the parameter ourselves
+					before ByValue was even considered. Here’s what you’ll see:
+
+					DEBUG: ParameterBinding Information: 0 : BIND NAMED cmd line args
+					[ConvertTo-Html]
+					DEBUG: ParameterBinding Information: 0 : BIND POSITIONAL cmd line args
+					[ConvertTo-Html]
+					DEBUG: ParameterBinding Information: 0 : MANDATORY PARAMETER CHECK on
+					cmdlet [ConvertTo-Html]
+					DEBUG: ParameterBinding Information: 0 : BIND NAMED cmd line args
+					[Out-Null]
+					DEBUG: ParameterBinding Information: 0 : BIND POSITIONAL cmd line args
+					[Out-Null]
+					DEBUG: ParameterBinding Information: 0 : MANDATORY PARAMETER CHECK on
+					cmdlet [Out-Null]
+
+					Next, PowerShell calls the BEGIN code for each of the three commands. This is code
+					that is executed once before any pipeline objects are processed. Not all commands
+					specify any BEGIN code, but PowerShell gives them all the opportunity. Here’s what
+					you’ll see:
+
+					DEBUG: ParameterBinding Information: 0 : CALLING BeginProcessing
+					DEBUG: ParameterBinding Information: 0 : CALLING BeginProcessing
+
+					The next bit is a little surprising because PowerShell is attempting to bind a pipeline
+					object to a parameter of Out-Null. Here’s what you’ll see:
+
+					DEBUG: ParameterBinding Information: 0 : ! ! BIND PIPELINE object to
+					parameters: [Out-Null]
+
+					How the heck did anything even get into the pipeline at this point? Well, the previous
+					command, ConvertTo-HTML, has clearly taken the opportunity to produce some output
+					from its BEGIN code—sneaky. PowerShell now has to deal with that, even though
+					the first command, Get-Process, hasn’t even run yet!
+
+						Then, comes something interesting. Here’s what you’ll see:
+
+					DEBUG: ParameterBinding Information: 0 : PIPELINE object TYPE =
+					[System.String]
+					DEBUG: ParameterBinding Information: 0 : RESTORING pipeline
+					parameter's original values
+
+					PowerShell identifies the type of object in the pipeline as a System.String. Take a
+					minute and read the full help for Out-Null. Do you see any parameters capable of
+					accepting a String from the pipeline using the ByValue method?
+
+						PowerShell is about to discover that the –InputObject parameter of Out-Null
+					accepts either Object or PSObject, so it’s going to bind the output of ConvertTo-HTML
+					to that –InputObject parameter:
+
+					DEBUG: ParameterBinding Information: 0 : Parameter
+					[InputObject] PIPELINE INPUT ValueFromPipeline NO COERCION
+					DEBUG: ParameterBinding Information: 0 : BIND arg [<!DOCTYPE
+					html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+					"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">] to parameter
+					[InputObject]
+					DEBUG: ParameterBinding Information: 0 : BIND arg
+					[<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+					"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">] to param
+					[InputObject] SUCCESSFUL
+
+					In fact, it appears to have accepted a couple of String objects from the pipeline.
+					These look like header lines for an HTML file, which makes sense—ConvertTo-HTML
+					probably gets these out of the way as boilerplate before it settles down to its real job.
+
+						Next, we see that the MANDATORY check on Out-Null succeeds, and we continue to
+					deal with initial boilerplate issued by ConvertTo-HTML:
+
+					DEBUG: ParameterBinding Information: 0 : MANDATORY PARAMETER CHECK
+					on cmdlet [Out-Null]
+					DEBUG: ParameterBinding Information: 0 : BIND PIPELINE object to
+					parameters: [Out-Null]
+					DEBUG: ParameterBinding Information: 0 : PIPELINE object TYPE =
+					[System.String]
+					DEBUG: ParameterBinding Information: 0 : RESTORING pipeline
+					parameter's original values
+					DEBUG: ParameterBinding Information: 0 : Parameter
+					[InputObject] PIPELINE INPUT ValueFromPipeline NO COERCION
+					DEBUG: ParameterBinding Information: 0 : BIND arg [<html
+					xmlns="http://www.w3.org/1999/xhtml">] to parameter [InputObject]
+					DEBUG: ParameterBinding Information: 0 : BIND arg [<html
+					xmlns="http://www.w3.org/1999/xhtml">] to param [InputObject]
+					SUCCESSFUL
+
+					Let’s skip ahead a bit, past all the boilerplate “header” HTML. We’ll go down to the
+					point where Get-Process runs and where PowerShell recognizes the type of object it
+					has produced:
+
+					DEBUG: ParameterBinding Information: 0 : BIND PIPELINE object to
+					parameters: [ConvertTo-Html]
+					DEBUG: ParameterBinding Information: 0 : PIPELINE object TYPE =
+					[System.Diagnostics.Process#HandleCount]
+
+					Next, we’ll see those Process objects being bound to the –InputObject parameter of
+					ConvertTo-HTML:
+
+					DEBUG: ParameterBinding Information: 0 : Parameter [InputObject]
+					PIPELINE INPUT ValueFromPipeline NO COERCION
+					DEBUG: ParameterBinding Information: 0 : BIND arg
+					[System.Diagnostics.Process] to parameter [InputObject]
+					DEBUG: ParameterBinding Information: 0 : BIND arg
+					[System.Diagnostics.Process] to param [InputObject] SUCCESSFUL
+
+					The trace output goes on, of course, but this is what we were looking for: proof that
+					PowerShell is doing what we expected. You’ll notice the phrase NO COERCION quite a
+					bit in the preceding; that’s an indication that PowerShell was able to bind the output
+					as is, without trying to convert it to something else. Coercion is one of the things that
+					can make pipeline parameter binding more confusing, and it’s what this trace output
+					can help you see and understand. For example, PowerShell is capable of coercing, or
+					converting, a number into a string so that the resulting string can bind to a parameter
+					that accepts String.
+
 				4.3.3 When ByValue fails
+
+					That was pretty in-depth for ByValue, but what do we do when that fails? Go back to
+					your paper diagram. Erase or cross out ConvertTo-HTML and Out-Null, and, in the
+					second box, write Stop-Service. Don’t run the resulting command yet—we need to
+					talk about what happens.
+
+						You know that the first command produces Process objects. Examining its full help
+					file, do you see any parameters of Stop-Service that will do both of the following?
+
+						-> Accept pipeline input ByValue
+						-> Accept an input type of Process, Object, or PSObject
+
+					We don’t see any parameters that fit the criteria, so the ByValue method fails. What do
+					we do now?
+
+-------------------------------------- finished here ---- 8.6.25r ---- str. 26 -> 29 ----
+
 				4.4 ByPropertyName
 				4.4.1 Let’s trace ByPropertyName
 				4.4.2 When ByPropertyName fails
