@@ -1712,10 +1712,178 @@ Notes to:
 					We don’t see any parameters that fit the criteria, so the ByValue method fails. What do
 					we do now?
 
--------------------------------------- finished here ---- 8.6.25r ---- str. 26 -> 29 ----
-
 				4.4 ByPropertyName
+
+					You may notice one parameter of Stop-Service that accepts pipeline input ByProperty-
+					Name: specifically, the –Name parameter. That parameter does accept ByValue, but we’ve
+					moved past that—it’s the ByPropertyName part that interests us now. Here’s what it
+					means: because the parameter is spelled N A M E, PowerShell will look at the objects in
+					the pipeline to see if they have a property spelled N A M E. If they do, PowerShell will
+					take the values from the property and feed them to the parameter—just because
+					they’re spelled the same.
+
+						Try using Trace-Command to run Get-Process | Stop-Service –whatif (we
+					included –whatif just to prevent any possibility of something going wrong). Can you
+					see how PowerShell attempts to bind the object’s Name property to the command’s
+					–Name parameter?
+
+						PowerShell will try to “pair” as many properties and parameters as it can. If the
+					object in the pipeline has properties named Name, ID, Description, and Status, and
+					the next command in the pipeline has parameters named –Name and –Status, then two
+					of the object’s properties will bind to parameters (assuming that –Name and –Status
+					were both programmed to accept pipeline input ByPropertyName). This can be a
+					really useful technique. For example, suppose you have a CSV file named Users.csv
+					that contains columns named samAccountName, Name, Title, Department, and City.
+					Looking at the help file for New-ADUser (Get-Help New-Aduser -Online if you don’t
+					have the Active Directory module installed), what do you think would happen if you
+					ran this?
+
+					Import-CSV Users.csv | New-ADUser
+
+					Give it some thought. If you have a test domain that you can play with, go ahead and
+					create a CSV like that, and fill in a few rows’ worth of user information for made-up
+					users that don’t exist. Run the command, and see if it does what you expect.
+
 				4.4.1 Let’s trace ByPropertyName
+
+					Consider another example of ByPropertyName binding, and look at the portions of a
+					trace where the binding happens. Here’s our command (we’re limiting Get-Process
+					to retrieving processes whose names begin with the letter O because we know we only
+					have one such process, and it will make the output shorter):
+
+					PS C:\> trace-command -Expression { Get-Process -Name o* |
+					Stop-Job } -PSHost -Name ParameterBinding
+
+					Let’s see what happens. First, we run through the parameter binding for Get-Process.
+					This time, we do have a NAMED parameter, -Name, to which we’ve provided the value o*.
+					There’s a problem, though, in that the parameter wants an array of strings—shown as
+					[string[]] in its help file—and we’ve provided only one. PowerShell therefore creates
+					an array, adds our o* to it, and attaches that one-item array to the parameter:
+
+					DEBUG: ParameterBinding Information: 0 : BIND NAMED cmd line args
+					[Get-Process]
+					DEBUG: ParameterBinding Information: 0 : BIND arg [o*] to parameter
+					[Name]
+					DEBUG: ParameterBinding Information: 0 : COERCE arg to [System.String[]]
+					DEBUG: ParameterBinding Information: 0 : Trying to convert
+					argument value from System.String to System.String[]
+					DEBUG: ParameterBinding Information: 0 : ENCODING arg into collection
+					DEBUG: ParameterBinding Information: 0 : Binding collection parameter Name:
+					argument type [String], parameter type
+					[System.String[]], collection type Array, element type [System.String],
+					coerceElementType
+					DEBUG: ParameterBinding Information: 0 : Creating array with element type
+					[System.String] and 1 elements
+					DEBUG: ParameterBinding Information: 0 : Argument type String is not IList,
+					treating this as scalar
+					DEBUG: ParameterBinding Information: 0 : COERCE arg to System.String]
+					DEBUG: ParameterBinding Information: 0 : Parameter and arg types the same,
+					no coercion is needed.
+					DEBUG: ParameterBinding Information: 0 : Adding scalar element of type
+					String to array position 0
+					DEBUG: ParameterBinding Information: 0 : Executing VALIDATION metadata:
+					[System.Management.Automation.ValidateNotNullOrEmptyAttribute]
+					DEBUG: ParameterBinding Information: 0 : BIND arg [System.String[]] to
+					param [Name] SUCCESSFUL
+
+					Next is the usual check for POSITIONAL parameters, followed by a MANDATORY check:
+
+					DEBUG: ParameterBinding Information: 0 : BIND POSITIONAL cmd line args
+					[Get-Process]
+					DEBUG: ParameterBinding Information: 0 : MANDATORY PARAMETER CHECK on
+					cmdlet [Get-Process]
+
+					Now we start in on the Stop-Job command, handling NAMED, POSITIONAL, and MANDATORY
+					again:
+
+					DEBUG: ParameterBinding Information: 0 : BIND NAMED cmd line args
+					[Stop-Job]
+					DEBUG: ParameterBinding Information: 0 : BIND POSITIONAL cmd line args
+					[Stop-Job]
+					DEBUG: ParameterBinding Information: 0 : MANDATORY PARAMETER CHECK on
+					cmdlet [Stop-Job]
+
+					PowerShell then gives each of the two commands a chance to run any BEGIN code that
+					they may contain:
+
+					DEBUG: ParameterBinding Information: 0 : CALLING BeginProcessing
+					DEBUG: ParameterBinding Information: 0 : CALLING BeginProcessing
+
+					The only process returned, in our case, is one named OSDUIHelper, and it appears
+					next in the trace output:
+
+					DEBUG: ParameterBinding Information: 0 : BIND arg
+					[System.Diagnostics.Process (OSDUIHelper)] to parameter [Job]
+
+					Let’s see what PowerShell does with that because we’re pretty sure ByValue won’t work:
+
+					DEBUG: ParameterBinding Information: 0 : Binding collection parameter Job:
+					argument type [Process], parameter type
+					[System.Management.Automation.Job[]], collection type Array, element
+					type [System.Management.Automation.Job], no coerceElementType
+					DEBUG: ParameterBinding Information: 0 : Creating array with element type
+					[System.Management.Automation.Job] and 1 elements
+					DEBUG: ParameterBinding Information: 0 : Argument type Process is not
+					IList, treating this as scalar
+					DEBUG: ParameterBinding Information: 0 : BIND arg
+					[System.Diagnostics.Process (OSDUIHelper)] to param [Job] SKIPPED
+
+					That SKIPPED portion at the end (bolded in the output) is what tells us ByValue ultimately
+					didn’t work out. PowerShell tried! The –Job parameter of Stop-Job accepts
+					input ByValue, so PowerShell gave it a shot. The parameter expects one or more
+					objects of the type Job, so PowerShell created an array and added to it our OSDUIHelper
+					object, which is of the type Process. But it couldn’t do anything to make a
+					Process into a Job, so it gave up. Time for plan B:
+
+					DEBUG: ParameterBinding Information: 0 : Parameter [Id] PIPELINE
+					INPUT ValueFromPipelineByPropertyName NO COERCION
+					DEBUG: ParameterBinding Information: 0 : BIND arg [5248] to parameter [Id]
+					DEBUG: ParameterBinding Information: 0 : Binding collection parameter Id:
+					argument type [Int32], parameter type [System.Int32[]],
+					collection type Array, element type [System.Int32], no coerceElementType
+					DEBUG: ParameterBinding Information: 0 : Creating array with element type
+					[System.Int32] and 1 elements
+					DEBUG: ParameterBinding Information: 0 : Argument type Int32 is not IList,
+					treating this as scalar
+					DEBUG: ParameterBinding Information: 0 : Adding scalar element of type
+					Int32 to array position 0
+					DEBUG: ParameterBinding Information: 0 : Executing VALIDATION metadata:
+					[System.Management.Automation.ValidateNotNullOrEmptyAttribute]
+					DEBUG: ParameterBinding Information: 0 : BIND arg [System.Int32[]] to param
+					[Id] SUCCESSFUL
+					DEBUG: ParameterBinding Information: 0 : MANDATORY PARAMETER CHECK on
+					cmdlet [Stop-Job]
+
+					The Process object has an ID property, and the –Id parameter of Stop-Job accepts
+					pipeline input ByPropertyName. The property contains, and the parameter accepts,
+					an integer, although the parameter wants an array of them. So, PowerShell creates a
+					single-item array, adds our ID of 5248 to it, and attaches it to –Id. It works! Well, it sort
+					of works. We know, and you’ve probably guessed, that Stop-Job is expecting the ID
+					number of a job, whereas we’re providing the ID number of a process—not quite the
+					same thing. It’s like trying to use your house number as a phone number: they’re
+					both numbers, but they refer to different kinds of entities. That’s why we eventually
+					get an error:
+
+					Stop-Job : The command cannot find a job with the job ID 5248. Verify
+					the value of the Id parameter and then try the command again.
+					At line:1 char:52
+					+ trace-command -Expression { Get-Process -Name o* | Stop-Job } -PSHost ...
+					+ CategoryInfo : ObjectNotFound: (5248:Int32) [Stop-Job],
+					PSArgumentException
+					+ FullyQualifiedErrorId : JobWithSpecifiedSessionNotFound,Microsoft.
+					PowerShell.Commands.StopJobCommand
+
+					The trace output, should you care to try this on your own (and you should!), shows
+					PowerShell attempting to construct the error message record that eventually appears
+					onscreen, which is a fairly arduous process that involves a few dozen more lines of
+					trace output. Trace-Command can be a handy cmdlet for troubleshooting, so take the
+					time to read the full help and examples.
+
+-------------------------------------- finished here ---- 10.6.25r ---- str. 29 -> 32 ----
+
 				4.4.2 When ByPropertyName fails
+
+
+
 				4.4.3 Planning ahead
 				Summary
