@@ -1879,11 +1879,196 @@ Notes to:
 					trace output. Trace-Command can be a handy cmdlet for troubleshooting, so take the
 					time to read the full help and examples.
 
--------------------------------------- finished here ---- 10.6.25r ---- str. 29 -> 32 ----
-
 				4.4.2 When ByPropertyName fails
 
+					What if you get into a situation where you have an object in the pipeline and a command
+					ready to receive it, but neither ByValue nor ByPropertyName works? It’s entirely
+					possible—the command may not be able to do anything with the type of object in the
+					pipeline, for example, or may not accept pipeline input at all. This should be rare,
+					and we created a simple PowerShell command to demonstrate:
 
+					PS C:\> "frances" | set-foo
+					set-foo : The input object cannot be bound to any parameters for the
+					command either because the command does not take
+					pipeline input or the input and its properties do not match any of the
+					parameters that take pipeline input.
+					At line:1 char:13
+					+ "frances" | set-foo
+					+ ~~~~~~~
+					+ CategoryInfo : InvalidArgument: (frances:String) [Set-Foo],
+					ParameterBindingException
+					+ FullyQualifiedErrorId : InputObjectNotBound,Set-Foo
+
+					As you can see, the entire pipeline will fail. Because the objects can’t be passed into the
+					command and PowerShell doesn’t want to just discard the pipeline objects, it will
+					throw an error message and quit running.
 
 				4.4.3 Planning ahead
+
+					Let’s consider a key principle when developing your tools, especially those leveraging
+					parameter binding. Ideally, you should designate only one parameter to accept pipeline
+					input by value. Imagine having two parameters, Foo and Bar, designed for input
+					by value. If you execute the command as Get-content data.txt | get-magic, it
+					becomes unclear whether incoming values should go to -Foo or -Bar. PowerShell
+					lacks the means to determine this, emphasizing the importance of having only one
+					parameter for value input. Although having multiple such parameters using parameter
+					sets is technically possible, it’s a more advanced concept.
+
+						On the other hand, you can have numerous parameters designed for input by
+					property name. It’s even possible to have one parameter accept input both by value
+					and property name, but this requires a thoughtful approach. Consider the likely usage
+					patterns for your tools: Will users commonly pipe results to your command or run it as
+					the initial command in a pipeline expression? Testing various usage scenarios is crucial
+					to ensure proper parameter binding. If problems arise, use Trace-Command to
+					gain insights into the pipeline’s internal processes.
+
 				Summary
+
+					Our goal with this chapter—and we hope we’ve achieved it—was twofold. First, we
+					wanted you to get a fresh understanding of how pipeline objects move from command
+					to command. We also wanted you to understand how useful command tracing can be
+					in visualizing that process and in diagnosing unexpected pipeline behavior. Before
+					long, you’re going to be designing your own commands that will accept pipeline
+					input, and we want you to continually think about this process and how it works as you
+					do so.
+
+			5 Scripting language: A crash course
+
+				In this book, you’ll notice that you’re only given general information immediately
+				after using it. In this case, though, I’m going to make an exception. You’ll be writing
+				scripts throughout this book, and that means including a certain amount of
+				code. PowerShell’s scripting language is super simple, containing a few dozen
+				actual keywords, and I’m only going to use about a dozen in this book. But we need
+				to get the most important of those into our heads to use them when the time
+				comes. The goal of this chapter isn’t to provide complete coverage of these items
+				but to give you a quick introduction. They’ll begin to make more sense when you
+				see them in use throughout the rest of the book.
+
+				TIP:
+
+					To learn even more about the material in this chapter, the first place
+					to look is PowerShell’s help system. Much of this is documented in About
+					topics. For example, you can look at information regarding about_if and
+					about_comparison_operators. You also can grab a copy of PowerShell in
+					Depth, 2nd ed. (Manning, 2014; http://mng.bz/xjzq).
+
+				5.1 Comparisons
+
+					Almost all the scripting bits we introduce in this chapter rely on comparisons. That
+					is, you give them some statement that must be evaluated to be either True or False,
+					and the scripting constructs base their behavior on that result. To make a comparison
+					in PowerShell, you use a comparison operator. Unlike traditional scripting or programming
+					languages, PowerShell doesn’t use the traditional operator characters
+					(<, >, +, =, –), but instead uses an English abbreviation. Here are the core operators
+					that you’ll likely use throughout this book:
+
+						-> -eq—Equal to
+						
+						-> -ne—Not equal to
+						
+						-> -gt—Greater than
+						
+						-> -ge—Greater than or equal to
+						
+						-> -lt—Less than
+						
+						-> -le—Less than or equal to
+
+					For string comparisons, these are case-insensitive by default, which means "Hello"
+					and "HELLO" are the same. If you explicitly need a case-sensitive comparison, add a c
+					to the front of the operator name, as in –ceq or –cne.
+
+						When you use these operators, PowerShell will return a True/False value:
+
+					PS C:\> 1 -eq 1
+					True
+					PS C:\> 5 -gt 10
+					False
+					PS C:\> 'James' -eq 'Jim'
+					False
+					PS C:\> 'James' -eq 'james'
+					True
+					PS C:\> 'james' -ceq 'James'
+					False
+
+					PowerShell has a different extensive range of operators than some languages. For
+					example, no “exactly equal to” comparison forbids the shell’s parser from coercing a
+					data type into another type.
+
+					TRY IT NOW:
+
+						Is 5 -eq "Five" true or false?
+
+				5.1.1 Wildcards
+
+					There’s a wildcard comparison, -like and –not like, along with the case-sensitive versions
+					–like and –not like. These let you use common wildcard characters such as *
+					(zero or more characters) and ? (a single character) in making string comparisons:
+
+					PS C:\> 'james' -eq 'Jim'
+					False
+					PS C:\> 'james' -eq 'James'
+					True
+					PS C:\> 'james' -ceq 'James'
+					False
+					PS C:\> 'PowerShell'-like '*shell'
+					True
+					PS C:\> 'james' -notlike 'james*'
+					False
+					PS C:\> 'james' -like 'jam?s'
+					True
+					PS C:\> 'james' -like 'Jim'
+					False
+
+					These wildcards aren’t as rich as the full regular-expression language; PowerShell
+					does support regular expressions through its –match operator, although we won’t be
+					diving into that one in this book. Check out the chapter on PowerShell and regular
+					expressions in PowerShell in Depth, 2nd ed. (Manning, 2014; http://mng.bz/xjzq).
+
+				5.1.2 Collections
+
+					PowerShell’s –contains and –in operators operate against collections of objects. They
+					get tricky, and people almost always confuse them with wildcard operators. For example,
+					we see this a lot:
+
+					If ("DC" –in $ServerList) {
+					$IsDomainController = $True
+					}
+
+					This doesn’t work the way you might think. It reads just fine in English, but it’s not
+					what the operator does. If you start with an array, you can use these operators to determine
+					whether the array (or collection) contains a particular object:
+
+					$array = @("one", "two", "three")
+					$array –contains "one"
+					$array –contains "five"
+					"two" –in $array
+					"bob" –in $array
+
+					TRY IT NOW:
+
+						Run those five lines of code in PowerShell, typing the lines in
+						one at a time and pressing Enter after each.
+
+				5.1.3 Troubleshooting comparisons
+
+					About 50% of the script bugs are due to a comparison that doesn’t work as expected.
+					Our best advice for troubleshooting these is to stop working on your script, jump into
+					the PowerShell console, and try the comparison.
+
+					TRY IT NOW:
+
+						What will "55" –eq 55 result in? We won’t give you the answer—
+						try it and see if you can explain to yourself why it did what it did.
+
+-------------------------------------- finished here ---- 11.6.25r ---- str. 32 -> 36 ----
+
+				5.2 The If construct
+				5.3 The ForEach construct
+				5.4 The Switch construct
+				5.5 The Do/While construct
+				5.6 The For construct
+				5.7 Break
+				Summary
+
+
