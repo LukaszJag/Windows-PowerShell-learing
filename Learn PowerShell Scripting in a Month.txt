@@ -2061,10 +2061,278 @@ Notes to:
 						What will "55" –eq 55 result in? We won’t give you the answer—
 						try it and see if you can explain to yourself why it did what it did.
 
--------------------------------------- finished here ---- 11.6.25r ---- str. 32 -> 36 ----
-
 				5.2 The If construct
+
+					You’ll often need an If construct, which allows your code to make logical decisions. In
+					its full form, the If construct looks like this:
+
+					If (<expression>) {
+					# code
+					} ElseIf (<expression>) {
+						# code
+					} ElseIf (<expression>) {
+						# code
+					} Else {
+						# code
+					}
+
+					Here’s what you need to know:
+
+						-> An <expression> is any PowerShell expression resulting in either $True or
+						$False. For example, $something -eq 5 will be $True if the variable $something
+						equals 5. Read PowerShell’s “about_comparison_operators” article for a list of
+						valid comparison operators, including -eq, -ne, -gt, -like, and so on.
+
+						-> The expressions in your If statement can be as complicated as they need to be.
+						Just remember that the entire expression has to result in True for the script
+						block code to execute:
+
+						$now = Get-Date
+						if ($now.DayOfWeek -eq 'Monday' -AND $now.hour -gt 18) {
+							#do something
+						}
+
+						-> The If portion of the construct is mandatory and must be followed by a
+						{script block} that will execute if the expression is True.
+
+						-> You may have zero or more ElseIf sections. These sections supply their own
+						expression and script block, executing if the expression is True. But you must
+						remember an important point: only the script block of the first expression that
+						is True will run. So, in the previous skeleton example, if the first expression is
+						True, then only the first script block will run; none of the ElseIf expressions
+						will even be evaluated. If you have multiple ElseIf statements, PowerShell will
+						continue to evaluate them until it finds one True. When it does, PowerShell
+						will jump to the command after the If structure.
+
+						-> You may have an optional Else section at the end. This defines a script block
+						that will execute if no preceding expression is evaluated to True.
+
+						-> There is no End If statement like you might find in other languages.
+
+						-> In the previous skeleton example, you’ll notice lines that start with a # symbol.
+						Those are comments. PowerShell will ignore everything after a # at the end of
+						that line.
+
+
+
+					PowerShell is forgiving about formatting. For example, we think this is a nice way to
+					format the construct:
+
+					If (<expression>) {
+						# code
+					} ElseIf (<expression>) {
+						# code
+					} ElseIf (<expression>) {
+						# code
+					} Else {
+						# code
+					}
+
+					Some people like to put the opening { on a separate line. One way is not more correct
+					than another, but we wanted you to be aware that some people may do it this way:
+
+
+					If (<expression>)
+					{
+						# code
+					}
+
+					However, PowerShell will let you do stuff like this as well:
+
+					If (<expression>) { # code }
+					ElseIf (<expression>) { # code }
+					ElseIf (<expression>) { # code }
+					Else { # code }
+
+					That’s harder to read, especially if any of the script blocks need to contain multiple
+					lines of code. We certainly don’t recommend you use this method, but you’ll see other
+					people do so sometimes. The bottom line is that although PowerShell doesn’t care,
+					you should. Pick a formatting style that makes your code easy to read, and stick with it.
+
+
+					Quick Tip:
+
+						Code formatting is important. It may seem like an irrelevant aesthetic detail, but it
+						makes your code easier to follow, which means fewer bugs. Trust us on this. Take a
+						travesty like this:
+
+						If ($user) { ForEach ($u in $user) {
+						Set-ADUser –Identity $user –Pass $True }
+						It’s hard to tell if that’s valid code or not (it isn’t), given how the curly braces are mangled
+						and the way the ForEach starts on the same line as the If.
+
+						If you’re using a good editor, such as Visual Studio (VS Code), it’s pretty easy to keep
+						your code neat: just let the editor do its thing. When you open a construct with { and
+						press Enter, VS Code will automatically add the closing } and place your cursor—
+						indented a perfect four spaces—inside the construct. Focus on letting VS Code do
+						the work—use the Tab key when you need to indent a line, for example, rather than
+						pressing the spacebar. In addition, if you haven’t already, turn on bracket colorization
+						in VS Code.
+
+						If things aren’t lining up vertically, here’s a trick: highlight the affected region (or your
+						entire script document), right-click, and select Format Selection. VS Code will clean
+						up, properly indenting within each construct. You can also open the command palate
+						and choose Format Document to format the entire document.
+
+					Let’s look at a practical example of this construct. Suppose you have a Process object
+					in the variable $proc, and you want to take some action if the process’s virtual memory
+					(VM) property exceeds a specific predetermined value:
+
+					If ($proc.vm –gt 4) {
+						# take some action
+					}
+
+					Notice that we’ve used a comment—remember, anything after a # symbol is ignored
+					until the end of that line—to indicate where the action-taking code would go. What if,
+					instead, you wanted to take an action for VM values less than 2 but greater than 4?
+
+					If ($proc.vm –gt 4 –or $proc.vm –lt 2) {
+						# take some action
+					}
+
+					The –or Boolean operator lets you “connect” two conditions. Note that the comparison
+					on either side of an –or an– must be complete. This, for example, wouldn’t work:
+
+					If ($proc.vm –gt 4 –or –lt 2) {
+						# take some action
+					}
+
+					In this “wrong” example, the “less than” comparison isn’t complete. It has nothing on
+					the left side; PowerShell will ask, “What, exactly, is supposed to be less than 2?” and
+					toss an error. If it helps, you can use parentheses to set off each comparison visually:
+
+					If ( ($proc.vm –gt 4) –or ($proc.vm –lt 2) ) {
+						# take some action
+					}
+
+					Next, let’s look at an example that has additional options:
+
+					If ($proc.vm –gt 4) {
+						# take some action
+					} ElseIf ($proc.vm –lt 2) {
+						# take some other action
+					} Else {
+						# nothing was true; do this instead
+					}
+
+					As we explained earlier, PowerShell will perform the first of these actions whose condition
+					evaluates to True and then stop evaluating anything after that.
+
 				5.3 The ForEach construct
+
+					You’ll often use a ForEach construct, which is sometimes referred to as an enumerator.
+					ForEach is used in most programming languages, so it will likely look familiar. It works
+					a bit like PowerShell’s ForEach-Object command, but it has a different syntax:
+
+					ForEach ($item in $collection) {
+						# code to run for each object referenced at $item
+					}
+
+					The idea here is to take a collection or an array of objects and go through them one at
+					a time. Each object, in its turn, is placed into a separate variable so that you can refer
+					to it easily. After you’ve enumerated all the objects in the collection or array, the loop
+					exits automatically, and the rest of your script executes.
+
+						The second variable in the construct, $collection, is expected to contain zero or
+					more items. The ForEach loop will execute its {script block} once for each item contained
+					in the second variable. That is, if you provide three computer names in
+					$collection, the ForEach loop will run three times. Each time the loop runs, one
+					item is taken from the second variable and placed into the first. So, within the previous
+					script block, the $item will contain one thing at a time from the $collection.
+
+					TIP:
+
+						We made up the variable names $item and $collection. You’d ordinarily
+						use different variable names that correspond to what those variables are
+						expected to contain.
+
+					You’ll often see people use singular and plural words in their ForEach loops:
+
+					$names = Get-Content names.txt
+					ForEach ($name in $names) {
+						# code for each $name
+					}
+
+					This approach makes it easier to remember that $name contains one thing from
+					$names, but that’s purely for human readability. PowerShell doesn’t magically know or
+					care that name is the singular of names. The previous example could easily be rewritten
+					as follows:
+
+					$names = Get-Content names.txt
+					ForEach ($purple in $unicorns) {
+						# code
+					}
+
+					PowerShell would be perfectly happy with this. That code would be a lot harder to
+					read and keep track of, but if you like unicorns, go for it. In some cases, though, you’ll
+					notice that the second variable isn’t plural, although it feels like it should be:
+
+					foreach ($computer in $computername) {
+
+					It’s often because $ComputerName is one of a function’s input parameters. Power-
+					Shell’s convention is to use singular words for command and parameter names. You
+					won’t see -ComputerNames; you’ll only see -ComputerName as a parameter. You want to
+					stick with the convention, so, in that case, your ForEach loop wouldn’t follow a singular/
+					plural pattern. Again, PowerShell doesn’t care, and we feel it’s more important
+					that your outward-facing elements—command and parameter names—follow Power-
+					Shell naming conventions.
+
+					BEST PRACTICE: 
+
+						In a script, we greatly prefer using ForEach over the ForEach-
+						Object command. There are some advantages: you get to name your singleitem
+						variable rather than using $_ or $PSItem, making your code more readable;
+						and the construct often executes more quickly than the command over
+						large collections too. With large collections of arrays, the construct can force
+						you to use more memory because the entire array or collection must be in a
+						single variable. When you use the command, objects can be piped in one at
+						a time and dealt with, consuming less memory in some scenarios.
+
+					There’s one gotcha with the ForEach construct: it doesn’t write to the pipeline after
+					the closing curly brace. We’ve seen people try to create something like this, only to
+					have it fail:
+
+					$numbers=1..10
+					foreach ($n in $numbers) {
+						$n*3
+					} | out-file data.txt
+
+					If you try this in VS Code or other code editors, you’ll most likely see an error about
+					an empty pipe. Everything inside the script block is written to the pipeline. You can’t
+					pipe anything after. But you can write the code like this:
+
+					$numbers=1..10
+					$data = foreach ($n in $numbers) {
+						$n*3
+					}
+					$data | out-file data.txt
+
+					This will work as expected. In this second example, $n*3 is implicitly writing its output
+					to the pipeline (Write-Output is PowerShell’s default command), and the end result
+					of the ForEach construct is captured to the $data variable. That, in turn, is then piped
+					to Out-File. Much of this confusion happens because the alias for the ForEach object
+					is ForEach, although it works differently from the ForEach construct. The construct
+					that we’re teaching here always has the ($x in $y) syntax right after it, whereas the
+					ForEach-Object command doesn’t use that syntax.
+
+						With all this in mind, we urge you to think carefully about when to use the ForEach
+					enumerator because it’s easy to fall into a non-PowerShell habit. I’ve seen code like
+					this from people just getting started or who haven’t grasped the PowerShell model:
+
+					$services = Get-Service –name bits,lanmanserver,spooler
+					Foreach ($service in $services) {
+						Restart-service $service –passthru
+					}
+
+					This will obviously work if you care to try, and it’s what we did in the days of VBScript,
+					but this isn’t the PowerShell way. There’s no need for such contorted code when this
+					works just as well:
+
+					$services | restart-service -passthru
+
+-------------------------------------- finished here ---- 13.6.25r ---- str. 36 -> 42 ----
+
+
 				5.4 The Switch construct
 				5.5 The Do/While construct
 				5.6 The For construct
