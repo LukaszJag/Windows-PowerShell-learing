@@ -101,40 +101,45 @@ Notes to:
 				Summary
 
 			7 Scripts and security
-			7.1 Security is number one
-			7.2 Execution policy
-			7.2.1 Execution scope
-			7.2.2 Getting your policies
-			7.2.3 Setting an execution policy
-			7.3 PowerShell isn’t the default application
-			7.4 Running scripts
-			7.5 Recommendations
-			Summary
+
+				7.1 Security is number one
+				7.2 Execution policy
+				7.2.1 Execution scope
+				7.2.2 Getting your policies
+				7.2.3 Setting an execution policy
+				7.3 PowerShell isn’t the default application
+				7.4 Running scripts
+				7.5 Recommendations
+				Summary
 
 		Part 2
 
 			8 Always design first
-			8.1 Tools do one thing
-			8.2 Tools are testable
-			8.3 Tools are flexible
-			8.4 Tools look native
-			8.5 For example
-			8.6 Your turn
-			8.6.1 Start here
-			8.6.2 Your task
-			8.6.3 Our take
-			Summary
+
+				8.1 Tools do one thing
+				8.2 Tools are testable
+				8.3 Tools are flexible
+				8.4 Tools look native
+				8.5 For example
+				8.6 Your turn
+				8.6.1 Start here
+				8.6.2 Your task
+				8.6.3 Our take
+				Summary
+
 			9 Avoiding bugs: Start with a command
-			9.1 What you need to run
-			9.2 Breaking it down, and running it right
-			9.3 Running commands and digging deeper
-			9.4 Process matters
-			9.5 Know what you need
-			9.6 Your turn
-			9.6.1 Start here
-			9.6.2 Your task
-			9.6.3 Our take
-			Summary
+
+				9.1 What you need to run
+				9.2 Breaking it down, and running it right
+				9.3 Running commands and digging deeper
+				9.4 Process matters
+				9.5 Know what you need
+				9.6 Your turn
+				9.6.1 Start here
+				9.6.2 Your task
+				9.6.3 Our take
+				Summary
+
 			10 Building a basic function and script module
 			10.1 Starting with a basic function
 			10.1.1 Designing the input parameters
@@ -2330,13 +2335,223 @@ Notes to:
 
 					$services | restart-service -passthru
 
--------------------------------------- finished here ---- 13.6.25r ---- str. 36 -> 42 ----
-
-
 				5.4 The Switch construct
+
+					The switch construct is great as a replacement for a huge If block that contains multiple
+					ElseIf sections. Here’s a prototype:
+
+					switch (<expression>) {
+						<condition> { <script block> }
+						<condition > { <script block> }
+						<condition > { <script block> }
+						default { <script block }
+					}
+
+					Here’s how it works:
+
+						1 The expression is usually a variable containing a single value or object. This is
+						important because the switch alone won’t enumerate collections or arrays.
+
+						2 Each condition is a value that you think the expression might contain. Each
+						condition is followed by a script block (which can be broken into multiple
+						lines), and if the expression contains the condition, then the associated script
+						block will execute.
+
+						3 The default block executes if no conditions match; you can omit the default
+						if you don’t need it.
+
+					Each matching condition will execute. It’s possible to have multiple matches; if so,
+					each matching script block will execute. This may seem nonsensical until you dive
+					into some of the construct’s advanced options:
+
+					$x = "d1234"
+					switch -wildcard ($x)
+						{
+							"*1*" {"Contains 1"}
+							"*5*" {"Contains 5"}
+							"d*" {"Starts with 'd'"}
+							default {"No matches"}
+						}
+
+					The -wildcard switch makes it possible for multiple conditions to match. In this
+					example, if $x contained “1 of 5 dying worms”, then you’d get two lines of output:
+					"Contains 1" and "Contains 5". The third pattern doesn’t match, and because at
+					least one pattern did match, the default block won’t execute. Be sure to read the
+					“about_switch” article on PowerShell’s help system.
+
 				5.5 The Do/While construct
+
+					You’ll be using this guy later on. While lets you specify a script block of statements,
+					which will execute while some condition is true. You get two basic variations:
+
+					While (<condition>) {
+					# code
+					}
+
+					Do {
+					# code
+					} While (<condition>)
+
+					These both do essentially the same thing: they repeat the code inside the construct
+					until the specified <condition> is no longer true. Here’s the difference:
+
+						-> With the first version, the construct’s code might never run. It will only run if the
+						<condition> is true.
+
+						-> With the second version, the code inside the construct will always run at least
+						once. It doesn’t check the <condition> until after the first execution.
+
+					You need to be a bit careful about writing these loops because there’s no automatic exit
+					the way there is with a Switch, If, or ForEach construct. Unless you’re sure that your
+					<condition> will eventually change and evaluate to false, then a Do/While construct can
+					basically loop forever—called an infinite loop. In most PowerShell hosts, like the console,
+					you can press Ctrl-C to break out of the loop if you realize you’ve created an infinite loop.
+
 				5.6 The For construct
+
+					The last of the scripting constructs, For, is so rarely used that we debated even putting
+					it in the book (you can even skip this one if your head is swimming at this point). But
+					just in case someone would be upset that we left it out, For typically looks like this:
+
+					For (<start>; <condition>; <action>) {
+						# code
+					}
+
+					This loop is meant to repeat the code inside the construct several times. It can be a bit
+					easier to explain with a more concrete example:
+
+					For ($i = 0; $i –lt 3; $i++) {
+						Write $i
+					}
+
+					The idea is that the <start> item gets executed before the construct runs, setting $i
+					to a value of 0. The <condition> keeps the construct running as long as it evaluates to
+					True. Finally, after the construct’s script block executes, the <action> is performed
+					each time. So, in this example, the script will execute four times:
+
+						1 $i is initially set to 0, and then the script block executes.
+
+						2 Because $i is less than 3, $i is incremented by 1, and the script block executes.
+
+						3 Because $i is less than 3, $i is incremented by 1 (now 2), and the script block
+						executes.
+
+						4 Because $i is less than 3, $i is incremented by 1 (it’s now 3), and the script
+						block executes.
+
+						5 Now, $i is 3, which isn’t less than 3, so the script block doesn’t execute, and the
+						construct exits.
+
+					This isn’t different from using PowerShell’s range operator and a ForEach-Object
+					command:
+
+					0..3 | ForEach-Object { Write $_ }
+
+					The For construct is easier to read and feels more declarative to us, and if we ever
+					needed to perform that kind of task, we’d opt for the construct over the range operator
+					trick. But we rarely use For because we only run into a few situations where we
+					must do something a set number of times. Instead, we tend to use ForEach more often
+					because we have a collection of objects and want to perform some operation against
+					each one. You can do that with For, but it’s a bit ugly. Assuming $objects contains a
+					collection of things, here are two ways you could enumerate them:
+
+					For ($i = 0; $i –lt $objects.Count; $i++) {
+						Write $objects[$i]
+					}
+					ForEach ($thing in $objects) {
+						Write $thing
+					}
+
+					The second example is easier to read. We suspect that people using the first technique
+					are coming to PowerShell from a language that doesn’t have an enumeration construct
+					like ForEach, and they default to For because it’s what they know.
+
 				5.7 Break
+
+					There’s one more scripting critter you should know about: the Break keyword. It exits
+					whatever it’s in—with some caveats:
+
+						-> In a For, ForEach, While, or Switch construct, Break will immediately exit that
+						construct.
+
+						-> In a script, but outside of a construct, Break will exit the script.
+
+						-> In an If construct, Break won’t exit the construct. Instead, Break will exit whatever
+						contains the If construct—an outer For, ForEach, While, Switch, or the
+						script itself. The If is invisible to Break, so whatever the If is within is what
+						Break sees.
+
+					The break is useful for aborting an operation. For example, suppose you have a list of
+					computers in the variable $computers. You want to review each one and ping them to
+					see if they respond. But should one computer not respond to its ping, for whatever
+					reason, you want to stop everything and quit immediately. You might write this:
+
+					ForEach ($comp in $computers) {
+						If (-not (Test-Ping $comp –quiet)) {
+							Break
+						}
+					}
+
+					You need to be aware of a bit of an antipattern. Some folks will write a loop that’s
+					intentionally infinite. Instead of specifying a natural condition to end the loop, they’ll
+					use Break to abort. Here’s a short example:
+
+					While ($true) {
+						$choice = Read-Host "Enter a number."
+						If ($choice –eq 0) { break }
+					}
+
+					Often, we wonder if those folks weren’t aware of the loop’s other options. In this case,
+					for example, it seems they wanted to ensure that the loop’s contents were executed at
+					least once, but they didn’t know how to go into the loop the first time. I’d rewrite this
+					as follows:
+
+					Do {
+					$choice = Read-Host "Enter a number."
+					} While ($choice –ne 0)
+
+					This is a little cleaner in terms of code execution. A problem with Break is that it provides
+					an alternative way out of a construct, creating a secondary flow of logic that’s
+					harder to follow. Because Break is often used inside an If construct—as shown here—
+					it becomes difficult to predict the behavior of the script without running it. That, in
+					turn, creates all kinds of debugging and troubleshooting problems that we feel are
+					best avoided. In short, we try to write constructs with a meaningful natural endpoint,
+					and we try to avoid Break when possible.
+
+						TIP: 
+
+							Try to avoid using Break when you can. Break creates what we call a nonnatural
+							exit to a loop; that is, the loop isn’t coming to its natural conclusion.
+							Especially in a loop that contains a lot of code, it’s easy to skim through it and
+							miss the Break keyword, making it harder to understand why the loop is bailing
+							out prematurely. When we do have to use Break, surround its use with
+							blank lines and worded comments indicating what’s happening.
+
+				Summary
+
+					The constructs we covered in this chapter form the core of what we consider to be
+					PowerShell’s scripting language. Unlike commands, these constructs exist to provide
+					logic and structure to your scripts. If you can keep these four core constructs in mind,
+					you’ll probably find that they’re all the scripting code you need to know for most of
+					the scripts you’ll write.
+
+-------------------------------------- finished here ---- 15.6.25r ---- str. 42 -> 46 ----
+
+
+
+			6 The many forms of scripting (and which to choose)
+
+				6.1 Tools vs. controllers
+				6.2 Thinking about tools
+				6.3 Thinking about controllers
+				6.4 Comparing tools and controllers
+				6.5 Some concrete examples
+				6.5.1 Emailing users whose passwords are about to expire
+				6.5.2 Provisioning new users
+				6.5.3 Setting file permissions
+				6.5.4 Helping the help desk
+				6.6 Control more
+				6.7 Lab
 				Summary
 
 
