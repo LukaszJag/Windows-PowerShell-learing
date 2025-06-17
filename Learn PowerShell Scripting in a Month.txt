@@ -2535,14 +2535,139 @@ Notes to:
 					you’ll probably find that they’re all the scripting code you need to know for most of
 					the scripts you’ll write.
 
--------------------------------------- finished here ---- 15.6.25r ---- str. 42 -> 46 ----
-
-
-
 			6 The many forms of scripting (and which to choose)
 
+				You probably think you’re the victim of bait-and-switch tactics by Manning. We use
+				words such as tool and toolmaking but haven’t talked much about scripting. After all,
+				the title of this book is Learn PowerShell Scripting in a Month of Lunches. But what if I
+				told you that scripting equals toolmaking in this instance? Scripting is a pretty
+				generic word, and in the PowerShell universe, we feel that it can refer to a couple
+				of specific and valuable things that we’ll go over in this chapter.
+
 				6.1 Tools vs. controllers
+
+					Think about a hammer. A hammer is a tool, and it’s probably one you’ve at least
+					seen before, even if you’ve never wielded one. A hammer is self-contained; it’s main
+					purpose is to strike other things. A hammer has no context about its life and no
+					clue about its destiny. A hammer may be used one day to help build a house,
+					another day to break a window, and another day to smash your thumb. Sitting
+					alone in a toolbox, a hammer is useless unless someone is swinging it.
+
+						You’re the one that is going to swing the hammer to strike the nail (or your
+					thumb). Think of the hammer for a second again. You must think about how hard
+					you’ll swing it and what you’ll hit (be it a nail, window, or thumb). The desired output
+					is to hit the nail and drive it into the wood, producing an audible ping as the
+					nail head is struck. But what happens if you hit the nail at an angle? It will bend or
+					break, having unintended consequences.
+						
+						What if I told you PowerShell is just like a hammer? It takes input from you and
+					produces output. Sometimes, it works the way you want it to and, sometimes, it
+					doesn’t, but PowerShell will always do exactly what you tell it to do—nothing
+					more and nothing less. This is the beauty of PowerShell. What PowerShell calls a
+					command—a catchall word referring to cmdlets, functions, and other executable artifacts—
+					we call a tool. A tool should do one thing and one thing only. That’s why we
+					have tools named Get-Process, Start-Process, Stop-Process, and so on—each of
+					them does one thing and one thing only. We don’t have a tool called “Manage-Processes,”
+					capable of starting, stopping, or listing processes depending on your parameters.
+					Such a super-tool goes against the PowerShell ethos of one tool per single task.
+
+						Think about Stop-Process. It’s no good at all on its own. Like a hammer, it needs
+					to be given context and purpose. It needs to be controlled. The tool gains meaning
+					and purpose when used as part of a controller script.
+					This chapter is about learning to draw the line between these two equally important
+					kinds of script. There are specific techniques suitable for tools and different ones ideal
+					for controllers. Each set of techniques is designed to reduce your workload, reduce
+					debugging, reduce maintenance, and increase readability and reusability. Knowing
+					which kind of script you’re writing will help direct you to the right set of techniques, and
+					that’s the key to being a successful scripter and, ultimately, toolmaker!
+
 				6.2 Thinking about tools
+
+					Tools have some important characteristics in the PowerShell world:
+
+						-> Tools do one thing, which the verb portion of their name should describe. It’s better to
+						make five small tools that do one thing than one big tool that does five things.
+						Smaller, more tightly scoped tools are easier to write, easier to test, and easier to
+						debug and maintain.
+
+						-> Tools don’t know where their input data is generated, any more than a hammer knows in
+						advance whether it will be held in hand or duct-taped to some robotic contraption. Tools
+						accept all input only from their parameters, just as a hammer accepts input only
+						from what’s holding its handle. (Yeah, we’re playing pretty loose with the metaphor,
+						but you get the idea.) Other tools may be used to create the input and
+						then fed to a tool’s parameters.
+
+						-> Tools don’t know how their output will be used, and they don’t care, any more than a
+						hammer cares if it will be hitting a nail or a thumb. Tools don’t worry about making
+						their output pretty—other tools can handle that. Tools don’t worry about where
+						their output will go—again, other tools can handle that.
+
+					We tend to think about several different types of tools informally. This isn’t a strict taxonomy,
+					but it does give you an idea of how they can relate to one another:
+
+						-> Input tools—These tools are designed to create data primarily consumed by
+						other tools. You might write a tool that gets a bunch of computer names from
+						Microsoft Entra ID, for example. Get is a common verb for input tool names,
+						but you’ll also see Import and ConvertFrom.
+
+						-> Action tools—These tools usually require additional input before they do something,
+						and that “something” can be anything you imagine. Plenty of commands
+						have verbs like Set and Remove.
+
+						-> Output tools—These tools are usually designed to take the output of an input tool
+						or an action tool and render it for some specific purpose. They might create a specially
+						formatted data file, render a particular kind of onscreen display, and so on.
+						Verbs such as Out, Format, ConvertTo, and Export are common for output tools.
+
+					Imagine that you need to write a script that will report the password age of all the service
+					accounts in your environment and format that into a CSV so the Security Information
+					and Event Management (SIEM) tool used by your cybersecurity department
+					can parse logs to see where these accounts are being used. Upper management wants
+					a nice HTML report to display on their video board during the daily operations brief.
+					How many tools do you need to write? You have to start by thinking of the discrete
+					tasks involved, and see what tasks are already solved by a PowerShell tool:
+
+						-> First, we need to find the command that will get the account password age; in
+						this case, Get-AdUser is what we want to use. We’ll grab some of the attributes,
+						save that as an array, export it to a CSV, and then do some fun HTML manipulation
+						as well. If you’re missing this command, use this one to install it:
+
+						Install-WindowsFeature -Name "RSAT-AD-PowerShell" `
+						-IncludeAllSubFeature
+
+						-> We must figure out how to filter based on password age. Fortunately, the native
+						Where-Object command can do that, so you have to write a fancy widget to
+						filter this.
+
+						-> You’ll need to convert those results to CSV and save them to a file, and the
+						native Export-CSV command can do that for you—no work for you here!
+
+						-> You’ll also need a way to make an HTML report. If the native ConvertTo-HTML
+						command isn’t sufficient, then the EnhancedHTML2 module from the Power-
+						Shell Gallery includes ConvertTo-EnhancedHTML, which should do the trick.
+						You’ll need to learn to use it, but you won’t have to code anything.
+
+					So, you only need to write one tool for all of that. That’s the beauty of the tool-based
+					approach: So many great, generic tools already exist in PowerShell and out in the
+					broader world that you often only need to focus on the stuff that’s entirely specific to
+					your environment. Do that correctly, and your custom tools will connect seamlessly to
+					everything that already exists.
+
+						But your prospective Get-ServiceAccountPassword tool is useless by itself. It
+					needs to be given purpose and context, which means it needs a controller.
+
+					NOTE:
+
+						We should point out that you may not find the terms tool and controller
+						in Microsoft documentation or the greater PowerShell community. For many
+						people, it’s just scripting. But to truly understand the PowerShell way of automating
+						things, you should keep the concepts of tool and controller in mind.
+						Many beginning students struggle to write reusable PowerShell code because
+						they’re trying to do everything simultaneously. Defining the tool separately
+						from how it will be used is very important.
+
+-------------------------------------- finished here ---- 17.6.25r ---- str. 46 -> 49 ----
+
 				6.3 Thinking about controllers
 				6.4 Comparing tools and controllers
 				6.5 Some concrete examples
