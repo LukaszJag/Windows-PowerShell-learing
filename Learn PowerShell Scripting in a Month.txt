@@ -2666,12 +2666,137 @@ Notes to:
 						they’re trying to do everything simultaneously. Defining the tool separately
 						from how it will be used is very important.
 
--------------------------------------- finished here ---- 17.6.25r ---- str. 46 -> 49 ----
-
 				6.3 Thinking about controllers
+
+					Whereas tools are generic and lack context, controllers are all about context. The purpose
+					of a controller is to put a tool to a specific use in a specific situation. This is a
+					good thing for you because a tool you create can be used in many different scenarios,
+					which is what the controller is about. We don’t use command-style, verb-noun names for
+					controllers; we give them friendlier, more English-like names. For example, Password-
+					HistoryReport.ps1 is the script we might create to generate that HTML report of customers
+					who’ve been inactive for a year or more. That script might be really simple,
+					containing only a single pipeline:
+
+					Get-ServiceAccountPassword |
+					Where-Object { $_.passwordlength –lt (Get-Date).AddDays(-365) } |
+					ConvertTo-HTML |
+					Out-File \\intranet\www\reports\inactive-customers.html
+
+					It’s not a complex script, and that’s the idea. Controllers often are simple because
+					they’re just stringing together some tools. None of these tools knew beforehand that
+					they’d be involved in creating HTML customer reports, but this controller gave them
+					purpose. We’d probably have another one, PasswordHistoryReportCSVDataFile.ps1,
+					that would take care of generating the required CSV data file. For fun, we might also
+					create DisplayPasswordHistoryReport.ps1, which would query inactive customers and
+					format the output for an attractive onscreen display. It never hurts to go above
+					and beyond!
+
+					Like tools, controllers have some specific characteristics:
+
+						-> A controller is tied to a context. It automates a business process, interacts with a
+						human being, or does some other situation-specific thing.
+
+						-> A controller often has hardcoded data. Examples of hardcoded data include a filename
+						that will be read as input or a database connection string that will give the
+						output a place to go.
+
+						-> A controller is responsible for putting its output into a particular form, which may not be
+						structured data. For example, a controller may display information onscreen or
+						send it to a printer. The tool writes objects to the pipeline.
+
+						-> Whereas a tool performs a task, a controller solves a problem. That “problem” is often a
+						business need or management directive.
+
+					People often ask about writing “graphical scripts” in PowerShell using either .NET
+					Framework’s Windows Forms library or its newer Windows Presentation Foundation
+					(WPF) library. You can do it, and we consider such scripts to be controllers. They should
+					contain minimal code and mainly rely on running tools. The PowerShell paradigm is
+					that the commands executed from a graphical controller are the same commands you
+					could run from an interactive console prompt. The graphical scripts merely put those
+					tools to a specific purpose, tied to the eyes and fingers of human beings.
+
+					Controllers from commands:
+
+						If you look at the previous sample controller script that uses our fictitious Get
+						-ServiceAccountPassword tool, it’s just a PowerShell command. Your “controller”
+						can be you typing a command interactively in the console. This is a great way to
+						ensure your tool does what you intend.
+
+						Putting the commands in a controller script saves a ton of typing and makes running
+						your command consistent. A controller script can also be a bit more complex if you
+						need it to be. By using a script file, anyone can run it, and the results will be consistent
+						and predictable.
+
 				6.4 Comparing tools and controllers
+
+					Think about an automotive assembly line. These days, they’re largely staffed by specialized
+					robots. One robot paints the car; another one welds two pieces together.
+					Those robots are tools: in a warehouse all by themselves, they’re useless. It’s when you
+					add a controller—the production line, which places the robots in sequence and coordinates
+					their activities—that you have something useful. Table 6.1 outlines some of
+					the key differences.
+
+
+					----------------------------------------
+					Table 6.1 Tools vs. controllers
+					----------------------------------------
+
+
+					In this book, we’ll focus a great deal on creating tools. How they’re used is no different
+					from using any other PowerShell command such as Get-Eventlog. Anyone who
+					has access to your tools can create their own controller.
+
 				6.5 Some concrete examples
+
+					Let’s walk through real-world examples of this tools versus controllers design concept.
+					You’ll see little code in these examples, but we’ll walk through the thought process
+					behind them.
+
 				6.5.1 Emailing users whose passwords are about to expire
+
+					This is a great example, which we’ll put some code to later in this book. Say you
+					wanted to send a quick email reminder to users whose passwords were about to expire
+					in a day or two. What’s involved there?
+
+						Start by getting a list of users with expiring passwords—those whose accounts
+					aren’t disabled and don’t have a “password doesn’t expire” setting. You probably need
+					to calculate exactly when their password expires and filter out anyone whose password
+					wasn’t within whatever range you cared about. You then email them all and perhaps
+					log that information to a file for diagnostic purposes.
+
+						You have five distinct tools to build, each one performing a single task from that
+					overall process:
+
+						-> Get expiring user accounts
+
+						-> Get password expiration date
+
+						-> Filter accounts based on the number of days
+
+						-> Send email
+
+						-> Create an audit trail
+
+					If you did it right, your “controller” script might look like this:
+
+					Get-EnabledExpiringUser |
+					Add-ExpiryDataToUser |
+					Where-Object { $_.DaysToExpire –lt 2 } |
+					Send-PasswordExpiryMessageToUser |
+					Export-CSV report.csv
+
+					Three of those are new tools you need to build, and two are native to PowerShell.
+					You’re maybe looking at writing a hundred or so lines of code to build those three
+					tools—and some of them would have been used in other business processes. For
+					example, getting enabled and expiring user accounts could be useful elsewhere. Getting
+					a list of all users and adding their password expiration data could also be useful in
+					other scenarios. Modularizing these tasks as tools and then calling them from a controller
+					makes a lot of sense. Remember, the controller doesn’t necessarily have to be a
+					script. It could be you running the commands in a PowerShell session. Using a script
+					saves typing and ensures consistency.
+
+-------------------------------------- finished here ---- 19.6.25r ---- str. 49 -> 51 ----
+
 				6.5.2 Provisioning new users
 				6.5.3 Setting file permissions
 				6.5.4 Helping the help desk
