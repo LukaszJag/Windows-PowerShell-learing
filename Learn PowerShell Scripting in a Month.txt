@@ -2795,12 +2795,142 @@ Notes to:
 					script. It could be you running the commands in a PowerShell session. Using a script
 					saves typing and ensures consistency.
 
--------------------------------------- finished here ---- 19.6.25r ---- str. 49 -> 51 ----
-
 				6.5.2 Provisioning new users
+
+					This is our classic tools-vs.-controllers example. Think about what goes into provisioning
+					a new user in your organization. You probably have to set up an account, mailboxenable
+					it, set up a home folder somewhere, maybe add the user to something in Share-
+					Point, and so on. Each of those is a discrete task within the process, and each should be
+					a tool. Many of those tools—such as New-ADUser—are provided by Microsoft.
+
+						There’s an opportunity to be clever here too. For example, where do you set up
+					the new home folder? What’s your standard business logic? The answer might be the
+					following: “Well, we look at the existing file servers, and we usually don’t put more
+					than 1,000 users per home folder file server. So, we find a server with fewer than 1,000
+					home folders already and use that one. But if the server we pick has less than 75 GB
+					free, then we leave it alone and pick another one.” That’s a task, and it’s one you could
+					automate. Perhaps you’d create a Select-UserHomeFolderFileServer tool that does all
+					the analysis and returns a list of eligible servers, and then a New-UserHomeFolder
+					tool that uses the first eligible server to create the new user’s home folder on. Those
+					are two discrete tasks and should be two discrete tools.
+
+					Let the verb be your guide:
+
+						One time, we needed to grab a bunch of users from Active Directory. Get-ADUser
+						does that just fine, but we wanted to enrich the user objects with additional data.
+						Specifically, we wanted to add a property that indicated how long it had been since
+						the user account had been used. In some older domains, that requires pinging every
+						domain controller. We also wanted to filter out user accounts that had never been
+						used to log on. So, we started thinking about the name such a tool would have.
+
+						We always start with the PowerShell documentation on Microsoft Learn (http://mng
+						.bz/XqQG), which lists the official, allowed verbs for command names. In this case,
+						the Add verb seemed like it could work. After all, we were adding information to the
+						user objects, and the description for that verb says it means to “[attach] an item
+						to another item.” But adding doesn’t communicate the filtering process we also
+						wanted to do. We struggled with it for a while. What about Process as a verb because
+						we’re really processing these user objects? Nope, that’s not a valid verb. Evaluate,
+						maybe? Nope.
+						
+						That’s when it dawned on us. We were having trouble because our tool was doing two
+						things: it enriched an object by adding information and filtered objects out of the processing
+						queue. The existing Where-Object command already does that filtering—we
+						didn’t need to duplicate that within another tool.
+						
+						Once we stopped trying to force the verbs to work, everything made sense. We
+						needed to create one tool to enrich the user objects, and we also needed to use an
+						existing tool to filter out the ones we wanted. Instead of doing two things in one tool,
+						we did one thing—and we were better off for it. Listening to PowerShell’s verbs and
+						honoring their intent can help you make better toolmaking decisions.
+
 				6.5.3 Setting file permissions
+
+					Here’s a task that may be a bit trickier: “I want to set a file permission on an entire
+					hierarchy of files, but I need to exclude certain file types.” What are the tasks there?
+					This is where it’s sometimes helpful to think about how you’d do this manually. And
+					we mean manually, not using the GUI. Like, if you were Windows itself, how would you
+					do this?
+
+						You start by getting a list of the files. For this, PowerShell has a tool that can recurse
+					through subfolders and even exclude files based on a specification you provide. Then,
+					you need to get their existing permission object or access control list (ACL). Again,
+					PowerShell has a native command to do that. Next, you need to add permission to each
+					ACL. There’s a command for that too. So, your “script” might be a complex one-liner in
+					this case. It would be a controller because all the tools you need to use already exist.
+
+					NOTE:
+
+						This example raises a good point that’s sometimes a hard truth to face:
+						if you don’t know much about how Windows (or whatever you’re managing)
+						works under the hood, you’ll have a hard time automating it in PowerShell.
+						The GUI hides a lot of how Windows works, and PowerShell doesn’t; start using
+						PowerShell a lot, and you’ll quickly realize how much of an expert you are!
+
 				6.5.4 Helping the help desk
+
+					Suppose your help desk consists mainly of entry-level folks with less experience than
+					you. To help them solve common problems and complete common tasks, you create a set
+					of tools for them. They’re not comfortable with command-line tools yet, so you decide to
+					create a GUI for them using WPF or a commercial tool such as PowerShell Studio.
+
+						As we’ve mentioned, a GUI is a form of controller. That means it should have minimal
+					code, that is, zero code beyond what is needed to make the GUI work. Clicking a button
+					in the GUI might run a separate controller script designed to automate a given process;
+					that script might call on multiple tools to accomplish the tasks within that process. This
+					may seem like a lot of layers, but consider these arguments in favor of the approach:
+
+						-> GUIs are hard to write and harder to debug. The less code you have in them, the
+						happier you’ll be.
+
+						-> GUIs are never the only place where a given task is accomplished. They should be a way
+						of triggering the task, but not the place where the task actually “lives.” A GUI that
+						runs a controller script is great because that same script could be run from elsewhere
+						too.
+
+						-> A standalone controller script that calls standalone tools is easier to develop and debug.
+						You can focus on solving one task at a time in your tools, bring them together in
+						the controller script, and then call that from whatever GUI you’ve built.
+
+						-> By separating things into layers, you’ll help your help desk get better at their jobs. As
+						stated by the I in GUI, this is an interface—a means of accessing functionality. A
+						PowerShell console is another such interface—a command-line interface
+						(CLI). Suppose your help desk can summon functionality from either interface.
+						In that case, you’ll be able to slowly move them over to the CLI, which will
+						ultimately offer them more flexibility and control as their experience grows.
+						Building your functionality to be interface-independent is a great idea.
+
 				6.6 Control more
+
+					One last thought on this whole tools-vs.-controllers idea is that you shouldn’t forget all
+					the other tools you have at your disposal. Sure, this is a PowerShell book, so we’ve
+					been looking at PowerShell commands and concepts. But if there’s a non-PowerShell
+					tool—perhaps a Microsoft Windows Resource Kit Tool or a vendor-supplied command-
+					line tool—and it makes sense to use, then use it. There’s no requirement that
+					your controller script can only use PowerShell.
+
+						Imagine that, for compliance purposes, you must create a report for each server in
+					your domain from the MSInfo32.exe command-line tool. What tools might you need to
+					use? Perhaps Get-ADComputer from the Active Directory module can be used to get the
+					computer accounts. You might want to ping the computer first with Test-Connection,
+					and then, if the computer is online, run the MSInfo32 command. Your boss could
+					even ask that you record the server names that aren’t online in a separate text file. In
+					the end, you might not need to create any new tools, but rather a controller script to
+					pull together this collection of PowerShell and non-PowerShell tools. It might look
+					something like this:
+
+					#GetComplianceInfo.ps1
+					Get-ADComputer -filter * | foreach {
+						if (Test-Connection $_.name -quiet) {
+							msinfo32 /computer "\\$($_.name)" /report "c:\work\å $($_.name)-msinfo.txt"
+						}
+					else {
+						$_.name | out-file c:\logs\offline.txt -Append
+						}
+					}
+
+-------------------------------------- finished here ---- 20.6.25r ---- str. 51 -> 54 ----
+
+
 				6.7 Lab
 				Summary
 
