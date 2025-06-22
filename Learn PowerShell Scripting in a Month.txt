@@ -2928,10 +2928,190 @@ Notes to:
 						}
 					}
 
--------------------------------------- finished here ---- 20.6.25r ---- str. 51 -> 54 ----
-
-
 				6.7 Lab
+
+					This chapter should have you thinking about the most important top-level element of
+					scripting: what kind of script to make. Although we haven’t explicitly stated it, often,
+					the first step in scripting doesn’t involve writing any code but rather writing down
+					what you need to accomplish in a very granular fashion. If we did our job in this chapter,
+					you’re starting to think about tools and controllers in the right way—the PowerShell
+					way—and you’re beginning to see how they work together to accomplish business
+					tasks. If you can completely embrace the distinction between the two and respect their
+					individual purposes, then you’ll be set to succeed in PowerShell scripting.
+
+						With that in mind, let’s see how much you understand about what we’ve been trying
+					to explain and demonstrate in this chapter. Break out a pencil and paper, and figure
+					out what tools you’d need to accomplish these business problems. Identify those
+					you might have to create and those that already exist. Finally, draft at least an outline
+					of how you might use them. This doesn’t have to be actual code:
+
+						1 You need to review departmental shares and identify files that haven’t been
+						modified in over a year. Your boss wants an Excel spreadsheet that shows the file
+						path, the size of the file, when it was created and last modified, and the file owner.
+						Here’s a tip: don’t worry about automating Excel. All you need is a CSV file that
+						can be opened and saved in Excel.
+
+						2 You get a list of user accounts to be terminated every week. Your manual process
+						is to disable the user account in Active Directory. Add a comment to the user
+						account indicating the date terminated, add the user account to the Terminated-
+						Users group, and email the removed user’s manager.
+
+					We aren’t supplying any answers or solutions here because your process is more
+					important than the end result.
+
+				Summary
+
+					This chapter covered the core concepts of tools and controllers in PowerShell scripting.
+					By distinguishing between these two elements, you should now grasp the importance
+					of leveraging tools for specific actions and controllers for orchestrating these
+					tools within a broader context to address business needs effectively. We used various
+					illustrative scenarios, such as user provisioning and file permission settings, to emphasize
+					the modular nature of PowerShell scripting and the value of utilizing existing
+					tools. Furthermore, we discussed using graphical interfaces as controllers to underscore
+					the versatility of PowerShell automation. Ultimately, your takeaway should be
+					the significance of thoughtful planning and granularity in script development to
+					achieve success in PowerShell scripting endeavors, along with the essential understanding
+					of PowerShell’s underlying mechanisms for effective automation.
+
+			7 Scripts and security
+
+				Let’s take a few minutes and talk about security. We covered this in the predecessor
+				book (Learn PowerShell in a Month of Lunches, Fourth Edition, Manning, 2022), but we
+				want to discuss this in depth. From our experiences in the field, the instant kneejerk
+				reaction is that PowerShell should be disabled on every desktop and server on
+				the face of the planet because of how powerful and straightforward it is. Major corporations
+				have a company-wide ban on using PowerShell for this very reason.
+
+					Viruses and malware are becoming increasingly sophisticated and harder and
+				harder to detect. The security engineers for the top companies are good at identifying
+				new attack vectors and helping fix the problems. Still, there are more bad guys
+				out there with so much free time that they are finding vulnerabilities and attack vectors
+				faster than they can be patched or fixed (this is why it’s essential to patch your
+				systems!). The good news is that many bad actors use PowerShell as the attack vector.
+				You’re probably wondering how in the world this is good news. Microsoft and a
+				few trusted community members helped strengthen the security features built into
+				PowerShell. Think of it as an in-depth defense program with multiple layers of
+				security in place. PowerShell isn’t antimalware and isn’t intended to protect you
+				should malware become present in your environment. Understanding PowerShell’s
+				security goals is essential so that you don’t overestimate them.
+
+				7.1 Security is number one
+
+					First things first, PowerShell will do what you tell it to do. I write a script to Get-
+					Process | Stop-Process, it will do just that. No warnings, no confirmation, and no
+					“Are you sure you want to do this?” prompts—it will simply go off and execute the
+					command. That said, there isn’t a way to stop a user from purposely running code
+					they copied and pasted from the internet. That is an HR problem, not a technology
+					problem. But we can put safeguards in place to stop a code’s unintentional/unattended
+					execution, which may or may not be malicious. Microsoft’s primary concern is
+					the accidental or unintentional execution of a PowerShell script.
+
+						But you’ll be creating tools and scripts for yourself and others with the intent of
+					executing (safely) in your organization. To do that, you must know the script security
+					concepts discussed here.
+
+					PowerShell as a malware vector:
+
+						There’s little doubt that some bad actors consider PowerShell a convenient way to
+						introduce malware into your environment. But there’s something massively important
+						you need to remember: anything attackers can do in PowerShell, they can do without
+						PowerShell just as quickly.
+
+						PowerShell is a wrapper around the .NET Framework at its deepest level. If Power-
+						Shell didn’t exist, those underlying things would still exist, and attackers would use
+						them instead. Even if your organization completely locks down PowerShell so it can’t
+						be used, that’s just a false sense of security because all the underlying functionality
+						is still available to an attacker.
+
+						PowerShell’s original goal was to provide an easier way to use things such as the
+						component object model (COM), .NET Framework, and Windows Management Instrumentation
+						(WMI); PowerShell doesn’t add any new functionality to your environment.
+						It just adds new ways of using the same functionality that’s been there all along.
+						Therefore, locking down PowerShell doesn’t lock down anything except a way to use
+						something—the “something” is still there.
+
+						It’s like telling someone your house can’t be accessed because you’ve buried all the
+						door keys. The keys were never the only means of accessing your home. They’re just
+						the most convenient way. Picking a lock, kicking in a door, and breaking a window are
+						still on the table—only, with the keys buried, you’ll have to use those less convenient
+						means too.
+
+						As product team member Lee Holmes famously repeats, “If you’re pwned, you’re
+						pwned.” If you’ve got a bad actor in the environment, you’re already in a bad spot—
+						PowerShell is the least of your concerns. Keeping the bad actors out should be your
+						goal, and limiting what they can get to, should they break in, should be your second
+						goal. From a security perspective, simply locking down the tools they might use is a
+						red herring.
+
+-------------------------------------- finished here ---- 22.6.25r ---- str. 54 -> 57 ----
+
+
+				7.2 Execution policy
+				
+By default, on client OSs, PowerShell won’t run any PowerShell script files, no matter
+who you are or what permissions you have. These files have a .ps1, .psm1, .pssc, or
+.ps1xml extension. A machine-wide execution policy controls this behavior. Technically,
+there are some fine-grained exceptions, but those don’t matter for our purposes. Policies
+only need to be set once, and the effect is immediate. To discover your current setting,
+run Get-ExecutionPolicy. You should see one of the values listed in table 7.1.
+
+
+-----------------------------
+Table 7.1 Execution policies
+-----------------------------
+
+
+Remember, you only need to allow script execution where you intend to run scripts,
+which should be your desktop or a centralized management server. You should be
+able to leave servers at their default settings and only modify your local client settings.
+You might also consider leaving the policy as Restricted on end-user desktops unless
+you need them running scripts.
+
+TRY IT NOW:
+
+	What is your execution policy set to? Run the command Get-
+	ExecutionPolicy to find out.
+
+It’s recommended that you set the execution policy via Group Policy. This will ensure
+that each machine in your environment gets the correct execution policy you and
+your company have decided to use. Read the about_execution_policies help topic for
+more details on these policies.
+
+
+
+What about servers?:
+
+	By default, PowerShell disallows script execution on client computers. Those are the
+	ones most typically operated by less technically sophisticated users surfing the web
+	and accessing email.
+
+	Servers, however, are different animals. Users shouldn’t have interactive access to
+	them (except Remote Desktop servers, which are more of a multiclient computer than
+	a server in this sense). Even administrators shouldn’t be interactively logging on to
+	servers (that’s right, we said what we said). Stop deploying servers with the Servers
+	with Desktop Experience option, and please start using the Server Core option! Therefore,
+	on a server OS, modern versions of PowerShell default to allow script execution
+	often because of the server’s configuration tools, such as Server Manager or Windows
+	Admin Center—PowerShell is required for them to do their job.
+
+	This gets back to PowerShell’s security goal: to slow down an unintentional script execution
+	by an uninformed user. Uninformed and unintentional shouldn’t be happening
+	on a server; if they are, you have what we refer to as a “human resources problem.”
+
+
+So, what do we use? For obvious reasons, Microsoft won’t tell you exactly which setting
+to use in your environment. But you and the rest of your team must sit down and discuss
+the best route to go. Microsoft made specific default settings for a reason, so
+maybe that is where you should start.
+
+
+
+				7.2.1 Execution scope
+				7.2.2 Getting your policies
+				7.2.3 Setting an execution policy
+				7.3 PowerShell isn’t the default application
+				7.4 Running scripts
+				7.5 Recommendations
 				Summary
 
 
