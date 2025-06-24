@@ -3043,71 +3043,144 @@ Notes to:
 						goal. From a security perspective, simply locking down the tools they might use is a
 						red herring.
 
--------------------------------------- finished here ---- 22.6.25r ---- str. 54 -> 57 ----
-
-
 				7.2 Execution policy
 				
-By default, on client OSs, PowerShell won’t run any PowerShell script files, no matter
-who you are or what permissions you have. These files have a .ps1, .psm1, .pssc, or
-.ps1xml extension. A machine-wide execution policy controls this behavior. Technically,
-there are some fine-grained exceptions, but those don’t matter for our purposes. Policies
-only need to be set once, and the effect is immediate. To discover your current setting,
-run Get-ExecutionPolicy. You should see one of the values listed in table 7.1.
+					By default, on client OSs, PowerShell won’t run any PowerShell script files, no matter
+					who you are or what permissions you have. These files have a .ps1, .psm1, .pssc, or
+					.ps1xml extension. A machine-wide execution policy controls this behavior. Technically,
+					there are some fine-grained exceptions, but those don’t matter for our purposes. Policies
+					only need to be set once, and the effect is immediate. To discover your current setting,
+					run Get-ExecutionPolicy. You should see one of the values listed in table 7.1.
 
 
------------------------------
-Table 7.1 Execution policies
------------------------------
+					-----------------------------
+					Table 7.1 Execution policies
+					-----------------------------
 
 
-Remember, you only need to allow script execution where you intend to run scripts,
-which should be your desktop or a centralized management server. You should be
-able to leave servers at their default settings and only modify your local client settings.
-You might also consider leaving the policy as Restricted on end-user desktops unless
-you need them running scripts.
+					Remember, you only need to allow script execution where you intend to run scripts,
+					which should be your desktop or a centralized management server. You should be
+					able to leave servers at their default settings and only modify your local client settings.
+					You might also consider leaving the policy as Restricted on end-user desktops unless
+					you need them running scripts.
 
-TRY IT NOW:
+					TRY IT NOW:
 
-	What is your execution policy set to? Run the command Get-
-	ExecutionPolicy to find out.
+						What is your execution policy set to? Run the command Get-
+						ExecutionPolicy to find out.
 
-It’s recommended that you set the execution policy via Group Policy. This will ensure
-that each machine in your environment gets the correct execution policy you and
-your company have decided to use. Read the about_execution_policies help topic for
-more details on these policies.
-
-
-
-What about servers?:
-
-	By default, PowerShell disallows script execution on client computers. Those are the
-	ones most typically operated by less technically sophisticated users surfing the web
-	and accessing email.
-
-	Servers, however, are different animals. Users shouldn’t have interactive access to
-	them (except Remote Desktop servers, which are more of a multiclient computer than
-	a server in this sense). Even administrators shouldn’t be interactively logging on to
-	servers (that’s right, we said what we said). Stop deploying servers with the Servers
-	with Desktop Experience option, and please start using the Server Core option! Therefore,
-	on a server OS, modern versions of PowerShell default to allow script execution
-	often because of the server’s configuration tools, such as Server Manager or Windows
-	Admin Center—PowerShell is required for them to do their job.
-
-	This gets back to PowerShell’s security goal: to slow down an unintentional script execution
-	by an uninformed user. Uninformed and unintentional shouldn’t be happening
-	on a server; if they are, you have what we refer to as a “human resources problem.”
+					It’s recommended that you set the execution policy via Group Policy. This will ensure
+					that each machine in your environment gets the correct execution policy you and
+					your company have decided to use. Read the about_execution_policies help topic for
+					more details on these policies.
 
 
-So, what do we use? For obvious reasons, Microsoft won’t tell you exactly which setting
-to use in your environment. But you and the rest of your team must sit down and discuss
-the best route to go. Microsoft made specific default settings for a reason, so
-maybe that is where you should start.
+
+					What about servers?:
+
+						By default, PowerShell disallows script execution on client computers. Those are the
+						ones most typically operated by less technically sophisticated users surfing the web
+						and accessing email.
+
+						Servers, however, are different animals. Users shouldn’t have interactive access to
+						them (except Remote Desktop servers, which are more of a multiclient computer than
+						a server in this sense). Even administrators shouldn’t be interactively logging on to
+						servers (that’s right, we said what we said). Stop deploying servers with the Servers
+						with Desktop Experience option, and please start using the Server Core option! Therefore,
+						on a server OS, modern versions of PowerShell default to allow script execution
+						often because of the server’s configuration tools, such as Server Manager or Windows
+						Admin Center—PowerShell is required for them to do their job.
+
+						This gets back to PowerShell’s security goal: to slow down an unintentional script execution
+						by an uninformed user. Uninformed and unintentional shouldn’t be happening
+						on a server; if they are, you have what we refer to as a “human resources problem.”
 
 
+					So, what do we use? For obvious reasons, Microsoft won’t tell you exactly which setting
+					to use in your environment. But you and the rest of your team must sit down and discuss
+					the best route to go. Microsoft made specific default settings for a reason, so
+					maybe that is where you should start.
 
 				7.2.1 Execution scope
+
+					PowerShell’s execution policy can be set at one of three scope levels, in this order of
+					precedence:
+
+						-> LocalMachine—Applies to the entire machine and is stored in the configuration
+						JSON file at C:\Program Files\PowerShell\7\PowerShell.config.json.
+
+						-> CurrentUser—Applies only to the current user and is stored in the current user
+						configuration JSON file in your Documents folder (\Documents\PowerShell),
+						assuming it isn’t undefined.
+
+						-> Process—Controls the current session and is stored in the system variable
+						$env:PSExecutionPolicyPreference. This setting will go away once the Power-
+						Shell session is closed.
+
+					The setting remains effective for as long as your PowerShell session is open. You can
+					set this by specifying an execution policy switch when you run PWSH.exe. This
+					demonstrates how easy it is for an informed, intentional user to get around the execution
+					policy—no matter what you do elsewhere, someone can run the shell with Bypass
+					if they want to.
+
+						These policies are applied in the order we listed them, even if a more restrictive
+					policy is set lower. For example, scripts will still be executed if you’ve set the current
+					user policy as RemoteSigned, but the machine policy is Restricted. From a practical
+					point of view, setting a machine policy should be sufficient for most organizations. We
+					feel the other settings are for special-use cases and exceptions.
+
+					NOTE 
+
+						Before you get yourself worked up, if someone or something can make
+						an unauthorized execution policy change, you’re already in trouble. If it’s
+						some breach, the intruder can already run other arbitrary code outside of
+						PowerShell, and changing your execution policy is the least of your concerns.
+
+					If nothing else, this order of application demonstrates that PowerShell’s execution
+					policy was never intended to be a security boundary. We think of the execution policy
+					more like the little hinged plastic shield covering the Big Red Button that launches
+					the nuclear missiles. The execution policy, like that shield, is meant to get in the way
+					of some idiot who leans their elbow in the wrong place at the wrong time. It’s not
+					intended to stop someone from taking deliberate action, nor is it designed to stop an
+					intruder who breaks into the missile silo with bad intentions. The intruder can flip
+					back the cover as quickly as an authorized user, meaning the cover isn’t a security
+					mechanism. The security mechanisms would be card-keyed doors and armed guards,
+					not the little button cover.
+
 				7.2.2 Getting your policies
+
+					To see your current execution policy settings, use Get-ExecutionPolicy:
+
+					PS C:\> Get-ExecutionPolicy
+					Restricted
+
+					The cmdlet will return the effective policy based on your scope settings. In other
+					words, it will return the policy that the current shell instance will obey, regardless of
+					where that setting came from. You can also get the settings for all scopes like this:
+
+					PS C:\> Get-ExecutionPolicy -List
+
+					        Scope ExecutionPolicy
+					        ----- ---------------
+					MachinePolicy       Undefined
+					   UserPolicy       Undefined
+					      Process       Undefined
+					  CurrentUser       Undefined
+					 LocalMachine    	Restricted
+
+					The policy scopes would be set via Group Policy, which we’re not using. In addition, it’s
+					worth noting that this list isn’t in order of application—the order of this list isn’t meaningful.
+					In this situation, the Restricted policy will apply, which we can verify:
+
+					PS C:\> C:\work\test.ps1
+					C:\work\test.ps1 : File C:\work\test.ps1 cannot be loaded because running
+					scripts is disabled on this system. For more information, see
+					about_Execution_Policies at https:/go.microsoft.com/fwlink/?LinkID=135170.
+
+					Naturally, we need to make a change if we want our scripts to run.
+
+-------------------------------------- finished here ---- 24.6.25r ---- str. 57 -> 60 ----
+
 				7.2.3 Setting an execution policy
 				7.3 PowerShell isn’t the default application
 				7.4 Running scripts
