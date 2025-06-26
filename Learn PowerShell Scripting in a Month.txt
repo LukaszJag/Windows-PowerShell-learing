@@ -3179,12 +3179,196 @@ Notes to:
 
 					Naturally, we need to make a change if we want our scripts to run.
 
--------------------------------------- finished here ---- 24.6.25r ---- str. 57 -> 60 ----
-
 				7.2.3 Setting an execution policy
+
+					The cmdlet to modify the policy is Set-ExecutionPolicy. You need to specify a policy
+					setting and, optionally, a scope. The default is the local machine. To run this command,
+					you must have permission to modify the relevant scope. In other words, if
+					you’re trying to alter the local machine setting, you need to run the shell with the As
+					Administrator option because the local machine setting is stored in the machine configuration
+					JSON file located in Program Files, which only administrators can write to.
+					Note that you can’t change either of the Group Policy–managed settings this way; you
+					need to—obviously—use Group Policy for that. You also can’t change the process
+					scope’s execution policy; that must be established when you run PowerShell, not once
+					it’s already running and you’re inside it:
+
+					PS C:\> Set-ExecutionPolicy -ExecutionPolicy RemoteSigned
+					Execution Policy Change
+					The Execution Policy helps protect you from scripts that you do not trust.
+					Changing the Execution Policy might expose you to the security risks
+					described in the about_Execution_Policies help topic at
+					https:/go.microsoft.com/fwlink/?LinkID=135170. Do you want to change the
+					Execution Policy?
+					[Y] Yes [A] Yes to All [N] No [L] No to All [S] Suspend [?] Help
+					(default is "N"):
+
+					Answer Y at the prompt to make the change. The change is immediate. Note that a
+					normal user can change the execution policy for themselves or the process; that’s why
+					none of this is considered a security boundary.
+
 				7.3 PowerShell isn’t the default application
+
+					Remember, these settings prevent PowerShell scripts from accidental or unintentional
+					execution. So, what happens when Missy clicks the attachment in her email to check
+					the shipping status of her Amazon order? If it’s a PowerShell script, it won’t execute
+					automatically. By default, the associated application for a .ps1 file is in Notepad, not
+					PowerShell. When Missy clicks because she can’t help herself, the script will be displayed
+					in Notepad. Sure, you can change this association, and some scripting editors
+					will associate themselves with .ps1 and the other filename extensions for script editing.
+					This also applies to any PowerShell file in Windows Explorer: double-clicking will
+					open the file in Notepad.
+
+						It’s possible to create an Execute association with these filename extensions (as
+					opposed to an Edit association). Doing so would make the files execute when doubleclicked.
+					We think this is an awful idea, by the way.
+
 				7.4 Running scripts
+
+					Finally, assuming you’re configured to run scripts, you must provide the path to the
+					script file, even if you’re in the same directory. For example, suppose we have a test
+					script in the current directory that we try to run:
+
+					PS C:\work> test
+					test: The term 'test' is not recognized as the name of a cmdlet, function,
+					script file, or operable program. Check the spelling of the name, or if a
+					the path was included; verify that the path is correct and try again.
+
+					Nope. This is intended to prevent command hijacking, where someone or something
+					puts a malicious script in the folder that uses a common command name such as dir.
+					You need to tell PowerShell you intend to run a script:
+
+					PS C:\work> .\test
+					Handles NPM(K) 		PM(K) 		WS(K) 		CPU(s) 		Id 		SI 	ProcessName
+					------- ------ 		----- 		----- 		------ 		-- 		-- 	-----------
+					2517 	276 		1146832 	1082780 	2,365.03 	1328 	1 	dwm
+					0 		0 			1884 		748852 		115.84 		5408 	0 	Memory Compress…
+					1538 	208 		992756 		353264 		4,789.05 	8284 	1 	firefox
+					483 	62 			215324 		218868 		169.59 		12232 	1 	slack
+					1999 	111 		202616 		199176 		945.55 		4284	1 	WINWORD
+
+
+					You aren’t required to include the file extension, but it never hurts. That way, there’s
+					no mistaking what script you intend to run. If you use tab completion, PowerShell will
+					add the filename extension anyway.
+
+					You are part of the security system:
+
+						Keep in mind that you are a part of the overall system when it comes to security. “But
+						we have administrators who can’t be trusted to know when a script is safe to run!”
+						Well, that’s again what we call an HR problem—those people shouldn’t be DevOps
+						engineers.
+
+						That’s where command hijacking comes into play. It was a real problem in MS-DOS
+						back in the day due to how it prioritized things. If you ran Dir, it would first look for
+						batch files with that name, then executables, and then internal commands—or something
+						like that. It was possible, in other words, to drop in an executable or batch with
+						the same name as an internal command and trick people into running the executable
+						or batch instead of the command.
+
+						With PowerShell, the trick is more obvious. Dir is almost always(a) going to run Get-
+						ChildItem, whereas ./Dir would run Dir.ps1 from the current directory. But you
+						have to know the difference. The security “protection” doesn’t work if you don’t know
+						the difference or if you ignore it. You can still be tricked if you’re not vigilant because
+						you are integral to what makes the security work.
+
+						----------------------------------
+						(a) It’s possible to make Dir run something other than Get-ChildItem. It’s even easy. Just redefine
+						the alias to run another command, or load an alternate command named Get-ChildItem. It’d
+						be incredibly easy, for example, for a piece of malware to inject this into your PowerShell profile
+						script, which is, after all, a plain-text document located in your personal Documents folder that you
+						obviously have full rights to. It runs every time you open the shell, and you’d never know anything had
+						gone wrong. That’s one argument for using the AllSigned execution policy—injecting stuff into
+						your profile would break the signature on it, causing an error when you opened the shell. Provided
+						your code-signing certificate wasn’t installed locally (which would be deeply inconvenient), or you
+						password-protected it (better idea), the injection couldn’t re-sign the script.
+
 				7.5 Recommendations
+
+					What do we typically recommend when it comes to execution policy? You may be
+					surprised:
+
+						-> We suggest using AllSigned in cases where certificates will be used to control
+						script releases. This isn’t a security thing so much as a procedural thing; your
+						company decides that the signature in the script will certify the script as being
+						ready for production. This also helps clamp down on profile-script injection,
+						which we described in the sidebar in the previous section. AllSigned can also
+						be helpful on client computers where you need scripts to run (otherwise, stick
+						with Restricted) and where you want to impose limitations on which scripts
+						your users can run. Remember that a user running a script still can’t do anything
+						they don’t have permission to do and that a script isn’t the only way malware
+						can take advantage of your users. This isn’t a security thing—it’s a minor
+						hurdle to stop someone from accidentally doing something they might regret.
+
+						-> We tend to use RemoteSigned in most cases. It’s a good balance between inconvenience
+						and protection against accidental stupidity. Scripts downloaded through
+						a Microsoft application such as Internet Explorer, Edge, or Outlook will be
+						marked as remote by the application, meaning PowerShell won’t run them without
+						prompting the user. Of course, this isn’t a security feature—it’s just an extra
+						hurdle. We all know that when confronted with an “Are you sure?” prompt,
+						almost all users reflexively answer Yes, so this isn’t intended to stop anyone or
+						make them think twice. At most, it makes them think 1.1 times.
+
+						-> We don’t see that much practical difference between RemoteSigned and
+						Unrestricted, except that most scripts accessed via a universal naming convention
+						(UNC) will prompt under RemoteSigned and not under Unrestricted.
+
+						-> We suggest Bypass when you’re not using AllSigned for one of the reasons
+						we’ve stated here and when you don’t want the sometimes false sense of security
+						that RemoteSigned and Unrestricted can present. Using Bypass says, “Hey, I
+						know this execution policy isn’t a security layer per se; I’m confident enough in
+						my other security measures, such as strict access control, that I don’t even want
+						to use this because I’m afraid some people might perceive it to be a security layer,
+						and I want to remove that option from their minds.”
+
+					Here’s why that last bullet is important: many so-called information security “professionals”
+					won’t take the time to understand PowerShell’s execution policy. Here’s their
+					thought process:
+
+						1 In college, we learned that scripts were terrible for security.
+
+						2 The execution policy lets me shut down scripting.
+
+						3 Malware might not need scripting, but “defense in depth” means I shut down as
+						much as possible.
+
+						4 Therefore, we’ll use Restricted for our execution policy.
+
+					This thought process misses the idea that any malware author can bypass the Restricted
+					execution policy with two brain cells rubbed together. We challenge these “professionals”
+					by asking, “Okay, how would you protect the environment if we forced you to set
+					the execution policy to Bypass?” Their answers range from outright proper—“Make
+					sure our firewalls are multilayered and that our antimalware defenses are updated and
+					multilayered”—to the outrageous—“Unplug all the power cords and run for the hills!”
+					Take the execution policy off the table, so to speak, as a security layer (because it isn’t
+					one), and start thinking about actual security policies.
+
 				Summary
+
+					The settings surrounding script execution in PowerShell are intended to be as restrictive
+					as possible out of the box. Any changes you make will only relax these settings.
+					You should consider other typical Windows best practices such as least-use privilege,
+					email filtering, and good file security. You’ll want to use PowerShell scripts—that’s why
+					you’re reading this book. Your job is to make doing so as safe and secure as possible.
+					Hopefully, we’ve now given you some guidance in that direction. Your action plan for
+					this chapter is to figure out how you’ll apply these ideas in your organization.
+
+-------------------------------------- finished here ---- 26.6.25r ---- str. 60 -> 65 ----
+
+		Part 2
+
+			8 Always design first
+
+				8.1 Tools do one thing
+				8.2 Tools are testable
+				8.3 Tools are flexible
+				8.4 Tools look native
+				8.5 For example
+				8.6 Your turn
+				8.6.1 Start here
+				8.6.2 Your task
+				8.6.3 Our take
+				Summary
+
+
 
 
