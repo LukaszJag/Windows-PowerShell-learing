@@ -3352,14 +3352,150 @@ Notes to:
 					Hopefully, we’ve now given you some guidance in that direction. Your action plan for
 					this chapter is to figure out how you’ll apply these ideas in your organization.
 
--------------------------------------- finished here ---- 26.6.25r ---- str. 60 -> 65 ----
-
 		Part 2
+
+			Welcome to our scripting journey’s dynamic and hands-on segment—
+			Building a PowerShell Script. In this part, we seamlessly transition from foundational
+			concepts to practical implementation, guiding you through the step-bystep
+			process of crafting robust PowerShell scripts. From immersing yourself in
+			the importance of design in chapter 8 to starting your scripting journey by minimizing
+			bugs and errors in chapter 9, subsequent chapters 10 to 16 propel you to
+			new heights in script development. You’ll progress to constructing basic functions
+			and script modules, dive deeper into advanced functions, and explore the
+			power of objects as script output. Then, you’ll achieve proficiency in using various
+			streams for input and output, master the art of documentation through
+			comments, and navigate the challenges of errors while gaining insights into
+			dealing with them effectively. Concluding this part is chapter 16, where you fill
+			out a manifest, understanding its significance in ensuring your scripts are welldefined
+			and ready for deployment. As you progress through these chapters, you’ll
+			build practical scripting skills and gain a deeper understanding of the strategic
+			thinking behind effective PowerShell script development. So, roll up your sleeves
+			and dive into the code, and let’s build powerful PowerShell scripts together!
 
 			8 Always design first
 
+				Most of our scripts start as a simple one-line command to do a thing, such as creating
+				a new user. The script will read from a CSV, make the new users, and fill in all
+				the information you received from HR. You save the script in your C: drive somewhere
+				and move on to the next fire.
+
+					Does this sound familiar? There are two types of scripters and toolmakers in the
+				world: those who plan and those who shoot from the hip. Our goal by the end of
+				the book (hopefully even this chapter) is to make a tool designer. Look at it from
+				the process in reverse. What is the desired outcome, and how do I get there? Then,
+				fill in the blanks from there.
+
+					In this chapter, we’ll lay out some of the core PowerShell tool design principles
+				to help you stay on the path of “Toolmaking Righteousness.” To be clear, we’re
+				building on what we laid out in part 1 of this book. Now, we’re ready to provide
+				some more concrete examples.
+
 				8.1 Tools do one thing
+
+					If you’ve ever heard James, Don, or Jeff talk about toolmaking or scripting, you’ve
+					heard each of us get on our soapbox and yell from the top of the rafters that a
+					script should perform a single task. It doesn’t create the Active Directory user
+					(AD user) and an M365 mailbox—that is two tasks and should thus be separated.
+					This has been the design of PowerShell since the beginning. Look at all the commands
+					that ship with PowerShell natively; they do one thing. Let’s look at Get-
+					Service, it doesn’t stop or start them. It retrieves information about the service(
+					s) and returns the data to you. If you want to stop the service, use a different
+					Stop-Service command.
+
+
+						This concept is one we see newcomers violate the most. For example, we’ll see folks
+					build a command with a -ComputerName parameter for accepting a remote machine
+					name and a -FilePath parameter so they can alternately read computer names from
+					a file. From PowerShell’s perspective and ours, that’s dead wrong because it means
+					the tool is doing two things instead of just one. A correct design to follow the paradigm
+					would be to stick with the -ComputerName parameter and let it accept strings
+					(computer names) from the pipeline. You could also feed it names from a file using a
+					-ComputerName (Get-Content servers.txt) parenthetical construct, or you could
+					define the -ComputerName parameter to accept input by value:
+
+					Get-Content servers.txt | Get-ServerInfo
+
+					The Get-Content command exists for the sole purpose of getting data from a file, so
+					why should you create something that does that? Spend time on the important things,
+					and stop reinventing the wheel. The good folks at Microsoft spent a lot of time producing
+					meaningful PowerShell commands.
+
+						Let’s explore that antipattern for a moment. Here’s an example of using a completely
+					fake command (meaning, don’t try this at home) in two different ways:
+
+					# Specify three computer names
+					Get-CompanyStuff –ComputerName ONE,TWO,THREE
+					# Specify a file containing computer names
+					Get-CompanyStuff –FilePath ./names.txt
+
+					That approach overcomplicates the tool, making it harder to write, harder to debug,
+					harder to test, and harder to maintain. We’d go with this approach to provide the
+					same effect in a simpler tool:
+
+					# Specify three computer names
+					Get-CompanyStuff –ComputerName ONE,TWO,THREE
+					# Specify a file containing computer names
+					Get-CompanyStuff –ComputerName (Get-Content ./names.txt)
+					# Or if you were smart in making the tool...
+					Get-Content ./names.txt | Get-CompanyStuff
+
+					Those patterns do a much better job of mimicking how PowerShell’s core commands
+					work. But let’s explore one more antipattern: “But I have the computer names in a
+					specially formatted file that only I know how to read.” Folks will convince themselves
+					that this is okay:
+					# Specify three computer names
+					Get-CompanyStuff –ComputerName ONE,TWO,THREE
+					# Specify a file containing computer names
+					Get-CompanyStuff –FilePath ./names.dat
+
+					TIP:
+
+						Did you know that PowerShell can’t read a .DAT file natively? This was
+						introduced in PowerShell 6.
+
 				8.2 Tools are testable
+
+					Another thing to bear in mind is that—if you’re trying to make tools like a real pro—
+					you’ll want to create automated unit tests for your tools. We’ll get into how that’s done
+					in chapter 20. There is a huge debate in the PowerShell community regarding testing.
+					Some community members say you should write your test first and then write the code
+					after the fact. This ensures that you’re working toward your result. The other half says
+					that you should get your code working correctly first, and then write your tests to
+					ensure it keeps working correctly once you add new functionality.
+
+						We can’t tell you which method is correct because it’s a personal preference you
+					must decide on. But from a design perspective, you want to make sure you’re designing
+					tools are, in fact, testable. Again, one way to do that is to focus on tightly scoped
+					tools that do just one thing. The fewer pieces of functionality a tool introduces, the
+					fewer things and permutations you’ll have to test. The fewer logic branches within
+					your code, the easier it will be to thoroughly test your code using automated unit tests.
+
+						For example, let’s say you’re tasked with creating a new process for onboarding
+					new employees. You could create a monolithic 100+ line script that will read the CSV
+					from HR, create a login name that fits your company standards, check AD to see if
+					that name already exists, create the user in AD with all the information you received
+					from HR, create the user’s mailbox in Microsoft 365, add the user to SharePoint
+					online groups, and so on. You can see where this is going. Now, here’s the bad news:
+					this is the exact thing we’re talking about. This script does way too many things and
+					needs to be broken out into four different scripts, as shown in figure 8.1.
+
+
+					---------------------------------------------------------
+					Figure 8.1 Breaking out a script into multiple parts
+					---------------------------------------------------------
+
+
+					You also want to avoid building functionality into your tools that will be difficult to
+					test. For example, you might decide to implement some error logging in a tool. That’s
+					great—but if that logging is going to a SQL Server database or a SIM tool, it will be
+					trickier to test and make sure the logging is working as desired. Logging to a file
+					might be easier because a file would be more accessible to check. Easier still would be
+					to write a separate tool that handles logging. You could then test that tool independently
+					and use it in your other tools. This gets back to the idea of having each tool
+					do one thing, and one thing only, as a good design pattern.
+
+-------------------------------------- finished here ---- 27.6.25r ---- str. 65 -> 70 ----
+
 				8.3 Tools are flexible
 				8.4 Tools look native
 				8.5 For example
