@@ -3494,10 +3494,46 @@ Notes to:
 					and use it in your other tools. This gets back to the idea of having each tool
 					do one thing, and one thing only, as a good design pattern.
 
--------------------------------------- finished here ---- 27.6.25r ---- str. 65 -> 70 ----
-
 				8.3 Tools are flexible
+
+You want to design tools that can be used in various scenarios. This often means wiring
+up parameters to accept pipeline input. For example, suppose you write a tool
+named Set-MachineStatus that changes some settings on a computer. You might
+specify a -ComputerName parameter to accept computer names. Will it accept one
+computer name or many? Where will those computer names come from? Always
+assume there will be more than one computer name, if you can, and don’t worry
+about where they come from. From a design perspective, you want to enable a variety
+of approaches.
+
+	It can help to sit down and write some examples of using the command that you
+intend to work. These can become help-file examples later (covered in chapter 14), but
+in the design stage, they can help ensure you’re designing to allow all of them. For
+example, you might want to be able to support these usage patterns:
+
+Get-Content names.txt | Set-MachineStatus
+Get-ADComputer -filter * | Select -Expand Name | Set-MachineStatus
+Get-ADComputer -filter * | Set-MachineStatus
+Set-MachineStatus -ComputerName (Get-Content names.txt)
+
+That third example will require some careful design because you’re not going to be able
+to pipe an AD computer object to the same -ComputerName parameter that also accepts
+a String object from Get-Content! You may have identified a need for two parameter
+sets, perhaps one using -ComputerName <string[]> and another using -InputObject
+<ADComputer>, to accommodate both scenarios. Creating two parameter sets will make
+the coding and the automated unit testing a bit harder—so you’ll need to decide
+whether the tradeoff is worth it. Will that third example be used so frequently that it
+justifies the extra coding and test development, or will it be a rare enough scenario to
+exclude it and instead rely on a similar second example?
+
+	The point is that every design decision you make will affect your tool’s code, its
+unit tests, and so on. It’s worth thinking about those decisions up front, which is why
+it’s called the design phase!
+
+
+
 				8.4 Tools look native
+
+
 				8.5 For example
 				8.6 Your turn
 				8.6.1 Start here
