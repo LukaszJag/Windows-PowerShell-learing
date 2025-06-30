@@ -3496,45 +3496,278 @@ Notes to:
 
 				8.3 Tools are flexible
 
-You want to design tools that can be used in various scenarios. This often means wiring
-up parameters to accept pipeline input. For example, suppose you write a tool
-named Set-MachineStatus that changes some settings on a computer. You might
-specify a -ComputerName parameter to accept computer names. Will it accept one
-computer name or many? Where will those computer names come from? Always
-assume there will be more than one computer name, if you can, and don’t worry
-about where they come from. From a design perspective, you want to enable a variety
-of approaches.
+					You want to design tools that can be used in various scenarios. This often means wiring
+					up parameters to accept pipeline input. For example, suppose you write a tool
+					named Set-MachineStatus that changes some settings on a computer. You might
+					specify a -ComputerName parameter to accept computer names. Will it accept one
+					computer name or many? Where will those computer names come from? Always
+					assume there will be more than one computer name, if you can, and don’t worry
+					about where they come from. From a design perspective, you want to enable a variety
+					of approaches.
 
-	It can help to sit down and write some examples of using the command that you
-intend to work. These can become help-file examples later (covered in chapter 14), but
-in the design stage, they can help ensure you’re designing to allow all of them. For
-example, you might want to be able to support these usage patterns:
+						It can help to sit down and write some examples of using the command that you
+					intend to work. These can become help-file examples later (covered in chapter 14), but
+					in the design stage, they can help ensure you’re designing to allow all of them. For
+					example, you might want to be able to support these usage patterns:
 
-Get-Content names.txt | Set-MachineStatus
-Get-ADComputer -filter * | Select -Expand Name | Set-MachineStatus
-Get-ADComputer -filter * | Set-MachineStatus
-Set-MachineStatus -ComputerName (Get-Content names.txt)
+					Get-Content names.txt | Set-MachineStatus
+					Get-ADComputer -filter * | Select -Expand Name | Set-MachineStatus
+					Get-ADComputer -filter * | Set-MachineStatus
+					Set-MachineStatus -ComputerName (Get-Content names.txt)
 
-That third example will require some careful design because you’re not going to be able
-to pipe an AD computer object to the same -ComputerName parameter that also accepts
-a String object from Get-Content! You may have identified a need for two parameter
-sets, perhaps one using -ComputerName <string[]> and another using -InputObject
-<ADComputer>, to accommodate both scenarios. Creating two parameter sets will make
-the coding and the automated unit testing a bit harder—so you’ll need to decide
-whether the tradeoff is worth it. Will that third example be used so frequently that it
-justifies the extra coding and test development, or will it be a rare enough scenario to
-exclude it and instead rely on a similar second example?
+					That third example will require some careful design because you’re not going to be able
+					to pipe an AD computer object to the same -ComputerName parameter that also accepts
+					a String object from Get-Content! You may have identified a need for two parameter
+					sets, perhaps one using -ComputerName <string[]> and another using -InputObject
+					<ADComputer>, to accommodate both scenarios. Creating two parameter sets will make
+					the coding and the automated unit testing a bit harder—so you’ll need to decide
+					whether the tradeoff is worth it. Will that third example be used so frequently that it
+					justifies the extra coding and test development, or will it be a rare enough scenario to
+					exclude it and instead rely on a similar second example?
 
-	The point is that every design decision you make will affect your tool’s code, its
-unit tests, and so on. It’s worth thinking about those decisions up front, which is why
-it’s called the design phase!
-
-
+						The point is that every design decision you make will affect your tool’s code, its
+					unit tests, and so on. It’s worth thinking about those decisions up front, which is why
+					it’s called the design phase!
 
 				8.4 Tools look native
 
+					Finally, be careful with tool and parameter names. We went over this in part 1, but it’s
+					worth repeating because we see people get “creative” all the time. Tools should always
+					adopt the standard PowerShell verb-noun pattern and should only use the most appropriate
+					verb from the list returned by Get-Verb. Microsoft also publishes that list on
+					Microsoft Learn (http://mng.bz/A8rE); the online list includes incorrect variations
+					and explanations that you can use to check yourself. Don’t beat yourself up too hard
+					over fine distinctions between approved verbs, such as the difference between Get and
+					Read. If you check out that website, you’ll realize that Get-Content should probably
+					be Read-Content; it’s likely a distinction Microsoft came up with after Get-Content was
+					already in the wild.
+
+						We also recommend that you get in the habit of using a short prefix on your command’s
+					noun. For example, if you work for Globomantics, Inc., you might design commands
+					named Get-GloboSystemStatus rather than just Get-SystemStatus. The prefix
+					helps prevent your command name from conflicting with those written by others
+					and will make it easier to discover and identify commands and tools created for your
+					organization.
+
+					NOTE:
+
+						One reason we went on about native patterns in part 1 of this book is
+						that they’re so important. Don’t ever forget that the existing commands, particularly
+						the core ones authored by the PowerShell team at Microsoft, represent
+						their vision for how PowerShell works. Break with that vision at your peril!
+
+					Parameter names should also follow native PowerShell patterns. Whenever you need a
+					parameter, look at a bunch of native PowerShell commands to see what parameter
+					name they use for similar purposes. For example, if you needed to accept computer
+					names, you’d use -ComputerName (notice it’s singular!) and not some variation like
+					“MachineName”. If you need a filename, that’s usually -FilePath or -Path on most
+					native commands.
+
+					The verb quandary:
+
+						One area where you can get a bit wound up is in choosing the correct verb for your
+						command name. Honestly, Microsoft probably has too many verbs to choose from.
+						Although we’re sure someone in the company had a clear idea of their differences,
+						that hasn’t always been communicated well to the PowerShell public. For example, if
+						you’re writing a command that will retrieve information from a SQL Server database,
+						is the command name Get-MyWhatever-Data or Read-My-WhateverData? The company
+						offers guidance, stating, “The Get verb is used to retrieve a resource, such as
+						a file. The Read verb is used to get information from a source, such as a file.” This
+						implies Get would be used to get a file, meaning an object representing the file itself,
+						whereas Read would be used to retrieve the file's contents. Although Get-Content is
+						a thing, Microsoft didn’t even take its own advice.
+
+						Our advice? Do what seems most consistent with whatever’s already in PowerShell.
+						If you’re truly stuck, post a question in the forums at PowerShell.Org to get a little
+						feedback from experienced pros.
+
+-------------------------------------- finished here ---- 30.6.25r ---- str. 70 -> 71 ----
 
 				8.5 For example
+
+Before you can even start making design decisions, you must look at the business
+requirements. Then, try to translate those business requirements to usage examples so
+it’s more apparent to you and your team how a tool might be used. If other stakeholders
+are involved—such as the people who might consume this tool once it’s finished
+(i.e., help desk)—you can get them to sign off on this functional specification so that
+we can go into the design phase with clear, mutual expectations for the new tool. In
+addition, try to capture problem statements that this new tool is meant to solve because
+those sometimes offer a clearer business perspective than a specification that someone
+else may have written. Let’s consider an example now.
+	
+	Business Problem: We have a lot of different computers deployed in our company,
+which have other hardware vendors, different versions of Windows, different configurations,
+and so on. When users call the help desk, it’s often difficult for the technicians
+to figure out what kind of computer they’re dealing with. Users aren’t always
+aware of details such as model numbers, OS versions, installed RAM, and so on. We
+have a configuration management system the help desk can check, but it isn’t always
+up to date or accurate. We likely want a tool that the help desk can use to quickly
+query a computer, if it’s online, and get some essential information about its OS and
+hardware configuration. In some cases, we have downtime and can query that information
+from multiple computers and double-check the accuracy of the configuration
+management system. The help desk can update that database if it needs updating.
+
+Be careful of context.:
+
+	When you start designing tools, making business-level problem statements is fine.
+	That’s a large part of what the design is for, after all! Statements like, “When users
+	call the help desk, it’s often difficult for the technicians to figure out what kind of computer
+	they’re dealing with,” are fantastic.
+	
+	Stating desired outcomes, such as when we wrote, “We’d like a tool that the help
+	desk can use to query a computer quickly,” is also fine—it defines a business need.
+	But not every business statement must be something you try to solve with a single
+	tool or command. You may need a suite of tools, which could be packaged as a module
+	. . . but we’re getting ahead of ourselves.
+	
+	We’ve discussed the need for tools to be as detached as possible from a particular
+	context. Yet, our business statement has provided a very clear context: “We want
+	technicians to query things.” That context leads to certain assumptions, like, “The
+	output needs to be human-readable,” and, maybe, “Our technicians aren’t that experienced,
+	so a GUI will be needed for them to operate this thing.” This is good background
+	information, but it doesn’t mean you’ll solve it all with a single tool.
+	
+	Our complete business statement implies creating a tool to retrieve data and perhaps
+	a controller script to provide the help desk with an input/output interface. The
+	tool doesn’t need to worry about how the technician uses it or what the technician
+	will see; the controller can worry about those context-specific things and use the tool
+	under the hood to get the data.
+	
+	Never lose track of the tool/controller design pattern. Get used to reading business
+	statements that will ultimately need tools and controllers, and understand which elements
+	of a business solution will be best solved by each type of script.
+
+Taking the last part of the previous sidebar to heart would lead us to more detailed
+questions, asking for specifics about what the tool needs to query. Suppose the answer
+came back as follows:
+
+	->  Computer hostname
+
+	->  Manufacturer
+
+	->  Model
+
+	->  OS version and build number
+
+	->  Service pack version, if any
+
+	->  Installed RAM
+
+	->  Processor type
+
+	->  Processor socket count
+
+	->  Total core count
+
+	->  Free space on the system drive (usually C:, but not always)
+
+That’s fine—we know we can get all that information somehow. We know we’re going
+to write a tool called Get-MachineInfo, and it will probably have at least a -Computer-
+Name parameter that accepts one or more computer names as strings. Thinking ahead,
+we might also start making notes for an Update-OrgCMDatabase command, which
+could consume the output of Get-MachineInfo and automatically update the organization’s
+configuration management database. Nobody asked for that, but it’s implied
+in the business problem statements, and we can see them asking for it once we deliver
+the first tool—“Hey, because the tool gets all the data, is there any way we can have it
+just push that into the CM database?” We’ll keep that in mind as we design the first
+tool—we want to ensure that the tool is outputting something that could be easily consumed
+by another command sometime in the future.
+
+	We’ll assume that some computers won’t respond to the query, so we’ll design a
+way to deal with that situation. We’ll also assume that we have some old versions of
+Windows out there, so we’ll make sure the tool is designed to work with as old a version
+of Windows as possible, as well as the latest and greatest.
+
+	Our design usage examples might be pretty simple:
+
+Get-MachineInfo -ComputerName CLIENT
+Get-MachineInfo -ComputerName CLIENTA,CLIENTB
+Get-MachineInfo -ComputerName (Get-Content names.txt)
+Get-MachineInfo -ComputerName (Get-ADComputer -id CLIENTA |
+Select -Expand name)
+Get-Content names.txt | Get-MachineInfo
+Get-ADComputer -id CLIENTA | Select -Expand name | Get-MachineInfo
+
+The second chunk of examples will all require the same design elements, whereas
+the last chunk of examples will all be made possible by another set of design elements.
+That’s no problem. The output of these should be pretty deterministic. Given
+a specific set of inputs, we should get the same output, which will make this a fairly
+straightforward design for which to write unit tests. Our command is only doing one
+thing with very few parameters, which gives us a good feeling about the design’s
+tight scope.
+
+The beauty of usage examples in design:
+
+	Stating usage examples as part of your tool design is a wonderful idea. For one thing,
+	it helps you ensure you’re not bleeding from tool design into controller design. If your
+	usage examples start to take up 10 sheets of paper and look complicated, then you
+	know you’re probably not scoping your tool’s functionality tightly enough, and you
+	might be looking at several instruments instead of just one.
+
+	Usage examples can also become part of your eventual help file. There’s a school
+	of thought that you should start tool design by writing the help file. The help file can
+	then exist as a functional specification, which you code to. Similarly, writing usage
+	examples can help support test-driven development (TDD), in which you write automated
+	tests first to sort of specify how your tool should work, and then you write
+	the code.
+
+Writing usage examples first can also help you avoid bad design decisions. If you’re
+struggling to write all the examples you need, and you still keep coming up with an
+overly long or overly complicated list, then you know you’re on the wrong track
+entirely. It might be worth sitting down with a colleague to try and refactor the whole
+project to keep it simpler.
+
+	We’d return that set of examples to the team and ask what they think. Almost
+invariably, doing so will generate questions:
+
+	-> How will we know if a machine fails?
+
+	-> Will the tool keep going?
+
+	-> Will the tool log that information anywhere?
+
+Okay—we need to evolve the design a bit. We know that we need to keep going in the
+event of a failure and give the user the option to log failures to, perhaps, a text file:
+
+Get-MachineInfo -ComputerName ONE,TWO,BUCKLE,SHOE `
+" -LogFailuresToPath errorlog.txt
+
+Provided the team is happy with a text file as the error log, we can include that in the
+design. If they wanted something more complicated—the option to log to a database
+or an event log—then we’d design a separate logging tool to do all of that. For the
+sake of argument, though, let’s say they’re okay with the text file. At this stage, we
+don’t figure out how we’ll do all that; right now, we’re just designing the thing.
+	
+	Let’s say that the team is satisfied with these additions and that we have our desired
+usage examples locked down. We can now get into the coding. But before we do, why
+don’t you take a stab at your design exercise?
+
+Designing sets of commands:
+
+The foregoing discussion is great when you’re writing a command to do something
+self-contained, such as retrieving management information from multiple computers.
+There’s a slightly different discussion, however, when you start writing sets of commands
+to help manage a large system.
+
+For example, suppose you want to write a set of commands to help manage a customer
+information-tracking application. What commands might you need to write?
+
+Start by inventorying the nouns in the system. What are the things that the system
+works with? Users? Customers? Orders? Items in an order? Addresses? Write down
+that list somewhere.
+
+Next, look at each noun, and decide what the system can do with it. For users, what
+tasks does the system offer? Creating new ones? Removing them? Modifying existing
+ones? Listing them all? Those give you your verbs—New, Remove, Set, and Get,
+in this case, yielding commands such as New-SystemUser, Remove-SystemUser,
+Set-SystemUser, and Get-SystemUser (assuming System is a useful prefix for your
+organization).
+
+This little inventory exercise helps ensure you’re not missing any key functionality.
+Having the command list doesn’t automatically mean you’re going to write all those
+commands, but it gives you a checklist to prioritize and work against.
+
+
 				8.6 Your turn
 				8.6.1 Start here
 				8.6.2 Your task
