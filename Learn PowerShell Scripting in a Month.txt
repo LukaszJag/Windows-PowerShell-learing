@@ -141,63 +141,73 @@ Notes to:
 				Summary
 
 			10 Building a basic function and script module
-			10.1 Starting with a basic function
-			10.1.1 Designing the input parameters
-			10.1.2 Writing the code
-			10.1.3 Designing the output
-			10.2 Creating a script module
-			10.3 Prereq check
-			10.4 Running the command
-			10.5 Your turn
-			10.5.1 Start here
-			10.5.2 Your task
-			10.5.3 Our take
-			Summary
+
+				10.1 Starting with a basic function
+				10.1.1 Designing the input parameters
+				10.1.2 Writing the code
+				10.1.3 Designing the output
+				10.2 Creating a script module
+				10.3 Prereq check
+				10.4 Running the command
+				10.5 Your turn
+				10.5.1 Start here
+				10.5.2 Your task
+				10.5.3 Our take
+				Summary
+
 			11 Getting started with advanced functions
-			11.1 About CmdletBinding and common parameters
-			11.1.1 Accepting pipeline input
-			11.1.2 Mandatory-ness
-			11.1.3 Parameter validation
-			11.1.4 Parameter aliases
-			11.1.5 Supporting –Confirm and –WhatIf
-			11.2 Your turn
-			11.2.1 Start here
-			11.2.2 Your task
-			11.2.3 Our take
-			Summary
+
+				11.1 About CmdletBinding and common parameters
+				11.1.1 Accepting pipeline input
+				11.1.2 Mandatory-ness
+				11.1.3 Parameter validation
+				11.1.4 Parameter aliases
+				11.1.5 Supporting –Confirm and –WhatIf
+				11.2 Your turn
+				11.2.1 Start here
+				11.2.2 Your task
+				11.2.3 Our take
+				Summary
+
 			12 Objects: The best kind of output
-			12.1 Assembling the information
-			12.2 Constructing and emitting output
-			12.3 A quick test
-			12.4 An object alternative
-			12.5 Enriching objects
-			12.6 Your turn
-			12.6.1 Start here
-			12.6.2 Your task
-			12.6.3 Our take
-			Summary
+
+				12.1 Assembling the information
+				12.2 Constructing and emitting output
+				12.3 A quick test
+				12.4 An object alternative
+				12.5 Enriching objects
+				12.6 Your turn
+				12.6.1 Start here
+				12.6.2 Your task
+				12.6.3 Our take
+				Summary
+
 			13 Using all the streams
-			13.1 Knowing the seven output streams
-			13.2 Adding verbose and warning output
-			13.3 Doing more with -Verbose
-			13.4 Information output
-			13.4.1 A detailed Information stream example
-			13.5 Your turn
-			13.5.1 Start here
-			13.5.2 Your task
-			13.5.3 Our take
-			Summary
+
+				13.1 Knowing the seven output streams
+				13.2 Adding verbose and warning output
+				13.3 Doing more with -Verbose
+				13.4 Information output
+				13.4.1 A detailed Information stream example
+				13.5 Your turn
+				13.5.1 Start here
+				13.5.2 Your task
+				13.5.3 Our take
+				Summary
+
 			14 Simple help: Making a comment
-			14.1 Where to put your help
-			14.2 Getting started
-			14.3 Going further with comment-based help
-			14.4 Broken help
-			14.5 Beyond comments
-			14.6 Your turn
-			14.6.1 Start here
-			14.6.2 Your task
-			14.6.3 Our take
-			Summary
+
+				14.1 Where to put your help
+				14.2 Getting started
+				14.3 Going further with comment-based help
+				14.4 Broken help
+				14.5 Beyond comments
+				14.6 Your turn
+				14.6.1 Start here
+				14.6.2 Your task
+				14.6.3 Our take
+				Summary
+
 			15 Errors and how to deal with them
 			15.1 Understanding errors and exceptions
 			15.2 Bad handling
@@ -3773,14 +3783,142 @@ Notes to:
 					We’ll provide all the business requirements in a single statement so you don’t
 					have to “go back to the team” and gather more information.
 
--------------------------------------- finished here ---- 2.7.25r ---- str. 71 -> 75 ----
-
-
 				8.6.1 Start here
+
+					Your team has asked you to design a PowerShell tool that will help them automate a
+					repetitive, boring task. They’re all skilled in using PowerShell, so they need a command
+					or set of commands that will help automate this task.
+
+						You’ve been lazy about changing service logon passwords. Many have been
+					switched over to group Managed Service Accounts (gMSA), so you don’t need to, but
+					you have a lot of services—many of which run on multiple computers in a cluster—
+					that haven’t had a password change in years. The native Set-Service command
+					doesn’t do it. You’d like a tool to let you change the logon user account and the password
+					for a single service on one or more machines simultaneously. If any device fails,
+					you must know how to handle it manually. Displaying onscreen and logging into a text
+					file is okay.
+
+						This needs to run on a variety of Windows Server versions. You don’t usually need to
+					script this, so the password can be provided as a parameter in clear text on the command
+					line as a parameter. You’d like the command to output something no matter what
+					happens—such as the name of each computer and whether it succeeded, the service it
+					was changing, and the logon account it’s now using (whether that was changed or
+					not). You’ll usually want that output onscreen, in a simple HTML report, or in a CSV
+					file you can load into Microsoft Excel.
+
 				8.6.2 Your task
+
+					You should design the tool to meet the team’s business requirements. You’re not writing
+					any code at this point. When creating a new tool, you must consider who will use
+					it, how they might use it, and their expectations. And, the user might be you! The end
+					result of your design will be a list of command usage examples (like those we’ve shown
+					you), which should illustrate how the tool will solve each of the team’s business needs.
+					Including existing PowerShell commands in your examples is fine if those commands
+					play a role in meeting the requirements.
+
+					TRY IT NOW:
+
+						Stop reading here, and complete the task before resuming.
+
 				8.6.3 Our take
+
+					We’ll design the command name as Set-TMServiceLogon. The TM stands for toolmaking
+					because we don’t have a specific company or organizational name. We’ll design
+					the following use cases:
+
+					Set-TMServiceLogon -ServiceName LOBApp
+									   -NewPassword "P@ssw0rd"
+									   -ComputerName SERVER1,SERVER2
+									   -ErrorLogFilePath failed.txt
+									   -Verbose
+
+					We intend that -Verbose will generate onscreen warnings about failures and -Error-
+					LogFilePath will write failed computer names to a file. Notice that to make this specification
+					easier to read, we’ve put each parameter on its line. The command won’t
+					execute exactly like that, but that’s fine—clarity is the idea at this point:
+
+					Set-TMServiceLogon -ServiceName OurService
+									   -NewPassword "P@ssw0rd"
+									   -NewUser "COMPANY\User"
+									   -ComputerName SERVER1,SERVER2
+
+					This example illustrates that -ErrorLogFilePath and -Verbose are optional, as is
+					-NewUser; if a new user isn’t specified, we’ll leave that property alone. We also want to
+					illustrate some of our flexible execution options:
+
+					Get-Content servers.txt |
+						Set-TMServiceLogon -ServiceName TheService -NewPassword "P@ssw0rd"
+
+					This illustrates our ability to accept computer names from the pipeline.
+
+						Finally, we’ll illustrate two more things with the following:
+
+					Import-CSV tochange.csv | Set-TMServiceLogon | ConvertTo-HTML
+
+					First, this shows we can accept an imported CSV file, assuming it has columns named
+					ServiceName, NewPassword, ComputerName, and, optionally, NewUser. Second, our
+					output is consumable by standard PowerShell commands such as ConvertTo-HTML,
+					implying that Format- and Export- commands will also work.
+
+					Big designs don’t mean big coding:
+
+					We usually create initial designs that are all-encompassing. That doesn’t mean we
+					immediately start implementing the entire design. In software, there’s a difference
+					between vision and execution.
+
+					We’re just talking about PowerShell commands, so there’s perhaps no need to go all
+					philosophical on you, but this is an important point. You may not want to implement
+					error logging in your command right now, and that’s fine. That doesn’t mean you can’t
+					plan for it to someday exist. Planning—in other words, having a vision for your code—
+					means you can take that into account as you write the code you do need right away.
+
+					If you have no plans to log failed computers right now, but you know you will someday,
+					you can implement a code structure that’ll be easier to add logging to in the future.
+					Your execution today, in other words, doesn’t have to be the entire vision. You can
+					create your vision now and then execute it in increments as you have time and need.
+
 				Summary
 
+					We dived into the fundamental principles of PowerShell tool design, emphasizing the
+					importance of meticulous planning and adherence to best practices. This chapter
+					emphasized the significance of tools performing singular tasks, avoiding the trap of
+					multifunctional scripts that complicate coding, debugging, testing, and maintenance.
+					Through detailed examples and discussions, we elucidated the essence of testability,
+					flexibility, and native appearance in tool design, urging scripters to anticipate diverse
+					scenarios and streamline their scripts accordingly. By articulating business requirements
+					into clear usage examples, we equipped you with a structured approach to design, laying
+					a solid foundation for effective PowerShell script development.
+
+			9 Avoiding bugs: Start with a command
+
+				Before ever firing a script editor, we start in the basic PowerShell command-line
+				window. This is your lowest common denominator for testing, and it’s a perfect way
+				to ensure the commands your tool will run are correct. It’s way easier to debug or
+				troubleshoot a single command from an interactive console than debugging an
+				entire script. By “a single command,” we mean a PowerShell expression—a single
+				thing that we can manually type into the console to see if we’ve got the correct syntax.
+				You’ll start to notice a theme from here on out. Start small (with a single command),
+				get that working, and start building from there. Don’t try to write your
+				entire script all at once. This will make it almost impossible to debug.
+
+				This is by design:
+
+					One of the cool parts about PowerShell is that you can open a console, run commands,
+					and get immediate results (good or bad). Traditionally, programmers have
+					had to write code as best they could, compile it, and possibly even code up a test
+					harness so that they could test their code. Take advantage of PowerShell’s immediacy
+					to reduce your overall workload!
+
+-------------------------------------- finished here ---- 4.7.25r ---- str. 75 -> 78 ----
 
 
-
+				9.1 What you need to run
+				9.2 Breaking it down, and running it right
+				9.3 Running commands and digging deeper
+				9.4 Process matters
+				9.5 Know what you need
+				9.6 Your turn
+				9.6.1 Start here
+				9.6.2 Your task
+				9.6.3 Our take
+				Summary
