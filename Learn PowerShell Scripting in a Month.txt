@@ -3909,11 +3909,169 @@ Notes to:
 					harness so that they could test their code. Take advantage of PowerShell’s immediacy
 					to reduce your overall workload!
 
--------------------------------------- finished here ---- 4.7.25r ---- str. 75 -> 78 ----
-
-
 				9.1 What you need to run
+
+					If you’ve already read the previous chapter, then you know that in the example scenario,
+					you’ve been asked to develop a tool that will query the following information:
+
+						-> Computer hostname
+						-> Manufacturer
+						-> Model
+						-> OS version and build number
+						-> Service pack version, if any
+						-> Installed RAM
+						-> Processor type
+						-> Processor socket count
+						-> Total core count
+						-> Free space on the system drive (usually C:, but not always)
+
+					It would be best if you planned on using a Common Information Model (CIM)
+					because Windows Management Instrumentation (WMI) was deprecated in Windows
+					PowerShell. You’ll also need to log information to a text file as well. You’ll need to do
+					more regarding the tool itself, but these are the basic units of functionality you need
+					to figure out.
+
+						At this point, we’re in the design phase. The goal in this chapter, then, is to identify
+					the moving parts of your script. Yeah, the script will involve some logic and stuff,
+					which will control what commands are eventually executed, but we’re not to that
+					point yet. First, you want to figure out which commands to run, how to run them, and
+					whether you’ve got the right syntax.
+
+						Speaking of goals, let’s be specific about what you need to figure out:
+
+						-> What command or commands will you need to run?
+						-> What classes of data will you need to query?
+						-> What modifications will you need to make to try both protocols?
+						-> How do you log errors to a text file?
+
+
+
+
+					The discovery process:
+
+						We won’t go through the whole process of how to find what command to run because
+						about a quarter of Learn PowerShell in a Month of Lunches, Fourth Edition (Manning,
+						2022) is devoted to that process, and we assume you’ve read that or have equivalent
+						education or experience.
+
+						But it’s super important that you get good at the command-discovery process. If every
+						toolmaking project you undertake has to start with a three-week Google-based investigation
+						just to figure out what commands you’ll need to make your tool work, you’ll
+						be inefficient and frustrated. Frankly, you need some more basic PowerShell experience
+						before diving into toolmaking.
+
+						It’s equally vital that you get comfortable experimenting at the command line. Read
+						examples from the help files, and try things. In classes and at conference presentations,
+						people always ask, “What if I try an IP address instead of a computer name?”
+						Well, you’re sitting in front of the computer—try it. See what happens. Playing around
+						is how we learn half of what we know (“messing around” covered the other half), so
+						get used to experimenting and don’t worry about trashing your desktop. Spin up a test
+						virtual machine (VM) with Windows 11 or Windows Server 2022, and go to town.
+
+					Sure, there’s a lot that can go wrong here. That’s part of the process. You might get the
+					wrong command to start with. You might even use the wrong command, and that’s
+					okay as well. Once you find the correct command, you might make wrong assumptions
+					about the results it creates—and those flawed assumptions will create bugs further
+					down the line. The command might work fine locally but not against a remote
+					computer—and you need to figure that out before you do anything else. The command
+					might work against some versions of Windows but not others, and you need to
+					solve that problem too. These are all things to get out of the way before you open a
+					script editor. There would be far fewer bugs in the world if people just tested stuff
+					thoroughly in an interactive console before they started coding.
+
+					NOTE:
+
+						Most .NET Framework developers like PowerShell because it lets them
+						interactively play with .NET. They don’t have to write a huge program, compile
+						it, and run it to see whether they’ve got the right idea for their code—
+						they can try it quickly in PowerShell, validate their assumptions, and code
+						with confidence. It’s the same thing for PowerShell scripters—test it in the
+						console, get it working in every way it will need to work, and then start scripting.
+						Don’t worry—we’ll go into more depth on debugging your script with
+						Visual Studio Code (VS Code) later in this book.
+
+
+-------------------------------------- finished here ---- 5.7.25r ---- str. 78 -> 80 ----
+
+
 				9.2 Breaking it down, and running it right
+
+If you don’t already have the PowerShell console open, go ahead and do that (either
+with Windows Terminal or PowerShell console). Notice we didn’t say VS Code. Let’s
+take a good, concrete example. Suppose we hop into the PowerShell console and
+run this:
+
+Get-CimInstance -ClassName Win32_ComputerSystem
+
+TRY IT NOW:
+
+	By the way, feel free to follow along and try these commands.
+	Nothing in this chapter will break anything, and it’s a good experience.
+
+Did it work? Have we successfully tested our command the way our script will use it?
+No, we haven’t! That’s because our script will need to run this command against remote
+computers, but we’ve only run it against the local computer here. It’s not the same
+thing at all, and running against a remote computer brings in a lot more complexity.
+
+	Here’s a better test in the console because it’s closer to what our script will probably
+need to run (assuming SRV2 is a legitimate server name in our environment that
+we have admin access to, of course, or substitute your computer name):
+
+Get-CimInstance -ClassName Win32_ComputerSystem -ComputerName SRV2
+
+The point is to identify the moving parts of your script and make sure you’re thinking
+about how your script will run them so that you can test them from the console exactly
+the same way. We should run this against a few computers with different versions of
+Windows too. (It pains me to say this, but I know a few of you are still running Windows
+XP for whatever business reasons you may have. It’ll fail if you’re still using those dinosaurs,
+and now’s the time to discover that fact.)
+
+TIP:
+
+	We can’t tell you how many times we’ve helped people in the forums at
+	PowerShell.org who’ve started up a script editor and begun typing. We invariably
+	end up asking them to run some command “from the console” so that
+	they can more clearly see what they’re doing wrong. You’ll save a ton of time
+	if you don’t get ahead of yourself!
+
+
+The importance of a test environment:
+
+	It would be best if you had a safe place to play.
+
+	Discovering how to use PowerShell commands invariably involves experimentation,
+	and your organization’s production network is likely not the best place for that to happen.
+	That’s why virtualization is so fantastic—using a product like VMware Workstation,
+	VMware Fusion, VirtualBox, Parallels, Hyper-V, Azure Virtual Desktop, and so on,
+	you can run multiple computers on a single machine and have your own test lab. You
+	can also set up test labs (with permission) on your organization’s virtual infrastructure,
+	use cloud-based environments such as Microsoft Azure or Amazon Web Services
+	(AWS), and so on.
+
+	We sometimes run into frustrated individuals trying to learn this stuff independently
+	who can’t afford an Azure or AWS subscription. They don’t have an organization’s
+	resources to rely on, and perhaps their home computer doesn’t have the juice to run
+	two or three VMs. Unfortunately, that’s kind of the price of admission. PowerShell and
+	toolmaking comprise a business-class set of technologies that require businessclass
+	resources. It can be challenging to learn on your own, but there isn’t always a
+	super-inexpensive way to experiment with these kinds of tasks.
+
+	Once you have some decent hardware with 8–16 GB of RAM and good disk space, if
+	it at least runs Windows 10 or Windows Server 2016, you can use the AutomatedLab
+	project from https://AutomatedLab.org to make it easy to spin up preconfigured test
+	environments.
+
+There’s more to it than just running commands and hoping you don’t get any errors.
+You need to look at the results of those commands. Are you hoping the previous command
+returns a version number for Windows? Well—you should run the command
+and see what happens. Because many commands have a prettified default onscreen
+display, we always recommend piping the results to fl * (Format-List *) so that you
+can see the full, unadulterated output right in front of you. Which properties will
+you use? What do they contain? Do you know what those contents mean? Do they
+differ from computer to computer in any way that will affect the script you’re planning
+to write?
+
+
 				9.3 Running commands and digging deeper
 				9.4 Process matters
 				9.5 Know what you need
