@@ -4133,11 +4133,67 @@ Notes to:
 					code into your script, and you’re on your way. Then, move on to the next part of your
 					script. PowerShell is immediate. Please take advantage of it.
 
--------------------------------------- finished here ---- 6.7.25r ---- str. 80 -> 83 ----
-
 				9.5 Know what you need
+
+					We’ve developed a little saying that isn’t reassuring, but it’s a hard truth you can’t
+					avoid: “PowerShell is easy. Windows is hard.” The point is that many of us—thanks to
+					years of being insulated from the operating system by a GUI—don’t know what Windows
+					is doing under the hood. Do you know the difference between a partition, a disk,
+					a logical disk, and a disk volume? The OS knows, but it doesn’t always surface those
+					distinctions in its GUI. If you don’t know the difference, then working from Power-
+					Shell—a lower-level form of control than the GUI—will be hard.
+
+						This comes up all the time in the forums on PowerShell.org. Someone will ask for
+					help with a block of code, and they’ll paste in what amounts to a C# program because
+					they’re using PowerShell to access a bunch of raw .NET Framework stuff. In that case,
+					PowerShell isn’t the question—it’s all the esoteric .NET things. Or someone will ask
+					something like, “Where can I find a list of events from USB device insertions?” That’s
+					a spot-on question. It’s not a PowerShell question, but it highlights what is difficult:
+					dealing with the underlying operating system.
+
+						This is why the discover/test/code process is so vital. First, you’ve got to figure out
+					what to do and then how to do it, and the interactive PowerShell console is the place
+					for that once you know what to do and how you can assemble what you’ve done into a
+					script using your script editor.
+
 				9.6 Your turn
+
+					The previous chapter included an exercise for you, and this one picks up where it left
+					off. This is where you’ll get to practice what we’ve preached in this chapter: making
+					sure you know how to accomplish everything your tool will need to do by starting in
+					the PowerShell command-line window. If there’s anything about the tasks you don’t
+					know how to do, figure it out before you leave this chapter.
+
 				9.6.1 Start here
+
+					Remember that you’ve designed a tool that will change service logon names and passwords.
+					You won’t be able to use Set-Service for this (it doesn’t offer the ability to
+					change those things); you’ll need to use CIM.
+
+-------------------------------------- finished here ---- 7.7.25r ---- str. 83 -> 84 ----
+
 				9.6.2 Your task
+
+Your main task is to discover the CIM class that will let you change a service’s logon
+name and password. A search engine is probably the best way to start looking for this,
+and we’ll give you one hint: the class name starts with Win32_.
+
+	You also need to make sure you can use this class to accomplish the task. You’ll
+need to invoke something in CIM. Here’s a tip: when experimenting with services, we
+usually play with the Background Intelligent Transfer Service (BITS) or the Print
+Spooler. Messing with it won’t crash Windows, which is great. But if you’re working on
+a non-lab computer, remember that BITS is what makes Windows Update and some
+other essential things work. After you’ve finished playing with BITS, reset it so it’s logging
+on as LocalSystem with no password set.
+
+DO IT NOW:
+
+	Stop reading here, and complete the task before resuming.
+
+
+
 				9.6.3 Our take
+
+
+
 				Summary
