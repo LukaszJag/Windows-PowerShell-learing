@@ -1,0 +1,31 @@
+Task:
+	9.6.2 Your task
+		Your main task is to discover the CIM class that will let you change a service’s logon
+		name and password. A search engine is probably the best way to start looking for this,
+		and we’ll give you one hint: the class name starts with Win32_.
+		
+			You also need to make sure you can use this class to accomplish the task. You’ll
+		need to invoke something in CIM. Here’s a tip: when experimenting with services, we
+		usually play with the Background Intelligent Transfer Service (BITS) or the Print
+		Spooler. Messing with it won’t crash Windows, which is great. But if you’re working on
+		a non-lab computer, remember that BITS is what makes Windows Update and some
+		other essential things work. After you’ve finished playing with BITS, reset it so it’s logging
+		on as LocalSystem with no password set.
+
+		DO IT NOW Stop reading here, and complete the task before resuming.
+
+
+PowerShell guide to Get-CimInstance & Get-WmiObject -> [Website]:
+	https://www.pdq.com/blog/powershell-guide-get-ciminstance-and-get-wmiobject/
+
+
+Change password for user
+
+
+
+
+Change user login/name:
+
+
+
+

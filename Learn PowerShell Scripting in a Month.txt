@@ -4170,7 +4170,8 @@ Notes to:
 					You won’t be able to use Set-Service for this (it doesn’t offer the ability to
 					change those things); you’ll need to use CIM.
 
--------------------------------------- finished here ---- 7.7.25r ---- str. 83 -> 84 ----
+
+-------------------------------------- finished here ---- 9.7.25r ---- str. 84 -> 84 ----
 
 				9.6.2 Your task
 
