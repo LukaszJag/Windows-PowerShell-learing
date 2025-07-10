@@ -27,5 +27,17 @@ Change password for user
 Change user login/name:
 
 
+10/7/25:
 
+	-> change color of powershell background in vm(win10)
 
+	-> add copule of user to vm(win10) without password:
+		New-LocalUser -Name 'UserTest-1' -Description 'Test user number 1. Setup to exercise' -NoPassword
+
+	-> start searching how make users with password:
+		--> secure string is required to this action
+			----> https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.security/convertto-securestring?view=powershell-7.5
+			----> create user with password:
+					https://www.pdq.com/powershell/new-localuser/
+
+	-> start searching for:
