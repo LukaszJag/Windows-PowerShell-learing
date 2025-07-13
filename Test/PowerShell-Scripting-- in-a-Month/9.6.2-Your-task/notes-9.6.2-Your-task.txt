@@ -41,3 +41,11 @@ Change user login/name:
 					https://www.pdq.com/powershell/new-localuser/
 
 	-> start searching for:
+
+13/7/25:
+
+
+	Get-cimInstance -Class Win32_Account | select name
+
+
+
