@@ -48,4 +48,94 @@ Change user login/name:
 	Get-cimInstance -Class Win32_Account | select name
 
 
+23/7/25:
+
+	$class = Get-CimClass -ClassName Win32_Environment
+	    New-CimInstance -CimClass $class -Property @{Name="testvar";VariableValue="testvalue";UserName="Contoso\User1"}
+
+
+	$class = Get-CimClass -ClassName Win32_Account
+	    New-CimInstance -CimClass $class -Property @{Name="testvar";VariableValue="testvalue";UserName="Contoso\User1"}
+
+
+	PS C:\Users\lukas> Get-CimInstance -classname Win32_Account | get-member -membertype Properties
+
+
+	   TypeName: Microsoft.Management.Infrastructure.CimInstance#root/cimv2/Win32_UserAccount
+
+	Name               MemberType Definition
+	----               ---------- ----------
+	AccountType        Property   uint32 AccountType {get;}
+	Caption            Property   string Caption {get;}
+	Description        Property   string Description {get;}
+	Disabled           Property   bool Disabled {get;set;}
+	Domain             Property   string Domain {get;}
+	FullName           Property   string FullName {get;set;}
+	InstallDate        Property   CimInstance#DateTime InstallDate {get;}
+	LocalAccount       Property   bool LocalAccount {get;set;}
+	Lockout            Property   bool Lockout {get;set;}
+	Name               Property   string Name {get;}
+	PasswordChangeable Property   bool PasswordChangeable {get;set;}
+	PasswordExpires    Property   bool PasswordExpires {get;set;}
+	PasswordRequired   Property   bool PasswordRequired {get;set;}
+	PSComputerName     Property   string PSComputerName {get;}
+	SID                Property   string SID {get;}
+	SIDType            Property   byte SIDType {get;}
+	Status             Property   string Status {get;}
+
+
+	   TypeName: Microsoft.Management.Infrastructure.CimInstance#root/cimv2/Win32_SystemAccount
+
+	Name           MemberType Definition
+	----           ---------- ----------
+	Caption        Property   string Caption {get;}
+	Description    Property   string Description {get;}
+	Domain         Property   string Domain {get;}
+	InstallDate    Property   CimInstance#DateTime InstallDate {get;}
+	LocalAccount   Property   bool LocalAccount {get;set;}
+	Name           Property   string Name {get;}
+	PSComputerName Property   string PSComputerName {get;}
+	SID            Property   string SID {get;}
+	SIDType        Property   byte SIDType {get;}
+	Status         Property   string Status {get;}
+
+
+	   TypeName: Microsoft.Management.Infrastructure.CimInstance#root/cimv2/Win32_Group
+
+	Name           MemberType Definition
+	----           ---------- ----------
+	Caption        Property   string Caption {get;}
+	Description    Property   string Description {get;}
+	Domain         Property   string Domain {get;}
+	InstallDate    Property   CimInstance#DateTime InstallDate {get;}
+	LocalAccount   Property   bool LocalAccount {get;set;}
+	Name           Property   string Name {get;}
+	PSComputerName Property   string PSComputerName {get;}
+	SID            Property   string SID {get;}
+	SIDType        Property   byte SIDType {get;}
+	Status         Property   string Status {get;}
+
+
+
+
+	Name
+	----
+	AccountType
+	Caption
+	Description
+	Disabled
+	Domain
+	FullName
+	InstallDate
+	LocalAccount
+	Lockout
+	Name
+	PasswordChangeable
+	PasswordExpires
+	PasswordRequired
+	PSComputerName
+	SID
+	SIDType
+	Status
+
 
