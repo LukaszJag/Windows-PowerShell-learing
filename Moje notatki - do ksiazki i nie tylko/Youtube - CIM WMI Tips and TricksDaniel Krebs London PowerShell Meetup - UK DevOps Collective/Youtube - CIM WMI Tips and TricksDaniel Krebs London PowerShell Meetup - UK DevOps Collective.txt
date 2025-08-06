@@ -1,0 +1,15 @@
+Youtube - CIM WMI Tips and TricksDaniel Krebs London PowerShell Meetup - UK DevOps Collective
+
+Link:
+https://www.youtube.com/watch?v=DrT9rfMf3oE
+
+25'27s
+
+6.8.25:
+	13'47s/25'27s
+
+Notes:
+
+Opening Windows Management Instrumentation Tester - useful for working with Wmi and Cim:
+	>wbemtest
+
