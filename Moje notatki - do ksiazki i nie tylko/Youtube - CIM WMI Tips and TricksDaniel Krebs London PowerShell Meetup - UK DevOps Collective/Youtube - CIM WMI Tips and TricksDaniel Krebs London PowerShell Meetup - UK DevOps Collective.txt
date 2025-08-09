@@ -13,3 +13,5 @@ Notes:
 Opening Windows Management Instrumentation Tester - useful for working with Wmi and Cim:
 	>wbemtest
 
+9.8.25:
+	watched
