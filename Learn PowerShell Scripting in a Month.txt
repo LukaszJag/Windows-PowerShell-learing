@@ -4313,12 +4313,105 @@ Notes to:
 						and that PowerShell’s foundational design has certain expectations for the output’s
 						form and content.
 
--------------------------------------- finished here ---- 13.8.25r ---- str. 84 -> 87 ----
-
-
 				10.1.1 Designing the input parameters
+
+					Looking back through the design, what information will the function need? The
+					usage examples already provide clear guidance about what parameters you’ll have to
+					create, which is one reason you create usage examples as your primary design deliverable.
+					Now, let’s create basic versions of those parameters:
+
+					function Get-MachineInfo {
+					Param(
+					[string[]]$ComputerName,
+					[string]$LogFailuresToPath,
+					[string]$Protocol = "wsman",
+					[switch]$ProtocolFallback
+					)}
+
+					Notice how careful we’re being with the formatting of this code? To conserve space
+					throughout this book, we’re only indenting the code a little within the function and
+					within the Param() block, but you’ll typically indent four spaces (which, in most
+					code editors, is what the Tab key inserts). Don’t get lazy about your code formatting.
+					Lazy formatting is a sign of the devil and an indication of code that probably has
+					bugs—and will be hard to debug.
+
+					TIP: 
+						Formatting is important! VS Code will auto-format your PowerShell document
+						for you. Just type Format Document into the command palette.
+
+					In the Param() block, you declare four parameters. These are simple declarations, and
+					you’ll build on them in upcoming chapters. For now, here are some things to notice:
+
+					-> Data types are enclosed in square brackets. Common data types include [string],
+					[int], and [datetime]. You’ll notice [switch] here, which defines a parameter
+					containing $True if the command is run with the parameter or $False if not.
+
+					-> Parameters become variables inside the function, meaning their names are
+					preceded by a $. And for goodness’ sake, don’t try to create a parameter name
+					with spaces!
+
+					-> In the Param() section, a comma separates each parameter from the next. You
+					don’t have to put them one per line as we’ve done, but when you start building
+					on these, it’ll be a lot easier to read if they’re broken out one per line.
+
+					-> The -ComputerName parameter will accept zero or more values in an array,
+					which is what [string[]] denotes.
+
+					-> The $Protocol variable will contain “Wsman” unless someone explicitly specifies
+					something else. You’re not limiting a user’s choices to “Wsman” or “Dcom,”
+					but you eventually will.
+
 				10.1.2 Writing the code
+				
+					Now let’s insert some basic functional code in Listing 10.1. Again, this won’t complete
+					the tool’s entire mission—you’re just getting started, and we want to walk you through
+					each step. We also encourage you to pay attention to the process and not necessarily
+					the result. All of our samples are intended to be educational, not necessarily the absolute
+					best way to accomplish a task.
+
+					-------------------------------------------------------------------				
+					10.1.2 Writing the code - Listing 10.1 Basic functional code.png
+					-------------------------------------------------------------------
+
+					TIP: 
+						Notice that we tagged a #function comment on the closing bracket of the
+						function. That’s a good habit to get into when you have a closing bracket
+						because it can help remind you which construct the bracket closes. You should
+						also learn the commands for your scripting editor of choice to find matching
+						brackets. If your editor supports code folding, that, too, will be helpful. People
+						run into more than a few bugs due to a missing or misplaced closing bracket.
+
+					The If construct will help prevent problems if someone specifies an illegal protocol
+					for the -Protocol parameter; if they specify “Dcom,” you’ll set up a distributed component
+					object model (DCOM) session. Otherwise, you’ll go with a Web Services Management
+					(WSMan) session if they specify anything else.
+
+						You’re querying only one of the classes that you’ll ultimately need to query; the
+					point is to start, test, and then add more once everything’s working. This is a conservative
+					coding approach; although it adds little development time, it will help you prevent
+					complex bugs from creeping into the code. If you test as you go, you’ll probably
+					have only a couple of lines to debug whenever a bug crops up.
+
 				10.1.3 Designing the output
+				
+					Finally, it would help if you had the command output something, as in the following
+					listing:
+
+					-----------------------------------------------------------------
+					10.1.3 Designing the output - Listing 10.2 Adding output.png
+					-----------------------------------------------------------------
+
+					This isn’t an especially complex output—you’re just grabbing the computer name and the
+					two OS properties you specified in the design. Eventually, this output will become more
+					complex as you add queries to the mix and incorporate their properties into your output.
+					NOTE Again, notice that you’re outputting a data structure—an object—to the
+					pipeline. You haven’t explicitly used Write-Output, but it’s implicitly there
+					because you didn’t assign the results of that expression to a variable, nor did
+					you explicitly pipe your object anyplace else. You piped $os to Select-
+					Object, and the result of that expression will end up in the pipeline.
+
+-------------------------------------- finished here ---- 15.8.25r ---- str. 87 -> 90 ----
+
 				10.2 Creating a script module
 				10.3 Prereq check
 				10.4 Running the command
