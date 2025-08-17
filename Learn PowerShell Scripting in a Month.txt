@@ -4410,11 +4410,135 @@ Notes to:
 					you explicitly pipe your object anyplace else. You piped $os to Select-
 					Object, and the result of that expression will end up in the pipeline.
 
--------------------------------------- finished here ---- 15.8.25r ---- str. 87 -> 90 ----
-
 				10.2 Creating a script module
+
+					The last step will be to save all of this code as a script module. Modules can be saved in a
+					variety of places but the best place is in the default directory for modules. You can find
+					this listed in the PSModulePath environment variable ($env:PSModulePath -split ";").
+					On Windows PowerShell and later, that path, by default, includes C:\Program Files\
+					WindowsPowerShell\Modules, and on PowerShell v7 and later, that path, by default,
+					includes C:\Program Files\PowerShell\7\Modules, so that’s where you’ll create the module,
+					under a subfolder called ScriptingMOL. Specifically, save it as ScriptingMOL.psm1.
+					Notice that the subfolder name and the filename must match for PowerShell to discover the
+					module and load it on demand automatically.
+
+					TIP:
+						Actually, when we’re just playing around, we usually save our module to
+						the path under the Documents folder. That makes it feel personal. We generally
+						reserve the Program Files location for production modules that are ready
+						to go. In this case, we want you to get used to that location existing and being
+						where “real” modules go when you’re finished with them.
+
+					We’ve included our module, such as it is at this point, in the code samples for this book
+					(arranged by chapter and downloadable from http://mng.bz/rjgE). To load the module,
+					you must manually run Import-Module and provide the full path to the .psm1 file on
+					your computer from the extracted zip file. That’s because the code samples include multiple
+					versions of the module, and you aren’t installing the code samples in one of the
+					locations where PowerShell automatically looks for modules. Providing the full path to
+					Import-Module ensures that you’re loading the right version of the module for your purposes.
+					When you’re finished, you should use Remove-Module (or close the console and
+					open a new one) to ensure you’ve cleaned up before loading a subsequent version of the
+					same module. You can also use the -Force parameter with Import-Module to forcibly
+					overwrite existing commands.
+
+					TIP: 
+						Depending on how you download the zip file, its file header may be
+						flagged, indicating that it came from the internet. Again, depending on how
+						you unzip it, the individual files may also be flagged. Many PowerShell execution
+						policies block downloaded files from running. Newer versions of Power-
+						Shell include an Unblock-File command, which removes that “downloaded”
+						flag, clearing the script for execution (or for loading as a module).
+
 				10.3 Prereq check
+
+					Before you test the command, especially if you’re planning to run it yourself and follow
+					along, you need to check a few things:
+
+						-> Make sure your PowerShell window always says Administrator in the title bar. If
+						it doesn’t, run the shell with the As Administrator option by right-clicking the
+						PowerShell Task Bar icon and selecting the option.
+
+						-> Run Get-ExecutionPolicy; the result should be RemoteSigned, Bypass, or
+						Unrestricted. If not, use Set-ExecutionPolicy to change the setting to one
+						of those (we use Bypass, and we’ve covered in chapter 7 why you might pick
+						one or another).
+
+						-> Run Get-CimInstance win32_service -computername localhost to ensure
+						that the Common Information Model (CIM) is set up and working.
+
+					If any of these aren’t confirmed on your system, stop. You’ll need to fix them. We’ve
+					covered the first two; the last item should be a problem only on older versions of Windows
+					(pre-Windows 8), where CIM isn’t enabled by default. You can usually correct
+					this by installing a more recent version of PowerShell (v3 or later should do it), and
+					you may need to restart afterward. But rest assured that if you don’t get these three
+					items working, nothing else in this book will work either.
+
+
+-------------------------------------- finished here ---- 17.8.25r ---- str. 90 -> 91 ----
+
+<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+Start creating own script ferom book -> Get-MachineInfo.ps1
+<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+
+
 				10.4 Running the command
+
+Now for the actual test. First, close your PowerShell window to ensure that the test is in
+a clean PowerShell environment. Then, open a new one (make sure it’s As Administrator),
+and run this command:
+
+Get-MachineInfo -ComputerName localhost
+
+No shortcuts:
+	We assume you’ve been following along and creating your module from scratch, not
+	just testing with our provided sample code. As we explained previously, running Get-
+	MachineInfo won’t work automatically unless you’ve created a .psm1 file in the correct
+	magic location that PowerShell looks in. Our code samples will not be in the correct
+	magic location.
+
+	Don’t try to take shortcuts here by running our samples—follow along and write your
+	code. It’s the best way to learn.
+
+If you get the error message, The client cannot connect to the destination specified
+in the request, that means you don’t have remoting enabled. To fix this you can run
+the command Winr QuickConfig or Enable-PSRemoting. Then, try again.
+	
+	It would be best if you got some output from running the command. You should
+be able to type Get-Machi, press Tab, type a space, type –Comp, press Tab, and then
+type a space and localhost. If Tab completion isn’t working, double-check your script
+for proper filenames, any typos in the code (indicated in VS Code by red squiggly
+underlines), and so on. In addition, make sure you’ve used a path that’s in your
+machine’s PSModulePath environment variable:
+
+$env:PSModulePath
+
+If the command runs without trouble, then you’re good to go. Take some time to
+ensure that you understand why each line of code is in the command and that you can
+explain the reason for each step you’ve performed to this point.
+
+	If you make any changes to your module, it’s important to understand that Power-
+Shell won’t “see” those changes. That’s because it loaded the module into memory
+when you first ran your command; afterward, it runs entirely from memory and
+doesn’t reload from disk. So, if you make any changes to your code, you need to do
+one of three things:
+
+	-> Close the PowerShell console window you’ve been testing, and open a new one.
+	This is a surefire way to ensure you get a fresh start every time.
+
+	-> Unload your module, and then rerun your command to reload the module.
+	In this case, that means running Remove-Module ScriptingMOL because
+	ScriptingMOL is the module name (as defined by the subfolder name and
+	the .psd1 filename).
+
+	-> Try manually forcing PowerShell to reimport the module with the command
+	Import-Module ScriptingMOL -force.
+
+You’ll also notice that we tend to test our commands in a standard PowerShell console
+window, even though we’re developing in something like VS Code. That’s because
+development environments sometimes have a slightly different way of running scripts,
+and the console window represents the standard way your script will run in production.
+The console represents the production environment, so that’s where we test.
+
 				10.5 Your turn
 				10.5.1 Start here
 				10.5.2 Your task
