@@ -4474,7 +4474,7 @@ Notes to:
 					items working, nothing else in this book will work either.
 
 
--------------------------------------- finished here ---- 17.8.25r ---- str. 90 -> 91 ----
+-------------------------------------- finished here ---- 18.8.25r ---- str. 91 -> 91 ----
 
 <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
 Start creating own script ferom book -> Get-MachineInfo.ps1
@@ -4487,7 +4487,7 @@ Now for the actual test. First, close your PowerShell window to ensure that the 
 a clean PowerShell environment. Then, open a new one (make sure it’s As Administrator),
 and run this command:
 
-Get-MachineInfo -ComputerName localhost
+
 
 No shortcuts:
 	We assume you’ve been following along and creating your module from scratch, not
