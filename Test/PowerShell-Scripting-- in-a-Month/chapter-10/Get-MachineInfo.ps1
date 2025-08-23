@@ -13,10 +13,9 @@ function Get-MachineInfo{
                 }
                 $session = New-CimSession -ComputerName $computer -SessionOption $option
                 $os = Get-CimInstance -ClassName Win32_OperatingSystem -CimSession $session
-
                 $session | Remove-CimSession
 
                 $os | Select-Object -Property @{n='ComputerName';e={$computer}},Version,ServicePackMajorVersion
-                echo "script finish work"
+
         }
 }

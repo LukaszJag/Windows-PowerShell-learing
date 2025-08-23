@@ -4476,12 +4476,36 @@ Notes to:
 
 -------------------------------------- finished here ---- 18.8.25r ---- str. 91 -> 91 ----
 
-<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
-Start creating own script ferom book -> Get-MachineInfo.ps1
-<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
 
 
-				10.4 Running the command
+To do - 2025/08/23:
+	
+	1 -> Check how modules work ---> bookmarks (E. -> Programming/StudyWindows PowerShell->To review->powershell modules)
+
+
+	Laptop - ExecutionPolicy + modules path:
+		ExecutionPolicy:
+
+			PS C:\Users\lukas> Get-ExecutionPolicy -list
+			        Scope ExecutionPolicy
+			        ----- ---------------
+			MachinePolicy       Undefined
+			   UserPolicy       Undefined
+			      Process       Undefined
+			  CurrentUser       Undefined
+			 LocalMachine    RemoteSigned
+
+		modules path:
+
+			C:\Users\lukas\Documents\WindowsPowerShell\Modules;
+			C:\Program Files\WindowsPowerShell\Modules;
+			C:\WINDOWS\system32\WindowsPowerShell\v1.0\Modules
+
+	Pc - ExecutionPolicy + modules path: - ???
+
+
+
+10.4 Running the command
 
 Now for the actual test. First, close your PowerShell window to ensure that the test is in
 a clean PowerShell environment. Then, open a new one (make sure it’s As Administrator),
