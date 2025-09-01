@@ -4476,98 +4476,99 @@ Notes to:
 
 -------------------------------------- finished here ---- 18.8.25r ---- str. 91 -> 91 ----
 
+Modules problem and solution: 
+	To do - 2025/08/23:
+		
+		1 -> Check how modules work ---> bookmarks (E. -> Programming/StudyWindows PowerShell->To review->powershell modules)
 
 
-To do - 2025/08/23:
-	
-	1 -> Check how modules work ---> bookmarks (E. -> Programming/StudyWindows PowerShell->To review->powershell modules)
+		Laptop - ExecutionPolicy + modules path:
+			ExecutionPolicy:
 
+				PS C:\Users\lukas> Get-ExecutionPolicy -list
+				        Scope ExecutionPolicy
+				        ----- ---------------
+				MachinePolicy       Undefined
+				   UserPolicy       Undefined
+				      Process       Undefined
+				  CurrentUser       Undefined
+				 LocalMachine    RemoteSigned
 
-	Laptop - ExecutionPolicy + modules path:
-		ExecutionPolicy:
+			modules path:
 
-			PS C:\Users\lukas> Get-ExecutionPolicy -list
-			        Scope ExecutionPolicy
-			        ----- ---------------
-			MachinePolicy       Undefined
-			   UserPolicy       Undefined
-			      Process       Undefined
-			  CurrentUser       Undefined
-			 LocalMachine    RemoteSigned
+				C:\Users\lukas\Documents\WindowsPowerShell\Modules;
+				C:\Program Files\WindowsPowerShell\Modules;
+				C:\WINDOWS\system32\WindowsPowerShell\v1.0\Modules
 
-		modules path:
-
-			C:\Users\lukas\Documents\WindowsPowerShell\Modules;
-			C:\Program Files\WindowsPowerShell\Modules;
-			C:\WINDOWS\system32\WindowsPowerShell\v1.0\Modules
-
-	Pc - ExecutionPolicy + modules path: - ???
-
-
-
-10.4 Running the command
-
-Now for the actual test. First, close your PowerShell window to ensure that the test is in
-a clean PowerShell environment. Then, open a new one (make sure it’s As Administrator),
-and run this command:
+		Pc - ExecutionPolicy + modules path: - ???
 
 
 
-No shortcuts:
-	We assume you’ve been following along and creating your module from scratch, not
-	just testing with our provided sample code. As we explained previously, running Get-
-	MachineInfo won’t work automatically unless you’ve created a .psm1 file in the correct
-	magic location that PowerShell looks in. Our code samples will not be in the correct
-	magic location.
+	10.4 Running the command
 
-	Don’t try to take shortcuts here by running our samples—follow along and write your
-	code. It’s the best way to learn.
+	Now for the actual test. First, close your PowerShell window to ensure that the test is in
+	a clean PowerShell environment. Then, open a new one (make sure it’s As Administrator),
+	and run this command:
 
-If you get the error message, The client cannot connect to the destination specified
-in the request, that means you don’t have remoting enabled. To fix this you can run
-the command Winr QuickConfig or Enable-PSRemoting. Then, try again.
-	
-	It would be best if you got some output from running the command. You should
-be able to type Get-Machi, press Tab, type a space, type –Comp, press Tab, and then
-type a space and localhost. If Tab completion isn’t working, double-check your script
-for proper filenames, any typos in the code (indicated in VS Code by red squiggly
-underlines), and so on. In addition, make sure you’ve used a path that’s in your
-machine’s PSModulePath environment variable:
 
-$env:PSModulePath
 
-If the command runs without trouble, then you’re good to go. Take some time to
-ensure that you understand why each line of code is in the command and that you can
-explain the reason for each step you’ve performed to this point.
+	No shortcuts:
+		We assume you’ve been following along and creating your module from scratch, not
+		just testing with our provided sample code. As we explained previously, running Get-
+		MachineInfo won’t work automatically unless you’ve created a .psm1 file in the correct
+		magic location that PowerShell looks in. Our code samples will not be in the correct
+		magic location.
 
-	If you make any changes to your module, it’s important to understand that Power-
-Shell won’t “see” those changes. That’s because it loaded the module into memory
-when you first ran your command; afterward, it runs entirely from memory and
-doesn’t reload from disk. So, if you make any changes to your code, you need to do
-one of three things:
+		Don’t try to take shortcuts here by running our samples—follow along and write your
+		code. It’s the best way to learn.
 
-	-> Close the PowerShell console window you’ve been testing, and open a new one.
-	This is a surefire way to ensure you get a fresh start every time.
+	If you get the error message, The client cannot connect to the destination specified
+	in the request, that means you don’t have remoting enabled. To fix this you can run
+	the command Winr QuickConfig or Enable-PSRemoting. Then, try again.
+		
+		It would be best if you got some output from running the command. You should
+	be able to type Get-Machi, press Tab, type a space, type –Comp, press Tab, and then
+	type a space and localhost. If Tab completion isn’t working, double-check your script
+	for proper filenames, any typos in the code (indicated in VS Code by red squiggly
+	underlines), and so on. In addition, make sure you’ve used a path that’s in your
+	machine’s PSModulePath environment variable:
 
-	-> Unload your module, and then rerun your command to reload the module.
-	In this case, that means running Remove-Module ScriptingMOL because
-	ScriptingMOL is the module name (as defined by the subfolder name and
-	the .psd1 filename).
+	$env:PSModulePath
 
-	-> Try manually forcing PowerShell to reimport the module with the command
-	Import-Module ScriptingMOL -force.
+	If the command runs without trouble, then you’re good to go. Take some time to
+	ensure that you understand why each line of code is in the command and that you can
+	explain the reason for each step you’ve performed to this point.
 
-You’ll also notice that we tend to test our commands in a standard PowerShell console
-window, even though we’re developing in something like VS Code. That’s because
-development environments sometimes have a slightly different way of running scripts,
-and the console window represents the standard way your script will run in production.
-The console represents the production environment, so that’s where we test.
+		If you make any changes to your module, it’s important to understand that Power-
+	Shell won’t “see” those changes. That’s because it loaded the module into memory
+	when you first ran your command; afterward, it runs entirely from memory and
+	doesn’t reload from disk. So, if you make any changes to your code, you need to do
+	one of three things:
 
-				10.5 Your turn
-				10.5.1 Start here
-				10.5.2 Your task
-				10.5.3 Our take
-				Summary
+		-> Close the PowerShell console window you’ve been testing, and open a new one.
+		This is a surefire way to ensure you get a fresh start every time.
+
+		-> Unload your module, and then rerun your command to reload the module.
+		In this case, that means running Remove-Module ScriptingMOL because
+		ScriptingMOL is the module name (as defined by the subfolder name and
+		the .psd1 filename).
+
+		-> Try manually forcing PowerShell to reimport the module with the command
+		Import-Module ScriptingMOL -force.
+
+	You’ll also notice that we tend to test our commands in a standard PowerShell console
+	window, even though we’re developing in something like VS Code. That’s because
+	development environments sometimes have a slightly different way of running scripts,
+	and the console window represents the standard way your script will run in production.
+	The console represents the production environment, so that’s where we test.
+
+
+
+10.5 Your turn
+10.5.1 Start here
+10.5.2 Your task
+10.5.3 Our take
+Summary
 
 
 
