@@ -4482,27 +4482,6 @@ Modules problem and solution:
 		1 -> Check how modules work ---> bookmarks (E. -> Programming/StudyWindows PowerShell->To review->powershell modules)
 
 
-		Laptop - ExecutionPolicy + modules path:
-			ExecutionPolicy:
-
-				PS C:\Users\lukas> Get-ExecutionPolicy -list
-				        Scope ExecutionPolicy
-				        ----- ---------------
-				MachinePolicy       Undefined
-				   UserPolicy       Undefined
-				      Process       Undefined
-				  CurrentUser       Undefined
-				 LocalMachine    RemoteSigned
-
-			modules path:
-
-				C:\Users\lukas\Documents\WindowsPowerShell\Modules;
-				C:\Program Files\WindowsPowerShell\Modules;
-				C:\WINDOWS\system32\WindowsPowerShell\v1.0\Modules
-
-		Pc - ExecutionPolicy + modules path: - ???
-
-
 
 	10.4 Running the command
 
