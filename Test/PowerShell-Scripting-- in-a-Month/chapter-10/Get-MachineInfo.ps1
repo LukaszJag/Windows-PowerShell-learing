@@ -1,4 +1,4 @@
-function Get-MacgetineInfo{
+function Get-MachineInfo{
 	Param(
 	[string[]]$ComputerName,
         [string]$LogFailuresToPath,
@@ -25,3 +25,4 @@ function Get-MacgetineInfo{
 
         }
 }
+Get-MachineInfo -ComputerName localhost
