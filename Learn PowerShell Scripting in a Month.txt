@@ -4488,6 +4488,10 @@ Modules problem and solution:
                 Useful links:
                     https://www.scriptrunner.com/resources/blog/building-your-first-powershell-module
 
+	To do - 2025/09/10:
+
+	    -> create .psm1 file to setup module
+
 -------------------------------------- -------------------------------------- -------------------------------------- 
 
 10.4 Running the command
