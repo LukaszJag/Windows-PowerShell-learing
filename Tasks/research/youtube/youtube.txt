@@ -1,0 +1,25 @@
+Setting up aliases in Powershell
+https://www.youtube.com/watch?v=0Rl_V079HEw
+
+PowerShell Modules
+https://www.youtube.com/watch?v=tg5bEPsXTQY
+
+Running PowerShell code as background tasks with PowerShell jobs
+https://www.youtube.com/watch?v=qmx3X7p0BYA
+
+Top 10 PowerShell Commands for Beginners | Realistic Examples with Explanations!
+https://www.youtube.com/watch?v=MP_UR5iWfZQ
+
+You Should Learn PowerShell
+https://www.youtube.com/watch?v=tBqN8NJLXyE
+
+
+search: set alias Powershell
+https://www.youtube.com/results?search_query=set+alias+Powershell
+
+
+search: global variables Powershell
+https://www.youtube.com/results?search_query=global+variables+Powershell
+
+
+

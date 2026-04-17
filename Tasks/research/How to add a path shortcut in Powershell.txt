@@ -1,0 +1,5 @@
+How to add a path shortcut in Powershell? 
+
+
+https://www.reddit.com/r/PowerShell/comments/e41oqt/how_to_add_a_path_shortcut_in_powershell/
+

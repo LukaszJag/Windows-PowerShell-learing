@@ -1,0 +1,5 @@
+set alias powershell
+
+
+https://www.google.com/search?client=firefox-b-d&q=set+alias+powershell
+
