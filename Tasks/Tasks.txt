@@ -1,0 +1,30 @@
+Powershell tasks:
+
+8.4.2026:
+   
+    setup run firefox start script from console - setup sortcut
+
+    disable/disconect external monitors by script
+
+    add core temp top startup app in script
+
+    run on windows startup script with apps startup with 8 second delay
+
+    run gigabyte control panel with startup script
+
+    modify text by powershell replace text in file
+
+29.4.26
+
+    make possible to run script that lets me choose witch workspace I want to open
+
+9.5.26:
+    
+    how to run tree command with selected deep
+    tree d 2
+
+19.5.26:
+
+    how to run get-childitem -r and get .txt files only if contains word we request
+
+

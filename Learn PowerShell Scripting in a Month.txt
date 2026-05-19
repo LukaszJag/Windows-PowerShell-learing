@@ -4475,6 +4475,7 @@ Notes to:
 
 
 -------------------------------------- finished here ---- 18.8.25r ---- str. 91 -> 91 ----
+19.5.26 -> https://www.business.com/articles/powershell-modules/ <- Creating and Using PowerShell Modules
 
 Modules problem and solution: 
 	To do - 2025/08/23:
