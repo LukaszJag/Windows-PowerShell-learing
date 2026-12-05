@@ -1,0 +1,3 @@
+path is taken from clipboard next input text from console
+
+subst Z: (gcb -Raw).Trim().Trim('"'); if($?){ $t=Read-Host "Text"; (gci Z:\ -File) | Rename-Item -NewName {$_.BaseName+$t+$_.Extension}; subst Z: /d }

@@ -1,0 +1,3 @@
+https://github.com/LukaszJag/Diet-Tracker
+https://github.com/LukaszJag/Diet-Tracker/issues
+https://github.com/LukaszJag/Diet-Tracker/milestones?direction=asc&sort=title&state=open

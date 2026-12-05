@@ -1,0 +1,6 @@
+give me powershell script which cut all files with specific extensions and paste to new path but in the exact order and structure of directories like in orginal path
+
+at run script give message to input orginal directory
+next ask for extension (like .txt .png .zip) if there are many it must be separated by space
+at last input target directory
+
