@@ -1,0 +1,1 @@
+write script in powershell which delete all empty directories get path from user input and display how many directories were deleted and name of each in lines
